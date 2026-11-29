@@ -192,7 +192,7 @@ get('day-form').onsubmit=event=>{
   updateDay(d=>Object.assign(d,entries(event.currentTarget)));
   renderReport();
 };
-const slotLinks=[[["Apri richieste e consensi","../case247-comunicazioni/"],["Apri CRM operativo","../acquisizione-farming/crm/"],["Scarica installer Excel","../acquisizione-farming/excel/CASE247_Acquisizione_Installer.bas","download"]],[["Apri registro notizie","#registro-notizie"],["Apri bozze email","#bozze-email"],["APRI LA RIVISTA PDF SFOGLIABILE","../rivista/sfoglia/"],["APRI LE LETTERE A, B E C","../acquisizione-farming/#lettere"],["APRI LA LETTERA C IMPAGINATA PER LA STAMPA","../lettere-stampa/lettera-c-23-11-aggiornata.html"],["Apri rivista","../rivista/"],["Consulta quotazioni OMI","#quotazioni-omi"]],[["Crea post e script","#draft-form"],["Apri piano editoriale","../piano-editoriale/"]],[["Apri canali social","../canali-case247/"],["Apri piano editoriale","../piano-editoriale/"],["Apri quadro social","../quadro-social/"]],[["Verifica landing","../quadro-social/"],["Apri modulo pubblico da testare","../../campagne/case247/richieste-immobili/"],["Apri qualifica","#qualifica-domande"],["Allenamento obiezioni","#obiezioni-timer"]],[],[["Apri richieste e consensi","../case247-comunicazioni/"],["Apri CRM operativo","../acquisizione-farming/crm/"],["Regole telefonata","#regole-telefonata"]],[["Registra qualifica e consenso","#qualifica-domande"],["Apri richieste e consensi","../case247-comunicazioni/"],["Regola passaggio agenzia","#regola-9"]],[["Apri report","#report-stampa"],["Scrivi priorità per domani","#day-form"],["Backup e ripristino","#backup-ripristino"]]];
+const slotLinks=[[["Apri richieste e consensi","../case247-comunicazioni/"],["Apri CRM operativo","../acquisizione-farming/crm/"],["Scarica installer Excel","../acquisizione-farming/excel/CASE247_Acquisizione_Installer.bas","download"]],[["Apri registro notizie","#registro-notizie"],["Apri bozze email","#bozze-email"],["AVI-01 · Residenziale A5","../lettere-stampa/mercato/?zona=AVI-01"],["AVI-02 · Ville A5","../lettere-stampa/mercato/?zona=AVI-02"],["Apri rivista","../rivista/"],["Consulta quotazioni OMI","#quotazioni-omi"]],[["Crea post e script","#draft-form"],["Apri piano editoriale","../piano-editoriale/"]],[["Apri canali social","../canali-case247/"],["Apri piano editoriale","../piano-editoriale/"],["Apri quadro social","../quadro-social/"]],[["Verifica landing","../quadro-social/"],["Apri modulo pubblico da testare","../../campagne/case247/richieste-immobili/"],["Apri qualifica","#qualifica-domande"],["Allenamento obiezioni","#obiezioni-timer"]],[],[["Apri richieste e consensi","../case247-comunicazioni/"],["Apri CRM operativo","../acquisizione-farming/crm/"],["Regole telefonata","#regole-telefonata"]],[["Registra qualifica e consenso","#qualifica-domande"],["Apri richieste e consensi","../case247-comunicazioni/"],["Regola passaggio agenzia","#regola-9"]],[["Apri report","#report-stampa"],["Scrivi priorità per domani","#day-form"],["Backup e ripristino","#backup-ripristino"]]];
 function actionLink(item, label=item[0], cls='button'){
   const href=item[1], local=href.startsWith('#');
   return '<a class="'+cls+'" href="'+esc(href)+'"'+(item[2]==='download'?' download':local?'':' target="_blank" rel="noopener"')+'>'+esc(label)+'</a>';
@@ -431,46 +431,17 @@ get('print').onclick=()=>{
 window.addEventListener('afterprint',()=>document.body.classList.remove('printing-report'));
 
 const linkRows=[
-  ['Centro farming','../acquisizione-farming/'],['Lettere stampa','../lettere-stampa/'],
+  ['Centro farming','../acquisizione-farming/'],['Lettere A5 attuali','../lettere-stampa/mercato/'],
   ['Dashboard storica','../'],['Sito principale','../../'],
   ['Fonte OMI · Agenzia Entrate','https://www1.agenziaentrate.gov.it/servizi/geopoi_omi/index.htm'],
   ['GitHub','https://github.com/josephsocialmedia2-spec/joseph-link-in-bio-Copia'],
   ['Dashboard di prova','../dashboard-prova/']
 ];
 get('links').innerHTML=linkRows.map(([label,href])=>`<a class="button" href="${href}" target="_blank" rel="noopener">${label}</a>`).join('');
-const letterQR=JSON.parse(get('letter-data').textContent);
-const letterC='../lettere-stampa/lettera-c-23-11-aggiornata.html';
-const letterText={
-  A:'Se desidera orientarsi sui prezzi delle abitazioni ad Avigliana, può consultare i nostri materiali informativi sul mercato locale.',
-  B:'Le presentiamo il nostro lavoro di comunicazione immobiliare ad Avigliana e in Valle di Susa. Il catalogo digitale raccoglie informazioni e materiali di promozione.'
-};
-function letterHTML(type, customText=letterText[type]){
-  return `<!doctype html><html lang="it"><meta charset="utf-8"><title>CASE247 · Lettera ${type}</title>
-  <style>@page{size:A4;margin:18mm}body{margin:16px;font:12pt/1.55 Arial,sans-serif;color:#19263b;background:white}h3{border-bottom:2px solid #d18c32;padding-bottom:7px}img{width:132px}a{overflow-wrap:anywhere}@media print{body{margin:0}}</style>
-  <p><strong>SIMULAZIONE · Lettera ${type}</strong></p><h3>INFORMAZIONI IMMOBILIARI — AVIGLIANA</h3>
-  <p>Gentile residente,</p><p>${esc(customText)}</p>
-  <p>Il materiale è di carattere generale: non presuppone che il destinatario voglia vendere né che esistano acquirenti già interessati all'immobile.</p>
-  <p>Il nostro ruolo è esclusivamente di comunicazione e marketing; le attività riservate alla mediazione competono agli agenti abilitati.</p>
-  <img src="${letterQR.data}" alt="QR catalogo"><p><a href="${esc(letterQR.url)}">${esc(letterQR.url)}</a></p>
-  <p>Distinti saluti<br><strong>Comunicazione territoriale CASE247</strong></p></html>`;
-}
-function showLetter(type){
-  const frame=document.createElement('iframe');
-  frame.title='Anteprima lettera '+type;
-  if(type==='C')frame.src=letterC;
-  else frame.srcdoc=letterHTML(type);
-  get('letter-preview').replaceChildren(frame);
-  get('letter-note').textContent=type==='C'?'Lettera C · modello pubblicato A5 fronte-retro':'Lettera '+type+' · modello A4 della Dashboard di Prova. Il foglio è contrassegnato come simulazione.';
-}
-get('letter-controls').innerHTML=['A','B','C'].map(t=>`<button type="button" data-letter="${t}">Anteprima ${t}</button>`).join('')+'<button type="button" id="letter-print" disabled>Stampa lettera selezionata</button><a href="'+letterC+'" target="_blank" rel="noopener">Apri la C originale</a>';
-get('letter-controls').onclick=event=>{
-  const type=event.target.dataset.letter;
-  if(type){showLetter(type);get('letter-print').disabled=false;}
-};
-get('letter-print').onclick=()=>get('letter-preview').querySelector('iframe')?.contentWindow.print();
-
-
-let morningType='A';const morningKey=t=>'case247-morning-letter-'+t;function morningRead(t){try{return localStorage.getItem(morningKey(t))??letterText[t]}catch(_){return letterText[t]}}function morningSelect(t){morningType=t;get('morning-text').value=morningRead(t);get('morning-preview').srcdoc=letterHTML(t,get('morning-text').value);get('morning-status').textContent='Lettera '+t+' · bozza A4, non approvata per distribuzione.';}get('morning-a').onclick=()=>morningSelect('A');get('morning-b').onclick=()=>morningSelect('B');get('morning-save').onclick=()=>{const v=get('morning-text').value;get('morning-preview').srcdoc=letterHTML(morningType,v);try{localStorage.setItem(morningKey(morningType),v);get('morning-status').textContent='Bozza salvata nel browser.'}catch(_){get('morning-status').textContent='Anteprima aggiornata; salvataggio locale non disponibile.'}};get('morning-print').onclick=()=>{const f=get('morning-preview');f.onload=()=>{f.onload=null;f.contentWindow.print()};f.srcdoc=letterHTML(morningType,get('morning-text').value)};morningSelect('A');
+const currentLetters='../lettere-stampa/mercato/';
+get('letter-controls').innerHTML='<a class="button" href="'+currentLetters+'?zona=AVI-01" target="_blank" rel="noopener">AVI-01 · Residenziale A5</a><a class="button" href="'+currentLetters+'?zona=AVI-02" target="_blank" rel="noopener">AVI-02 · Ville A5</a>';
+get('letter-note').textContent='Edizione mercato del 28/11/2026 · PDF originali fronte-retro. Scarica o stampa dal lettore. I dati precedenti sono conservati, ma non sono più i modelli operativi.';
+const marketFrame=document.createElement('iframe');marketFrame.title='Lettere attuali AVI-01 e AVI-02';marketFrame.src=currentLetters;marketFrame.loading='lazy';marketFrame.style.height='1050px';get('letter-preview').replaceChildren(marketFrame);
 get('training-instruction').textContent=data.daily[8][1];
 const objections=['Non voglio agenzie.','Vendo da solo.','Ho già un agente.','Non pago commissioni.','Ho già fissato il prezzo.','Adesso non ho tempo.','Mi richiami più avanti.','Prima mi mandi una brochure.','Non ho fretta.','Voglio prima conoscere i prezzi.'];
 let objection=0, trainingEnd=0;
