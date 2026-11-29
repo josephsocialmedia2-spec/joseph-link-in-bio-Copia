@@ -1,0 +1,75 @@
+name: CASE247 - Illustrazioni PAV con Ollama
+on:
+  workflow_dispatch:
+    inputs:
+      date:
+        description: 'Data facoltativa YYYY-MM-DD'
+        required: false
+        type: string
+  schedule:
+    - cron: '17 20 * * *'
+    - cron: '17 4 * * *'
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/case247-pav.yml'
+      - 'gestione/ztd/generate-pav.py'
+permissions:
+  contents: write
+concurrency:
+  group: case247-pav
+  cancel-in-progress: false
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check missing illustrations
+        id: missing
+        env:
+          REQUESTED_DATE: ${{ inputs.date }}
+        run: |
+          python3 - <<'PY'
+          import datetime as dt, pathlib, os
+          from zoneinfo import ZoneInfo
+          today=dt.datetime.now(ZoneInfo("Europe/Rome")).date()
+          nxt=today+dt.timedelta(days=1)
+          while nxt.weekday()==6:
+              nxt+=dt.timedelta(days=1)
+          requested=os.environ.get("REQUESTED_DATE","")
+          days=[dt.date.fromisoformat(requested)] if requested else [today,nxt]
+          missing=any(d.weekday()!=6 and not pathlib.Path(f"gestione/ztd/pav-images/{d}.svg").exists() for d in days)
+          with open(os.environ["GITHUB_OUTPUT"],"a") as f:
+              f.write(f"needed={'true' if missing else 'false'}\n")
+          PY
+      - name: Install Ollama on Linux
+        if: steps.missing.outputs.needed == 'true'
+        run: |
+          curl -fsSL https://ollama.com/install.sh -o /tmp/install-ollama.sh
+          sh /tmp/install-ollama.sh
+          if ! curl -fsS http://127.0.0.1:11434/api/tags >/dev/null; then
+            nohup ollama serve > /tmp/ollama.log 2>&1 &
+          fi
+          for i in $(seq 1 30); do
+            if curl -fsS http://127.0.0.1:11434/api/tags >/dev/null; then break; fi
+            sleep 2
+          done
+          curl -fsS http://127.0.0.1:11434/api/tags >/dev/null
+          ollama pull qwen3:4b
+      - name: Generate original PAV artwork
+        if: steps.missing.outputs.needed == 'true'
+        env:
+          REQUESTED_DATE: ${{ inputs.date }}
+        run: python3 gestione/ztd/generate-pav.py "$REQUESTED_DATE"
+      - name: Save validated images to main
+        if: always() && steps.missing.outputs.needed == 'true'
+        run: |
+          if [ ! -d gestione/ztd/pav-images ]; then exit 0; fi
+          git add gestione/ztd/pav-images/
+          if git diff --cached --quiet; then exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "CASE247: illustrazioni PAV Ollama"
+          git pull --rebase origin main
+          git push origin HEAD:main
