@@ -48,7 +48,7 @@
         },
         {
           "id": "topografia-2-quadrilatero",
-          "anchor": "quadrilatero",
+          "anchor": "Per un quadrilatero convesso",
           "scene": "Un gigante divide un quadrilatero di cartone convesso in due triangoli con una enorme forbice lungo la diagonale.",
           "prompt": "Illustrazione mnemonica didattica originale, Hand-Drawn Mnemonic Illustration – Ink and Colored Pencil. Disegno a mano libera, contorni neri a china, matite colorate con tratto visibile, personaggi caricaturali espressivi, sfondo bianco, oggetti semplici, proporzioni esagerate solo se utili, composizione essenziale. Metodo P.A.V.: paradosso significativo, azione dinamica, vividezza. Nessuna scritta, didascalia, etichetta o risposta testuale; niente fotografia, 3D, fotorealismo, infografica digitale o decorazioni. Non alterare il significato scientifico e non sostituire le associazioni personali. Formato orizzontale 4:3.\nArgomento: Carnot, triangoli e quadrilateri.\nScena: Un gigante divide un quadrilatero di cartone convesso in due triangoli con una enorme forbice lungo la diagonale.",
           "asset": "illustrazioni/topografia/2-quadrilatero.webp",
@@ -94,7 +94,7 @@
       "scenes": [
         {
           "id": "progettazione-1-scala",
-          "anchor": "dislivello",
+          "anchor": "Una scala è una struttura architettonica",
           "scene": "Un omino gigantesco sale una scala con un piede sulla pedata e l'altro sollevato; un metro misura la differenza verticale e uno la pedata.",
           "prompt": "Illustrazione mnemonica didattica originale, Hand-Drawn Mnemonic Illustration – Ink and Colored Pencil. Disegno a mano libera, contorni neri a china, matite colorate con tratto visibile, personaggi caricaturali espressivi, sfondo bianco, oggetti semplici, proporzioni esagerate solo se utili, composizione essenziale. Metodo P.A.V.: paradosso significativo, azione dinamica, vividezza. Nessuna scritta, didascalia, etichetta o risposta testuale; niente fotografia, 3D, fotorealismo, infografica digitale o decorazioni. Non alterare il significato scientifico e non sostituire le associazioni personali. Formato orizzontale 4:3.\nArgomento: PCI 01 — Progetto del corpo scala.\nScena: Un omino gigantesco sale una scala con un piede sulla pedata e l'altro sollevato; un metro misura la differenza verticale e uno la pedata.",
           "asset": "illustrazioni/progettazione/1-scala.webp",
@@ -117,7 +117,7 @@
         },
         {
           "id": "progettazione-2-momento",
-          "anchor": "momenti",
+          "anchor": "Infine imponi l'equilibrio dei momenti",
           "scene": "Un omino minuscolo ruota un lungo bilanciere attorno a un fulcro, mentre un peso vicino al fulcro ha meno effetto.",
           "prompt": "Illustrazione mnemonica didattica originale, Hand-Drawn Mnemonic Illustration – Ink and Colored Pencil. Disegno a mano libera, contorni neri a china, matite colorate con tratto visibile, personaggi caricaturali espressivi, sfondo bianco, oggetti semplici, proporzioni esagerate solo se utili, composizione essenziale. Metodo P.A.V.: paradosso significativo, azione dinamica, vividezza. Nessuna scritta, didascalia, etichetta o risposta testuale; niente fotografia, 3D, fotorealismo, infografica digitale o decorazioni. Non alterare il significato scientifico e non sostituire le associazioni personali. Formato orizzontale 4:3.\nArgomento: Statica: forze, reazioni e momenti.\nScena: Un omino minuscolo ruota un lungo bilanciere attorno a un fulcro, mentre un peso vicino al fulcro ha meno effetto.",
           "asset": "illustrazioni/progettazione/2-momento.webp",
@@ -156,7 +156,7 @@
         },
         {
           "id": "progettazione-3-vincoli",
-          "anchor": "appoggi",
+          "anchor": "La scheda distingue appoggi",
           "scene": "Tre oggetti distinti: un pattino a rulli, un perno e una morsa gigante che impediscono progressivamente i movimenti.",
           "prompt": "Illustrazione mnemonica didattica originale, Hand-Drawn Mnemonic Illustration – Ink and Colored Pencil. Disegno a mano libera, contorni neri a china, matite colorate con tratto visibile, personaggi caricaturali espressivi, sfondo bianco, oggetti semplici, proporzioni esagerate solo se utili, composizione essenziale. Metodo P.A.V.: paradosso significativo, azione dinamica, vividezza. Nessuna scritta, didascalia, etichetta o risposta testuale; niente fotografia, 3D, fotorealismo, infografica digitale o decorazioni. Non alterare il significato scientifico e non sostituire le associazioni personali. Formato orizzontale 4:3.\nArgomento: Vincoli e classificazione delle strutture.\nScena: Tre oggetti distinti: un pattino a rulli, un perno e una morsa gigante che impediscono progressivamente i movimenti.",
           "asset": "illustrazioni/progettazione/3-vincoli.webp",
@@ -179,7 +179,7 @@
       "scenes": [
         {
           "id": "italiano-1-parini",
-          "anchor": "aristocratic",
+          "anchor": "Il giovane aristocratico invece",
           "scene": "Un giovane nobile caricaturale ozia su un letto enorme mentre un precettore osserva e un lavoratore suda accanto.",
           "prompt": "Illustrazione mnemonica didattica originale, Hand-Drawn Mnemonic Illustration – Ink and Colored Pencil. Disegno a mano libera, contorni neri a china, matite colorate con tratto visibile, personaggi caricaturali espressivi, sfondo bianco, oggetti semplici, proporzioni esagerate solo se utili, composizione essenziale. Metodo P.A.V.: paradosso significativo, azione dinamica, vividezza. Nessuna scritta, didascalia, etichetta o risposta testuale; niente fotografia, 3D, fotorealismo, infografica digitale o decorazioni. Non alterare il significato scientifico e non sostituire le associazioni personali. Formato orizzontale 4:3.\nArgomento: ITA 01 — Parini e il risveglio del giovin signore.\nScena: Un giovane nobile caricaturale ozia su un letto enorme mentre un precettore osserva e un lavoratore suda accanto.",
           "asset": "illustrazioni/italiano/1-parini.webp",
@@ -187,7 +187,7 @@
         },
         {
           "id": "italiano-1-satira",
-          "anchor": "ironia",
+          "anchor": "L'ironia consiste",
           "scene": "Un personaggio in abiti eleganti riceve una corona esagerata mentre non fa nulla; un osservatore mostra un sorriso ironico.",
           "prompt": "Illustrazione mnemonica didattica originale, Hand-Drawn Mnemonic Illustration – Ink and Colored Pencil. Disegno a mano libera, contorni neri a china, matite colorate con tratto visibile, personaggi caricaturali espressivi, sfondo bianco, oggetti semplici, proporzioni esagerate solo se utili, composizione essenziale. Metodo P.A.V.: paradosso significativo, azione dinamica, vividezza. Nessuna scritta, didascalia, etichetta o risposta testuale; niente fotografia, 3D, fotorealismo, infografica digitale o decorazioni. Non alterare il significato scientifico e non sostituire le associazioni personali. Formato orizzontale 4:3.\nArgomento: ITA 01 — Parini e il risveglio del giovin signore.\nScena: Un personaggio in abiti eleganti riceve una corona esagerata mentre non fa nulla; un osservatore mostra un sorriso ironico.",
           "asset": "illustrazioni/italiano/1-satira.webp",
@@ -210,7 +210,7 @@
         },
         {
           "id": "italiano-2-tesi",
-          "anchor": "argomentativo",
+          "anchor": "Per scrivere un testo argomentativo",
           "scene": "Un omino appoggia mattoni a sostegno di una grande idea rappresentata da una lampadina; un secondo omino prova a spostarne uno e riceve un nuovo sostegno.",
           "prompt": "Illustrazione mnemonica didattica originale, Hand-Drawn Mnemonic Illustration – Ink and Colored Pencil. Disegno a mano libera, contorni neri a china, matite colorate con tratto visibile, personaggi caricaturali espressivi, sfondo bianco, oggetti semplici, proporzioni esagerate solo se utili, composizione essenziale. Metodo P.A.V.: paradosso significativo, azione dinamica, vividezza. Nessuna scritta, didascalia, etichetta o risposta testuale; niente fotografia, 3D, fotorealismo, infografica digitale o decorazioni. Non alterare il significato scientifico e non sostituire le associazioni personali. Formato orizzontale 4:3.\nArgomento: Tipologie testuali e argomentazione.\nScena: Un omino appoggia mattoni a sostegno di una grande idea rappresentata da una lampadina; un secondo omino prova a spostarne uno e riceve un nuovo sostegno.",
           "asset": "illustrazioni/italiano/2-tesi.webp",
@@ -225,7 +225,7 @@
       "scenes": [
         {
           "id": "storia-1-rinascimento",
-          "anchor": "cultura",
+          "anchor": "La cultura classica viene riscoperta",
           "scene": "Un artista caricaturale rispolvera un manoscritto antico e lo passa a un pittore e a uno scienziato; libri e strumenti essenziali.",
           "prompt": "Illustrazione mnemonica didattica originale, Hand-Drawn Mnemonic Illustration – Ink and Colored Pencil. Disegno a mano libera, contorni neri a china, matite colorate con tratto visibile, personaggi caricaturali espressivi, sfondo bianco, oggetti semplici, proporzioni esagerate solo se utili, composizione essenziale. Metodo P.A.V.: paradosso significativo, azione dinamica, vividezza. Nessuna scritta, didascalia, etichetta o risposta testuale; niente fotografia, 3D, fotorealismo, infografica digitale o decorazioni. Non alterare il significato scientifico e non sostituire le associazioni personali. Formato orizzontale 4:3.\nArgomento: STO 01 — Umanesimo e Rinascimento.\nScena: Un artista caricaturale rispolvera un manoscritto antico e lo passa a un pittore e a uno scienziato; libri e strumenti essenziali.",
           "asset": "illustrazioni/storia/1-rinascimento.webp",
@@ -240,7 +240,7 @@
       "scenes": [
         {
           "id": "storia-2-guerra",
-          "anchor": "Guerra dei Cent",
+          "anchor": "La Guerra dei Cent'anni indica",
           "scene": "Due re medievali tirano la stessa grande corona attraverso il Canale della Manica, con piccoli castelli ai lati.",
           "prompt": "Illustrazione mnemonica didattica originale, Hand-Drawn Mnemonic Illustration – Ink and Colored Pencil. Disegno a mano libera, contorni neri a china, matite colorate con tratto visibile, personaggi caricaturali espressivi, sfondo bianco, oggetti semplici, proporzioni esagerate solo se utili, composizione essenziale. Metodo P.A.V.: paradosso significativo, azione dinamica, vividezza. Nessuna scritta, didascalia, etichetta o risposta testuale; niente fotografia, 3D, fotorealismo, infografica digitale o decorazioni. Non alterare il significato scientifico e non sostituire le associazioni personali. Formato orizzontale 4:3.\nArgomento: Guerra dei Cent'anni e scoperte geografiche.\nScena: Due re medievali tirano la stessa grande corona attraverso il Canale della Manica, con piccoli castelli ai lati.",
           "asset": "illustrazioni/storia/2-guerra.webp",
@@ -302,7 +302,7 @@
       "scenes": [
         {
           "id": "matematica-2-equilibrio",
-          "anchor": "equazione",
+          "anchor": "Un'equazione afferma",
           "scene": "Due piatti di una bilancia equilibrata; un omino toglie lo stesso peso da entrambi, lasciando un sacco misterioso.",
           "prompt": "Illustrazione mnemonica didattica originale, Hand-Drawn Mnemonic Illustration – Ink and Colored Pencil. Disegno a mano libera, contorni neri a china, matite colorate con tratto visibile, personaggi caricaturali espressivi, sfondo bianco, oggetti semplici, proporzioni esagerate solo se utili, composizione essenziale. Metodo P.A.V.: paradosso significativo, azione dinamica, vividezza. Nessuna scritta, didascalia, etichetta o risposta testuale; niente fotografia, 3D, fotorealismo, infografica digitale o decorazioni. Non alterare il significato scientifico e non sostituire le associazioni personali. Formato orizzontale 4:3.\nArgomento: Equazioni, disequazioni e sistemi.\nScena: Due piatti di una bilancia equilibrata; un omino toglie lo stesso peso da entrambi, lasciando un sacco misterioso.",
           "asset": "illustrazioni/matematica/2-equilibrio.webp",
@@ -310,7 +310,7 @@
         },
         {
           "id": "matematica-2-sistema",
-          "anchor": "sistemi",
+          "anchor": "Nei sistemi, cerca",
           "scene": "Due strade si incrociano in un punto dove si incontrano due personaggi, ciascuno seguendo la propria condizione.",
           "prompt": "Illustrazione mnemonica didattica originale, Hand-Drawn Mnemonic Illustration – Ink and Colored Pencil. Disegno a mano libera, contorni neri a china, matite colorate con tratto visibile, personaggi caricaturali espressivi, sfondo bianco, oggetti semplici, proporzioni esagerate solo se utili, composizione essenziale. Metodo P.A.V.: paradosso significativo, azione dinamica, vividezza. Nessuna scritta, didascalia, etichetta o risposta testuale; niente fotografia, 3D, fotorealismo, infografica digitale o decorazioni. Non alterare il significato scientifico e non sostituire le associazioni personali. Formato orizzontale 4:3.\nArgomento: Equazioni, disequazioni e sistemi.\nScena: Due strade si incrociano in un punto dove si incontrano due personaggi, ciascuno seguendo la propria condizione.",
           "asset": "illustrazioni/matematica/2-sistema.webp",
@@ -349,7 +349,7 @@
         },
         {
           "id": "matematica-3-insiemi",
-          "anchor": "insiemi",
+          "anchor": "Negli insiemi, l'intersezione",
           "scene": "Due cerchi di corda sovrapposti sul pavimento contengono palline; un omino raccoglie solo quelle nell'intersezione.",
           "prompt": "Illustrazione mnemonica didattica originale, Hand-Drawn Mnemonic Illustration – Ink and Colored Pencil. Disegno a mano libera, contorni neri a china, matite colorate con tratto visibile, personaggi caricaturali espressivi, sfondo bianco, oggetti semplici, proporzioni esagerate solo se utili, composizione essenziale. Metodo P.A.V.: paradosso significativo, azione dinamica, vividezza. Nessuna scritta, didascalia, etichetta o risposta testuale; niente fotografia, 3D, fotorealismo, infografica digitale o decorazioni. Non alterare il significato scientifico e non sostituire le associazioni personali. Formato orizzontale 4:3.\nArgomento: Polinomi, scomposizione, insiemi e ripasso.\nScena: Due cerchi di corda sovrapposti sul pavimento contengono palline; un omino raccoglie solo quelle nell'intersezione.",
           "asset": "illustrazioni/matematica/3-insiemi.webp",
@@ -372,7 +372,7 @@
       "scenes": [
         {
           "id": "estimo-1-beneficio",
-          "anchor": "canone",
+          "anchor": "Il proprietario di un appartamento riceve un canone",
           "scene": "Una casa lancia monete in un grande secchio; un omino sottrae monete per manutenzione e tasse, lasciando il reddito netto.",
           "prompt": "Illustrazione mnemonica didattica originale, Hand-Drawn Mnemonic Illustration – Ink and Colored Pencil. Disegno a mano libera, contorni neri a china, matite colorate con tratto visibile, personaggi caricaturali espressivi, sfondo bianco, oggetti semplici, proporzioni esagerate solo se utili, composizione essenziale. Metodo P.A.V.: paradosso significativo, azione dinamica, vividezza. Nessuna scritta, didascalia, etichetta o risposta testuale; niente fotografia, 3D, fotorealismo, infografica digitale o decorazioni. Non alterare il significato scientifico e non sostituire le associazioni personali. Formato orizzontale 4:3.\nArgomento: EST 01 — Beneficio fondiario.\nScena: Una casa lancia monete in un grande secchio; un omino sottrae monete per manutenzione e tasse, lasciando il reddito netto.",
           "asset": "illustrazioni/estimo/1-beneficio.webp",
@@ -395,7 +395,7 @@
       "scenes": [
         {
           "id": "inglese-1-simple",
-          "anchor": "Present Simple",
+          "anchor": "Il Present Simple indica abitudini",
           "scene": "Un omino esegue ogni giorno la stessa azione davanti a una fila di calendari senza parole; un secondo è ripreso da una telecamera accesa mentre agisce ora.",
           "prompt": "Illustrazione mnemonica didattica originale, Hand-Drawn Mnemonic Illustration – Ink and Colored Pencil. Disegno a mano libera, contorni neri a china, matite colorate con tratto visibile, personaggi caricaturali espressivi, sfondo bianco, oggetti semplici, proporzioni esagerate solo se utili, composizione essenziale. Metodo P.A.V.: paradosso significativo, azione dinamica, vividezza. Nessuna scritta, didascalia, etichetta o risposta testuale; niente fotografia, 3D, fotorealismo, infografica digitale o decorazioni. Non alterare il significato scientifico e non sostituire le associazioni personali. Formato orizzontale 4:3.\nArgomento: ING 01 — Present Simple e Present Continuous.\nScena: Un omino esegue ogni giorno la stessa azione davanti a una fila di calendari senza parole; un secondo è ripreso da una telecamera accesa mentre agisce ora.",
           "asset": "illustrazioni/inglese/1-simple.webp",
@@ -487,7 +487,7 @@
       "scenes": [
         {
           "id": "geopedologia-2-ignee",
-          "anchor": "raffreddamento",
+          "anchor": "Se solidifica lentamente in profondità",
           "scene": "Un vulcano espelle lava che solidifica rapidamente in granelli piccoli; sotto la superficie un magma raffredda lentamente formando cristalli enormi.",
           "prompt": "Illustrazione mnemonica didattica originale, Hand-Drawn Mnemonic Illustration – Ink and Colored Pencil. Disegno a mano libera, contorni neri a china, matite colorate con tratto visibile, personaggi caricaturali espressivi, sfondo bianco, oggetti semplici, proporzioni esagerate solo se utili, composizione essenziale. Metodo P.A.V.: paradosso significativo, azione dinamica, vividezza. Nessuna scritta, didascalia, etichetta o risposta testuale; niente fotografia, 3D, fotorealismo, infografica digitale o decorazioni. Non alterare il significato scientifico e non sostituire le associazioni personali. Formato orizzontale 4:3.\nArgomento: GEO 02 — Rocce ignee.\nScena: Un vulcano espelle lava che solidifica rapidamente in granelli piccoli; sotto la superficie un magma raffredda lentamente formando cristalli enormi.",
           "asset": "illustrazioni/geopedologia/2-ignee.webp",
@@ -502,7 +502,7 @@
       "scenes": [
         {
           "id": "geopedologia-3-sedimentarie",
-          "anchor": "erosione",
+          "anchor": "Immagina una montagna",
           "scene": "Pioggia e vento staccano frammenti dalla montagna; un fiume li trasporta, li deposita in strati, una pressa li compatta.",
           "prompt": "Illustrazione mnemonica didattica originale, Hand-Drawn Mnemonic Illustration – Ink and Colored Pencil. Disegno a mano libera, contorni neri a china, matite colorate con tratto visibile, personaggi caricaturali espressivi, sfondo bianco, oggetti semplici, proporzioni esagerate solo se utili, composizione essenziale. Metodo P.A.V.: paradosso significativo, azione dinamica, vividezza. Nessuna scritta, didascalia, etichetta o risposta testuale; niente fotografia, 3D, fotorealismo, infografica digitale o decorazioni. Non alterare il significato scientifico e non sostituire le associazioni personali. Formato orizzontale 4:3.\nArgomento: GEO 03 — Rocce sedimentarie.\nScena: Pioggia e vento staccano frammenti dalla montagna; un fiume li trasporta, li deposita in strati, una pressa li compatta.",
           "asset": "illustrazioni/geopedologia/3-sedimentarie.webp",
@@ -510,7 +510,7 @@
         },
         {
           "id": "geopedologia-3-origini",
-          "anchor": "clastiche",
+          "anchor": "Distinguiamo rocce clastiche",
           "scene": "Tre scene: frammenti cementati, sale che precipita da una vaschetta evaporante, conchiglie che si accumulano formando roccia.",
           "prompt": "Illustrazione mnemonica didattica originale, Hand-Drawn Mnemonic Illustration – Ink and Colored Pencil. Disegno a mano libera, contorni neri a china, matite colorate con tratto visibile, personaggi caricaturali espressivi, sfondo bianco, oggetti semplici, proporzioni esagerate solo se utili, composizione essenziale. Metodo P.A.V.: paradosso significativo, azione dinamica, vividezza. Nessuna scritta, didascalia, etichetta o risposta testuale; niente fotografia, 3D, fotorealismo, infografica digitale o decorazioni. Non alterare il significato scientifico e non sostituire le associazioni personali. Formato orizzontale 4:3.\nArgomento: GEO 03 — Rocce sedimentarie.\nScena: Tre scene: frammenti cementati, sale che precipita da una vaschetta evaporante, conchiglie che si accumulano formando roccia.",
           "asset": "illustrazioni/geopedologia/3-origini.webp",
@@ -525,7 +525,7 @@
       "scenes": [
         {
           "id": "geopedologia-4-metamorfiche",
-          "anchor": "pressione",
+          "anchor": "Il metamorfismo è la trasformazione",
           "scene": "Due enormi piastre premono una roccia mentre il calore ne trasforma i cristalli senza fusione; la roccia esce con strati orientati.",
           "prompt": "Illustrazione mnemonica didattica originale, Hand-Drawn Mnemonic Illustration – Ink and Colored Pencil. Disegno a mano libera, contorni neri a china, matite colorate con tratto visibile, personaggi caricaturali espressivi, sfondo bianco, oggetti semplici, proporzioni esagerate solo se utili, composizione essenziale. Metodo P.A.V.: paradosso significativo, azione dinamica, vividezza. Nessuna scritta, didascalia, etichetta o risposta testuale; niente fotografia, 3D, fotorealismo, infografica digitale o decorazioni. Non alterare il significato scientifico e non sostituire le associazioni personali. Formato orizzontale 4:3.\nArgomento: GEO 04 — Rocce metamorfiche e ciclo litogenetico.\nScena: Due enormi piastre premono una roccia mentre il calore ne trasforma i cristalli senza fusione; la roccia esce con strati orientati.",
           "asset": "illustrazioni/geopedologia/4-metamorfiche.webp",
@@ -533,7 +533,7 @@
         },
         {
           "id": "geopedologia-4-ciclo",
-          "anchor": "ciclo",
+          "anchor": "Il magma si raffredda e forma rocce ignee",
           "scene": "Tre rocce riconoscibili si passano oggetti lungo un percorso circolare: magma raffreddato, sedimenti cementati, roccia compressa; una fusione torna al magma.",
           "prompt": "Illustrazione mnemonica didattica originale, Hand-Drawn Mnemonic Illustration – Ink and Colored Pencil. Disegno a mano libera, contorni neri a china, matite colorate con tratto visibile, personaggi caricaturali espressivi, sfondo bianco, oggetti semplici, proporzioni esagerate solo se utili, composizione essenziale. Metodo P.A.V.: paradosso significativo, azione dinamica, vividezza. Nessuna scritta, didascalia, etichetta o risposta testuale; niente fotografia, 3D, fotorealismo, infografica digitale o decorazioni. Non alterare il significato scientifico e non sostituire le associazioni personali. Formato orizzontale 4:3.\nArgomento: GEO 04 — Rocce metamorfiche e ciclo litogenetico.\nScena: Tre rocce riconoscibili si passano oggetti lungo un percorso circolare: magma raffreddato, sedimenti cementati, roccia compressa; una fusione torna al magma.",
           "asset": "illustrazioni/geopedologia/4-ciclo.webp",
@@ -563,7 +563,7 @@
       "scenes": [
         {
           "id": "geopedologia-6-suolo",
-          "anchor": "densità",
+          "anchor": "La densità apparente",
           "scene": "Un omino confronta due contenitori uguali: uno con pori d'aria, l'altro più compatto, mettendoli su una bilancia.",
           "prompt": "Illustrazione mnemonica didattica originale, Hand-Drawn Mnemonic Illustration – Ink and Colored Pencil. Disegno a mano libera, contorni neri a china, matite colorate con tratto visibile, personaggi caricaturali espressivi, sfondo bianco, oggetti semplici, proporzioni esagerate solo se utili, composizione essenziale. Metodo P.A.V.: paradosso significativo, azione dinamica, vividezza. Nessuna scritta, didascalia, etichetta o risposta testuale; niente fotografia, 3D, fotorealismo, infografica digitale o decorazioni. Non alterare il significato scientifico e non sostituire le associazioni personali. Formato orizzontale 4:3.\nArgomento: Il suolo: densità, porosità e fertilità.\nScena: Un omino confronta due contenitori uguali: uno con pori d'aria, l'altro più compatto, mettendoli su una bilancia.",
           "asset": "illustrazioni/geopedologia/6-suolo.webp",
