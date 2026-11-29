@@ -259,7 +259,7 @@ get('next').onclick=()=>{
 };
 get('reset-day').onclick=()=>{
   if(confirm('Azzerare soltanto le spunte della giornata in questo ambiente?')){
-    updateDay(d=>{d.done=[];d.social=false;},'Spunte di oggi azzerate.');updateChecklist();renderReport();
+    updateDay(d=>{d.done=[];d.social=false;delete d.socialChannels;},'Spunte di oggi azzerate.');updateChecklist();renderReport();
   }
 };
 
