@@ -1,14 +1,11 @@
 name: SALVO-STUDIO - Generazione immagini
 on:
-  push:
-    branches: [main]
-    paths:
-      - 'gestione/scuola-audio/salvo-studio.json'
-      - 'gestione/scuola-audio/genera_illustrazioni.py'
-      - '.github/workflows/salvo-studio-immagini.yml'
-  schedule:
-    - cron: '15 5 * * *'
   workflow_dispatch:
+    inputs:
+      enable_paid_api:
+        description: 'Autorizzo esplicitamente la generazione tramite API a pagamento'
+        type: boolean
+        default: false
 permissions:
   contents: write
 concurrency:
@@ -16,6 +13,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   render:
+    if: ${{ inputs.enable_paid_api == true }}
     runs-on: ubuntu-latest
     timeout-minutes: 45
     steps:
