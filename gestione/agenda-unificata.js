@@ -60,7 +60,7 @@ function crmButton(){
 function quickLinks(ids){
  const bar=make('div','a50-quick-links');
  if(ids.includes('email')||ids.includes('linkedin')||ids.includes('dm')){
-  bar.append(crmButton(),quick('Partita IVA Avigliana','https://www.google.com/search?q=partita+iva+avigliana'),quick('Gmail','https://mail.google.com/'),quick('LinkedIn','https://www.linkedin.com/'),quick('Canali CASE247','./canali-case247/'));
+  bar.append(crmButton(),quick('Aziende Avigliana · Oggi','./censimento-aziende/#oggi'),quick('Gmail','https://mail.google.com/'),quick('LinkedIn','https://www.linkedin.com/'),quick('Canali CASE247','./canali-case247/'));
  }else if(ids.includes('calls')){
   bar.append(crmButton(),quick('WhatsApp','./whatsapp-volantini/'));
  }else if(ids.includes('comments')||ids.includes('followups')){

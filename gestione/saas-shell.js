@@ -17,8 +17,8 @@ function boot(){
  const name=document.createElement('div');name.innerHTML='<strong>CASE247</strong><small>Workspace · Immobiliare La Sacra</small>';identity.append(mark,name);
  const date=document.createElement('div');date.className='saas-header-right';date.textContent='Pannello operativo';
  const googlePiva=document.createElement('a');googlePiva.className='saas-google-piva';
- googlePiva.href='https://www.google.com/search?q=partita+iva+avigliana';googlePiva.target='_blank';googlePiva.rel='noopener noreferrer';
- googlePiva.textContent='Partita IVA Avigliana';googlePiva.setAttribute('aria-label','Cerca Partita IVA Avigliana su Google');
+ googlePiva.href='./censimento-aziende/#oggi';googlePiva.target='_blank';googlePiva.rel='noopener noreferrer';
+ googlePiva.textContent='Aziende Avigliana · Oggi';googlePiva.setAttribute('aria-label','Apri i contatti di lavoro di Avigliana');
  header.append(identity,googlePiva,date);
  const nav=document.createElement('nav');nav.className='saas-tabs';nav.setAttribute('aria-label','Sezioni della dashboard');
  const labels=[['agenda','Agenda'],['acquisizione','Acquisizione'],['pilastri','Pilastri vendite'],['motivazione','Il mio Perché'],['operativo','Strumenti'],['archivio','Archivio']];
