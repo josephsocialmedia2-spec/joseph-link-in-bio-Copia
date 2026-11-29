@@ -310,7 +310,7 @@ document.addEventListener('DOMContentLoaded',()=>{
    msg.textContent='Illustrazione disponibile · preparata e pubblicata dal servizio Ollama. Verifica prima di pubblicare.';
   }catch(err){msg.textContent='Illustrazione non disponibile: '+err.message;}
  }
- const installer=document.createElement('a');installer.className='button';installer.href='https://raw.githubusercontent.com/josephsocialmedia2-spec/joseph-link-in-bio-Copia/main/gestione/ztd/INSTALLA-OLLAMA-PAV.cmd';installer.target='_blank';installer.rel='noopener';installer.textContent='Installa servizio Ollama (una volta)';block.append(installer);
+ block.append(btn('Scarica installazione Ollama (una volta)',async()=>{try{const r=await fetch('./INSTALLA-OLLAMA-PAV.cmd',{cache:'no-store'});if(!r.ok)throw Error('HTTP '+r.status);const raw=await r.text();if(!raw.startsWith('@echo off')||!raw.includes('# === PAV WORKER ==='))throw Error('Installatore non valido');const blob=new Blob([raw],{type:'application/octet-stream'}),u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download='INSTALLA-OLLAMA-PAV.cmd';a.click();setTimeout(()=>URL.revokeObjectURL(u),3000);msg.textContent='Esegui il file scaricato una sola volta sul PC.';}catch(err){msg.textContent='Scaricamento non riuscito: '+err.message+'. Controlla che la nuova versione sia pubblicata.';}}));
  block.append(btn('Aggiorna immagine',()=>loadPublished(true)));
  detail.addEventListener('toggle',()=>{if(detail.open)loadPublished();});
  if(detail.open)loadPublished();
