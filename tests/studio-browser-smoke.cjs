@@ -90,21 +90,14 @@ async function main(){
  await until("Boolean(document.querySelector('#a50-unified-timeline [data-start=\"09:30\"] #a50-tools-timer'))",'weekday tools restored');
  console.log('PASS: every acquisition tool visible in a chronological time block; KPI/date and timer validated');
 
- await until("Boolean(document.querySelector('#saas-app .saas-google-piva'))",'SaaS Google shortcut');
- await until("Boolean(window.CASE247GooglePiva && new URL(document.querySelector('#saas-app .saas-google-piva')?.href||location.href).searchParams.get('q')?.includes('Piazza Conte Rosso'))",'complete Google research prompt in header');
- assert.equal(await evalJS("new URL(document.querySelector('#saas-app .saas-google-piva').href).searchParams.get('q')===CASE247GooglePiva.prompt"),true);
- assert.equal(await evalJS("CASE247GooglePiva.prompt.includes('Inizia fornendo un elenco completo attività partendo da Avigliana')"),true);
- assert.equal(await evalJS("CASE247GooglePiva.prompt.includes('esattamente queste 7 colonne')"),true);
- assert.equal(await evalJS("document.querySelector('#saas-app .saas-google-piva').target"),'_blank');
+ const contactsPath = '/gestione/censimento-aziende/#oggi';
+ await until("document.querySelector('#saas-app .saas-google-piva')?.href.endsWith('"+contactsPath+"')",'daily contacts in header');
  await until("Boolean(window.CASE247Agenda50&&document.querySelector('#a50-unified-view'))",'unified agenda');
  const beforeSearchDay=await evalJS("CASE247Agenda50.getDay()");
  await evalJS("CASE247Agenda50.selectDay('2026-11-17');true");
- await until("[...document.querySelectorAll('#a50-unified-view .a50-quick-link')].some(a=>a.textContent==='Partita IVA Avigliana')",'manual Google shortcut on weekday');
- await until("[...document.querySelectorAll('#a50-unified-view .a50-quick-link')].some(a=>a.textContent==='Partita IVA Avigliana' && new URL(a.href).searchParams.get('q')===CASE247GooglePiva.prompt)",'full Google prompt linked in daily agenda');
- assert.equal(await evalJS("new URL([...document.querySelectorAll('#a50-unified-view .a50-quick-link')].find(a=>a.textContent==='Partita IVA Avigliana')?.href).searchParams.get('q')===CASE247GooglePiva.prompt"),true);
- assert.equal(await evalJS("[...document.querySelectorAll('#a50-unified-view .a50-quick-link')].find(a=>a.textContent==='Partita IVA Avigliana')?.target"),'_blank');
+ await until("[...document.querySelectorAll('#a50-unified-view .a50-quick-link')].some(a=>a.textContent==='Aziende Avigliana · Oggi' && a.href.endsWith('"+contactsPath+"'))",'daily contacts in agenda');
  await evalJS("CASE247Agenda50.selectDay('"+beforeSearchDay+"');true");
- console.log('PASS: click-ready manual Google Partita IVA Avigliana shortcut in daily agenda');
+ console.log('PASS: daily company contacts linked from the header and agenda');
 
  await until("Boolean(document.querySelector('#saas-app > #case247-routine03'))",'03:00 routine mounted beneath SaaS header');
  assert.equal(await evalJS("document.querySelector('#saas-app > #case247-routine03')?.id"),'case247-routine03');

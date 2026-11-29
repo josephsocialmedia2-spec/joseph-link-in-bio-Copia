@@ -83,10 +83,10 @@ test('report contains 3 group totals, all 6 counters and final 50', () => {
 test('isolation regression: existing calendar code unchanged in this feature', () => {
   const html = fs.readFileSync(path.join(__dirname,'../gestione/index.html'),'utf8');
   const script = fs.readFileSync(path.join(__dirname,'../gestione/agenda50.js'),'utf8');
-  assert.match(html, /saas-shell\.js\?v=20261119-piva-google/);
-  assert.match(html, /agenda50\.js\?v=20261119-remove-ops1/);
+  assert.match(html, /saas-shell\.js\?v=20261129-aziende-oggi/);
+  assert.match(html, /agenda50\.js\?v=20261129-aziende-oggi/);
   assert.match(html, /agenda50\.css\?v=20261118-unified1/);
-  assert.ok(html.indexOf('saas-shell.js?v=20261119-piva-google') < html.indexOf('agenda50.js?v=20261119-remove-ops1'));
+  assert.ok(html.indexOf('saas-shell.js?v=20261129-aziende-oggi') < html.indexOf('agenda50.js?v=20261129-aziende-oggi'));
   assert.match(script, /calendar\.insertBefore\(section, filters\)/);
   assert.doesNotMatch(script, /cc-week['"]?\)\.innerHTML|cc-week['"]?\)\.replaceChildren/);
   assert.match(script, /window\.confirm\(/);
@@ -165,7 +165,7 @@ test('one integrated chronological day contains all operational blocks and prese
  const html=fs.readFileSync(path.join(__dirname,'../gestione/index.html'),'utf8');
  const script=fs.readFileSync(path.join(__dirname,'../gestione/agenda-unificata.js'),'utf8');
  const css=fs.readFileSync(path.join(__dirname,'../gestione/agenda-unificata.css'),'utf8');
- assert.match(html,/agenda-unificata\.js\?v=20261119-remove-ops1/);
+ assert.match(html,/agenda-unificata\.js\?v=20261129-aziende-oggi/);
  assert.match(html,/agenda-unificata\.css\?v=20261119-inline3/);
  assert.match(script,/Agenda integrata/);
  for(const label of ['Acquisizione Digitale','Acquisizione Diretta','Sviluppo Prioritario & Commenti Social','Contenuti, Materiali & Follow-up','Test, Verifiche & Chiusura Operativa','STUDIO · 2S CAT','Revisione lavori aperti','KPI e scadenze','Pianificazione settimana','CRM Excel','WhatsApp'])assert.ok(script.includes(label),label);
@@ -176,11 +176,11 @@ test('one integrated chronological day contains all operational blocks and prese
  assert.match(css,/\.a50-day-saturday/);
 });
 
-test('company census shortcut opens manual Google P.IVA Avigliana search', () => {
+test('company shortcuts open the daily contacts workspace', () => {
  const html=fs.readFileSync(path.join(__dirname,'../gestione/index.html'),'utf8');
  const integrated=fs.readFileSync(path.join(__dirname,'../gestione/agenda-unificata.js'),'utf8');
  const agenda=fs.readFileSync(path.join(__dirname,'../gestione/agenda50.js'),'utf8');
- const query='https://www.google.com/search?q=partita+iva+avigliana';
+ const query='./censimento-aziende/#oggi';
  assert.ok(html.includes(query));
  assert.ok(integrated.includes(query));
  assert.ok(agenda.includes(query));
@@ -211,7 +211,7 @@ test('new acquisition tools are mounted directly in existing day blocks',()=>{
  const css=fs.readFileSync(path.join(__dirname,'../gestione/agenda-strumenti-acquisizione.css'),'utf8');
  assert.match(base,/agenda-strumenti-acquisizione\.js\?v=20261119-remove-ops1/);
  assert.match(base,/agenda-strumenti-acquisizione\.css\?v=20261119-inline3/);
- assert.match(base,/agenda-unificata\.js\?v=20261119-remove-ops1/);
+ assert.match(base,/agenda-unificata\.js\?v=20261129-aziende-oggi/);
  assert.match(base,/agenda-unificata\.css\?v=20261119-inline3/);
  assert.match(timeline,/AGGIORNATA · 19\.11\.3/);
  assert.match(timeline,/Mappatura annunci privati/);
@@ -252,7 +252,7 @@ test('removed CASE247 standalone operations page has no navigation references',(
    assert.doesNotMatch(content,/case247-operazioni\//,p);
  }
  const html=fs.readFileSync(path.join(root,'gestione/index.html'),'utf8');
- assert.match(html,/agenda50\.js\?v=20261119-remove-ops1/);
- assert.match(html,/agenda-unificata\.js\?v=20261119-remove-ops1/);
+ assert.match(html,/agenda50\.js\?v=20261129-aziende-oggi/);
+ assert.match(html,/agenda-unificata\.js\?v=20261129-aziende-oggi/);
  assert.match(html,/agenda-strumenti-acquisizione\.js\?v=20261119-remove-ops1/);
 });
