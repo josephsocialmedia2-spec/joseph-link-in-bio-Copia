@@ -31,7 +31,8 @@
           "scene": "Un omino entra con una frazione in una macchina a manovella, da cui esce un ventaglio angolare; due ventagli supplementari si aprono, uno viene scartato se non entra nel triangolo.",
           "prompt": "Illustrazione mnemonica didattica originale, Hand-Drawn Mnemonic Illustration – Ink and Colored Pencil. Disegno a mano libera, contorni neri a china, matite colorate con tratto visibile, personaggi caricaturali espressivi, sfondo bianco, oggetti semplici, proporzioni esagerate solo se utili, composizione essenziale. Metodo P.A.V.: paradosso significativo, azione dinamica, vividezza. Nessuna scritta, didascalia, etichetta o risposta testuale; niente fotografia, 3D, fotorealismo, infografica digitale o decorazioni. Non alterare il significato scientifico e non sostituire le associazioni personali. Formato orizzontale 4:3.\nArgomento: Il teorema dei seni e le formule inverse.\nScena: Un omino entra con una frazione in una macchina a manovella, da cui esce un ventaglio angolare; due ventagli supplementari si aprono, uno viene scartato se non entra nel triangolo.",
           "asset": "illustrazioni/topografia/1-arcoseno.webp",
-          "status": "generata-da-verificare"
+          "status": "da-generare",
+          "review_note": "Candidato SD1.5 prodotto da esecuzione precedente al blocco: ritirato senza approvazione."
         }
       ]
     },
@@ -46,7 +47,8 @@
           "scene": "Due aste rigide incernierate stringono un ventaglio; una corda tesa unisce le estremità; un omino misura il terzo lato.",
           "prompt": "Illustrazione mnemonica didattica originale, Hand-Drawn Mnemonic Illustration – Ink and Colored Pencil. Disegno a mano libera, contorni neri a china, matite colorate con tratto visibile, personaggi caricaturali espressivi, sfondo bianco, oggetti semplici, proporzioni esagerate solo se utili, composizione essenziale. Metodo P.A.V.: paradosso significativo, azione dinamica, vividezza. Nessuna scritta, didascalia, etichetta o risposta testuale; niente fotografia, 3D, fotorealismo, infografica digitale o decorazioni. Non alterare il significato scientifico e non sostituire le associazioni personali. Formato orizzontale 4:3.\nArgomento: Carnot, triangoli e quadrilateri.\nScena: Due aste rigide incernierate stringono un ventaglio; una corda tesa unisce le estremità; un omino misura il terzo lato.",
           "asset": "illustrazioni/topografia/2-carnot.webp",
-          "status": "generata-da-verificare"
+          "status": "da-generare",
+          "review_note": "Candidato SD1.5 prodotto da esecuzione precedente al blocco: ritirato senza approvazione."
         },
         {
           "id": "topografia-2-quadrilatero",
@@ -54,7 +56,8 @@
           "scene": "Un gigante divide un quadrilatero di cartone convesso in due triangoli con una enorme forbice lungo la diagonale.",
           "prompt": "Illustrazione mnemonica didattica originale, Hand-Drawn Mnemonic Illustration – Ink and Colored Pencil. Disegno a mano libera, contorni neri a china, matite colorate con tratto visibile, personaggi caricaturali espressivi, sfondo bianco, oggetti semplici, proporzioni esagerate solo se utili, composizione essenziale. Metodo P.A.V.: paradosso significativo, azione dinamica, vividezza. Nessuna scritta, didascalia, etichetta o risposta testuale; niente fotografia, 3D, fotorealismo, infografica digitale o decorazioni. Non alterare il significato scientifico e non sostituire le associazioni personali. Formato orizzontale 4:3.\nArgomento: Carnot, triangoli e quadrilateri.\nScena: Un gigante divide un quadrilatero di cartone convesso in due triangoli con una enorme forbice lungo la diagonale.",
           "asset": "illustrazioni/topografia/2-quadrilatero.webp",
-          "status": "generata-da-verificare"
+          "status": "da-generare",
+          "review_note": "Candidato SD1.5 prodotto da esecuzione precedente al blocco: ritirato senza approvazione."
         }
       ]
     },
@@ -69,7 +72,8 @@
           "scene": "Tre ventagli semicircolari identici, con graduazioni diverse ma senza numeri, sono sovrapposti da un omino.",
           "prompt": "Illustrazione mnemonica didattica originale, Hand-Drawn Mnemonic Illustration – Ink and Colored Pencil. Disegno a mano libera, contorni neri a china, matite colorate con tratto visibile, personaggi caricaturali espressivi, sfondo bianco, oggetti semplici, proporzioni esagerate solo se utili, composizione essenziale. Metodo P.A.V.: paradosso significativo, azione dinamica, vividezza. Nessuna scritta, didascalia, etichetta o risposta testuale; niente fotografia, 3D, fotorealismo, infografica digitale o decorazioni. Non alterare il significato scientifico e non sostituire le associazioni personali. Formato orizzontale 4:3.\nArgomento: Conversioni, scale, area e rilievo.\nScena: Tre ventagli semicircolari identici, con graduazioni diverse ma senza numeri, sono sovrapposti da un omino.",
           "asset": "illustrazioni/topografia/3-conversioni.webp",
-          "status": "generata-da-verificare"
+          "status": "da-generare",
+          "review_note": "Candidato SD1.5 prodotto da esecuzione precedente al blocco: ritirato senza approvazione."
         },
         {
           "id": "topografia-3-arco",

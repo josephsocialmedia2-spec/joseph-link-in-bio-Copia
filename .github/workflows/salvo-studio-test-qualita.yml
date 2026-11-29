@@ -15,7 +15,7 @@ jobs:
   sample:
     if: github.event.repository.private == false
     runs-on: ubuntu-24.04
-    timeout-minutes: 45
+    timeout-minutes: 75
     env:
       HF_HUB_DISABLE_TELEMETRY: '1'
       PIP_NO_CACHE_DIR: '1'
@@ -28,11 +28,11 @@ jobs:
         run: |
           python -m pip install torch --index-url https://download.pytorch.org/whl/cpu
           python -m pip install 'diffusers==0.35.1' 'transformers>=4.44,<5' accelerate safetensors Pillow
-      - name: Generate one candidate only
+      - name: Generate four isolated candidates
         run: python gestione/scuola-audio/test_qualita_ssd1b.py
       - uses: actions/upload-artifact@v4
         with:
-          name: salvo-ssd1b-candidato
-          path: gestione/scuola-audio/revisioni/ssd1b-incrocio.webp
+          name: salvo-ssd1b-revisione-2
+          path: gestione/scuola-audio/revisioni/*.webp
           if-no-files-found: error
           retention-days: 7

@@ -26,3 +26,7 @@ Stable Diffusion 1.5 è sospeso per mancata corrispondenza delle immagini ai con
 ### Collaudo alternativo SSD-1B
 
 Il workflow `salvo-studio-test-qualita.yml` prova una sola scena (moltiplicazione in croce) con `segmind/SSD-1B`, modello derivato da SDXL. Il runner CPU è sperimentale; non è garantito che abbia memoria sufficiente né che il risultato sia didatticamente corretto. Nessuna credenziale di inferenza a pagamento. L'output è un artefatto GitHub Actions, non una pubblicazione nel catalogo o nel lettore. Non attivare la produzione in serie prima della verifica del candidato. Nessuna ricorrenza per questo test.
+
+### Revisione 2
+
+Il primo SSD-1B ha prodotto più di due matite e non è approvato. Secondo collaudo: due varianti per l'incrocio e due per la birifrangenza, con scene essenziali, soggetto prioritario nel prompt e seed distinti. I candidati rimangono in artefatti temporanei, separati dal lettore. Verificare visivamente anche il conteggio degli oggetti e la corrispondenza scientifica; nessuna promozione automatica basata sul solo successo del job. Le quattro immagini SD1.5 prodotte dall'esecuzione già in corso al momento del blocco sono ritirate.
