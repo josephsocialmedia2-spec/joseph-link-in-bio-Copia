@@ -22,3 +22,7 @@ Il PC di studio con 3,7 GB RAM e Intel UHD 600 non è idoneo al precedente insta
 ## Blocco qualità obbligatorio
 
 Stable Diffusion 1.5 è sospeso per mancata corrispondenza delle immagini ai concetti. I candidati sono ritirati. Il lettore mostra gli asset pubblici solo quando lo stato della scena è `pubblicata` (esclusi gli import locali volontari). Prima dell'approvazione occorre esaminare visivamente il file reale: corrispondenza al concetto, elementi riconoscibili, P.A.V., china e matite colorate, sfondo bianco, assenza di testo, correttezza scientifica. Integrità tecnica e stato `generata-da-verificare` non costituiscono approvazione. Nessuna produzione massiva prima della verifica del nuovo motore su scene campione. Nessun servizio a pagamento senza consenso.
+
+### Collaudo alternativo SSD-1B
+
+Il workflow `salvo-studio-test-qualita.yml` prova una sola scena (moltiplicazione in croce) con `segmind/SSD-1B`, modello derivato da SDXL. Il runner CPU è sperimentale; non è garantito che abbia memoria sufficiente né che il risultato sia didatticamente corretto. Nessuna credenziale di inferenza a pagamento. L'output è un artefatto GitHub Actions, non una pubblicazione nel catalogo o nel lettore. Non attivare la produzione in serie prima della verifica del candidato. Nessuna ricorrenza per questo test.

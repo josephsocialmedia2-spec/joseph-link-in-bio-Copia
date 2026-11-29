@@ -1,0 +1,38 @@
+name: SALVO-STUDIO - Test qualità SSD-1B
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/salvo-studio-test-qualita.yml'
+      - 'gestione/scuola-audio/test_qualita_ssd1b.py'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: salvo-studio-quality-test
+  cancel-in-progress: false
+jobs:
+  sample:
+    if: github.event.repository.private == false
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    env:
+      HF_HUB_DISABLE_TELEMETRY: '1'
+      PIP_NO_CACHE_DIR: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install CPU dependencies
+        run: |
+          python -m pip install torch --index-url https://download.pytorch.org/whl/cpu
+          python -m pip install 'diffusers==0.35.1' 'transformers>=4.44,<5' accelerate safetensors Pillow
+      - name: Generate one candidate only
+        run: python gestione/scuola-audio/test_qualita_ssd1b.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: salvo-ssd1b-candidato
+          path: gestione/scuola-audio/revisioni/ssd1b-incrocio.webp
+          if-no-files-found: error
+          retention-days: 7
