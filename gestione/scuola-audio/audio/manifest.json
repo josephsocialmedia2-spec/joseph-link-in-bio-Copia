@@ -1,0 +1,58 @@
+{
+  "version": "ocme-v2",
+  "file": "continuo.mp3",
+  "voice": "Microsoft Diego Neural",
+  "duration": 1525.24,
+  "chapters": [
+    {
+      "id": "01",
+      "title": "GEO 01 — Rocce e minerali",
+      "start": 0.0
+    },
+    {
+      "id": "02",
+      "title": "GEO 02 — Rocce ignee",
+      "start": 179.872
+    },
+    {
+      "id": "03",
+      "title": "GEO 03 — Rocce sedimentarie",
+      "start": 307.136
+    },
+    {
+      "id": "04",
+      "title": "GEO 04 — Rocce metamorfiche e ciclo litogenetico",
+      "start": 446.184
+    },
+    {
+      "id": "05",
+      "title": "GEO 05 — Materiali lapidei",
+      "start": 586.96
+    },
+    {
+      "id": "06",
+      "title": "PCI 01 — Progetto del corpo scala",
+      "start": 703.256
+    },
+    {
+      "id": "07",
+      "title": "EST 01 — Beneficio fondiario",
+      "start": 873.384
+    },
+    {
+      "id": "08",
+      "title": "ING 01 — Present Simple e Present Continuous",
+      "start": 1052.488
+    },
+    {
+      "id": "09",
+      "title": "ITA 01 — Parini e il risveglio del giovin signore",
+      "start": 1205.6
+    },
+    {
+      "id": "10",
+      "title": "STO 01 — Umanesimo e Rinascimento",
+      "start": 1368.888
+    }
+  ]
+}
