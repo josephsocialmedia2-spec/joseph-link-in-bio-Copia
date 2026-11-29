@@ -302,7 +302,7 @@ document.addEventListener('DOMContentLoaded',()=>{
  'setlocal',
  'title CASE247 - Ollama PAV',
  'set "PAV_SELF=%~f0"',
- 'powershell.exe -NoProfile -Command "$raw=[IO.File]::ReadAllText($env:PAV_SELF);$code=$raw.Substring($raw.IndexOf('+"'# PAV_POWERSHELL'"+')+16);& ([scriptblock]::Create($code))"',
+ 'powershell.exe -NoProfile -Command "$raw=[IO.File]::ReadAllText($env:PAV_SELF);$code=$raw.Substring($raw.LastIndexOf('+"'# PAV_POWERSHELL'"+')+16);& ([scriptblock]::Create($code))"',
  'echo.',
  'pause',
  'exit /b',
