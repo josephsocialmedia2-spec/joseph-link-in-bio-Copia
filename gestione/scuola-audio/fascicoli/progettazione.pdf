@@ -1,0 +1,509 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Count 8 /Kids [5 0 R 7 0 R 9 0 R 11 0 R 13 0 R 15 0 R 17 0 R 19 0 R] >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>
+endobj
+5 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 6 0 R >>
+endobj
+6 0 obj
+<< /Length 3990 >>
+stream
+0.08 0.18 0.28 rg 0 770 595 72 re f
+1 1 1 rg BT /F2 18 Tf 48 801 Td (Progettazione e Costruzioni) Tj ET
+BT /F1 9 Tf 48 782 Td (2S CAT | Esercizi da svolgere - 30 novembre / 4 dicembre 2026) Tj ET
+0 0 0 rg
+BT /F1 10 Tf 48 724 Td (Progettazione e Costruzioni) Tj ET
+BT /F1 10 Tf 48 711 Td (Vincoli? Movimenti impediti? Forze? Risultante e baricentro? Prima Somma Fy, poi Somma) Tj ET
+BT /F1 10 Tf 48 698 Td (Fx, poi Somma M. Verifica tutte le) Tj ET
+BT /F1 10 Tf 48 685 Td (equazioni.) Tj ET
+BT /F2 11 Tf 48 665 Td (01 Trave - due carichi del foglio Pent) Tj ET
+BT /F1 10 Tf 48 649 Td (Cerniera A a x=0, carrello B a x=6 m. F=1000 N verso il basso a x=2 m; F=2000 N verso) Tj ET
+BT /F1 10 Tf 48 636 Td (il basso a) Tj ET
+BT /F1 10 Tf 48 623 Td (x=4 m. Verso alto e destra positivi; momenti antiorari positivi. Peso proprio) Tj ET
+BT /F1 10 Tf 48 610 Td (trascurato.) Tj ET
+BT /F1 10 Tf 48 591 Td (1. Somma carichi verticali \(modulo, N\) __________________________________) Tj ET
+BT /F1 10 Tf 48 578 Td (2. HA con segno \(N\) __________________________________) Tj ET
+BT /F1 10 Tf 48 565 Td (3. Momenti dei carichi rispetto ad A \(modulo, N*m\) __________________________________) Tj ET
+BT /F1 10 Tf 48 552 Td (4. VB \(N\) __________________________________) Tj ET
+BT /F1 10 Tf 48 539 Td (5. VA \(N\) __________________________________) Tj ET
+BT /F1 10 Tf 48 526 Td (6. Verifica Somma Fy \(N\) __________________________________) Tj ET
+BT /F1 10 Tf 48 513 Td (Calcoli: ____________________________________________________) Tj ET
+BT /F1 10 Tf 48 500 Td (____________________________________________________________) Tj ET
+BT /F2 11 Tf 48 480 Td (02 Trave - esercizio da 12.000 daN) Tj ET
+BT /F1 10 Tf 48 464 Td (Cerniera A a x=0, carrello B a x=8 m. F=12000 daN verso il basso a x=3 m. Verso alto e) Tj ET
+BT /F1 10 Tf 48 451 Td (destra) Tj ET
+BT /F1 10 Tf 48 438 Td (positivi; momenti antiorari positivi. Peso proprio trascurato.) Tj ET
+BT /F1 10 Tf 48 419 Td (1. Somma carichi verticali \(modulo, daN\) __________________________________) Tj ET
+BT /F1 10 Tf 48 406 Td (2. HA con segno \(daN\) __________________________________) Tj ET
+BT /F1 10 Tf 48 393 Td (3. Momenti dei carichi rispetto ad A \(modulo, daN*m\)) Tj ET
+BT /F1 10 Tf 48 380 Td (__________________________________) Tj ET
+BT /F1 10 Tf 48 367 Td (4. VB \(daN\) __________________________________) Tj ET
+BT /F1 10 Tf 48 354 Td (5. VA \(daN\) __________________________________) Tj ET
+BT /F1 10 Tf 48 341 Td (6. Verifica Somma Fy \(daN\) __________________________________) Tj ET
+BT /F1 10 Tf 48 328 Td (Calcoli: ____________________________________________________) Tj ET
+BT /F1 10 Tf 48 315 Td (____________________________________________________________) Tj ET
+BT /F2 11 Tf 48 295 Td (03 Trave - tre carichi) Tj ET
+BT /F1 10 Tf 48 279 Td (Cerniera A a x=0, carrello B a x=5 m. F=7 kN verso il basso a x=1 m; F=12 kN verso il) Tj ET
+BT /F1 10 Tf 48 266 Td (basso a x=3) Tj ET
+BT /F1 10 Tf 48 253 Td (m; F=9 kN verso il basso a x=4 m. Verso alto e destra positivi; momenti antiorari) Tj ET
+BT /F1 10 Tf 48 240 Td (positivi. Peso) Tj ET
+BT /F1 10 Tf 48 227 Td (proprio trascurato.) Tj ET
+BT /F1 10 Tf 48 208 Td (1. Somma carichi verticali \(modulo, kN\) __________________________________) Tj ET
+BT /F1 10 Tf 48 195 Td (2. HA con segno \(kN\) __________________________________) Tj ET
+BT /F1 10 Tf 48 182 Td (3. Momenti dei carichi rispetto ad A \(modulo, kN*m\) __________________________________) Tj ET
+BT /F1 10 Tf 48 169 Td (4. VB \(kN\) __________________________________) Tj ET
+BT /F1 10 Tf 48 156 Td (5. VA \(kN\) __________________________________) Tj ET
+BT /F1 10 Tf 48 143 Td (6. Verifica Somma Fy \(kN\) __________________________________) Tj ET
+BT /F1 10 Tf 48 130 Td (Calcoli: ____________________________________________________) Tj ET
+BT /F1 10 Tf 48 117 Td (____________________________________________________________) Tj ET
+0.35 0.4 0.45 rg BT /F1 9 Tf 48 30 Td (Fonte: fascicolo fornito | Pagina 1 / 8) Tj ET
+endstream
+endobj
+7 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 8 0 R >>
+endobj
+8 0 obj
+<< /Length 4507 >>
+stream
+0.08 0.18 0.28 rg 0 770 595 72 re f
+1 1 1 rg BT /F2 18 Tf 48 801 Td (Progettazione e Costruzioni) Tj ET
+BT /F1 9 Tf 48 782 Td (2S CAT | Esercizi da svolgere - 30 novembre / 4 dicembre 2026) Tj ET
+0 0 0 rg
+BT /F2 11 Tf 48 730 Td (04 Trave - distribuito su tratto parziale) Tj ET
+BT /F1 10 Tf 48 714 Td (Cerniera A a x=0, carrello B a x=4 m. Carico uniforme q=10 kN/m da x=0 a x=3 m. Verso) Tj ET
+BT /F1 10 Tf 48 701 Td (alto e) Tj ET
+BT /F1 10 Tf 48 688 Td (destra positivi; momenti antiorari positivi. Peso proprio trascurato.) Tj ET
+BT /F1 10 Tf 48 669 Td (1. Q \(kN\) __________________________________) Tj ET
+BT /F1 10 Tf 48 656 Td (2. Braccio di Q da A \(m\) __________________________________) Tj ET
+BT /F1 10 Tf 48 643 Td (3. Somma carichi verticali \(modulo, kN\) __________________________________) Tj ET
+BT /F1 10 Tf 48 630 Td (4. HA con segno \(kN\) __________________________________) Tj ET
+BT /F1 10 Tf 48 617 Td (5. Momenti dei carichi rispetto ad A \(modulo, kN*m\) __________________________________) Tj ET
+BT /F1 10 Tf 48 604 Td (6. VB \(kN\) __________________________________) Tj ET
+BT /F1 10 Tf 48 591 Td (7. VA \(kN\) __________________________________) Tj ET
+BT /F1 10 Tf 48 578 Td (8. Verifica Somma Fy \(kN\) __________________________________) Tj ET
+BT /F1 10 Tf 48 565 Td (Calcoli: ____________________________________________________) Tj ET
+BT /F1 10 Tf 48 552 Td (____________________________________________________________) Tj ET
+BT /F2 11 Tf 48 532 Td (05 Trave - carico uniforme) Tj ET
+BT /F1 10 Tf 48 516 Td (Cerniera A a x=0, carrello B a x=6 m. Carico uniforme q=4 kN/m da x=0 a x=6 m. Verso) Tj ET
+BT /F1 10 Tf 48 503 Td (alto e) Tj ET
+BT /F1 10 Tf 48 490 Td (destra positivi; momenti antiorari positivi. Peso proprio trascurato.) Tj ET
+BT /F1 10 Tf 48 471 Td (1. Q \(kN\) __________________________________) Tj ET
+BT /F1 10 Tf 48 458 Td (2. Braccio di Q da A \(m\) __________________________________) Tj ET
+BT /F1 10 Tf 48 445 Td (3. Somma carichi verticali \(modulo, kN\) __________________________________) Tj ET
+BT /F1 10 Tf 48 432 Td (4. HA con segno \(kN\) __________________________________) Tj ET
+BT /F1 10 Tf 48 419 Td (5. Momenti dei carichi rispetto ad A \(modulo, kN*m\) __________________________________) Tj ET
+BT /F1 10 Tf 48 406 Td (6. VB \(kN\) __________________________________) Tj ET
+BT /F1 10 Tf 48 393 Td (7. VA \(kN\) __________________________________) Tj ET
+BT /F1 10 Tf 48 380 Td (8. Verifica Somma Fy \(kN\) __________________________________) Tj ET
+BT /F1 10 Tf 48 367 Td (Calcoli: ____________________________________________________) Tj ET
+BT /F1 10 Tf 48 354 Td (____________________________________________________________) Tj ET
+BT /F2 11 Tf 48 334 Td (06 Trave - carico misto) Tj ET
+BT /F1 10 Tf 48 318 Td (Cerniera A a x=0, carrello B a x=6 m. Carico uniforme q=4 kN/m da x=0 a x=6 m. F=10 kN) Tj ET
+BT /F1 10 Tf 48 305 Td (verso il) Tj ET
+BT /F1 10 Tf 48 292 Td (basso a x=4 m. Verso alto e destra positivi; momenti antiorari positivi. Peso proprio) Tj ET
+BT /F1 10 Tf 48 279 Td (trascurato.) Tj ET
+BT /F1 10 Tf 48 260 Td (1. Q \(kN\) __________________________________) Tj ET
+BT /F1 10 Tf 48 247 Td (2. Braccio di Q da A \(m\) __________________________________) Tj ET
+BT /F1 10 Tf 48 234 Td (3. Somma carichi verticali \(modulo, kN\) __________________________________) Tj ET
+BT /F1 10 Tf 48 221 Td (4. HA con segno \(kN\) __________________________________) Tj ET
+BT /F1 10 Tf 48 208 Td (5. Momenti dei carichi rispetto ad A \(modulo, kN*m\) __________________________________) Tj ET
+BT /F1 10 Tf 48 195 Td (6. VB \(kN\) __________________________________) Tj ET
+BT /F1 10 Tf 48 182 Td (7. VA \(kN\) __________________________________) Tj ET
+BT /F1 10 Tf 48 169 Td (8. Verifica Somma Fy \(kN\) __________________________________) Tj ET
+BT /F1 10 Tf 48 156 Td (Calcoli: ____________________________________________________) Tj ET
+BT /F1 10 Tf 48 143 Td (____________________________________________________________) Tj ET
+BT /F2 11 Tf 48 123 Td (07 Trave - forza orizzontale) Tj ET
+BT /F1 10 Tf 48 107 Td (Cerniera A a x=0, carrello B a x=5 m. F=20 kN verso il basso a x=2 m. Forza) Tj ET
+BT /F1 10 Tf 48 94 Td (orizzontale 8 kN verso) Tj ET
+BT /F1 10 Tf 48 81 Td (destra lungo l'asse della trave. Verso alto e destra positivi; momenti antiorari) Tj ET
+BT /F1 10 Tf 48 68 Td (positivi. Peso proprio) Tj ET
+BT /F1 10 Tf 48 55 Td (trascurato.) Tj ET
+0.35 0.4 0.45 rg BT /F1 9 Tf 48 30 Td (Fonte: fascicolo fornito | Pagina 2 / 8) Tj ET
+endstream
+endobj
+9 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 10 0 R >>
+endobj
+10 0 obj
+<< /Length 4436 >>
+stream
+0.08 0.18 0.28 rg 0 770 595 72 re f
+1 1 1 rg BT /F2 18 Tf 48 801 Td (Progettazione e Costruzioni) Tj ET
+BT /F1 9 Tf 48 782 Td (2S CAT | Esercizi da svolgere - 30 novembre / 4 dicembre 2026) Tj ET
+0 0 0 rg
+BT /F1 10 Tf 48 730 Td (1. Somma carichi verticali \(modulo, kN\) __________________________________) Tj ET
+BT /F1 10 Tf 48 717 Td (2. HA con segno \(kN\) __________________________________) Tj ET
+BT /F1 10 Tf 48 704 Td (3. Momenti dei carichi rispetto ad A \(modulo, kN*m\) __________________________________) Tj ET
+BT /F1 10 Tf 48 691 Td (4. VB \(kN\) __________________________________) Tj ET
+BT /F1 10 Tf 48 678 Td (5. VA \(kN\) __________________________________) Tj ET
+BT /F1 10 Tf 48 665 Td (6. Verifica Somma Fy \(kN\) __________________________________) Tj ET
+BT /F1 10 Tf 48 652 Td (Calcoli: ____________________________________________________) Tj ET
+BT /F1 10 Tf 48 639 Td (____________________________________________________________) Tj ET
+BT /F2 11 Tf 48 619 Td (08 Trave - sbalzo a destra) Tj ET
+BT /F1 10 Tf 48 603 Td (Cerniera A a x=0, carrello B a x=4 m. F=10 kN verso il basso a x=5 m. Verso alto e) Tj ET
+BT /F1 10 Tf 48 590 Td (destra positivi;) Tj ET
+BT /F1 10 Tf 48 577 Td (momenti antiorari positivi. Peso proprio trascurato. Considera il modello di vincolo) Tj ET
+BT /F1 10 Tf 48 564 Td (bilaterale ideale;) Tj ET
+BT /F1 10 Tf 48 551 Td (una reazione negativa richiede un ritegno reale.) Tj ET
+BT /F1 10 Tf 48 532 Td (1. Somma carichi verticali \(modulo, kN\) __________________________________) Tj ET
+BT /F1 10 Tf 48 519 Td (2. HA con segno \(kN\) __________________________________) Tj ET
+BT /F1 10 Tf 48 506 Td (3. Momenti dei carichi rispetto ad A \(modulo, kN*m\) __________________________________) Tj ET
+BT /F1 10 Tf 48 493 Td (4. VB \(kN\) __________________________________) Tj ET
+BT /F1 10 Tf 48 480 Td (5. VA \(kN\) __________________________________) Tj ET
+BT /F1 10 Tf 48 467 Td (6. Verifica Somma Fy \(kN\) __________________________________) Tj ET
+BT /F1 10 Tf 48 454 Td (Calcoli: ____________________________________________________) Tj ET
+BT /F1 10 Tf 48 441 Td (____________________________________________________________) Tj ET
+BT /F2 11 Tf 48 421 Td (09 Vincoli e gradi di libert\340) Tj ET
+BT /F1 10 Tf 48 405 Td (Indica il numero di movimenti impediti dai vincoli piani ideali.) Tj ET
+BT /F1 10 Tf 48 392 Td (1. Carrello orizzontale __________________________________) Tj ET
+BT /F1 10 Tf 48 379 Td (2. Cerniera fissa __________________________________) Tj ET
+BT /F1 10 Tf 48 366 Td (3. Incastro __________________________________) Tj ET
+BT /F1 10 Tf 48 353 Td (4. Gradi di libert\340 di un corpo rigido piano __________________________________) Tj ET
+BT /F1 10 Tf 48 340 Td (Calcoli: ____________________________________________________) Tj ET
+BT /F1 10 Tf 48 327 Td (____________________________________________________________) Tj ET
+BT /F2 11 Tf 48 307 Td (10 Computo dei vincoli) Tj ET
+BT /F1 10 Tf 48 291 Td (Due elementi collegati da una cerniera interna, un incastro esterno e un carrello) Tj ET
+BT /F1 10 Tf 48 278 Td (esterno. Vincoli) Tj ET
+BT /F1 10 Tf 48 265 Td (geometricamente compatibili. Assumi vincoli indipendenti e geometria non labile.) Tj ET
+BT /F1 10 Tf 48 252 Td (1. Gradi di libert\340 __________________________________) Tj ET
+BT /F1 10 Tf 48 239 Td (2. Gradi di vincolo __________________________________) Tj ET
+BT /F1 10 Tf 48 226 Td (3. Classificazione __________________________________) Tj ET
+BT /F1 10 Tf 48 213 Td (Calcoli: ____________________________________________________) Tj ET
+BT /F1 10 Tf 48 200 Td (____________________________________________________________) Tj ET
+BT /F2 11 Tf 48 180 Td (11 Momento e coppia) Tj ET
+BT /F1 10 Tf 48 164 Td (Usa antiorario positivo. Forza verticale di 2000 N verso il basso, 1,2 m a destra del) Tj ET
+BT /F1 10 Tf 48 151 Td (polo. Coppia di) Tj ET
+BT /F1 10 Tf 48 138 Td (due forze opposte da 600 N distanti 0,5 m.) Tj ET
+BT /F1 10 Tf 48 125 Td (1. Momento della forza con segno \(N*m\) __________________________________) Tj ET
+BT /F1 10 Tf 48 112 Td (2. Modulo del momento della coppia \(N*m\) __________________________________) Tj ET
+BT /F1 10 Tf 48 99 Td (Calcoli: ____________________________________________________) Tj ET
+BT /F1 10 Tf 48 86 Td (____________________________________________________________) Tj ET
+0.35 0.4 0.45 rg BT /F1 9 Tf 48 30 Td (Fonte: fascicolo fornito | Pagina 3 / 8) Tj ET
+endstream
+endobj
+11 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 12 0 R >>
+endobj
+12 0 obj
+<< /Length 4295 >>
+stream
+0.08 0.18 0.28 rg 0 770 595 72 re f
+1 1 1 rg BT /F2 18 Tf 48 801 Td (Progettazione e Costruzioni) Tj ET
+BT /F1 9 Tf 48 782 Td (2S CAT | Esercizi da svolgere - 30 novembre / 4 dicembre 2026) Tj ET
+0 0 0 rg
+BT /F2 11 Tf 48 730 Td (12 Incastro - forza in punta) Tj ET
+BT /F1 10 Tf 48 714 Td (Mensola lunga 3 m, incastro A, forza verticale verso il basso 12 kN in punta.) Tj ET
+BT /F1 10 Tf 48 701 Td (Antiorario positivo.) Tj ET
+BT /F1 10 Tf 48 688 Td (1. VA \(kN\) __________________________________) Tj ET
+BT /F1 10 Tf 48 675 Td (2. HA \(kN\) __________________________________) Tj ET
+BT /F1 10 Tf 48 662 Td (3. MA \(kN*m\) __________________________________) Tj ET
+BT /F1 10 Tf 48 649 Td (Calcoli: ____________________________________________________) Tj ET
+BT /F1 10 Tf 48 636 Td (____________________________________________________________) Tj ET
+BT /F2 11 Tf 48 616 Td (13 Incastro - forza in punta) Tj ET
+BT /F1 10 Tf 48 600 Td (Mensola lunga 4 m, incastro A, forza verticale verso il basso 20 kN in punta.) Tj ET
+BT /F1 10 Tf 48 587 Td (Antiorario positivo.) Tj ET
+BT /F1 10 Tf 48 574 Td (1. VA \(kN\) __________________________________) Tj ET
+BT /F1 10 Tf 48 561 Td (2. HA \(kN\) __________________________________) Tj ET
+BT /F1 10 Tf 48 548 Td (3. MA \(kN*m\) __________________________________) Tj ET
+BT /F1 10 Tf 48 535 Td (Calcoli: ____________________________________________________) Tj ET
+BT /F1 10 Tf 48 522 Td (____________________________________________________________) Tj ET
+BT /F2 11 Tf 48 502 Td (14 Incastro - carico distribuito) Tj ET
+BT /F1 10 Tf 48 486 Td (Mensola 4 m, q = 3 kN/m verso il basso su tutta la lunghezza. Antiorario positivo.) Tj ET
+BT /F1 10 Tf 48 473 Td (1. Q \(kN\) __________________________________) Tj ET
+BT /F1 10 Tf 48 460 Td (2. Braccio \(m\) __________________________________) Tj ET
+BT /F1 10 Tf 48 447 Td (3. VA \(kN\) __________________________________) Tj ET
+BT /F1 10 Tf 48 434 Td (4. HA \(kN\) __________________________________) Tj ET
+BT /F1 10 Tf 48 421 Td (5. MA \(kN*m\) __________________________________) Tj ET
+BT /F1 10 Tf 48 408 Td (Calcoli: ____________________________________________________) Tj ET
+BT /F1 10 Tf 48 395 Td (____________________________________________________________) Tj ET
+BT /F2 11 Tf 48 375 Td (15 Forza inclinata) Tj ET
+BT /F1 10 Tf 48 359 Td (Trave 6 m, cerniera A, carrello B, F = 10 kN a x = 3 m, diretta verso destra e in) Tj ET
+BT /F1 10 Tf 48 346 Td (basso a 30\260 rispetto) Tj ET
+BT /F1 10 Tf 48 333 Td (all'orizzontale. Usa destra e alto positivi, momenti antiorari positivi.) Tj ET
+BT /F1 10 Tf 48 320 Td (1. Componente verticale \(modulo, kN\) __________________________________) Tj ET
+BT /F1 10 Tf 48 307 Td (2. Componente orizzontale \(kN\) __________________________________) Tj ET
+BT /F1 10 Tf 48 294 Td (3. HA \(kN\) __________________________________) Tj ET
+BT /F1 10 Tf 48 281 Td (4. VB \(kN\) __________________________________) Tj ET
+BT /F1 10 Tf 48 268 Td (5. VA \(kN\) __________________________________) Tj ET
+BT /F1 10 Tf 48 255 Td (Calcoli: ____________________________________________________) Tj ET
+BT /F1 10 Tf 48 242 Td (____________________________________________________________) Tj ET
+BT /F2 11 Tf 48 222 Td (16 Corpo scala) Tj ET
+BT /F1 10 Tf 48 206 Td (Dislivello 330 cm, 20 alzate, 2a + p = 63 cm, due rampe da 9 pedate.) Tj ET
+BT /F1 10 Tf 48 193 Td (1. Alzata \(cm\) __________________________________) Tj ET
+BT /F1 10 Tf 48 180 Td (2. Pedata \(cm\) __________________________________) Tj ET
+BT /F1 10 Tf 48 167 Td (3. Sviluppo rampa \(cm\) __________________________________) Tj ET
+BT /F1 10 Tf 48 154 Td (Calcoli: ____________________________________________________) Tj ET
+BT /F1 10 Tf 48 141 Td (____________________________________________________________) Tj ET
+BT /F2 11 Tf 48 121 Td (17 Trave mista - L=8 m, q=12 kN/m) Tj ET
+BT /F1 10 Tf 48 105 Td (Cerniera A in x=0, carrello B in x=8 m. Carico uniforme verso il basso q=12 kN/m tra) Tj ET
+BT /F1 10 Tf 48 92 Td (x=1 e x=4 m.) Tj ET
+BT /F1 10 Tf 48 79 Td (Forza verticale verso il basso F=16 kN a x=6 m. Alto, destra e antiorario positivi.) Tj ET
+BT /F1 10 Tf 48 60 Td (1. Q \(kN\) __________________________________) Tj ET
+0.35 0.4 0.45 rg BT /F1 9 Tf 48 30 Td (Fonte: fascicolo fornito | Pagina 4 / 8) Tj ET
+endstream
+endobj
+13 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 14 0 R >>
+endobj
+14 0 obj
+<< /Length 4771 >>
+stream
+0.08 0.18 0.28 rg 0 770 595 72 re f
+1 1 1 rg BT /F2 18 Tf 48 801 Td (Progettazione e Costruzioni) Tj ET
+BT /F1 9 Tf 48 782 Td (2S CAT | Esercizi da svolgere - 30 novembre / 4 dicembre 2026) Tj ET
+0 0 0 rg
+BT /F1 10 Tf 48 730 Td (2. Ascissa baricentro Q \(m\) __________________________________) Tj ET
+BT /F1 10 Tf 48 717 Td (3. Equilibrio verticale: somma carichi \(kN\) __________________________________) Tj ET
+BT /F1 10 Tf 48 704 Td (4. Equilibrio orizzontale: HA \(kN\) __________________________________) Tj ET
+BT /F1 10 Tf 48 691 Td (5. Momento dei carichi, modulo \(kN*m\) __________________________________) Tj ET
+BT /F1 10 Tf 48 678 Td (6. VB \(kN\) __________________________________) Tj ET
+BT /F1 10 Tf 48 665 Td (7. VA \(kN\) __________________________________) Tj ET
+BT /F1 10 Tf 48 652 Td (8. Verifica Somma Fy \(kN\) __________________________________) Tj ET
+BT /F1 10 Tf 48 639 Td (Calcoli: ____________________________________________________) Tj ET
+BT /F1 10 Tf 48 626 Td (____________________________________________________________) Tj ET
+BT /F2 11 Tf 48 606 Td (18 Trave mista - L=9 m, q=8 kN/m) Tj ET
+BT /F1 10 Tf 48 590 Td (Cerniera A in x=0, carrello B in x=9 m. Carico uniforme verso il basso q=8 kN/m tra) Tj ET
+BT /F1 10 Tf 48 577 Td (x=4 e x=9 m.) Tj ET
+BT /F1 10 Tf 48 564 Td (Forza verticale verso il basso F=24 kN a x=2 m. Alto, destra e antiorario positivi.) Tj ET
+BT /F1 10 Tf 48 545 Td (1. Q \(kN\) __________________________________) Tj ET
+BT /F1 10 Tf 48 532 Td (2. Ascissa baricentro Q \(m\) __________________________________) Tj ET
+BT /F1 10 Tf 48 519 Td (3. Equilibrio verticale: somma carichi \(kN\) __________________________________) Tj ET
+BT /F1 10 Tf 48 506 Td (4. Equilibrio orizzontale: HA \(kN\) __________________________________) Tj ET
+BT /F1 10 Tf 48 493 Td (5. Momento dei carichi, modulo \(kN*m\) __________________________________) Tj ET
+BT /F1 10 Tf 48 480 Td (6. VB \(kN\) __________________________________) Tj ET
+BT /F1 10 Tf 48 467 Td (7. VA \(kN\) __________________________________) Tj ET
+BT /F1 10 Tf 48 454 Td (8. Verifica Somma Fy \(kN\) __________________________________) Tj ET
+BT /F1 10 Tf 48 441 Td (Calcoli: ____________________________________________________) Tj ET
+BT /F1 10 Tf 48 428 Td (____________________________________________________________) Tj ET
+BT /F2 11 Tf 48 408 Td (19 Trave mista - L=6 m, q=15 kN/m) Tj ET
+BT /F1 10 Tf 48 392 Td (Cerniera A in x=0, carrello B in x=6 m. Carico uniforme verso il basso q=15 kN/m tra) Tj ET
+BT /F1 10 Tf 48 379 Td (x=0 e x=2 m.) Tj ET
+BT /F1 10 Tf 48 366 Td (Forza verticale verso il basso F=12 kN a x=5 m. Alto, destra e antiorario positivi.) Tj ET
+BT /F1 10 Tf 48 347 Td (1. Q \(kN\) __________________________________) Tj ET
+BT /F1 10 Tf 48 334 Td (2. Ascissa baricentro Q \(m\) __________________________________) Tj ET
+BT /F1 10 Tf 48 321 Td (3. Equilibrio verticale: somma carichi \(kN\) __________________________________) Tj ET
+BT /F1 10 Tf 48 308 Td (4. Equilibrio orizzontale: HA \(kN\) __________________________________) Tj ET
+BT /F1 10 Tf 48 295 Td (5. Momento dei carichi, modulo \(kN*m\) __________________________________) Tj ET
+BT /F1 10 Tf 48 282 Td (6. VB \(kN\) __________________________________) Tj ET
+BT /F1 10 Tf 48 269 Td (7. VA \(kN\) __________________________________) Tj ET
+BT /F1 10 Tf 48 256 Td (8. Verifica Somma Fy \(kN\) __________________________________) Tj ET
+BT /F1 10 Tf 48 243 Td (Calcoli: ____________________________________________________) Tj ET
+BT /F1 10 Tf 48 230 Td (____________________________________________________________) Tj ET
+BT /F2 11 Tf 48 210 Td (20 Trave mista - L=12 m, q=5 kN/m) Tj ET
+BT /F1 10 Tf 48 194 Td (Cerniera A in x=0, carrello B in x=12 m. Carico uniforme verso il basso q=5 kN/m tra) Tj ET
+BT /F1 10 Tf 48 181 Td (x=3 e x=9 m.) Tj ET
+BT /F1 10 Tf 48 168 Td (Forza verticale verso il basso F=30 kN a x=10 m. Alto, destra e antiorario positivi.) Tj ET
+BT /F1 10 Tf 48 149 Td (1. Q \(kN\) __________________________________) Tj ET
+BT /F1 10 Tf 48 136 Td (2. Ascissa baricentro Q \(m\) __________________________________) Tj ET
+BT /F1 10 Tf 48 123 Td (3. Equilibrio verticale: somma carichi \(kN\) __________________________________) Tj ET
+BT /F1 10 Tf 48 110 Td (4. Equilibrio orizzontale: HA \(kN\) __________________________________) Tj ET
+BT /F1 10 Tf 48 97 Td (5. Momento dei carichi, modulo \(kN*m\) __________________________________) Tj ET
+BT /F1 10 Tf 48 84 Td (6. VB \(kN\) __________________________________) Tj ET
+BT /F1 10 Tf 48 71 Td (7. VA \(kN\) __________________________________) Tj ET
+BT /F1 10 Tf 48 58 Td (8. Verifica Somma Fy \(kN\) __________________________________) Tj ET
+0.35 0.4 0.45 rg BT /F1 9 Tf 48 30 Td (Fonte: fascicolo fornito | Pagina 5 / 8) Tj ET
+endstream
+endobj
+15 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 16 0 R >>
+endobj
+16 0 obj
+<< /Length 4663 >>
+stream
+0.08 0.18 0.28 rg 0 770 595 72 re f
+1 1 1 rg BT /F2 18 Tf 48 801 Td (Progettazione e Costruzioni) Tj ET
+BT /F1 9 Tf 48 782 Td (2S CAT | Esercizi da svolgere - 30 novembre / 4 dicembre 2026) Tj ET
+0 0 0 rg
+BT /F1 10 Tf 48 730 Td (Calcoli: ____________________________________________________) Tj ET
+BT /F1 10 Tf 48 717 Td (____________________________________________________________) Tj ET
+BT /F2 11 Tf 48 697 Td (21 Trave mista - L=10 m, q=9 kN/m) Tj ET
+BT /F1 10 Tf 48 681 Td (Cerniera A in x=0, carrello B in x=10 m. Carico uniforme verso il basso q=9 kN/m tra) Tj ET
+BT /F1 10 Tf 48 668 Td (x=2 e x=6 m.) Tj ET
+BT /F1 10 Tf 48 655 Td (Forza verticale verso il basso F=18 kN a x=8 m. Alto, destra e antiorario positivi.) Tj ET
+BT /F1 10 Tf 48 636 Td (1. Q \(kN\) __________________________________) Tj ET
+BT /F1 10 Tf 48 623 Td (2. Ascissa baricentro Q \(m\) __________________________________) Tj ET
+BT /F1 10 Tf 48 610 Td (3. Equilibrio verticale: somma carichi \(kN\) __________________________________) Tj ET
+BT /F1 10 Tf 48 597 Td (4. Equilibrio orizzontale: HA \(kN\) __________________________________) Tj ET
+BT /F1 10 Tf 48 584 Td (5. Momento dei carichi, modulo \(kN*m\) __________________________________) Tj ET
+BT /F1 10 Tf 48 571 Td (6. VB \(kN\) __________________________________) Tj ET
+BT /F1 10 Tf 48 558 Td (7. VA \(kN\) __________________________________) Tj ET
+BT /F1 10 Tf 48 545 Td (8. Verifica Somma Fy \(kN\) __________________________________) Tj ET
+BT /F1 10 Tf 48 532 Td (Calcoli: ____________________________________________________) Tj ET
+BT /F1 10 Tf 48 519 Td (____________________________________________________________) Tj ET
+BT /F2 11 Tf 48 499 Td (22 Trave mista - L=7 m, q=4 kN/m) Tj ET
+BT /F1 10 Tf 48 483 Td (Cerniera A in x=0, carrello B in x=7 m. Carico uniforme verso il basso q=4 kN/m tra) Tj ET
+BT /F1 10 Tf 48 470 Td (x=1 e x=6 m.) Tj ET
+BT /F1 10 Tf 48 457 Td (Forza verticale verso il basso F=21 kN a x=6 m. Alto, destra e antiorario positivi.) Tj ET
+BT /F1 10 Tf 48 438 Td (1. Q \(kN\) __________________________________) Tj ET
+BT /F1 10 Tf 48 425 Td (2. Ascissa baricentro Q \(m\) __________________________________) Tj ET
+BT /F1 10 Tf 48 412 Td (3. Equilibrio verticale: somma carichi \(kN\) __________________________________) Tj ET
+BT /F1 10 Tf 48 399 Td (4. Equilibrio orizzontale: HA \(kN\) __________________________________) Tj ET
+BT /F1 10 Tf 48 386 Td (5. Momento dei carichi, modulo \(kN*m\) __________________________________) Tj ET
+BT /F1 10 Tf 48 373 Td (6. VB \(kN\) __________________________________) Tj ET
+BT /F1 10 Tf 48 360 Td (7. VA \(kN\) __________________________________) Tj ET
+BT /F1 10 Tf 48 347 Td (8. Verifica Somma Fy \(kN\) __________________________________) Tj ET
+BT /F1 10 Tf 48 334 Td (Calcoli: ____________________________________________________) Tj ET
+BT /F1 10 Tf 48 321 Td (____________________________________________________________) Tj ET
+BT /F2 11 Tf 48 301 Td (23 Carico triangolare - approfondimento) Tj ET
+BT /F1 10 Tf 48 285 Td (Trave appoggiata lunga 6 m; carico cresce da 0 in A a 12 kN/m in B.) Tj ET
+BT /F1 10 Tf 48 272 Td (1. Q \(kN\) __________________________________) Tj ET
+BT /F1 10 Tf 48 259 Td (2. Ascissa baricentro \(m\) __________________________________) Tj ET
+BT /F1 10 Tf 48 246 Td (3. HA \(kN\) __________________________________) Tj ET
+BT /F1 10 Tf 48 233 Td (4. VB \(kN\) __________________________________) Tj ET
+BT /F1 10 Tf 48 220 Td (5. VA \(kN\) __________________________________) Tj ET
+BT /F1 10 Tf 48 207 Td (Calcoli: ____________________________________________________) Tj ET
+BT /F1 10 Tf 48 194 Td (____________________________________________________________) Tj ET
+BT /F2 11 Tf 48 174 Td (24 Corpo scala - pianta e dimensionamento) Tj ET
+BT /F1 10 Tf 48 158 Td (Dislivello 330 cm, 20 alzate, 2 rampe, relazione 2a+p=63 cm.) Tj ET
+BT /F1 10 Tf 48 145 Td (1. Alzate per rampa __________________________________) Tj ET
+BT /F1 10 Tf 48 132 Td (2. Pedate intermedie per rampa __________________________________) Tj ET
+BT /F1 10 Tf 48 119 Td (3. Alzata \(cm\) __________________________________) Tj ET
+BT /F1 10 Tf 48 106 Td (4. Pedata \(cm\) __________________________________) Tj ET
+BT /F1 10 Tf 48 93 Td (5. Sviluppo rampa \(cm\) __________________________________) Tj ET
+BT /F1 10 Tf 48 80 Td (6. Quota pianerottolo \(cm\) __________________________________) Tj ET
+BT /F1 10 Tf 48 67 Td (Calcoli: ____________________________________________________) Tj ET
+BT /F1 10 Tf 48 54 Td (____________________________________________________________) Tj ET
+0.35 0.4 0.45 rg BT /F1 9 Tf 48 30 Td (Fonte: fascicolo fornito | Pagina 6 / 8) Tj ET
+endstream
+endobj
+17 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 18 0 R >>
+endobj
+18 0 obj
+<< /Length 4356 >>
+stream
+0.08 0.18 0.28 rg 0 770 595 72 re f
+1 1 1 rg BT /F2 18 Tf 48 801 Td (Progettazione e Costruzioni) Tj ET
+BT /F1 9 Tf 48 782 Td (2S CAT | Esercizi da svolgere - 30 novembre / 4 dicembre 2026) Tj ET
+0 0 0 rg
+BT /F2 11 Tf 48 730 Td (25 Elementi edilizi e scala) Tj ET
+BT /F1 10 Tf 48 714 Td (Identifica e spiega le funzioni.) Tj ET
+BT /F1 10 Tf 48 701 Td (1. Elemento che trasmette i carichi al terreno __________________________________) Tj ET
+BT /F1 10 Tf 48 688 Td (2. Parte superiore di chiusura dell'edificio __________________________________) Tj ET
+BT /F1 10 Tf 48 675 Td (3. Superficie orizzontale del gradino __________________________________) Tj ET
+BT /F1 10 Tf 48 662 Td (4. Elemento verticale del gradino __________________________________) Tj ET
+BT /F1 10 Tf 48 649 Td (5. Protezione laterale verso il vuoto __________________________________) Tj ET
+BT /F1 10 Tf 48 636 Td (6. Come si indica il verso di salita in pianta? __________________________________) Tj ET
+BT /F1 10 Tf 48 623 Td (Calcoli: ____________________________________________________) Tj ET
+BT /F1 10 Tf 48 610 Td (____________________________________________________________) Tj ET
+BT /F2 11 Tf 48 590 Td (Computo dei vincoli - 12 esercizi \(descrizioni dei disegni alle pp. 17-20\)) Tj ET
+BT /F1 10 Tf 48 574 Td (n: corpi; a: appoggi; ce: cerniere esterne; i: incastri; ci: cerniere interne.) Tj ET
+BT /F1 10 Tf 48 561 Td (v = a + 2ce + 3i + 2 x somma\(m - 1\); gradi di libert\340 = 3n.) Tj ET
+BT /F2 11 Tf 48 541 Td (01 Trave A-B - carrello in A e carrello in B.) Tj ET
+BT /F1 10 Tf 48 525 Td (n: ____  a: ____  ce: ____  i: ____  ci: ____  3n: ____) Tj ET
+BT /F1 10 Tf 48 512 Td (v: __________  Classificazione: __________________________) Tj ET
+BT /F1 10 Tf 48 499 Td (Motivazione / grado di labilit\340 o iperstaticit\340: __________________________) Tj ET
+BT /F1 10 Tf 48 486 Td (____________________________________________________________) Tj ET
+BT /F2 11 Tf 48 466 Td (02 Trave A-B - cerniera esterna in A e carrello in B.) Tj ET
+BT /F1 10 Tf 48 450 Td (n: ____  a: ____  ce: ____  i: ____  ci: ____  3n: ____) Tj ET
+BT /F1 10 Tf 48 437 Td (v: __________  Classificazione: __________________________) Tj ET
+BT /F1 10 Tf 48 424 Td (Motivazione / grado di labilit\340 o iperstaticit\340: __________________________) Tj ET
+BT /F1 10 Tf 48 411 Td (____________________________________________________________) Tj ET
+BT /F2 11 Tf 48 391 Td (03 Trave A-B - cerniera esterna in A e in B.) Tj ET
+BT /F1 10 Tf 48 375 Td (n: ____  a: ____  ce: ____  i: ____  ci: ____  3n: ____) Tj ET
+BT /F1 10 Tf 48 362 Td (v: __________  Classificazione: __________________________) Tj ET
+BT /F1 10 Tf 48 349 Td (Motivazione / grado di labilit\340 o iperstaticit\340: __________________________) Tj ET
+BT /F1 10 Tf 48 336 Td (____________________________________________________________) Tj ET
+BT /F2 11 Tf 48 316 Td (04 Mensola A-B - incastro in A, estremit\340 B libera.) Tj ET
+BT /F1 10 Tf 48 300 Td (n: ____  a: ____  ce: ____  i: ____  ci: ____  3n: ____) Tj ET
+BT /F1 10 Tf 48 287 Td (v: __________  Classificazione: __________________________) Tj ET
+BT /F1 10 Tf 48 274 Td (Motivazione / grado di labilit\340 o iperstaticit\340: __________________________) Tj ET
+BT /F1 10 Tf 48 261 Td (____________________________________________________________) Tj ET
+BT /F2 11 Tf 48 241 Td (05 Trave A-B - incastro in A, carrello in B.) Tj ET
+BT /F1 10 Tf 48 225 Td (n: ____  a: ____  ce: ____  i: ____  ci: ____  3n: ____) Tj ET
+BT /F1 10 Tf 48 212 Td (v: __________  Classificazione: __________________________) Tj ET
+BT /F1 10 Tf 48 199 Td (Motivazione / grado di labilit\340 o iperstaticit\340: __________________________) Tj ET
+BT /F1 10 Tf 48 186 Td (____________________________________________________________) Tj ET
+BT /F2 11 Tf 48 166 Td (06 Trave continua A-C-B - carrello in A, C e B; nessuna cerniera interna.) Tj ET
+BT /F1 10 Tf 48 150 Td (n: ____  a: ____  ce: ____  i: ____  ci: ____  3n: ____) Tj ET
+BT /F1 10 Tf 48 137 Td (v: __________  Classificazione: __________________________) Tj ET
+BT /F1 10 Tf 48 124 Td (Motivazione / grado di labilit\340 o iperstaticit\340: __________________________) Tj ET
+BT /F1 10 Tf 48 111 Td (____________________________________________________________) Tj ET
+0.35 0.4 0.45 rg BT /F1 9 Tf 48 30 Td (Fonte: fascicolo fornito | Pagina 7 / 8) Tj ET
+endstream
+endobj
+19 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 20 0 R >>
+endobj
+20 0 obj
+<< /Length 3458 >>
+stream
+0.08 0.18 0.28 rg 0 770 595 72 re f
+1 1 1 rg BT /F2 18 Tf 48 801 Td (Progettazione e Costruzioni) Tj ET
+BT /F1 9 Tf 48 782 Td (2S CAT | Esercizi da svolgere - 30 novembre / 4 dicembre 2026) Tj ET
+0 0 0 rg
+BT /F2 11 Tf 48 730 Td (07 Trave A-C-D-B - cerniera esterna in A, carrello in C e in B; cerniera) Tj ET
+BT /F2 11 Tf 48 714 Td (interna in D.) Tj ET
+BT /F1 10 Tf 48 698 Td (n: ____  a: ____  ce: ____  i: ____  ci: ____  3n: ____) Tj ET
+BT /F1 10 Tf 48 685 Td (v: __________  Classificazione: __________________________) Tj ET
+BT /F1 10 Tf 48 672 Td (Motivazione / grado di labilit\340 o iperstaticit\340: __________________________) Tj ET
+BT /F1 10 Tf 48 659 Td (____________________________________________________________) Tj ET
+BT /F2 11 Tf 48 639 Td (08 Trave A-C-B - cerniera esterna in A, carrello in B, cerniera interna in) Tj ET
+BT /F2 11 Tf 48 623 Td (C.) Tj ET
+BT /F1 10 Tf 48 607 Td (n: ____  a: ____  ce: ____  i: ____  ci: ____  3n: ____) Tj ET
+BT /F1 10 Tf 48 594 Td (v: __________  Classificazione: __________________________) Tj ET
+BT /F1 10 Tf 48 581 Td (Motivazione / grado di labilit\340 o iperstaticit\340: __________________________) Tj ET
+BT /F1 10 Tf 48 568 Td (____________________________________________________________) Tj ET
+BT /F2 11 Tf 48 548 Td (09 Portale a tre cerniere - cerniere esterne in A e B, cerniera interna in) Tj ET
+BT /F2 11 Tf 48 532 Td (C; montanti e traverso uniti rigidamente ai gomiti.) Tj ET
+BT /F1 10 Tf 48 516 Td (n: ____  a: ____  ce: ____  i: ____  ci: ____  3n: ____) Tj ET
+BT /F1 10 Tf 48 503 Td (v: __________  Classificazione: __________________________) Tj ET
+BT /F1 10 Tf 48 490 Td (Motivazione / grado di labilit\340 o iperstaticit\340: __________________________) Tj ET
+BT /F1 10 Tf 48 477 Td (____________________________________________________________) Tj ET
+BT /F2 11 Tf 48 457 Td (10 Portale - incastri alla base in A e B, cerniera interna in C; montanti e) Tj ET
+BT /F2 11 Tf 48 441 Td (traverso uniti rigidamente ai gomiti.) Tj ET
+BT /F1 10 Tf 48 425 Td (n: ____  a: ____  ce: ____  i: ____  ci: ____  3n: ____) Tj ET
+BT /F1 10 Tf 48 412 Td (v: __________  Classificazione: __________________________) Tj ET
+BT /F1 10 Tf 48 399 Td (Motivazione / grado di labilit\340 o iperstaticit\340: __________________________) Tj ET
+BT /F1 10 Tf 48 386 Td (____________________________________________________________) Tj ET
+BT /F2 11 Tf 48 366 Td (11 Trave A-B - incastri in A e B.) Tj ET
+BT /F1 10 Tf 48 350 Td (n: ____  a: ____  ce: ____  i: ____  ci: ____  3n: ____) Tj ET
+BT /F1 10 Tf 48 337 Td (v: __________  Classificazione: __________________________) Tj ET
+BT /F1 10 Tf 48 324 Td (Motivazione / grado di labilit\340 o iperstaticit\340: __________________________) Tj ET
+BT /F1 10 Tf 48 311 Td (____________________________________________________________) Tj ET
+BT /F2 11 Tf 48 291 Td (12 Trave continua A-C-B - cerniera esterna in A, carrelli in C e B; nessuna) Tj ET
+BT /F2 11 Tf 48 275 Td (cerniera interna.) Tj ET
+BT /F1 10 Tf 48 259 Td (n: ____  a: ____  ce: ____  i: ____  ci: ____  3n: ____) Tj ET
+BT /F1 10 Tf 48 246 Td (v: __________  Classificazione: __________________________) Tj ET
+BT /F1 10 Tf 48 233 Td (Motivazione / grado di labilit\340 o iperstaticit\340: __________________________) Tj ET
+BT /F1 10 Tf 48 220 Td (____________________________________________________________) Tj ET
+0.35 0.4 0.45 rg BT /F1 9 Tf 48 30 Td (Fonte: fascicolo fornito | Pagina 8 / 8) Tj ET
+endstream
+endobj
+xref
+0 21
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000162 00000 n 
+0000000259 00000 n 
+0000000361 00000 n 
+0000000497 00000 n 
+0000004538 00000 n 
+0000004674 00000 n 
+0000009232 00000 n 
+0000009369 00000 n 
+0000013857 00000 n 
+0000013995 00000 n 
+0000018342 00000 n 
+0000018480 00000 n 
+0000023303 00000 n 
+0000023441 00000 n 
+0000028156 00000 n 
+0000028294 00000 n 
+0000032702 00000 n 
+0000032840 00000 n 
+trailer
+<< /Size 21 /Root 1 0 R >>
+startxref
+36350
+%%EOF
