@@ -6,7 +6,7 @@ import json
 import os
 from genera_illustrazioni import CATALOG, target, valid, save_atomic
 
-STYLE = "single original mnemonic cartoon, hand drawn black ink outlines, textured colored pencil on plain white paper, expressive caricature, playful exaggerated action, simple composition, recognizable objects"
+STYLE = "hand drawn cartoon, black ink, colored pencil, white background, expressive caricature"
 NEGATIVE = "text, words, letters, labels, captions, watermark, logo, infographic, photorealistic, photograph, 3d, clutter, distorted shapes"
 ENGLISH = {
     "topografia-1-rapporto": "One large wooden scalene triangle, its three edges individually colored red, blue and green; the angle opposite each edge has a matching colored arc. Three tiny funny workers carry matching colored rods. Three small balanced scales reinforce the equality of ratios.",
@@ -42,7 +42,10 @@ def main():
         seed = int(hashlib.sha256(scene["id"].encode()).hexdigest()[:8], 16)
         print("Rendering:", scene["id"], flush=True)
         with torch.inference_mode():
-            result = pipe(prompt=STYLE+", "+desc, negative_prompt=NEGATIVE,
+            prompt = STYLE+", "+desc
+            tokens = pipe.tokenizer(prompt, truncation=True, max_length=pipe.tokenizer.model_max_length)["input_ids"]
+            prompt = pipe.tokenizer.decode(tokens, skip_special_tokens=True)
+            result = pipe(prompt=prompt, negative_prompt=NEGATIVE,
                           width=512, height=384, num_inference_steps=18,
                           guidance_scale=7.0, generator=torch.Generator(device="cpu").manual_seed(seed))
         if result.nsfw_content_detected and result.nsfw_content_detected[0]:
