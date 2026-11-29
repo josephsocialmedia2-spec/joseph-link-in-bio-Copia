@@ -1,0 +1,62 @@
+name: SALVO-STUDIO - Illustrazioni CPU senza API
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'gestione/scuola-audio/genera_illustrazioni_cpu.py'
+      - 'gestione/scuola-audio/salvo-studio.json'
+      - '.github/workflows/salvo-studio-cpu.yml'
+  workflow_dispatch:
+  schedule:
+    - cron: '15 5 * * *'
+permissions:
+  contents: write
+concurrency:
+  group: salvo-studio-images
+  cancel-in-progress: false
+jobs:
+  render:
+    if: github.event.repository.private == false
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    env:
+      HF_HUB_DISABLE_TELEMETRY: '1'
+      PIP_NO_CACHE_DIR: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Verifica coda e spazio
+        id: queue
+        run: |
+          python -m pip install Pillow
+          python gestione/scuola-audio/genera_illustrazioni_cpu.py --check
+          python - <<'PY' >> "$GITHUB_OUTPUT"
+          import sys,json
+          sys.path.insert(0,"gestione/scuola-audio")
+          from genera_illustrazioni import CATALOG,target,valid
+          c=json.loads(CATALOG.read_text(encoding="utf-8"))
+          print("pending="+str(sum(not valid(target(s)) for l in c["lessons"] for s in l["scenes"])))
+          PY
+          df -h .
+      - name: Installa motore di generazione CPU
+        if: steps.queue.outputs.pending != '0'
+        run: |
+          python -m pip install torch --index-url https://download.pytorch.org/whl/cpu
+          python -m pip install 'diffusers==0.35.1' 'transformers>=4.44,<5' accelerate safetensors
+      - name: Genera due illustrazioni reali
+        id: generate
+        if: steps.queue.outputs.pending != '0'
+        run: python gestione/scuola-audio/genera_illustrazioni_cpu.py --limit 2
+      - name: Pubblica asset prodotti
+        if: always() && steps.generate.outcome != 'skipped' && steps.generate.outcome != ''
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add gestione/scuola-audio/salvo-studio.json
+          if [ -d gestione/scuola-audio/illustrazioni ]; then git add gestione/scuola-audio/illustrazioni; fi
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m "SALVO-STUDIO: illustrazioni CPU"
+          git pull --rebase origin main
+          git push origin HEAD:main
