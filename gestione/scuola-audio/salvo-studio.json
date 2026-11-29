@@ -13,7 +13,8 @@
           "scene": "Un triangolo di legno con tre omini: ciascuno porta una lunga asta dello stesso colore dell’angolo opposto; tre bilance equilibrate. Il lato e il suo angolo opposto hanno lo stesso colore.",
           "prompt": "Illustrazione mnemonica didattica originale, Hand-Drawn Mnemonic Illustration – Ink and Colored Pencil. Disegno a mano libera, contorni neri a china, matite colorate con tratto visibile, personaggi caricaturali espressivi, sfondo bianco, oggetti semplici, proporzioni esagerate solo se utili, composizione essenziale. Metodo P.A.V.: paradosso significativo, azione dinamica, vividezza. Nessuna scritta, didascalia, etichetta o risposta testuale; niente fotografia, 3D, fotorealismo, infografica digitale o decorazioni. Non alterare il significato scientifico e non sostituire le associazioni personali. Formato orizzontale 4:3.\nArgomento: Il teorema dei seni e le formule inverse.\nScena: Un triangolo di legno con tre omini: ciascuno porta una lunga asta dello stesso colore dell’angolo opposto; tre bilance equilibrate. Il lato e il suo angolo opposto hanno lo stesso colore.",
           "asset": "illustrazioni/topografia/1-rapporto.webp",
-          "status": "generata-da-verificare"
+          "status": "da-generare",
+          "review_note": "Candidato SD 1.5 ritirato: modello non conforme allo standard didattico. Richiede nuova generazione e verifica visiva."
         },
         {
           "id": "topografia-1-incrocio",
@@ -21,7 +22,8 @@
           "scene": "Due enormi matite colorate incrociate a X scambiano due fattori fra due piatti di una bilancia; un omino isola un lato sollevandolo.",
           "prompt": "Illustrazione mnemonica didattica originale, Hand-Drawn Mnemonic Illustration – Ink and Colored Pencil. Disegno a mano libera, contorni neri a china, matite colorate con tratto visibile, personaggi caricaturali espressivi, sfondo bianco, oggetti semplici, proporzioni esagerate solo se utili, composizione essenziale. Metodo P.A.V.: paradosso significativo, azione dinamica, vividezza. Nessuna scritta, didascalia, etichetta o risposta testuale; niente fotografia, 3D, fotorealismo, infografica digitale o decorazioni. Non alterare il significato scientifico e non sostituire le associazioni personali. Formato orizzontale 4:3.\nArgomento: Il teorema dei seni e le formule inverse.\nScena: Due enormi matite colorate incrociate a X scambiano due fattori fra due piatti di una bilancia; un omino isola un lato sollevandolo.",
           "asset": "illustrazioni/topografia/1-incrocio.webp",
-          "status": "generata-da-verificare"
+          "status": "da-generare",
+          "review_note": "Candidato SD 1.5 ritirato: modello non conforme allo standard didattico. Richiede nuova generazione e verifica visiva."
         },
         {
           "id": "topografia-1-arcoseno",

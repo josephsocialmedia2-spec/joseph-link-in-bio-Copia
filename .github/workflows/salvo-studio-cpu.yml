@@ -1,14 +1,6 @@
 name: SALVO-STUDIO - Illustrazioni CPU senza API
 on:
-  push:
-    branches: [main]
-    paths:
-      - 'gestione/scuola-audio/genera_illustrazioni_cpu.py'
-      - 'gestione/scuola-audio/salvo-studio.json'
-      - '.github/workflows/salvo-studio-cpu.yml'
   workflow_dispatch:
-  schedule:
-    - cron: '15 5 * * *'
 permissions:
   contents: write
 concurrency:
@@ -16,7 +8,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   render:
-    if: github.event.repository.private == false
+    if: ${{ false }} # sospeso: qualità didattica insufficiente
     runs-on: ubuntu-24.04
     timeout-minutes: 90
     env:
