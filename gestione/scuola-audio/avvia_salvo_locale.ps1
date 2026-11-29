@@ -21,6 +21,6 @@ git diff --cached --quiet
 if($LASTEXITCODE -eq 1){
  Git-Checked commit -m "SALVO-STUDIO: illustrazioni generate in locale"
  Git-Checked pull --rebase origin main
- Git-Checked push origin HEAD:main
 } elseif($LASTEXITCODE -ne 0){throw "Verifica Git non riuscita"}
+Git-Checked push origin HEAD:main
 if($renderExit -ne 0){throw "Generazione locale interrotta; eventuali file prodotti sono stati salvati."}
