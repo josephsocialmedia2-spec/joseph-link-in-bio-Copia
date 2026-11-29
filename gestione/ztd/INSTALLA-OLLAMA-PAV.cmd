@@ -83,8 +83,12 @@ function Generate-Date([datetime]$date){
   $day=$date.ToString('yyyy-MM-dd')
   $remote="gestione/ztd/pav-images/$day.svg"
   $endpoint="repos/$repo/contents/$remote"
-  $response=& $script:gh api --method GET $endpoint -f ref=main 2>&1
-  $exit=$LASTEXITCODE
+  $oldPreference=$ErrorActionPreference
+  try{
+    $ErrorActionPreference='Continue'
+    $response=& $script:gh api --method GET $endpoint -f ref=main 2>&1
+    $exit=$LASTEXITCODE
+  }finally{$ErrorActionPreference=$oldPreference}
   if($exit -eq 0){Log "${day}: illustrazione gia presente su GitHub";return}
   if(($response | Out-String) -notmatch '404|Not Found'){throw "Verifica GitHub non riuscita: $response"}
   $file=Join-Path $root "$day.svg"
@@ -117,8 +121,9 @@ function Generate-Date([datetime]$date){
 try{
   $script:gh=Require-Command 'gh.exe'
   $script:ollama=Require-Command 'ollama.exe'
-  & $script:gh auth status --hostname github.com
-  if($LASTEXITCODE -ne 0){
+  $oldPreference=$ErrorActionPreference
+  try{$ErrorActionPreference='Continue';& $script:gh auth status --hostname github.com;$authExit=$LASTEXITCODE}finally{$ErrorActionPreference=$oldPreference}
+  if($authExit -ne 0){
     if($env:PAV_MODE -eq '--run'){throw 'Autenticazione GitHub CLI scaduta: rilancia installazione.'}
     & $script:gh auth login --hostname github.com --web --git-protocol https
     if($LASTEXITCODE -ne 0){throw 'Autenticazione GitHub non riuscita.'}
