@@ -385,6 +385,15 @@ document.addEventListener('DOMContentLoaded',()=>{
  render=function(){legacyRender();const timeView=view==='day'||view==='week';$('zcal-grid').hidden=timeView;$('zcal-timeline').hidden=timeView;grid.hidden=!timeView;if(timeView){drawWeek();if(view==='week')$('zcal-heading').textContent='Settimana '+fmt(weekStart(chosen))+' – '+fmt(addDays(weekStart(chosen),6));}};
  $('zcal-new').before(Object.assign(document.createElement('p'),{className:'zweek-key',textContent:'Clicca un blocco colorato per aprire il lavoro. Clicca una fascia libera per creare un impegno.'}));
  syncRoute();render();
+ function openRequestedPost(){
+  const target=new URLSearchParams(location.search).get('post');
+  if(!target||!dateValid(target))return;
+  if(get('mode').value!=='live'){get('mode').value='live';get('mode').dispatchEvent(new Event('change'));}
+  chosen=target;view='day';render();
+  const post=events().find(x=>x.date===target&&x.id==='routine-'+target+'-post');
+  if(post)showEvent(post);
+ }
+ openRequestedPost();
 
  const capture=get('wa-form');capture.addEventListener('submit',()=>setTimeout(render,0));
 });
