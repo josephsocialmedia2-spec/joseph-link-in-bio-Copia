@@ -179,7 +179,7 @@ function makeEngine(rows,sheets){
  return {analyze,objective,count:lex.size,schede:Object.keys(sheets).length};
 }
 function makePanel(engine,esc){
- const render=(source,subject)=>{const a=engine.analyze(source,subject);
+ const render=(source,subject,result)=>{const a=result||engine.analyze(source,subject);
  const ref=s=>/^https:\/\/[a-z0-9.-]+\//i.test(s)?`<a href="${esc(s)}" target="_blank" rel="noopener noreferrer">${esc(s)}</a>`:esc(s);
  const refs=arr=>`<div class="note">Fonti / riferimenti: ${arr.map(ref).join(" · ")}</div>`;
  const dl=arr=>arr.map(([k,v])=>`<p><b>${esc(k)}:</b> ${esc(v)}</p>`).join("");
