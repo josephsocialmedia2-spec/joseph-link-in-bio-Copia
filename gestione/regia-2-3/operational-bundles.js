@@ -5,7 +5,7 @@ function renderOperationalBundle(kind){
  actions:["Automazioni GitHub",[]],
  opportunities:["Opportunità immobiliari",[["Seller Radar",radar],["Immobiliare.it","https://www.immobiliare.it/"],["Idealista","https://www.idealista.it/"],["Subito · immobili","https://www.subito.it/annunci-italia/vendita/immobili/"],["CRM Farming",g+"acquisizione-farming/crm/"]]],
  groups:["Gruppi Facebook per comune",[["Registro territoriale",g+"quadro-social/"]]],
- pdf:["Richieste PDF & messaggi",[["SOP 01 · richieste con consenso",sop],["Meta Business Suite · Posta",meta+"latest/inbox"],["Outlook / Hotmail","https://outlook.live.com/mail/"],["Gmail","https://mail.google.com/"]]],
+ pdf:["Richieste PDF & messaggi",[["SOP 01 · richieste con consenso",sop],["Meta Business Suite · Posta",meta+"latest/inbox"],["WhatsApp Web","https://web.whatsapp.com/"],["Outlook / Hotmail","https://outlook.live.com/mail/"],["Gmail","https://mail.google.com/"]]],
  territory:["Territorio & OMI Avigliana",[["Farming · zone, strade, OMI",g+"acquisizione-farming/"],["CRM Farming",g+"acquisizione-farming/crm/"]]],
  marketing:["Marketing & pubblicazioni",[["Piano editoriale",g+"piano-editoriale/"],["Meta Business Suite",meta],["Quadro Social",g+"quadro-social/"],["Grafiche programmate",g+"grafiche-programmate/"]]],
  school:["Orario, Scuola Audio & Classroom",[["Scuola Audio",g+"scuola-audio/"],["Classroom","https://classroom.google.com/"],["Google Drive","https://drive.google.com/drive/my-drive"],["Atlante · Fonti cloud",g+"atlante/?fonti=1"],["Hotmail","https://outlook.live.com/mail/"]]],
