@@ -1,6 +1,6 @@
 const prefix = 'atlante-' + self.registration.scope + '-';
-const cacheName = prefix + '6';
-const shell = ['./','./index.html','./style.css?v=20261201-6','./app.js?v=20261201-6','./cloud.js?v=20261201-6','./schedule-parser.mjs','./vendor/pdf.min.mjs','./vendor/pdf.worker.min.mjs'];
+const cacheName = prefix + '7';
+const shell = ['./','./index.html','./style.css?v=20261201-7','./app.js?v=20261201-7','./cloud.js?v=20261201-7','./schedule-parser.mjs','./vendor/pdf.min.mjs','./vendor/pdf.worker.min.mjs'];
 const allowed = new Set(shell.map(p=>new URL(p,self.registration.scope).pathname));
 self.addEventListener('install', event => {
  event.waitUntil(caches.open(cacheName).then(cache=>cache.addAll(shell.map(p=>new Request(new URL(p,self.registration.scope),{cache:'reload'})))).then(()=>self.skipWaiting()));
