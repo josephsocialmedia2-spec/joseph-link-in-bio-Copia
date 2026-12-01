@@ -112,6 +112,29 @@ $('simClock').onchange=()=>{$('simTime').disabled=!$('simClock').checked;go(date
   }
   return {K,fields,crm,parseBridge,ref,plan}
 }
+async function readXlsxBridge23(file){
+ const bytes=new Uint8Array(await file.arrayBuffer());if(bytes.length<22||bytes.length>10000000)throw Error('Dimensione XLSX non ammessa');
+ const dv=new DataView(bytes.buffer);let end=-1;
+ for(let i=bytes.length-22;i>=Math.max(0,bytes.length-65557);i--)if(dv.getUint32(i,true)===0x06054b50&&i+22+dv.getUint16(i+20,true)===bytes.length){end=i;break}
+ if(end<0||dv.getUint16(end+4,true)!==0||dv.getUint16(end+6,true)!==0)throw Error('Archivio XLSX non valido');
+ const count=dv.getUint16(end+10,true);let pos=dv.getUint32(end+16,true);const entries=new Map();if(count>1000)throw Error('Archivio troppo complesso');
+ for(let i=0;i<count;i++){if(pos+46>bytes.length||dv.getUint32(pos,true)!==0x02014b50)throw Error('Directory ZIP non valida');const n=dv.getUint16(pos+28,true),e=dv.getUint16(pos+30,true),c=dv.getUint16(pos+32,true);if(pos+46+n+e+c>bytes.length)throw Error('Directory ZIP troncata');const name=new TextDecoder().decode(bytes.slice(pos+46,pos+46+n));entries.set(name,{method:dv.getUint16(pos+10,true),flags:dv.getUint16(pos+8,true),size:dv.getUint32(pos+20,true),expanded:dv.getUint32(pos+24,true),offset:dv.getUint32(pos+42,true)});pos+=46+n+e+c}
+ async function xml(name){
+  const x=entries.get(name);if(!x||x.flags&1||x.expanded>8000000||x.size>10000000||x.offset+30>bytes.length||dv.getUint32(x.offset,true)!==0x04034b50)throw Error('Parte XLSX mancante o non valida');
+  const start=x.offset+30+dv.getUint16(x.offset+26,true)+dv.getUint16(x.offset+28,true);if(start+x.size>bytes.length)throw Error('ZIP troncato');
+  let raw=bytes.slice(start,start+x.size);
+  if(x.method===8){if(!('DecompressionStream'in window))throw Error('Decompressione non disponibile: usa CSV/JSON');const reader=new Blob([raw]).stream().pipeThrough(new DecompressionStream('deflate-raw')).getReader();let parts=[],n=0;try{for(;;){const {done,value}=await reader.read();if(done)break;n+=value.length;if(n>8000000||n>x.expanded)throw Error('Limite decompressione superato');parts.push(value)}}finally{await reader.cancel().catch(()=>{})}raw=new Uint8Array(n);let p=0;for(const a of parts){raw.set(a,p);p+=a.length}}
+  else if(x.method!==0)throw Error('Compressione non supportata');
+  if(raw.length!==x.expanded)throw Error('Dimensione XML non valida');const text=new TextDecoder().decode(raw);if(/<!DOCTYPE|<!ENTITY/i.test(text))throw Error('XML non ammesso');const doc=new DOMParser().parseFromString(text,'application/xml');if(doc.getElementsByTagName('parsererror').length)throw Error('XML non leggibile');return doc
+ }
+ const wb=await xml('xl/workbook.xml'),sheet=[...wb.getElementsByTagNameNS('*','sheet')].find(x=>x.getAttribute('name')==='9_Collegamento_ZTD');if(!sheet)throw Error('Foglio 9_Collegamento_ZTD non trovato');
+ const id=sheet.getAttributeNS('http://schemas.openxmlformats.org/officeDocument/2006/relationships','id')||sheet.getAttribute('r:id');const rels=await xml('xl/_rels/workbook.xml.rels');const rel=[...rels.getElementsByTagNameNS('*','Relationship')].find(x=>x.getAttribute('Id')===id);const target=rel?.getAttribute('Target')||'';
+ if(!target||target.includes('..')||rel.getAttribute('TargetMode')==='External')throw Error('Riferimento foglio non valido');const name=target.startsWith('/')?target.slice(1):'xl/'+target;if(!/^xl\/worksheets\/[^/]+\.xml$/.test(name))throw Error('Percorso foglio non valido');
+ const ws=await xml(name),cell=[...ws.getElementsByTagNameNS('*','c')].find(x=>x.getAttribute('r')==='A6');if(!cell)throw Error('Cella A6 assente');
+ const t=cell.getAttribute('t'),v=cell.getElementsByTagNameNS('*','v')[0]?.textContent??'';let value=v;if(t==='s'){const ss=await xml('xl/sharedStrings.xml');value=[...ss.getElementsByTagNameNS('*','si')][Number(v)]?.textContent||''}else if(t==='inlineStr')value=cell.getElementsByTagNameNS('*','is')[0]?.textContent||'';
+ if(!value.trim().startsWith('{'))throw Error(value.includes('ERRORE: righe duplicate')?'A6 segnala righe duplicate nel diario: correggi, ricalcola e salva in Excel.':'A6 non contiene un JSON valido già calcolato: ricalcola e salva in Excel, oppure usa CSV/JSON.');
+ return value
+}
 function setupWrite23(A){
   let enabled=false,busy=false;
   const $=id=>document.getElementById(id);
@@ -123,7 +146,7 @@ function setupWrite23(A){
     if(!navigator.locks?.request)throw Error('Web Locks non disponibile: usa Chrome o Edge aggiornato.');
     busy=true;
     try{return await navigator.locks.request('case247-regia-write-v23',()=>{
-      const snapshots=new Map();const read=k=>{if(!snapshots.has(k))snapshots.set(k,localStorage.getItem(k));const v=snapshots.get(k);return v===null?null:JSON.parse(v)};
+      const snapshots=new Map();const read=k=>{if(!snapshots.has(k))snapshots.set(k,localStorage.getItem(k));const v=snapshots.get(k);if(v===null)return null;const parsed=JSON.parse(v);if(parsed===null)throw Error('Archivio nullo non valido: non sovrascrivo.');return parsed};
       const [k,v]=A.plan(op,p,read,new Date().toISOString(),crypto.randomUUID());if(!snapshots.has(k))read(k);
       for(const [key,old] of snapshots)if(localStorage.getItem(key)!==old)throw Error('Conflitto: dati modificati. Rileggi prima di riprovare.');
       const raw=JSON.stringify(v);if(raw===snapshots.get(k))return false;
@@ -146,7 +169,7 @@ function setupWrite23(A){
   form('recall23','Richiamo / richiesta La Sacra','<label class="field">Lead con consenso<select name="leadRef" id="leadSelect23" required></select></label>'+dt()+input('time','Ora','time')+select('kind','Tipo',[['followup','Richiamo autorizzato'],['agency','Richiesta appuntamento La Sacra']])+input('proof','Riferimento prova','text','maxlength="300" autocomplete="off"')+checkbox('permission','Autorizzazione specifica verificata',true),'Pianifica richiamo')+'</div><div class="two">'+
   form('sop23','Spunte SOP',dt()+select('field','Attività',sopFields)+checkbox('done','Attività effettivamente completata'),'Aggiorna spunta')+
   form('kpi23','KPI SOP · totale reale',dt()+select('field','Indicatore',kpis)+input('value','Totale del giorno','number','min="0" max="100000"'),'Salva totale')+'</div>'+
-  '<section class="section"><h3>CRM Professionisti · ponte 9</h3><p>Incolla il JSON A6 o trascina il CSV/JSON con gli otto campi aggregati. Non caricare fogli con nominativi.</p><textarea id="bridge23" rows="4" placeholder="JSON A6 / CSV aggregato"></textarea><label class="field" id="drop23">Trascina o seleziona file<input type="file" id="bridgeFile23" accept=".csv,.json,.txt"></label><button id="import23" type="button" class="primary">Valida e importa KPI</button> <button id="export23" type="button">Esporta KPI CSV</button><p id="bridgePreview23"></p></section><div class="two">'+
+  '<section class="section"><h3>CRM Professionisti · ponte 9</h3><p>Incolla il JSON A6, trascina il CSV/JSON aggregato o il file XLSX originale. Il lettore XLSX estrae solo A6 dal foglio 9; nessun invio, nessuna importazione di nominativi e nessun ricalcolo delle formule.</p><textarea id="bridge23" rows="4" placeholder="JSON A6 / CSV aggregato"></textarea><label class="field" id="drop23">Trascina o seleziona file<input type="file" id="bridgeFile23" accept=".csv,.json,.txt,.xlsx"></label><button id="import23" type="button" class="primary">Valida e importa KPI</button> <button id="export23" type="button">Esporta KPI CSV</button><p id="bridgePreview23"></p></section><div class="two">'+
   form('farm23','Tracker Farming 90 giorni',dt()+farmCols.map((k,i)=>input(k,['Lettere','Notizie','Contatti','Appuntamenti','Incarichi'][i],'number','min="0" max="100000"')).join(''),'Salva totali effettivi')+
   form('hist23','Risultato Farming verificato',dt()+input('comune','Comune','text','maxlength="80"')+'<label class="field">Zona<input name="zone" maxlength="80"></label>'+input('address','Indirizzo','text','maxlength="160"')+input('immobile','Riferimento immobile','text','maxlength="160"')+select('type','Risultato',types.map(x=>[x,x]))+input('quantity','Quantità','number','min="1" max="100000"'),'Registra nello storico')+'</div>';
   root.querySelector('[name=enable23]').onchange=e=>{enabled=e.target.checked;status(enabled?'Scrittura locale abilitata.':'Scrittura disabilitata.')};
@@ -166,7 +189,7 @@ function setupWrite23(A){
   function loadKpi(){kf.elements.value.value=CoreState.read(A.K.sop)?.[kf.elements.date.value]?.[kf.elements.field.value]??''}
   function loadFarm(){const v=CoreState.read(A.K.farm)?.tracker?.[ff.elements.date.value];for(const k of farmCols)ff.elements[k].value=v?.[k]??''}
   sf.elements.date.onchange=sf.elements.field.onchange=loadSop;kf.elements.date.onchange=kf.elements.field.onchange=loadKpi;ff.elements.date.onchange=loadFarm;loadSop();loadKpi();loadFarm();refreshLeads();
-  const readFile=async f=>{if(!f)return;try{if(f.size>1000000||!/\.(csv|json|txt)$/i.test(f.name))throw Error('Usa un CSV/JSON aggregato (max 1 MB).');const v=A.parseBridge(await f.text());$('bridge23').value=JSON.stringify(v);$('bridgePreview23').textContent='Valido: '+v.data_aggiornamento+' · '+v.ciclo_attivo+' · nuovi '+v.kpi_nuovi_fatti+' · follow-up '+v.kpi_followup_fatti+'. Conferma Importa.'}catch(err){$('bridgePreview23').textContent='Rifiutato: '+err.message}};
+  const readFile=async f=>{if(!f)return;try{if(f.size>10000000||!/\.(csv|json|txt|xlsx)$/i.test(f.name))throw Error('Usa XLSX, CSV o JSON (max 10 MB).');const v=A.parseBridge(/\.xlsx$/i.test(f.name)?await readXlsxBridge23(f):await f.text());$('bridge23').value=JSON.stringify(v);$('bridgePreview23').textContent='Valido: '+v.data_aggiornamento+' · '+v.ciclo_attivo+' · nuovi '+v.kpi_nuovi_fatti+' · follow-up '+v.kpi_followup_fatti+'. Conferma Importa.'}catch(err){$('bridgePreview23').textContent='Rifiutato: '+err.message}};
   $('bridgeFile23').onchange=e=>readFile(e.target.files[0]);$('drop23').ondragover=e=>e.preventDefault();$('drop23').ondrop=e=>{e.preventDefault();readFile(e.dataTransfer.files[0])};
   $('import23').onclick=async()=>{try{const v=A.parseBridge($('bridge23').value);if(v.data_aggiornamento!==romeNow().date)throw Error('Il ponte CRM ammette solo la giornata corrente.');if(!confirm('Importare gli otto KPI aggregati?'))return;await CoreState.writeBack('crm',{value:v});status('KPI importati nel ponte ZTD originale.');refresh()}catch(err){status('Non importato: '+err.message)}};
   $('export23').onclick=()=>{try{const v=A.crm(CoreState.read(A.K.crm)?.[date]),q=x=>'"'+String(x).replaceAll('"','""')+'"';const csv='\uFEFF'+A.fields.join(';')+'\r\n'+A.fields.map(k=>q(v[k])).join(';');const u=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));const a=document.createElement('a');a.href=u;a.download='KPI_CRM_'+date+'.csv';a.click();setTimeout(()=>URL.revokeObjectURL(u),1000)}catch(err){status(err.message)}};
