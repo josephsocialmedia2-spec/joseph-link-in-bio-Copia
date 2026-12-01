@@ -106,5 +106,5 @@ case 'printEx':case 'printTree':case 'printAll':printSheet(a);break
 $('#dialog').addEventListener('close',()=>{if(project().step===3)render()});
 document.addEventListener('keydown',e=>{if(e.target.id==='schema'&&e.key==='Tab'&&!e.shiftKey&&!e.ctrlKey){e.preventDefault();const el=e.target,start=el.value.lastIndexOf('\n',el.selectionStart-1)+1;el.setRangeText('  ',start,start,'preserve');el.dispatchEvent(new Event('input',{bubbles:true}))}});
 window.speechSynthesis?.addEventListener('voiceschanged',voices);
-render();if('serviceWorker'in navigator&&location.protocol!=='file:')navigator.serviceWorker.register('./sw.js').catch(()=>notify('Cache offline non disponibile su questa origine.'));
+render();if('serviceWorker'in navigator&&location.protocol!=='file:'){let hadController=!!navigator.serviceWorker.controller,reloaded=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(hadController&&!reloaded&&navigator.onLine){reloaded=true;if(save())location.reload();else notify('Aggiornamento disponibile: esporta il backup prima di ricaricare.')}hadController=true});navigator.serviceWorker.register('./sw.js',{updateViaCache:'none'}).then(reg=>{if(navigator.onLine)reg.update().catch(()=>{});}).catch(()=>notify('Cache offline non disponibile su questa origine.'));}
 
