@@ -26,9 +26,9 @@ function refreshVoice(){voice=window.speechSynthesis?speechSynthesis.getVoices()
 if(window.speechSynthesis){speechSynthesis.addEventListener("voiceschanged",refreshVoice);refreshVoice()}
 function showTab(t){["audio","schema","salvo","exercises","verify"].forEach(x=>$(x+"-panel").hidden=false);document.querySelectorAll("[data-tab]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.tab===t)));if(t!=="all")$(t+"-panel").scrollIntoView({block:"start",behavior:"smooth"});if(t==="salvo")renderSalvo()}
 document.querySelectorAll("[data-tab]").forEach(b=>b.onclick=()=>showTab(b.dataset.tab));
-function lessonsFor(s){const rows=s.old.map(i=>L[i]).concat(s.lessons);return rows.filter(l=>l.ocmePrivate).concat(rows.filter(l=>!l.ocmePrivate))}
-function selectLesson(i){rememberLessonDraft();stop();lesson=i;const l=all[i];$("ocme-lesson-heading").textContent=(l?.title||"Nessuna lezione");$("transcript").textContent=l?.text||"Testo non disponibile: consulta l’analisi di riferimento.";$("tutor").disabled=!l||Boolean(l.ocmePrivate);Array.from($("lessons").children).forEach((b,j)=>b.setAttribute("aria-pressed",String(i===j)));refreshVoice();renderOcmePreview();openLessonSchema(l);renderLessonQuiz(l);renderPythonImages(l);showTab("all");if(typeof resetSalvo==="function")resetSalvo()}
-function openSubject(s){rememberLessonDraft();openedLessonKey="";stop();current=s;all=lessonsFor(s);$("home").hidden=true;$("classroom").hidden=false;$("subject-title").textContent=s.name;$("source").textContent="Fonte esercizi: fascicolo fornito, "+s.source+". Le spiegazioni sono rielaborazioni didattiche, non trascrizioni integrali.";$("pdf-detail").textContent=s.count+" · senza soluzioni visibili · "+s.source+" del fascicolo originale";let url="fascicoli/"+s.id+".pdf";$("pdf-open").href=url;$("pdf-download").href=url;$("pdf-download").download="2S_CAT_"+s.id+".pdf";$("lessons").replaceChildren();all.forEach((l,i)=>{const b=el("button",l.title+(l.ocmePrivate?"":" · ripasso di riferimento"));b.className="lesson";b.onclick=()=>selectLesson(i);$("lessons").append(b)});selectLesson(0);location.hash=s.id;window.scrollTo(0,0)}
+function lessonsFor(s){const rows=s.old.map(i=>L[i]).concat(s.lessons);const actual=rows.filter(l=>l.ocmePrivate);return actual.length?actual.sort((a,b)=>String(b.date||"").localeCompare(String(a.date||""))):rows}
+function selectLesson(i){rememberLessonDraft();stop();lesson=i;const l=all[i];$("ocme-lesson-heading").textContent=(l?.title||"Nessuna lezione");$("transcript").textContent=l?.text||"Testo non disponibile: consulta l’analisi di riferimento.";$("tutor").disabled=!l||Boolean(l.ocmePrivate);Array.from($("lessons").children).forEach((b,j)=>b.setAttribute("aria-pressed",String(i===j)));refreshVoice();renderOcmePreview();openLessonSchema(l);renderLessonQuiz(l);renderPythonImages(l);showTab("all");const pending=l?.audit?.solo_inventario===true;if(pending){for(const k of ["schema","salvo","verify"])$(k+"-panel").hidden=true}if(l?.ocmePrivate)$("exercises-panel").hidden=true;if(typeof resetSalvo==="function")resetSalvo()}
+function openSubject(s){rememberLessonDraft();openedLessonKey="";stop();current=s;all=lessonsFor(s);$("home").hidden=true;$("classroom").hidden=false;$("subject-title").textContent=s.name;$("source").textContent="Fonte esercizi: fascicolo fornito, "+s.source+". Le spiegazioni sono rielaborazioni didattiche, non trascrizioni integrali.";$("pdf-detail").textContent=s.count+" · senza soluzioni visibili · "+s.source+" del fascicolo originale";let url="fascicoli/"+s.id+".pdf";$("pdf-open").href=url;$("pdf-download").href=url;$("pdf-download").download="2S_CAT_"+s.id+".pdf";$("lessons").replaceChildren();all.forEach((l,i)=>{const b=el("button",lessonLabel(l));b.className="lesson";b.onclick=()=>selectLesson(i);$("lessons").append(b)});selectLesson(0);location.hash=s.id;window.scrollTo(0,0)}
 
 /* ATLANTE OCME — importazione analisi in sola lettura, separata dagli schemi personali */
 const OCME_CACHE_KEY="atlante-ocme-private-analysis-v1";
@@ -49,6 +49,11 @@ for(const subj of SUBJECTS){subj.old=[];subj.lessons=OCME_BASE.get(subj.id).slic
 
 let ocmePublic=[],ocmePrivate=[],ocmePublicStatus="Analisi pubbliche non verificate.",ocmePrivateStatus="";
 const ocmeText=v=>typeof v==="string"?v:"";
+function safeSchoolUrl(v){
+ if(typeof v!=="string"||/[\s\\\u0000-\u001f]/.test(v))return "";
+ return /^https:\/\/(?:drive\.google\.com\/file\/d\/[A-Za-z0-9_-]+\/view|classroom\.google\.com\/c\/[A-Za-z0-9_-]+(?:\/(?:m|a|sa|p)\/[A-Za-z0-9_-]+(?:\/details)?)?\/?|docs\.google\.com\/(?:document|spreadsheets|presentation)\/d\/[A-Za-z0-9_-]+\/(?:edit|view))(?:\?[^#]*)?$/.test(v)?v:"";
+}
+function lessonLabel(l){return l.title+(l.date?" · "+l.date.slice(0,10):"")+(l.ocmePrivate?(l.audit?.solo_inventario?" · da acquisire":" · fonte privata"):" · ripasso di riferimento")}
 function normalizePythonImages(v){
  if(!Array.isArray(v))return [];
  return v.slice(0,80).filter(x=>x&&typeof x.png==="string"&&x.png.length<2500000&&/^data:image\/png;base64,[A-Za-z0-9+/]+={0,2}$/.test(x.png)).map(x=>({id:ocmeText(x.id),title:ocmeText(x.title),scene:ocmeText(x.scene),concept:ocmeText(x.concept),png:x.png,status:ocmeText(x.status),review:ocmeText(x.review)}))
@@ -57,9 +62,11 @@ function renderPythonImages(l){
  const box=$("ocme-python-images");box.replaceChildren();
  const st=$("lesson-source-status");st.replaceChildren();
  if(!l)return;
- st.append(el("strong",l.ocmePrivate?"Fonte privata acquisita":"Ripasso di riferimento — non verificato come materiale Classroom"));
+ st.append(el("strong",l.ocmePrivate?(l.audit?.solo_inventario?"Censito in Classroom — contenuto non ancora acquisito":"Fonte privata — elaborazione da verificare"):"Ripasso di riferimento — non verificato come materiale Classroom"));
  if(l.source_name)st.append(el("p",l.source_name));
- if(l.source_url){const a=el("a","Apri documento originale su Drive");a.href=l.source_url;a.target="_blank";a.rel="noopener noreferrer";st.append(a)}
+ if(l.source_url){const a=el("a","Apri risorsa originale");a.href=l.source_url;a.target="_blank";a.rel="noopener noreferrer";st.append(a)}
+ if(l.topic)st.append(el("p","Argomento: "+l.topic));
+ if(l.audit?.allegati_attesi!==undefined){st.append(el("p",(l.audit.allegati_letti||0)+" / "+l.audit.allegati_attesi+" allegati con testo estratto. Non equivale a verifica integrale."));const list=el("details");list.append(el("summary","Documenti e stato di acquisizione"));for(const doc of Array.isArray(l.audit.allegati)?l.audit.allegati:[]){const p=el("p",(doc.nome||"Allegato")+" — "+(doc.letto?(doc.pagine_ocr?.length?"OCR da verificare":"testo estratto"):(doc.errore||"non acquisito")));const url=safeSchoolUrl(doc.url);if(url){const a=el("a"," Apri originale");a.href=url;a.target="_blank";a.rel="noopener noreferrer";p.append(a)}list.append(p)}st.append(list)}
  if(l.audit?.note)st.append(el("p",l.audit.note));
  if(l.audit?.pagine_senza_testo?.length)st.append(el("p","Pagine senza testo estraibile: "+l.audit.pagine_senza_testo.join(", ")));
  const images=l.mnemonic_images||[];
@@ -77,7 +84,7 @@ function ocmeNormalize(raw,isPrivate){
   if(!subject)throw Error("Materia non riconosciuta: "+x.materia);
   const k=subject.id+"\u0000"+x.id;
   if(result.has(k))throw Error("ID lezione duplicato: "+x.id);
-  result.set(k,{id:x.id,materia:subject.id,title:x.title,date:ocmeText(x.date),text:isPrivate?ocmeText(x.text):"",original_text:isPrivate?ocmeText(x.original_text):"",source_name:isPrivate?ocmeText(x.source_name):"",source_kind:isPrivate?ocmeText(x.source_kind):"",source_url:isPrivate&&/^https:\/\/drive\.google\.com\/file\/d\/[A-Za-z0-9_-]+\/view(?:\?.*)?$/.test(ocmeText(x.source_url))?x.source_url:"",mnemonic_images:isPrivate?normalizePythonImages(x.mnemonic_images):[],quiz:isPrivate&&Array.isArray(x.quiz)?x.quiz.filter(q=>Array.isArray(q)&&q.length===2&&q.every(v=>typeof v==="string")).slice(0,100):[],idea:ocmeText(x.idea),solution:ocmeText(x.solution),vision:ocmeText(x.vision),cascade:ocmeText(x.cascade),palace:ocmeText(x.palace),recall:ocmeText(x.recall),loci:Array.isArray(x.loci)?x.loci.map(v=>({place:ocmeText(v?.place),concept:ocmeText(v?.concept),image:ocmeText(v?.image)})):[],words:Array.isArray(x.words)?x.words:[],phenomena:Array.isArray(x.phenomena)?x.phenomena:[],audit:x.audit&&typeof x.audit==="object"?x.audit:{},ocmeAnalysis:true,ocmePrivate:isPrivate});
+  result.set(k,{id:x.id,materia:subject.id,title:x.title,date:ocmeText(x.date),text:isPrivate?ocmeText(x.text):"",original_text:isPrivate?ocmeText(x.original_text):"",source_name:isPrivate?ocmeText(x.source_name):"",source_kind:isPrivate?ocmeText(x.source_kind):"",source_url:isPrivate?safeSchoolUrl(x.source_url):"",topic:isPrivate?ocmeText(x.topic):"",mnemonic_images:isPrivate?normalizePythonImages(x.mnemonic_images):[],quiz:isPrivate&&Array.isArray(x.quiz)?x.quiz.filter(q=>Array.isArray(q)&&q.length===2&&q.every(v=>typeof v==="string")).slice(0,100):[],idea:ocmeText(x.idea),solution:ocmeText(x.solution),vision:ocmeText(x.vision),cascade:ocmeText(x.cascade),palace:ocmeText(x.palace),recall:ocmeText(x.recall),loci:Array.isArray(x.loci)?x.loci.map(v=>({place:ocmeText(v?.place),concept:ocmeText(v?.concept),image:ocmeText(v?.image)})):[],words:Array.isArray(x.words)?x.words:[],phenomena:Array.isArray(x.phenomena)?x.phenomena:[],audit:x.audit&&typeof x.audit==="object"?x.audit:{},ocmeAnalysis:true,ocmePrivate:isPrivate});
  }
  return [...result.values()];
 }
@@ -94,7 +101,7 @@ function ocmeApply(){
   for(const a of records.values()){
    if(a.materia!==subj.id)continue;
    let i=base.findIndex(x=>x.id===a.id);
-   if(i<0){const hits=base.map((x,j)=>ocmeTitle(x.title)===ocmeTitle(a.title)?j:-1).filter(j=>j>=0);if(hits.length===1)i=hits[0]}
+   if(i<0&&!a.ocmePrivate){const hits=base.map((x,j)=>x.ocmeReference&&!x.ocmePrivate&&ocmeTitle(x.title)===ocmeTitle(a.title)?j:-1).filter(j=>j>=0);if(hits.length===1)i=hits[0]}
    if(i>=0){const original=base[i];const merged={...original,...a,id:original.id,text:a.text||original.text||"",ocmeReference:original.ocmeReference,ocmeDetailed:original.ocmeDetailed,quiz:a.quiz?.length?a.quiz:original.quiz||[]};for(const k of ["idea","solution","vision","cascade","palace"]){if(!a[k])merged[k]=original[k]||""}for(const k of ["words","phenomena","loci"]){if(!a[k]?.length)merged[k]=original[k]||[]}base[i]=merged}
    else base.push(a);
   }
@@ -106,7 +113,7 @@ function ocmeApply(){
   const idx=all.findIndex(x=>previous?.id?x.id===previous.id:x===previous);
   lesson=idx<0?0:idx;
   $("lessons").replaceChildren();
-  all.forEach((l,i)=>{const b=el("button",l.title+(l.ocmePrivate?"":" · ripasso di riferimento"));b.className="lesson";b.onclick=()=>selectLesson(i);$("lessons").append(b)});
+  all.forEach((l,i)=>{const b=el("button",lessonLabel(l));b.className="lesson";b.onclick=()=>selectLesson(i);$("lessons").append(b)});
   selectLesson(lesson);
  }
  ocmeStatus();
