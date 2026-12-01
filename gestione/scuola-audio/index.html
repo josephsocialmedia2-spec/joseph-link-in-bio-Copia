@@ -7,7 +7,7 @@
 @media print{#salvo-panel,#salvo-audio-figure{display:none!important}}
 </style></head><body>
 <header><div class="inner"><div><small>2S CAT · PHOENIX–OCME</small><h1>Scuola Audio</h1></div><a class="action" href="https://chatgpt.com/tasks" target="_blank" rel="noopener">Ripasso quotidiano</a></div></header>
-<main><section id="home"><h2>Le mie materie</h2><p class="muted">30 novembre – 4 dicembre 2026 · scegli una materia per ascoltare, stampare gli esercizi e costruire i tuoi schemi.</p><div class="panel"><h3>Analisi ATLANTE OCME</h3><p class="muted">Lettura automatica delle analisi autorizzate pubblicate e importazione privata delle analisi Classroom. Il file privato resta nel browser: non viene caricato sul server.</p><div class="row"><label for="ocme-import">Importa analisi-ocme.json</label><input id="ocme-import" type="file" accept=".json,application/json"><button id="ocme-link-local" type="button">Collega cartella dashboard (sola lettura)</button><button id="ocme-resume-local" type="button" hidden>Ri-autorizza lettura locale</button><button id="ocme-clear" type="button">Scollega e rimuovi archivio privato locale</button></div><p class="muted">Con Chrome o Edge, seleziona esclusivamente la cartella dedicata <code>drive_desktop/dashboard</code>, non la cartella Classroom o quella delle credenziali. Il collegamento è facoltativo, può richiedere un nuovo consenso e viene letto quando torni alle materie.</p><div hidden></div><div class="status" id="ocme-sync-status" role="status">Ricerca analisi disponibili…</div></div><div id="subject-cards" class="cards"></div><p class="muted" style="margin-top:24px;font-size:14px">Fascicoli ricavati dal PDF fornito. Alcuni esercizi sono integrazioni originali o ripassi generali, non consegne ufficiali. Non è certificata la copertura integrale di Classroom.</p></section>
+<main><section id="home"><h2>Le mie materie</h2><p class="muted">30 novembre – 4 dicembre 2026 · scegli una materia per ascoltare, stampare gli esercizi e costruire i tuoi schemi.</p><div class="panel"><h3>Analisi ATLANTE OCME</h3><p class="muted">Lettura automatica delle analisi autorizzate pubblicate e importazione privata delle analisi Classroom. Il file privato resta nel browser: non viene caricato sul server.</p><div class="row"><label for="ocme-import">Importa analisi-ocme.json</label><input id="ocme-import" type="file" accept=".json,application/json"><button id="ocme-link-local" type="button">Collega cartella dashboard (sola lettura)</button><button id="ocme-resume-local" type="button" hidden>Ri-autorizza lettura locale</button><button id="ocme-clear" type="button">Scollega e rimuovi archivio privato locale</button></div><p class="muted">Con Chrome o Edge, seleziona esclusivamente la cartella dedicata <code>drive_desktop/dashboard</code>, non la cartella Classroom o quella delle credenziali. Il collegamento è facoltativo, può richiedere un nuovo consenso e viene letto quando torni alle materie.</p><div hidden></div><div class="status" id="ocme-sync-status" role="status">Ricerca analisi disponibili…</div></div><section class="panel" id="ocme-timetable"><h3>Orario settimanale · 2S CAT</h3><div class="status" id="ocme-timetable-status" role="status">Nessun orario privato collegato.</div><div id="ocme-timetable-days"></div><details><summary>Importazione alternativa</summary><label>Importa orario-2s-cat.json<input id="ocme-timetable-import" type="file" accept=".json,application/json"></label></details><p class="muted">L'orario è letto dal file privato nella cartella dashboard. Le materie riconosciute aprono direttamente il percorso di studio. Nessun orario viene pubblicato.</p></section><div id="subject-cards" class="cards"></div><p class="muted" style="margin-top:24px;font-size:14px">Fascicoli ricavati dal PDF fornito. Alcuni esercizi sono integrazioni originali o ripassi generali, non consegne ufficiali. Non è certificata la copertura integrale di Classroom.</p></section>
 <section id="classroom" hidden><div id="actions" class="row"><button id="back">← Tutte le materie</button><button id="tutor">Apri tutor ChatGPT</button></div><h2 id="subject-title" style="margin-top:18px"></h2><div class="status" id="ocme-lesson-heading" role="status">Seleziona una lezione: tutto il percorso si apre qui.</div><nav class="tabs no-print" aria-label="Vai alla fase della lezione"><button data-tab="all" aria-pressed="true">Tutto il percorso</button><button data-tab="audio" aria-pressed="false">O · Sorgente / Audio</button><button data-tab="exercises" aria-pressed="false">Esercizi PDF</button><button data-tab="schema" aria-pressed="false">C · Comprendi / Schema</button><button data-tab="salvo" aria-pressed="false">M · PHOENIX</button><button data-tab="verify" aria-pressed="false">E · Verifica</button></nav>
 <section id="audio-panel" class="panel"><h3>Spiegazioni naturali</h3><div id="lessons"></div><div class="status" id="voice-status" role="status">Ricerca voce italiana Google…</div><div class="row"><button class="primary" id="speak" disabled>Ascolta con Google</button><button id="stop">Ferma</button></div><figure id="salvo-audio-figure" hidden><img id="salvo-audio-image" alt="Illustrazione mnemonica sincronizzata"><figcaption id="salvo-audio-caption" class="muted"></figcaption></figure><details open><summary>Testo della spiegazione</summary><div id="transcript"></div></details><p><small>La lettura utilizza soltanto una voce Google italiana disponibile nel browser. Nessuna voce Microsoft e nessuna velocità imposta. Il testo resta consultabile se la voce non è disponibile.</small></p></section>
 <section id="schema-panel" class="panel" hidden><h3>Il mio schema OCME</h3><div id="ocme-generated" class="panel" hidden><h3>Analisi automatica della lezione selezionata</h3><p id="ocme-generated-status" class="muted"></p><pre id="ocme-generated-preview" style="white-space:pre-wrap;overflow-wrap:anywhere;font:inherit"></pre><details id="ocme-original-wrap" hidden><summary>Testo originale privato</summary><div id="ocme-original" style="white-space:pre-wrap"></div></details><button id="ocme-use-schema" type="button">Usa come nuovo schema personale</button></div><div id="schema-tools"><label>Schema salvato<select id="schema-list"></select></label><div class="row"><button id="new-schema">Nuovo schema</button><button class="primary" id="save-schema">Salva</button><button id="print-schema">Stampa / PDF</button><button id="export-schema">Esporta JSON</button></div></div><label>Argomento / fonte<input id="schema-name" placeholder="Es. Teorema dei seni — appunti, pagina..."></label><label>IDEA — Che cosa vuole farmi capire?<textarea id="idea"></textarea></label><label>SOLUZIONE — Quale problema risolve?<textarea id="solution"></textarea></label><label>VISIONE — Qual è il principio generale?<textarea id="vision"></textarea></label><label>Schema a cascata — concetti e sottoconcetti<textarea id="cascade" placeholder="Argomento&#10;  Principio&#10;    Condizioni&#10;    Esempio"></textarea></label><h3>Palazzo della memoria (facoltativo)</h3><p class="muted">Prima comprendi. Scegli luoghi familiari, distinti e in ordine; assegna immagini significative, azioni e associazioni che riportino al concetto. Non sovrascrivere loci già occupati. Conserva le associazioni personali.</p><label>Nome del percorso / palazzo<input id="palace" placeholder="Percorso già noto o nuovo"></label><div id="loci"></div><button id="add-locus" class="no-print">+ Aggiungi locus</button><label>Richiamo e note<textarea id="recall" placeholder="Cosa ricordi autonomamente? Quali dettagli mancano?"></textarea></label><div class="status" id="schema-status" role="status">Gli schemi rimangono nel browser. Esportali per conservarli.</div></section>
@@ -149,6 +149,58 @@ async function ocmeReadLinked(handle){
  if(file.size>25000000)throw Error("Archivio oltre 25 MB.");
  return {file,stamp:String(file.lastModified)+":"+file.size}
 }
+
+let ocmeTimetable=null,ocmeTimetableStamp="";
+function normalizeTimetable(v){
+ if(!v||v.classe!=="2S CAT"||!Array.isArray(v.lezioni)||!v.lezioni.length||!/^\d{4}-\d{2}-\d{2}$/.test(v.inizio_settimana)||!/^\d{4}-\d{2}-\d{2}$/.test(v.fine_settimana))throw Error("Formato orario non valido");
+ const start=new Date(v.inizio_settimana+"T12:00:00Z"),end=new Date(v.fine_settimana+"T12:00:00Z");
+ if(start.getUTCDay()!==1||end-start!==4*86400000)throw Error("Periodo orario non valido");
+ const rows=v.lezioni.map(x=>{
+  if(!x||typeof x.materia!=="string"||!x.materia.trim()||!/^\d{4}-\d{2}-\d{2}$/.test(x.data)||x.data<v.inizio_settimana||x.data>v.fine_settimana||!/^([01]\d|2[0-3]):[0-5]\d$/.test(x.inizio)||!/^([01]\d|2[0-3]):[0-5]\d$/.test(x.fine)||x.inizio>=x.fine)throw Error("Fascia oraria non valida");
+  return {data:x.data,inizio:x.inizio,fine:x.fine,materia:x.materia,subject_id:typeof x.subject_id==="string"?x.subject_id:null,docenti:Array.isArray(x.docenti)?x.docenti.filter(d=>typeof d==="string"):[],aula:typeof x.aula==="string"?x.aula:"",compresenza:x.compresenza===true};
+ }).sort((a,b)=>(a.data+a.inizio).localeCompare(b.data+b.inizio));
+ for(let i=1;i<rows.length;i++){if(rows[i].data===rows[i-1].data&&rows[i].inizio<rows[i-1].fine)throw Error("Fasce sovrapposte")}
+ if(new Set(rows.map(r=>r.data)).size!==5)throw Error("Settimana incompleta");
+ return {...v,lezioni:rows};
+}
+function renderTimetable(){
+ const box=$("ocme-timetable-days");box.replaceChildren();
+ if(!ocmeTimetable){$("ocme-timetable-status").textContent="Nessun orario privato collegato.";return}
+ const t=ocmeTimetable, today=new Intl.DateTimeFormat("sv-SE",{timeZone:"Europe/Rome",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date());
+ $("ocme-timetable-status").textContent=t.inizio_settimana+" — "+t.fine_settimana+" · "+t.lezioni.length+" fasce · "+(today>t.fine_settimana?"Orario scaduto: attendi aggiornamento":today<t.inizio_settimana?"Prossima settimana":"Settimana corrente");
+ for(const day of [...new Set(t.lezioni.map(x=>x.data))]){
+  const panel=el("div");panel.className="locus";
+  panel.append(el("strong",new Intl.DateTimeFormat("it-IT",{weekday:"long",day:"numeric",month:"long",timeZone:"UTC"}).format(new Date(day+"T12:00:00Z"))+(day===today?" · OGGI":"")));
+  for(const x of t.lezioni.filter(x=>x.data===day)){
+   const row=el("div");row.className="row";row.style.marginTop="8px";
+   row.append(el("span",x.inizio+"–"+x.fine+" · "+x.materia+(x.aula?" · aula "+x.aula:"")+(x.docenti.length?" · "+x.docenti.join(", "):"")));
+   const subj=SUBJECTS.find(s=>s.id===x.subject_id);
+   if(subj){const b=el("button","Apri studio");b.onclick=()=>openSubject(subj);row.append(b)}
+   else if(/LETT/i.test(x.materia)){for(const id of ["italiano","storia"]){const sub=SUBJECTS.find(s=>s.id===id);if(sub){const b=el("button",sub.name);b.onclick=()=>openSubject(sub);row.append(b)}}}
+   panel.append(row)
+  }
+  box.append(panel)
+ }
+ if(Array.isArray(t.avvisi))for(const msg of t.avvisi.filter(x=>typeof x==="string"))box.append(el("small",msg));
+}
+async function readLinkedTimetable(handle,epoch){
+ try{
+  const fh=await handle.getFileHandle("orario-2s-cat.json"),f=await fh.getFile();
+  if(f.size>1000000)throw Error("Orario troppo grande");
+  const stamp=f.lastModified+":"+f.size;
+  if(stamp===ocmeTimetableStamp)return;
+  const t=normalizeTimetable(JSON.parse(await f.text()));
+  if(epoch!==ocmeLinkEpoch)return;
+  ocmeTimetable=t;ocmeTimetableStamp=stamp;renderTimetable();
+ }catch(e){if(epoch===ocmeLinkEpoch){renderTimetable();$("ocme-timetable-status").textContent+=(ocmeTimetable?" · Ultimo archivio valido mantenuto":" · File orario non disponibile nella cartella collegata")}}
+}
+$("ocme-timetable-import").onchange=async e=>{
+ const f=e.target.files?.[0];if(!f)return;
+ try{if(f.size>1000000)throw Error("File troppo grande");ocmeTimetable=normalizeTimetable(JSON.parse(await f.text()));renderTimetable()}
+ catch(err){$("ocme-timetable-status").textContent="Importazione non riuscita: "+err.message}
+ finally{e.target.value=""}
+};
+
 async function ocmeLinkTick(){
  if(!ocmeLinkedHandle||current||document.hidden||ocmeLinkBusy)return;
  const handle=ocmeLinkedHandle,epoch=ocmeLinkEpoch;ocmeLinkBusy=true;
@@ -156,6 +208,7 @@ async function ocmeLinkTick(){
   if(await handle.queryPermission({mode:"read"})!=="granted"){
    if(epoch===ocmeLinkEpoch){$("ocme-resume-local").hidden=false;ocmePrivateStatus="Cartella collegata: autorizza nuovamente la lettura.";ocmeStatus()}return
   }
+  await readLinkedTimetable(handle,epoch);
   const {file,stamp}=await ocmeReadLinked(handle);
   if(stamp===ocmeLinkedStamp)return;
   const rows=ocmeNormalize(JSON.parse(await file.text()),true);
@@ -172,10 +225,11 @@ $("ocme-link-local").onclick=async()=>{
  try{
   const handle=await window.showDirectoryPicker({mode:"read",id:"atlante-dashboard"});
   if(handle.name!=="dashboard")throw Error("Selezionare solo la cartella dedicata dashboard.");
-  const {file}=await ocmeReadLinked(handle);
-  ocmeNormalize(JSON.parse(await file.text()),true);
+  let valid=false;
+  try{const {file}=await ocmeReadLinked(handle);ocmeNormalize(JSON.parse(await file.text()),true);valid=true}catch(e){}
+  if(!valid){const h=await handle.getFileHandle("orario-2s-cat.json");const f=await h.getFile();if(f.size>1000000)throw Error("Orario troppo grande");normalizeTimetable(JSON.parse(await f.text()));valid=true}
   await ocmeHandleOperation("readwrite",st=>st.put(handle,"dashboard"));
-  ++ocmeLinkEpoch;ocmeLinkedHandle=handle;ocmeLinkedStamp="";
+  ++ocmeLinkEpoch;ocmeLinkedHandle=handle;ocmeLinkedStamp="";ocmeTimetableStamp="";
   await ocmeLinkTick();
  }catch(e){if(e.name!=="AbortError"){ocmePrivateStatus="Collegamento non completato: "+e.message;ocmeStatus()}}
 };
@@ -198,7 +252,7 @@ $("ocme-clear").onclick=async()=>{
   await ocmeHandleOperation("readwrite",st=>st.delete("dashboard"));
   localStorage.removeItem(OCME_CACHE_KEY)
  }catch(e){ocmePrivateStatus="Rimozione locale non riuscita.";ocmeStatus();return}
- ocmeLinkedHandle=null;ocmeLinkedStamp="";$("ocme-resume-local").hidden=true;
+ ocmeLinkedHandle=null;ocmeLinkedStamp="";ocmeTimetable=null;ocmeTimetableStamp="";renderTimetable();$("ocme-resume-local").hidden=true;
  ocmePrivate=[];ocmePrivateStatus="Archivio privato locale rimosso.";ocmeApply()
 };
 setInterval(ocmeLinkTick,30000);
