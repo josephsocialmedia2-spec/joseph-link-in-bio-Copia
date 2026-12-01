@@ -3,6 +3,8 @@ const fs = require('node:fs');
 const vm = require('node:vm');
 const s = fs.readFileSync(__dirname+'/cloud.js','utf8');
 new vm.Script(s);
+new vm.Script(fs.readFileSync(__dirname+'/school-library.js','utf8'));
+const libraryContext={window:{}};vm.runInNewContext(fs.readFileSync(__dirname+'/school-library-data.js','utf8'),libraryContext);const school=libraryContext.window.ATLANTE_SCHOOL_LIBRARY;assert.equal(school.length,9);assert.ok(school.every(s=>s.lessons.length&&s.lessons.every(l=>l.title&&l.text)));assert.ok(school.reduce((n,s)=>n+s.lessons.length,0)>=23);
 new vm.Script(fs.readFileSync(__dirname+'/app.js','utf8'));
 new vm.Script(fs.readFileSync(__dirname+'/sw.js','utf8'));
 const start=s.indexOf('async function googleLogin(){'), end=s.indexOf('\nasync function pdfText(',start);assert.ok(start>=0&&end>start);
