@@ -1,6 +1,6 @@
 const prefix = 'atlante-' + self.registration.scope + '-';
-const cacheName = prefix + '14';
-const shell = ['./','./index.html','./style.css?v=20261201-12','./app.js?v=20261201-14','./comprensione.js?v=20261201-13','./cloud.js?v=20261201-14','./study-agenda.js?v=20261201-14','./school-library-data.js?v=20261201-12','./school-library.js?v=20261201-14','./schedule-parser.mjs','./vendor/pdf.min.mjs','./vendor/pdf.worker.min.mjs'];
+const cacheName = prefix + '15';
+const shell = ['./','./index.html','./style.css?v=20261201-12','./app.js?v=20261201-15','./comprensione.js?v=20261201-15','./cloud.js?v=20261201-15','./study-agenda.js?v=20261201-15','./school-library-data.js?v=20261201-12','./school-library.js?v=20261201-15','./schedule-parser.mjs','./vendor/pdf.min.mjs','./vendor/pdf.worker.min.mjs'];
 const allowed = new Set(shell.map(p=>new URL(p,self.registration.scope).pathname));
 self.addEventListener('install', event => {
  event.waitUntil(caches.open(cacheName).then(cache=>cache.addAll(shell.map(p=>new Request(new URL(p,self.registration.scope),{cache:'reload'})))).then(()=>self.skipWaiting()));
