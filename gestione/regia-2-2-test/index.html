@@ -52,4 +52,34 @@ function renderModule(){const [label,links]=MOD[activeModule];$('seldate').textC
 function renderWatchdog(){const r=romeNow(), sim=$('simClock').checked, d=sim?date:r.date, t=sim?$('simTime').value:r.time;const bar=$('watchdog');$('clockSource').textContent=(sim?'Simulazione · ':'Ora Roma · ')+d+' '+t;bar.replaceChildren();const overdue=watchdogItems(d,t).filter(e=>e.cls!=='school');const c=dayState(d).counts;const kpi= parse(d).getDay()!==0&&t>='17:00'&& (c.contacts<30||c.follow<10||c.posts<4);if(!overdue.length&&!kpi){bar.style.display='none';return}bar.style.display='block';let title=document.createElement('strong');title.textContent='WATCHDOG '+(sim?'SIMULATO':'DEMO')+' · '+d+' · '+overdue.length+' attività scadute';bar.append(title);let row=document.createElement('div');row.className='watchdetail';for(const e of overdue){let b=document.createElement('button');b.textContent=e.end+' · '+e.name+' → Esegui';b.onclick=()=>{activeModule='agenda';date=d;selected=e;tab='operation';paintNav();render()};row.append(b)}if(kpi){let text=document.createElement('small');text.textContent='KPI minimi non raggiunti: contatti '+c.contacts+'/30 · follow-up '+c.follow+'/10 · post '+c.posts+'/4. ';row.append(text)}bar.append(row)}
 $('simClock').onchange=()=>{$('simTime').disabled=!$('simClock').checked;renderWatchdog()};$('simTime').oninput=renderWatchdog;paintNav();go(romeNow().date);setInterval(renderWatchdog,15000);window.addEventListener('storage',e=>{if(['ztd-crm-kpi-v2','ztd-crm-checklist-v2','case247-cc-school-2scat-v1','case247-acquisizione-kpi-v1','case247_agenda_'+date].includes(e.key)){renderCalendar();renderDailyOverview();if(['crm','report','automazioni'].includes(activeModule)&&!$('work').querySelector('iframe'))renderModule();renderWatchdog()}});
 
-</script></body></html>
+</script><script>(function audit(){
+const E=(tag,text)=>{const e=document.createElement(tag);if(text!==undefined)e.textContent=text;return e};
+const panel=E('details');panel.open=true;panel.id='audit-live';panel.className='panel';panel.style.margin='12px auto';panel.style.maxWidth='1600px';panel.style.padding='14px';panel.append(E('summary','COLLAUDO ARCHIVI REALI · sola lettura'));
+const description=E('p','Verifica gli archivi di questo browser. Nessun dato personale viene trasferito o modificato. I risultati qui sotto sono reali; i contatori della simulazione restano separati.');panel.append(description);
+const out=E('div'),buttons=E('div'),msg=E('p');panel.append(out,buttons,msg);
+const b=E('button','Verifica ora'),c=E('button','Copia esito anonimo');b.type=c.type='button';buttons.append(b,c);
+const header=document.querySelector('header');header.after(panel);
+const get=k=>{try{const raw=localStorage.getItem(k);if(raw===null)return{kind:'assente',value:null};return{kind:'presente',value:JSON.parse(raw)}}catch{return{kind:'non leggibile',value:null}}};
+const ref=x=>{let a=2166136261,b=5381;for(const c of x.date+'|'+x.phone){a=Math.imul(a^c.charCodeAt(0),16777619);b=Math.imul(b,33)^c.charCodeAt(0)}return'SOP-'+x.date.slice(0,10)+'-'+(a>>>0).toString(36)+'-'+(b>>>0).toString(36)};
+const validDate=x=>typeof x==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(x);
+const validTime=x=>typeof x==='string'&&/^(?:[01]\d|2[0-3]):[0-5]\d$/.test(x);
+let report='';
+function run(){
+const d=romeNow().date,now=romeNow().time,rows=[];
+const add=(label,key,detail)=>{const raw=get(key);rows.push([label,raw.kind==='presente'?detail(raw.value):raw.kind]);};
+const lv=get('sop_leads_v1').value;
+const leadRefs=new Set(Array.isArray(lv)?lv.filter(x=>x&&x.consent===true&&typeof x.phone==='string'&&typeof x.date==='string').map(ref):[]);
+add('Contatti SOP 01','sop_leads_v1',v=>Array.isArray(v)?v.length+' record · '+leadRefs.size+' riferimenti con consenso':'Formato non riconosciuto');
+add('Richiami e appuntamenti SOP','case247-sop01-appointments-v1',v=>{if(!Array.isArray(v))return'Formato non riconosciuto';const a=v.filter(x=>x&&x.status==='active'&&leadRefs.has(x.leadRef)&&typeof x.proof==='string'&&x.proof.trim()&&validDate(x.date)&&validTime(x.time)&&['followup','agency'].includes(x.kind));return a.length+' attivi validi · '+a.filter(x=>x.date===d).length+' oggi · '+a.filter(x=>x.date<d||(x.date===d&&x.time<now)).length+' con orario trascorso (esito da verificare)'});
+add('KPI professionisti Excel','ztd-crm-kpi-v2',()=>{const v=CoreState.crm(d);return v?'Oggi: nuovi '+v.kpi_nuovi_fatti+'/'+v.kpi_nuovi_target+' · follow-up '+v.kpi_followup_fatti+'/'+v.kpi_followup_target+' · appuntamenti '+v.appuntamenti_fatti+' · arretrati '+v.coda_arretrati:'Nessuna riga valida per oggi'});
+add('Checklist ZTD','ztd-crm-checklist-v2',()=>{const v=CoreState.checks(d);return v?v.reduce((a,b)=>a+b,0)+' spunte registrate oggi':'Nessuna checklist valida per oggi'});
+add('Orario scolastico','case247-cc-school-2scat-v1',()=>{const v=CoreState.lessons(d);return v===null?'Nessun orario leggibile per la settimana':v.length+' lezioni oggi (archivio originale)'});
+add('Agenda 50/10','case247_agenda_'+d,()=>{const v=CoreState.agenda50(d);return v===null?'Formato o data non validi':v.length+' contatori validi'});
+add('KPI acquisizione immobiliare','case247-acquisizione-kpi-v1',()=>{const v=CoreState.acquisition(d);return v?Object.keys(v).length+' indicatori originali per oggi':'Nessuna riga valida per oggi'});
+add('KPI SOP 01','sop_dashboard_v1',v=>v&&typeof v==='object'&&v[d]&&typeof v[d]==='object'?'Riga di oggi presente · valori da consolidare senza doppioni':'Nessuna riga di oggi');
+out.replaceChildren(E('p','Data reale Roma: '+d+' · '+now));
+const t=E('table');t.style.width='100%';const h=E('tr');h.append(E('th','Fonte'),E('th','Esito lettura'));t.append(h);for(const row of rows){const tr=E('tr');row.forEach(x=>tr.append(E('td',x)));t.append(tr)}out.append(t);report=['Collaudo Regia 2.2 — '+d,...rows.map(x=>x.join(': '))].join('\n');
+}
+b.onclick=run;c.onclick=async()=>{try{await navigator.clipboard.writeText(report);msg.textContent='Esito anonimo copiato.'}catch{msg.textContent='Copia non disponibile: seleziona la tabella e copiala manualmente.'}};
+window.addEventListener('focus',run);window.addEventListener('storage',run);run();
+})();</script></body></html>
