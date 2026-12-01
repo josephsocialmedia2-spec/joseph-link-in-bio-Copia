@@ -1,0 +1,13 @@
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const vm = require('node:vm');
+const s = fs.readFileSync(__dirname+'/cloud.js','utf8');
+new vm.Script(s);
+new vm.Script(fs.readFileSync(__dirname+'/app.js','utf8'));
+new vm.Script(fs.readFileSync(__dirname+'/sw.js','utf8'));
+const start=s.indexOf('async function googleLogin(){'), end=s.indexOf('\nasync function pdfText(',start);assert.ok(start>=0&&end>start);
+const login=s.slice(start,end);
+const ctx={cfg:{google:'client',account:'personal@example.com'},window:{google:{accounts:{oauth2:{}}}},gToken:null,connectedEmail:'',gbase:'https://www.googleapis.com/drive/v3',actual:'personal@example.com',status:()=>{},syncCount:0,req:async()=>({user:{emailAddress:ctx.actual}}),syncGoogle:async()=>{ctx.syncCount++}};
+ctx.google={accounts:{oauth2:{initTokenClient:c=>({requestAccessToken:r=>{assert.equal(r.prompt,'select_account');assert.equal(r.login_hint,ctx.cfg.account);assert.equal(c.include_granted_scopes,false);c.callback({access_token:'mock'})}})}}};
+vm.createContext(ctx);vm.runInContext(login,ctx);
+(async()=>{await ctx.googleLogin();assert.equal(ctx.gToken,'mock');assert.equal(ctx.syncCount,1);ctx.actual='school@example.com';await assert.rejects(ctx.googleLogin(),/Account Google diverso/);assert.equal(ctx.gToken,null);assert.equal(ctx.syncCount,1);console.log('PASS: syntax, personal account selection, wrong-account rejection');})().catch(e=>{console.error(e);process.exitCode=1;});
