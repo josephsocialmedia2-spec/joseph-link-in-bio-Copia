@@ -7,7 +7,7 @@
 @media print{#salvo-panel,#salvo-audio-figure{display:none!important}}
 </style></head><body>
 <header><div class="inner"><div><small>2S CAT · PHOENIX–OCME</small><h1>Scuola Audio</h1></div><a class="action" href="https://chatgpt.com/tasks" target="_blank" rel="noopener">Ripasso quotidiano</a></div></header>
-<main><section id="home"><h2>Le mie materie</h2><p class="muted">30 novembre – 4 dicembre 2026 · scegli una materia per ascoltare, stampare gli esercizi e costruire i tuoi schemi.</p><div class="panel"><h3>Analisi ATLANTE OCME</h3><p class="muted">Lettura automatica delle analisi autorizzate pubblicate e importazione privata delle analisi Classroom. Il file privato resta nel browser: non viene caricato sul server.</p><div class="row"><label for="ocme-import">Importa analisi-ocme.json</label><input id="ocme-import" type="file" accept=".json,application/json"><button id="ocme-clear" type="button">Rimuovi archivio privato locale</button></div><div class="status" id="ocme-sync-status" role="status">Ricerca analisi disponibili…</div></div><div id="subject-cards" class="cards"></div><p class="muted" style="margin-top:24px;font-size:14px">Fascicoli ricavati dal PDF fornito. Alcuni esercizi sono integrazioni originali o ripassi generali, non consegne ufficiali. Non è certificata la copertura integrale di Classroom.</p></section>
+<main><section id="home"><h2>Le mie materie</h2><p class="muted">30 novembre – 4 dicembre 2026 · scegli una materia per ascoltare, stampare gli esercizi e costruire i tuoi schemi.</p><div class="panel"><h3>Analisi ATLANTE OCME</h3><p class="muted">Lettura automatica delle analisi autorizzate pubblicate e importazione privata delle analisi Classroom. Il file privato resta nel browser: non viene caricato sul server.</p><div class="row"><label for="ocme-import">Importa analisi-ocme.json</label><input id="ocme-import" type="file" accept=".json,application/json"><button id="ocme-link-local" type="button">Collega cartella dashboard (sola lettura)</button><button id="ocme-resume-local" type="button" hidden>Ri-autorizza lettura locale</button><button id="ocme-clear" type="button">Scollega e rimuovi archivio privato locale</button></div><p class="muted">Con Chrome o Edge, seleziona esclusivamente la cartella dedicata <code>drive_desktop/dashboard</code>, non la cartella Classroom o quella delle credenziali. Il collegamento è facoltativo, può richiedere un nuovo consenso e viene letto quando torni alle materie.</p><div hidden></div><div class="status" id="ocme-sync-status" role="status">Ricerca analisi disponibili…</div></div><div id="subject-cards" class="cards"></div><p class="muted" style="margin-top:24px;font-size:14px">Fascicoli ricavati dal PDF fornito. Alcuni esercizi sono integrazioni originali o ripassi generali, non consegne ufficiali. Non è certificata la copertura integrale di Classroom.</p></section>
 <section id="classroom" hidden><div id="actions" class="row"><button id="back">← Tutte le materie</button><button id="tutor">Apri tutor ChatGPT</button></div><h2 id="subject-title" style="margin-top:18px"></h2><nav class="tabs" aria-label="Sezioni materia"><button data-tab="audio" aria-pressed="true">Spiegazioni</button><button data-tab="exercises" aria-pressed="false">Esercizi PDF</button><button data-tab="schema" aria-pressed="false">Schemi e palazzo</button><button data-tab="salvo" aria-pressed="false">Immagini SALVO-STUDIO</button></nav>
 <section id="audio-panel" class="panel"><h3>Spiegazioni naturali</h3><div id="lessons"></div><div class="status" id="voice-status" role="status">Ricerca voce italiana Google…</div><div class="row"><button class="primary" id="speak" disabled>Ascolta con Google</button><button id="stop">Ferma</button></div><figure id="salvo-audio-figure" hidden><img id="salvo-audio-image" alt="Illustrazione mnemonica sincronizzata"><figcaption id="salvo-audio-caption" class="muted"></figcaption></figure><details><summary>Testo della spiegazione</summary><div id="transcript"></div></details><p><small>La lettura utilizza soltanto una voce Google italiana disponibile nel browser. Nessuna voce Microsoft e nessuna velocità imposta. Il testo resta consultabile se la voce non è disponibile.</small></p></section>
 <section id="exercises-panel" class="panel" hidden><h3>Fascicolo da svolgere</h3><p id="pdf-detail"></p><div class="row"><a id="pdf-open" class="action primary" target="_blank" rel="noopener">Apri PDF</a><a id="pdf-download" class="action" download>Scarica PDF</a></div><p><small>Stampa il fascicolo e svolgi gli esercizi su carta. I disegni non necessari sono rimossi; nei vincoli i dati geometrici essenziali sono descritti a parole. Le notazioni non disponibili nei caratteri PDF sono rese in forma testuale equivalente.</small></p></section>
@@ -109,11 +109,84 @@ $("ocme-import").onchange=async e=>{
  }catch(err){$("ocme-sync-status").textContent="Importazione non riuscita: "+err.message}
  finally{e.target.value=""}
 };
-$("ocme-clear").onclick=()=>{
- if(!confirm("Rimuovere l'archivio delle analisi private da questo browser? Gli schemi personali salvati non verranno rimossi."))return;
- try{localStorage.removeItem(OCME_CACHE_KEY)}catch(err){$("ocme-sync-status").textContent="Rimozione locale non riuscita.";return}
+
+let ocmeLinkedHandle=null, ocmeLinkedStamp="", ocmeLinkEpoch=0, ocmeLinkBusy=false;
+const ocmeHandleDB="atlante-ocme-read-handle-v1";
+function ocmeHandleOperation(mode,operation){
+ return new Promise((resolve,reject)=>{
+  const req=indexedDB.open(ocmeHandleDB,1);
+  req.onupgradeneeded=()=>req.result.createObjectStore("handles");
+  req.onerror=()=>reject(req.error);
+  req.onsuccess=()=>{
+   const db=req.result;let value;
+   try{
+    const tx=db.transaction("handles",mode),q=operation(tx.objectStore("handles"));
+    q.onsuccess=()=>{value=q.result};
+    tx.oncomplete=()=>{db.close();resolve(value)};
+    tx.onerror=()=>{db.close();reject(tx.error)};
+    tx.onabort=()=>{db.close();reject(tx.error)};
+   }catch(e){db.close();reject(e)}
+  }
+ })
+}
+async function ocmeReadLinked(handle){
+ const fh=await handle.getFileHandle("analisi-ocme.json"),file=await fh.getFile();
+ if(file.size>25000000)throw Error("Archivio oltre 25 MB.");
+ return {file,stamp:String(file.lastModified)+":"+file.size}
+}
+async function ocmeLinkTick(){
+ if(!ocmeLinkedHandle||current||document.hidden||ocmeLinkBusy)return;
+ const handle=ocmeLinkedHandle,epoch=ocmeLinkEpoch;ocmeLinkBusy=true;
+ try{
+  if(await handle.queryPermission({mode:"read"})!=="granted"){
+   if(epoch===ocmeLinkEpoch){$("ocme-resume-local").hidden=false;ocmePrivateStatus="Cartella collegata: autorizza nuovamente la lettura.";ocmeStatus()}return
+  }
+  const {file,stamp}=await ocmeReadLinked(handle);
+  if(stamp===ocmeLinkedStamp)return;
+  const rows=ocmeNormalize(JSON.parse(await file.text()),true);
+  if(epoch!==ocmeLinkEpoch||current)return;
+  ocmePrivate=rows;ocmeLinkedStamp=stamp;
+  $("ocme-resume-local").hidden=true;
+  ocmePrivateStatus=rows.length+" analisi private aggiornate dalla cartella collegata.";
+  ocmeApply();
+ }catch(e){if(epoch===ocmeLinkEpoch){ocmePrivateStatus="Lettura locale non riuscita; mantenute le analisi già caricate.";ocmeStatus()}}
+ finally{ocmeLinkBusy=false}
+}
+$("ocme-link-local").onclick=async()=>{
+ if(!window.showDirectoryPicker){ocmePrivateStatus="Browser non compatibile: usa Importa JSON.";ocmeStatus();return}
+ try{
+  const handle=await window.showDirectoryPicker({mode:"read",id:"atlante-dashboard"});
+  if(handle.name!=="dashboard")throw Error("Selezionare solo la cartella dedicata dashboard.");
+  const {file}=await ocmeReadLinked(handle);
+  ocmeNormalize(JSON.parse(await file.text()),true);
+  await ocmeHandleOperation("readwrite",st=>st.put(handle,"dashboard"));
+  ++ocmeLinkEpoch;ocmeLinkedHandle=handle;ocmeLinkedStamp="";
+  await ocmeLinkTick();
+ }catch(e){if(e.name!=="AbortError"){ocmePrivateStatus="Collegamento non completato: "+e.message;ocmeStatus()}}
+};
+$("ocme-resume-local").onclick=async()=>{
+ if(!ocmeLinkedHandle)return;
+ try{
+  if(await ocmeLinkedHandle.requestPermission({mode:"read"})==="granted"){
+   $("ocme-resume-local").hidden=true;ocmeLinkedStamp="";await ocmeLinkTick()
+  }
+ }catch(e){ocmePrivateStatus="Permesso non disponibile; ricollega la cartella.";ocmeStatus()}
+};
+async function ocmeRestoreLink(){
+ try{ocmeLinkedHandle=await ocmeHandleOperation("readonly",st=>st.get("dashboard"))||null;await ocmeLinkTick()}
+ catch(e){/* L'importazione manuale rimane disponibile. */}
+}
+$("ocme-clear").onclick=async()=>{
+ if(!confirm("Scollegare la cartella e rimuovere le analisi private dal browser? Gli schemi personali e i file sul PC restano intatti."))return;
+ ++ocmeLinkEpoch;
+ try{
+  await ocmeHandleOperation("readwrite",st=>st.delete("dashboard"));
+  localStorage.removeItem(OCME_CACHE_KEY)
+ }catch(e){ocmePrivateStatus="Rimozione locale non riuscita.";ocmeStatus();return}
+ ocmeLinkedHandle=null;ocmeLinkedStamp="";$("ocme-resume-local").hidden=true;
  ocmePrivate=[];ocmePrivateStatus="Archivio privato locale rimosso.";ocmeApply()
 };
+setInterval(ocmeLinkTick,30000);
 async function sincronizzaAnalisiOCME(){
  try{
   const cached=localStorage.getItem(OCME_CACHE_KEY);
@@ -131,7 +204,7 @@ async function sincronizzaAnalisiOCME(){
 }
 renderSubjects();
 
-$("back").onclick=()=>{stop();current=null;$("classroom").hidden=true;$("home").hidden=false;history.replaceState(null,"",location.pathname+location.search);window.scrollTo(0,0)};
+$("back").onclick=()=>{stop();current=null;$("classroom").hidden=true;$("home").hidden=false;history.replaceState(null,"",location.pathname+location.search);window.scrollTo(0,0);ocmeLinkTick()};
 
 $("stop").onclick=stop;
 $("speak").onclick=()=>startSalvoSpeech(false);
@@ -193,6 +266,6 @@ $("salvo-upload").onchange=async e=>{const sc=salvoScenes()[salvoIndex],file=e.t
 $("salvo-remove").onclick=async()=>{const sc=salvoScenes()[salvoIndex];if(sc&&confirm("Rimuovere l'illustrazione locale di questa scena?")){await dbOp("readwrite",sc.id);renderSalvo()}};
 fetch("salvo-studio.json",{cache:"no-cache"}).then(r=>{if(!r.ok)throw Error();return r.json()}).then(x=>{salvoCatalog=x;renderSalvo()}).catch(()=>{$("salvo-state").textContent="Repertorio non raggiungibile.";});
 
-const s=SUBJECTS.find(x=>x.id===location.hash.slice(1));if(s)openSubject(s);
-sincronizzaAnalisiOCME();
+const s=SUBJECTS.find(x=>x.id===location.hash.slice(1));
+sincronizzaAnalisiOCME().then(ocmeRestoreLink).finally(()=>{if(!current&&s&&location.hash.slice(1)===s.id)openSubject(s)});
 </script></body></html>
