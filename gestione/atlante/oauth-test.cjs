@@ -17,3 +17,15 @@ vm.createContext(ctx);vm.runInContext(login,ctx);
 const entryStart=s.indexOf('function classroomEntries('),entryEnd=s.indexOf('async function syncClassroom(',entryStart);assert.ok(entryStart>=0&&entryEnd>entryStart);const classCtx={encodeURIComponent};vm.createContext(classCtx);vm.runInContext(s.slice(entryStart,entryEnd),classCtx);const found=classCtx.classroomEntries({id:'c1',name:'Matematica' },'courseWorkMaterials',{id:'m1',title:'Lezione',description:'Testo',materials:[{driveFile:{driveFile:{id:'pdf1',title:'lezione.pdf'}}},{link:{title:'Link',url:'https://example.com'}}]});assert.equal(found.length,3);assert.equal(found[0].inlineText,'Lezione\n\nTesto');assert.equal(found[1].mimeType,'application/pdf');assert.equal(found[2].external,true);console.log('PASS: Classroom text, attachment and external link catalog');
 
 assert.ok(s.includes('const schoolClientId="941671828786-a04cjvdimca8tr8a5nkg7sr76vomh8uo.apps.googleusercontent.com"'));const schoolLoginSource=s.slice(s.indexOf('async function schoolLogin(){'),s.indexOf('async function classroomPages'));assert.ok(schoolLoginSource.includes('client_id:schoolClientId,'));assert.ok(!schoolLoginSource.includes('client_id:cfg.google,'));console.log('PASS: dedicated school OAuth client');
+
+const agendaSource=fs.readFileSync(__dirname+'/study-agenda.js','utf8');
+new vm.Script(agendaSource);
+const agendaCtx={window:{},document:{getElementById:()=>null,addEventListener:()=>{}},setInterval:()=>{}};
+vm.createContext(agendaCtx);vm.runInContext(agendaSource,agendaCtx);
+const a=agendaCtx.window.atlanteStudy,baseTime=Date.parse('2026-12-01T10:00:00Z'),D=86400000;
+let rs=null;for(const [i,n] of [1,3,7,14,30,60,60].entries()){rs=a.nextReview(rs,'Corretto',baseTime);assert.equal(Date.parse(rs.due)-baseTime,n*D);assert.equal(rs.level,Math.min(i,5))}
+rs=a.nextReview(rs,'Parziale',baseTime);assert.equal(rs.level,4);assert.equal(Date.parse(rs.due)-baseTime,D);
+rs=a.nextReview(rs,'Errore',baseTime);assert.equal(rs.level,-1);assert.equal(Date.parse(rs.due)-baseTime,600000);
+const oldCard={attempts:[{grade:'Corretto',date:new Date(baseTime).toISOString()}]};assert.equal(a.reviewState(oldCard).level,0);assert.equal(a.isDue(oldCard,baseTime),false);assert.equal(a.isDue(oldCard,baseTime+D),true);assert.equal(a.isDue({},baseTime),true);
+assert.equal(a.record(oldCard,'Corretto',baseTime+D).level,1);
+console.log('PASS: spaced repetition schedule, partial/error recovery, migration from existing attempts');

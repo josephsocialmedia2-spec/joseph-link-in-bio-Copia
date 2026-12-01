@@ -12,7 +12,7 @@ let schoolMode=false;
 let gToken=null,mToken=null,mRefresh=null,mExpiry=0, busy=false, opened=false;const failed=new Set();
 const gbase='https://www.googleapis.com/drive/v3', mbase='https://graph.microsoft.com/v1.0', redirect=location.origin+location.pathname;
 const safe=(v)=>esc(v), el=(s)=>document.querySelector(s);
-function persist(){localStorage.setItem(ck,JSON.stringify(cfg));localStorage.setItem(mk,JSON.stringify(catalog))}
+function persist(){localStorage.setItem(ck,JSON.stringify(cfg));localStorage.setItem(mk,JSON.stringify(catalog));window.atlanteStudy?.render()}
 let inlineStatus='';const status=(s)=>{inlineStatus=s;const a=el('#cloudStatus');if(a)a.textContent=s;renderSourceCloud();if(!opened)notify(s)};
 function report(e){status(e.message||String(e))}
 async function req(url,token,raw=false){const u=new URL(url);if(!['www.googleapis.com','sheets.googleapis.com','classroom.googleapis.com','graph.microsoft.com'].includes(u.hostname)||u.protocol!=='https:')throw Error('Destinazione API non autorizzata.');const r=await fetch(url,{headers:{Authorization:'Bearer '+token},cache:'no-store'});if(r.status===401&&['www.googleapis.com','sheets.googleapis.com','classroom.googleapis.com'].includes(u.hostname))gToken=null;if(!r.ok){let detail='';try{const e=await r.json();const reason=e?.error?.details?.find(d=>d.reason)?.reason||e?.error?.errors?.[0]?.reason||'';detail=reason==='SERVICE_DISABLED'||reason==='accessNotConfigured'?' · API non abilitata nel progetto Google Cloud':reason==='ACCESS_TOKEN_SCOPE_INSUFFICIENT'||reason==='insufficientPermissions'?' · permessi OAuth insufficienti':reason?' · '+String(reason).slice(0,100):''}catch{}throw Error(`Fonte cloud: HTTP ${r.status}${detail|| (r.status===401?' · riconnetti l’account':r.status===403?' · verifica i permessi':'')}`)}return raw?r.blob():r.json()}
@@ -198,6 +198,7 @@ document.addEventListener('click',e=>{
  if(b.dataset.sourceIndex!==undefined)run(async()=>{const f=catalog.files[Number(b.dataset.sourceIndex)];if(!f)throw Error('Materiale non disponibile.');let q=db.projects.find(q=>q.cloudFile===f.id&&q.cloudVersion===f.modifiedTime);if(!q){await importFile(f);q=db.projects.find(q=>q.cloudFile===f.id&&q.cloudVersion===f.modifiedTime)}if(!q)throw Error('Importazione non riuscita.');openSourceProject(q);status('Lezione aperta: '+f.name);});
 });
 window.atlanteSourceCloud=renderSourceCloud;
+window.atlanteOpenMaterial=(id)=>run(async()=>{const f=catalog.files.find(x=>x.id===id);if(!f)throw Error('Materiale non più presente nel catalogo.');let q=db.projects.find(x=>x.cloudFile===f.id&&x.cloudVersion===f.modifiedTime);if(!q&&supported(f)){await importFile(f);q=db.projects.find(x=>x.cloudFile===f.id&&x.cloudVersion===f.modifiedTime)}if(q){openSourceProject(q);status('Lezione aperta: '+f.name);return}const url=classroomLink(f.webViewLink);if(url){throw Error('Risorsa esterna: aprila dal collegamento Originale in Classroom, nella fase Sorgente.')}throw Error('Materiale non importabile.');});
 
 init();renderSourceCloud();
 })();
