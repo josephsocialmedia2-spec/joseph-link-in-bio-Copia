@@ -1,0 +1,656 @@
+<!doctype html><html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#080f1a"><meta name="robots" content="noindex,nofollow"><title>CASE IN PUBBLICITÀ 24/7 — Dashboard gestione siti</title><meta name="description" content="Dashboard CASE IN PUBBLICITÀ 24/7: siti, keyword, contenuti, social, gruppi e WhatsApp."><style>
+:root{color-scheme:dark;--bg:#080f1a;--panel:#101e2d;--panel2:#15283b;--edge:#263c50;--text:#ebf3fa;--muted:#9bb0c2;--sky:#8bd5ff;--mint:#54dfbe;--amber:#ffd38a;--red:#ff9d9d;--font:ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(circle at 0 0,#173e57aa,transparent 34%),var(--bg);color:var(--text);font:15px/1.55 var(--font)}
+a{color:inherit;text-decoration:none}button,input,select,textarea{font:inherit}button{cursor:pointer}button:disabled{opacity:.5;cursor:not-allowed}a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--sky);outline-offset:3px}
+.app{max-width:1510px;margin:auto;min-height:100vh;padding:26px 24px 90px}
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:20px;padding-bottom:25px;border-bottom:1px solid var(--edge)}.logo{display:flex;align-items:center;gap:13px}.logomark{width:43px;height:43px;display:grid;place-items:center;background:linear-gradient(145deg,var(--sky),#408be7);border-radius:12px;color:#04111f;font-size:20px;font-weight:900}.logo strong{display:block;letter-spacing:.095em;font-size:13px}.logo span{display:block;font-size:12px;color:var(--muted)}.topactions{display:flex;flex-wrap:wrap;gap:9px}.btn{padding:9px 13px;min-height:39px;display:inline-flex;align-items:center;justify-content:center;gap:7px;border:1px solid var(--edge);border-radius:9px;background:#132638;color:var(--text);font-weight:700;font-size:13px;white-space:nowrap}.btn:hover{background:#1b344b;border-color:#48718b}.btn.primary{background:var(--mint);border-color:var(--mint);color:#07251f}.btn.primary:hover{background:#a0f0da}.btn.outline{background:transparent}.btn.small{font-size:12px;padding:6px 9px;min-height:34px}.btn svg{width:15px;height:15px}
+.hero{display:flex;gap:25px;justify-content:space-between;align-items:end;padding:35px 0 23px}.eyebrow{text-transform:uppercase;letter-spacing:.17em;font-size:11px;font-weight:850;color:var(--mint)}h1{font-size:clamp(30px,4vw,51px);line-height:1.1;letter-spacing:-.055em;margin:7px 0 13px;font-weight:800}h2,h3{line-height:1.2;letter-spacing:-.024em}.hero p{margin:0;color:var(--muted);max-width:660px}.notice{max-width:390px;display:flex;gap:12px;background:#142537;border:1px solid var(--edge);border-radius:12px;padding:12px 14px;color:var(--muted);font-size:12px}.notice strong{color:var(--amber)}.notice b{color:var(--mint)}
+.stats{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:13px;margin:16px 0 25px}.stat{background:#122334;border:1px solid var(--edge);border-radius:14px;padding:17px 20px}.stat span{display:block;font-size:12px;color:var(--muted)}.stat strong{font-size:28px;font-variant-numeric:tabular-nums;letter-spacing:-.03em}.stat small{font-size:11px;color:var(--muted);display:block}
+.toolbar{display:flex;align-items:center;flex-wrap:wrap;justify-content:space-between;gap:12px;margin-bottom:13px}.filters{display:flex;gap:7px;flex-wrap:wrap}.filter{color:var(--muted);background:#132336;border:1px solid var(--edge);border-radius:9px;padding:8px 11px;font-size:12px;font-weight:750}.filter[aria-pressed="true"]{background:#27495b;border-color:#65cfc9;color:white}.search{flex:1;max-width:470px;min-width:200px;display:flex;align-items:center;gap:9px;background:#132336;border:1px solid var(--edge);padding:0 13px;border-radius:9px}.search input{background:transparent;color:white;padding:10px 0;border:0;outline:none;width:100%}.search svg{width:17px;height:17px;flex:none;color:var(--muted)}.workarea{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(330px,.85fr);gap:17px;align-items:start}.panel{background:var(--panel);border:1px solid var(--edge);border-radius:16px;overflow:hidden}.panelhead{display:flex;align-items:center;justify-content:space-between;padding:15px 17px;border-bottom:1px solid var(--edge);gap:12px}.panelhead strong{font-size:13px}.panelhead span{font-size:12px;color:var(--muted)}.list{max-height:1030px;overflow:auto}.pageitem{display:grid;grid-template-columns:60px minmax(0,1fr) auto;gap:14px;align-items:center;padding:16px 18px;border-bottom:1px solid #233748;transition:background .13s}.pageitem:last-child{border-bottom:0}.pageitem:hover{background:#172b3f}.pageitem.active{background:#193749;box-shadow:inset 3px 0 var(--mint)}.id{font-size:11px;font-weight:900;color:var(--sky);letter-spacing:.065em}.pageitem h3{font-size:14px;margin:3px 0 5px;font-weight:750}.meta{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:11px;color:var(--muted)}.dot{height:7px;width:7px;border-radius:50%;background:#829aad;display:inline-block}.dot.good{background:var(--mint)}.dot.bad{background:var(--red)}.dot.warn{background:var(--amber)}.miniActions{display:flex;flex-wrap:wrap;align-items:center;gap:7px}.miniActions a,.miniActions button{padding:6px 9px;border:1px solid #37516a;border-radius:7px;background:transparent;color:#d3eafb;font-size:11px;font-weight:750;white-space:nowrap}.miniActions a:hover,.miniActions button:hover{border-color:var(--sky);background:#214159}.miniActions .selected{background:#2b5d5a;border-color:#62d2b9;color:#d6fff3}.countbadge{background:#1d3549;border-radius:99px;padding:2px 8px;font-size:10px;color:#b8d7e9;font-weight:750}
+.detail{position:sticky;top:14px}.detailbody{padding:20px 21px 25px}.detailtitle{font-size:24px;line-height:1.13;margin:8px 0 12px}.detailmeta{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:12px 0 20px}.chip{border:1px solid #3d5971;border-radius:6px;padding:3px 8px;font-size:11px;color:#bed2df}.chip.imp{border-color:#4a8880;color:#9ce9ce}.detail .actions{display:flex;gap:8px;flex-wrap:wrap}.sep{border:0;border-top:1px solid var(--edge);margin:21px 0}.sectionlabel{text-transform:uppercase;letter-spacing:.12em;color:var(--mint);font-size:11px;font-weight:850}.checklist{display:grid;gap:12px;margin:12px 0 0}.checkrow{display:flex;gap:11px;align-items:flex-start;cursor:pointer}.checkrow input{margin-top:4px;accent-color:var(--mint);width:16px;height:16px;flex:none}.checkrow span{font-size:13px;color:#d4e2ed}.checkrow input:checked+span{text-decoration:line-through;color:#8193a4}.fieldlabel{font-size:12px;font-weight:750;display:block;color:#c9ddec;margin:14px 0 6px}.field{background:#0d1927;border:1px solid #35516a;color:var(--text);border-radius:9px;padding:10px 11px;width:100%;outline:0}.field:focus{border-color:var(--sky)}textarea.field{min-height:84px;resize:vertical;line-height:1.5}.helper{font-size:11px;color:var(--muted);margin:6px 0}.source{font-size:11px;color:#9db4c5;overflow-wrap:anywhere;background:#0e1b29;padding:10px;border-radius:8px;margin-top:13px}.source code{font-size:11px}.empty{padding:42px 20px;text-align:center;color:var(--muted)}.foot{margin-top:22px;display:flex;justify-content:space-between;gap:15px;color:var(--muted);font-size:11px;flex-wrap:wrap}.foot a{text-decoration:underline}.toast{position:fixed;bottom:23px;right:25px;background:#24544c;border:1px solid #68dec5;color:#e5fff5;border-radius:10px;padding:11px 15px;box-shadow:0 12px 40px #0006;max-width:360px;z-index:10}.hide{display:none!important}.helperlink{color:var(--sky);text-decoration:underline}.notealert{color:#f7cb85}.summaryline{margin:0 0 12px;font-size:12px;color:#a8c5d7}
+@media(max-width:1090px){.workarea{grid-template-columns:1fr}.detail{position:static}.list{max-height:630px}.hero{align-items:start;flex-direction:column}.notice{max-width:100%}}@media(max-width:980px){.stats{grid-template-columns:repeat(3,minmax(0,1fr))}}@media(max-width:680px){.app{padding:16px 12px 75px}.topbar{align-items:flex-start;flex-direction:column}.hero{padding:24px 0}.stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.stat{padding:13px}.stat strong{font-size:24px}.workarea{gap:12px}.pageitem{grid-template-columns:50px minmax(0,1fr);gap:8px;padding:13px}.miniActions{grid-column:2}.search{max-width:none}.notice{font-size:12px}.detailbody{padding:15px}.filter{font-size:11px;padding:8px}.topactions{width:100%}.btn{font-size:12px}}
+
+/* FATTO, data e collegamenti social delle singole pagine */
+.pageWorkflow{display:flex;align-items:center;flex-wrap:wrap;gap:10px;margin-top:11px}.doneGroup{display:inline-flex;align-items:center;gap:8px;flex-wrap:wrap}.doneBtn{min-height:32px;padding:6px 11px;border-radius:8px;border:1px solid #44766a;background:#173d36;color:#d2ffe8;font-size:11px;font-weight:900;letter-spacing:.03em}.doneBtn.isDone{background:#207b60;color:#fff;border-color:#77ebc8}.doneDate{font-size:11px;color:#cbeede;font-weight:700;white-space:nowrap;font-variant-numeric:tabular-nums}.doneDate.missing{color:#829bad;font-weight:500}.socialRow{display:inline-flex;gap:6px;align-items:center;flex-wrap:wrap}.socialIcon{width:32px;height:32px;border:1px solid #36536b;border-radius:9px;display:inline-flex;align-items:center;justify-content:center;color:#fff;background:#182f43}.socialIcon svg{display:block;width:18px;height:18px}.socialIcon[data-network="facebook"].configured{background:#1868bf;border-color:#4b9dff}.socialIcon[data-network="instagram"].configured{background:linear-gradient(145deg,#762fcd,#c63083,#eba124);border-color:#c36cc9}.socialIcon[data-network="youtube"].configured{background:#c12b2b;border-color:#eb6666}.socialIcon[data-network="tiktok"].configured{background:#14171b;border-color:#76838a}.socialIcon.configNeeded{border:1px dashed #51687a;color:#8aacc1;background:#182a3a}.socialIcon.configNeeded:hover,.socialIcon.configNeeded:focus-visible{color:#fff;background:#28435c;border-color:var(--sky)}.socialIcon.configured:hover{transform:translateY(-2px);filter:brightness(1.13)}.socialEditor{display:grid;gap:11px;margin:14px 0}.socialField{display:grid;gap:6px}.socialField label{display:flex;align-items:center;gap:8px;font-size:12px;font-weight:800;color:#cce3f5}.socialField label .socialIcon{width:26px;height:26px;min-width:26px}.socialField label .socialIcon svg{width:15px;height:15px}.socialHelp{background:#103047;border-left:3px solid var(--sky);font-size:11px;line-height:1.6;color:#b7cddd;padding:11px 13px;border-radius:0 9px 9px 0}.socialActions{display:flex;flex-wrap:wrap;gap:8px}@media(max-width:800px){.pageWorkflow{gap:9px}.pageitem{align-items:start}}
+/* Elenchi distinti per settore */
+.workarea{grid-template-columns:minmax(0,1fr)}
+.workarea>.panel:first-child{background:transparent;border:0;overflow:visible}
+.workarea>.panel:first-child>.panelhead{padding-left:0;padding-right:0}
+#list{max-height:none;overflow:visible}
+.sectorColumns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:17px;align-items:start}
+.sectorPanel{min-width:0;background:var(--panel);border:1px solid var(--edge);border-radius:14px;overflow:hidden}
+.sectorPanel>.panelhead{background:var(--panel2)}
+.sectorPanel>.panelhead strong{font-size:16px}
+.sectorList{max-height:1000px;overflow:auto}
+.sectorPanel .pageitem{grid-template-columns:52px minmax(0,1fr);align-items:start}
+.sectorPanel .miniActions{grid-column:2}
+.servicePages{margin-top:18px}
+.detail{position:static}
+@media(max-width:680px){.sectorColumns{grid-template-columns:1fr}.sectorList{max-height:none}}
+ .topbar + .toolbar{margin-top:24px}
+.case-hub{margin:20px 0;border:1px solid #39718d;background:#10283d;border-radius:16px;padding:20px}.case-hub h2{margin:0 0 8px;font-size:24px}.case-hub p{color:#b3cad9}.case-hub-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:17px 0}.case-hub-card{padding:16px;border:1px solid #32556c;border-radius:12px;background:#0e2233}.case-hub-card strong{display:block;font-size:16px}.case-hub-card .btn{margin-top:12px}.case-hub-links{display:flex;gap:9px;flex-wrap:wrap;margin:12px 0}.case-hub small{color:#a9c6d8}.case-hub code{color:#b4e9ff}@media(max-width:700px){.case-hub-grid{grid-template-columns:1fr}}
+.case247-review-hub{margin:21px 0 24px;padding:22px;background:linear-gradient(125deg,#0E3258,#0C243B);border:2px solid #2B89C5;border-radius:16px}
+.review-hub-title{display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.review-hub-title h2{font-size:clamp(21px,3vw,29px);margin:7px 0 8px}
+.review-hub-title p{color:var(--muted);max-width:800px;margin:0}
+.review-hub-title .btn{white-space:normal}
+.review-hub-sectors{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:17px}
+.review-hub-sector{background:#091D30;border:1px solid #3E6383;border-radius:11px;padding:12px;display:flex;align-items:center;gap:16px;transition:background .15s}
+.review-hub-sector:hover{background:#174268}
+.review-hub-sector img{width:104px;height:130px;object-fit:cover;border-radius:8px;background:#fff;flex:none}
+.review-hub-sector strong{display:block;font-size:17px;color:#E4F8FF}
+.review-hub-sector small{display:block;color:#A5CBEC;margin-top:5px}
+@media(max-width:640px){.review-hub-sectors{grid-template-columns:1fr}.review-hub-sector img{width:84px;height:105px}}
+</style><link rel="stylesheet" href="../case247-design.css?v=20261103-unified"><link rel="stylesheet" href="control-center.css?v=20261115-studio-2scat"><link rel="stylesheet" href="perche-widget.css?v=20261116-1"><link rel="stylesheet" href="sv-acquisizione.css?v=20261120-farming1"><link rel="stylesheet" href="pilastri-vendite-agenda.css?v=20261117-1"><style id="case247-two-boards-style">#case247-two-boards{max-width:1360px;margin:22px auto;padding:20px;border:1px solid #375d76;background:#11283a;border-radius:16px;color:#eaf5fa}#case247-two-boards h1{font-size:clamp(26px,4vw,38px);margin:0 0 8px}#case247-two-boards p{color:#b5cede}#case247-two-boards .board-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:18px 0}#case247-two-boards .board-card{display:block;padding:24px;border-radius:14px;background:#193d54;color:#fff;border:1px solid #47809c;text-decoration:none}#case247-two-boards .board-card b{display:block;font-size:24px;margin-bottom:7px}#case247-two-boards .board-card span{color:#c2dfec}#case247-two-boards button{color:#eef8ff;border:1px solid #58798c;background:#243d51;border-radius:9px;padding:10px 14px;cursor:pointer}body:not(.case247-show-legacy) #case247-network-41,body:not(.case247-show-legacy) #case247-studio-volantini,body:not(.case247-show-legacy) #case247-volantino-approvato,body:not(.case247-show-legacy) #case247-clienti-scheduler,body:not(.case247-show-legacy) div.app,body:not(.case247-show-legacy) section.case247-property-section{display:none!important}@media(max-width:680px){#case247-two-boards{margin:12px;padding:15px}#case247-two-boards .board-grid{grid-template-columns:1fr}}</style><link rel="stylesheet" href="layout-orizzontale.css?v=20261118-1"><link rel="stylesheet" href="saas-shell.css?v=20261124-ztd-guided2"><link rel="stylesheet" href="agenda50.css?v=20261118-unified1"><link rel="stylesheet" href="agenda-unificata.css?v=20261119-inline3"><link rel="stylesheet" href="agenda-strumenti-acquisizione.css?v=20261119-inline3"><link rel="stylesheet" href="studio-compact.css?v=20261118-compact1"></head><body class="case247-unified"><!-- ZTD-REBUILD-ENTRY-20261125 -->
+<style>
+#ztd-entry{position:fixed;inset:0;background:#071421;z-index:2147483000;display:flex;flex-direction:column}
+#ztd-entry iframe{width:100%;flex:1;border:0;background:#071421}
+#ztd-entry-toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 18px;background:#0d1e2f;color:#eaf5ff;font:600 13px system-ui;border-bottom:1px solid #3e6071}
+#ztd-entry-toolbar button,#ztd-restore{cursor:pointer;font:600 13px system-ui;padding:8px 12px;border-radius:7px;border:1px solid #639b9b;background:#184d51;color:white}
+#ztd-restore{position:fixed;top:9px;right:9px;z-index:2147482999;display:none;box-shadow:0 3px 16px #000b}
+body.ztd-legacy-open #ztd-entry{display:none}
+body.ztd-legacy-open #ztd-restore{display:block}
+</style>
+<div id="ztd-entry" role="region" aria-label="Dashboard operativa Zero to Diamond">
+  <div id="ztd-entry-toolbar"><span>CASE247 · ZTD | Dashboard operativa guidata</span><button type="button" id="ztd-open-legacy">Apri strumenti storici CASE247</button></div>
+  <iframe title="CASE247 Zero to Diamond" src="./ztd/index.html"></iframe>
+</div>
+<button type="button" id="ztd-restore">Torna alla guida ZTD</button>
+<script>
+document.getElementById('ztd-open-legacy').addEventListener('click',function(){document.body.classList.add('ztd-legacy-open')});
+document.getElementById('ztd-restore').addEventListener('click',function(){document.body.classList.remove('ztd-legacy-open')});
+</script><!-- Neon cosmico: intestazione animata indipendente dai moduli CASE247 -->
+<style id="joseph-neon-cosmos-style">
+#joseph-neon-cosmos{isolation:isolate;position:relative;display:grid;place-items:center;min-height:clamp(225px,32vw,420px);margin:0;overflow:hidden;background:radial-gradient(ellipse at 18% 20%,#0269b0a8,transparent 29%),radial-gradient(ellipse at 84% 73%,#037dc4a1,transparent 34%),radial-gradient(ellipse at 76% 16%,#142d90a3,transparent 32%),linear-gradient(120deg,#010514,#06122e 52%,#020716);border-bottom:1px solid #146f9d;box-shadow:inset 0 -20px 60px #020916,0 6px 38px #00b8ff21}
+#joseph-neon-cosmos:before,#joseph-neon-cosmos:after{content:"";position:absolute;inset:-35%;pointer-events:none}
+#joseph-neon-cosmos:before{opacity:.87;background-image:radial-gradient(1px 1px at 7% 18%,#fff 98%,transparent),radial-gradient(2px 2px at 32% 68%,#8debff 98%,transparent),radial-gradient(1px 1px at 58% 24%,#fff 98%,transparent),radial-gradient(2px 2px at 79% 57%,#6adfff 98%,transparent),radial-gradient(1px 1px at 92% 80%,#fff 98%,transparent);background-size:173px 139px,237px 191px,127px 163px,293px 251px,199px 149px;animation:joseph-stars-drift 85s linear infinite}
+#joseph-neon-cosmos:after{inset:-20%;filter:blur(25px);opacity:.67;background:radial-gradient(ellipse at 20% 60%,#00aeff40,transparent 33%),radial-gradient(ellipse at 75% 35%,#104fff80,transparent 39%);animation:joseph-nebula-breathe 14s ease-in-out infinite alternate}
+#joseph-neon-cosmos .joseph-neon-float{z-index:1;position:relative;width:min(93%,880px);padding:clamp(17px,4vw,48px) clamp(12px,4vw,52px);text-align:center;transform-origin:center;animation:joseph-neon-hover 6s ease-in-out infinite;filter:drop-shadow(0 12px 24px #02bfff55)}
+#joseph-neon-cosmos .joseph-neon-acrylic{position:absolute;inset:2% 1%;border:2px solid #a3ebff91;border-radius:34% 26% 28% 31% / 23% 31% 29% 24%;background:linear-gradient(125deg,#b4edff1d,#012e5312 40%,#a2e9ff0f 70%,#80cfff23);box-shadow:inset 0 0 19px #80e5ff44,inset 1px 2px 2px #d3f7ff78,0 0 15px #22dfff70,0 0 44px #00baff33;backdrop-filter:blur(2px)}
+#joseph-neon-cosmos .joseph-neon-acrylic:before,#joseph-neon-cosmos .joseph-neon-acrylic:after{content:"";position:absolute;width:9px;height:9px;border-radius:50%;background:radial-gradient(circle at 30% 30%,white,#82a6c0 40%,#18364c 75%);box-shadow:0 0 5px #8dddff}
+#joseph-neon-cosmos .joseph-neon-acrylic:before{top:19%;left:3%}
+#joseph-neon-cosmos .joseph-neon-acrylic:after{bottom:19%;right:3%}
+#joseph-neon-cosmos .joseph-neon-words{position:relative;display:block;color:#d9ffff;font-family:"Brush Script MT","Segoe Script","URW Chancery L",cursive;font-size:clamp(32px,6vw,85px);font-style:italic;font-weight:500;letter-spacing:-.035em;line-height:1.12;text-shadow:0 0 2px white,0 0 6px #97faff,0 0 13px #00f7ff,0 0 25px #00cfff,0 0 55px #009fff,0 0 90px #0073ff;animation:joseph-neon-glow 4s ease-in-out infinite alternate}
+#joseph-neon-cosmos .joseph-neon-words span{display:block;white-space:nowrap}
+@keyframes joseph-neon-hover{0%,100%{transform:translate3d(0,7px,0) rotate(-1deg)}50%{transform:translate3d(0,-12px,0) rotate(1deg)}}
+@keyframes joseph-neon-glow{from{text-shadow:0 0 2px #fff,0 0 7px #9bffff,0 0 16px #00dcff,0 0 32px #009fff,0 0 70px #0086ff}to{text-shadow:0 0 3px #fff,0 0 11px #c6ffff,0 0 26px #14ffff,0 0 47px #00cfff,0 0 92px #008fff}}
+@keyframes joseph-stars-drift{to{transform:translate3d(8%,4%,0) rotate(5deg)}}
+@keyframes joseph-nebula-breathe{to{opacity:1;transform:scale(1.12) translateY(-2%)}}
+@media(max-width:600px){#joseph-neon-cosmos{min-height:220px}#joseph-neon-cosmos .joseph-neon-float{width:97%;padding:34px 7px}#joseph-neon-cosmos .joseph-neon-words{font-size:clamp(27px,6.9vw,42px)}}
+@media(prefers-reduced-motion:reduce){#joseph-neon-cosmos:before,#joseph-neon-cosmos:after,#joseph-neon-cosmos .joseph-neon-float,#joseph-neon-cosmos .joseph-neon-words{animation:none}}
+
+/* Insegna fissata alla viewport, leggibile su sfondo bianco e senza sovrapposizioni */
+:root{--joseph-neon-header-height:172px}
+body.case247-unified{padding-top:var(--joseph-neon-header-height)!important}
+#joseph-neon-cosmos{position:fixed!important;top:0!important;left:0!important;right:0!important;width:100%!important;z-index:50!important;height:var(--joseph-neon-header-height)!important;min-height:0!important;background:#ffffff!important;background-color:#ffffff!important;border-bottom:1px solid #d5e2ed!important;box-shadow:0 8px 28px rgba(8,25,42,.22)!important}
+#joseph-neon-cosmos:before,#joseph-neon-cosmos:after{display:none!important}
+#joseph-neon-cosmos .joseph-neon-float{width:min(92%,760px)!important;padding:15px 24px!important;filter:drop-shadow(0 4px 3px rgba(0,13,30,.8)) drop-shadow(0 9px 10px rgba(0,15,34,.46))!important}
+#joseph-neon-cosmos .joseph-neon-acrylic{background:rgba(222,246,255,.2)!important;border-color:rgba(19,88,119,.48)!important;box-shadow:inset 0 0 13px rgba(0,83,124,.22),0 2px 10px rgba(0,25,48,.24)!important}
+#joseph-neon-cosmos .joseph-neon-words{font-size:clamp(29px,3.5vw,53px)!important;line-height:1.09!important;color:#b5ffff!important;text-shadow:0 2px 2px #001424,0 3px 5px #001424,0 5px 9px #00233d,0 0 5px #008fff,0 0 12px #00caff,0 0 25px #00baff!important}
+@media(max-width:680px){:root{--joseph-neon-header-height:124px}#joseph-neon-cosmos .joseph-neon-float{width:96%!important;padding:13px 9px!important}#joseph-neon-cosmos .joseph-neon-words{font-size:clamp(24px,5.4vw,35px)!important}}
+@media(max-width:380px){:root{--joseph-neon-header-height:112px}#joseph-neon-cosmos .joseph-neon-words{font-size:clamp(21px,5.1vw,27px)!important}}
+
+/* Fix: una sola riga, fascia compatta, niente testo tagliato o contenuti coperti */
+:root{--joseph-neon-header-height:112px}
+#joseph-neon-cosmos{height:var(--joseph-neon-header-height)!important;overflow:visible!important}
+#joseph-neon-cosmos .joseph-neon-float{box-sizing:border-box;width:min(96%,1420px)!important;max-width:calc(100vw - 20px)!important;padding:19px 38px!important}
+#joseph-neon-cosmos .joseph-neon-acrylic{inset:5% 0!important;border-radius:60px!important}
+#joseph-neon-cosmos .joseph-neon-words{font-size:clamp(17px,3.25vw,53px)!important;white-space:nowrap!important;letter-spacing:-.025em!important;line-height:1.12!important;animation:joseph-neon-glow-contrast 4s ease-in-out infinite alternate!important}
+#joseph-neon-cosmos .joseph-neon-words span{display:inline!important;white-space:nowrap!important}
+@keyframes joseph-neon-glow-contrast{
+ from{text-shadow:0 1px 2px #00111f,0 2px 5px #001a30,0 4px 10px #00253c,0 0 7px #00dfff,0 0 18px #00a9ee}
+ to{text-shadow:0 1px 3px #00111f,0 2px 6px #001a30,0 4px 12px #00253c,0 0 11px #00ecff,0 0 26px #009fff}
+}
+@media(max-width:680px){
+ :root{--joseph-neon-header-height:80px}
+ #joseph-neon-cosmos .joseph-neon-float{width:calc(100vw - 12px)!important;padding:12px 12px!important}
+ #joseph-neon-cosmos .joseph-neon-words{font-size:clamp(14px,3.6vw,24px)!important}
+ #joseph-neon-cosmos .joseph-neon-acrylic{border-radius:35px!important}
+}
+@media(max-width:380px){:root{--joseph-neon-header-height:74px}#joseph-neon-cosmos .joseph-neon-words{font-size:clamp(12px,3.5vw,16px)!important}}
+@media(prefers-reduced-motion:reduce){#joseph-neon-cosmos .joseph-neon-words{animation:none!important}}
+</style>
+<section id="joseph-neon-cosmos" aria-label="Chi vince festeggia, chi perde spiega">
+ <div class="joseph-neon-float"><div class="joseph-neon-acrylic" aria-hidden="true"></div><div class="joseph-neon-words"><span>Chi vince festeggia, chi perde spiega</span></div></div>
+</section>
+<script id="joseph-neon-viewport-fix">
+/* Porta l'insegna fuori da body: i transform/filter/contain della dashboard
+   non devono trasformare position:fixed in un posizionamento locale. */
+(function(){
+  var sign=document.getElementById('joseph-neon-cosmos');
+  if(!sign)return;
+  document.documentElement.appendChild(sign);
+  sign.style.setProperty('position','fixed','important');
+  sign.style.setProperty('top','0px','important');
+  sign.style.setProperty('left','0px','important');
+  sign.style.setProperty('width','100%','important');
+  sign.style.setProperty('z-index','2147483640','important');
+  sign.style.setProperty('display','grid','important');
+  sign.style.setProperty('visibility','visible','important');
+})();
+</script>
+<!-- CASE247 · Routine delle 03:00. Blocco autonomo, senza dipendenze. -->
+<style>
+#case247-routine03{--r03-ink:#283341;--r03-line:#dce3ea;--r03-muted:#6b7887;--r03-fill:#e8eef5;--r03-stroke:#3b434e;font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--r03-ink);background:#fff;border:1px solid var(--r03-line);border-radius:10px;box-shadow:0 2px 10px rgba(26,42,62,.045);padding:10px 14px;margin:9px 14px;min-width:0}
+#case247-routine03 *{box-sizing:border-box}
+#case247-routine03 .r03-header{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:8px}
+#case247-routine03 h2{font-size:14px;line-height:1.3;font-weight:760;letter-spacing:-.015em;margin:0;color:#243346}
+#case247-routine03 .r03-subtitle{font-size:10px;margin:2px 0 0;color:var(--r03-muted)}
+#case247-routine03 .r03-metrics{display:flex;align-items:center;gap:9px;flex-wrap:wrap;justify-content:flex-end}
+#case247-routine03 .r03-calories{font-size:12px;font-weight:750;font-variant-numeric:tabular-nums;white-space:nowrap}
+#case247-routine03 .r03-today{font-size:10px;font-weight:500;color:var(--r03-muted);margin-left:4px}
+#case247-routine03 .r03-reset{font:inherit;font-size:10px;color:var(--r03-muted);border:1px solid var(--r03-line);border-radius:5px;background:#fff;padding:5px 8px;cursor:pointer}
+#case247-routine03 .r03-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+#case247-routine03 .r03-card{display:flex;align-items:center;gap:9px;min-width:0;min-height:84px;padding:7px 9px;border:1px solid var(--r03-line);background:#fafbfd;border-radius:8px;opacity:1;transform:translateY(0);transition:opacity .28s ease,transform .28s ease}
+#case247-routine03 .r03-card.r03-completing{opacity:0;transform:translateY(-9px);pointer-events:none}
+#case247-routine03 .r03-card[hidden],#case247-routine03 .r03-grid[hidden]{display:none!important}
+#case247-routine03 .r03-art{display:block;flex:0 0 86px;width:86px;height:67px;overflow:visible}
+#case247-routine03 .r03-art .r03-shape{fill:var(--r03-fill);stroke:var(--r03-stroke);stroke-width:5.2;stroke-linecap:round;stroke-linejoin:round}
+#case247-routine03 .r03-art .r03-line{fill:none;stroke:var(--r03-stroke);stroke-width:5.2;stroke-linecap:round;stroke-linejoin:round}
+#case247-routine03 .r03-copy{flex:1;min-width:0}
+#case247-routine03 .r03-name{display:block;font-size:12px;font-weight:750;line-height:1.25;color:#2a3442}
+#case247-routine03 .r03-prescription{display:block;font-size:10px;color:var(--r03-muted);margin-top:4px}
+#case247-routine03 .r03-estimate{font-size:10px;color:#5a6d80;white-space:nowrap;margin-top:3px}
+#case247-routine03 .r03-check{display:flex;align-items:center;gap:4px;font-size:11px;font-weight:700;white-space:nowrap;cursor:pointer}
+#case247-routine03 .r03-check input{accent-color:#247c61;width:16px;height:16px;margin:0;cursor:pointer}
+#case247-routine03 .r03-complete{font-size:11px;font-weight:650;color:#166b4d;background:#eff9f3;border:1px solid #c5e8d4;padding:10px 12px;border-radius:7px}
+#case247-routine03 .r03-complete[hidden]{display:none!important}
+#case247-routine03 .r03-notice{font-size:10px;color:#a04d34;margin:4px 0 0;min-height:0}
+#case247-routine03 .r03-total.r03-pop{animation:r03-count-pop .38s ease-out}
+@keyframes r03-push{0%,100%{transform:translateY(-1px)}50%{transform:translateY(7px)}}
+@keyframes r03-crunch-upper{0%,100%{transform:rotate(-7deg)}50%{transform:rotate(12deg)}}
+@keyframes r03-crunch-lower{0%,100%{transform:rotate(9deg)}50%{transform:rotate(-9deg)}}
+@keyframes r03-run-leg-a{0%,100%{transform:rotate(29deg)}50%{transform:rotate(-29deg)}}
+@keyframes r03-run-leg-b{0%,100%{transform:rotate(-29deg)}50%{transform:rotate(29deg)}}
+@keyframes r03-wheel{to{transform:rotate(360deg)}}
+@keyframes r03-belt{to{transform:translateX(10px)}}
+@keyframes r03-count-pop{0%{transform:scale(1)}50%{transform:scale(1.16);color:#188462}100%{transform:scale(1)}}
+#case247-routine03 .r03-push-torso{animation:r03-push 1.6s ease-in-out infinite}
+#case247-routine03 .r03-crunch-upper{transform-origin:61px 70px;animation:r03-crunch-upper 1.8s ease-in-out infinite}
+#case247-routine03 .r03-crunch-lower{transform-origin:81px 72px;animation:r03-crunch-lower 1.8s ease-in-out infinite}
+#case247-routine03 .r03-run-leg-a{transform-origin:88px 51px;animation:r03-run-leg-a .55s ease-in-out infinite}
+#case247-routine03 .r03-run-leg-b{transform-origin:88px 51px;animation:r03-run-leg-b .55s ease-in-out infinite}
+#case247-routine03 .r03-wheel{transform-box:fill-box;transform-origin:center;animation:r03-wheel 1s linear infinite}
+#case247-routine03 .r03-belt{animation:r03-belt .5s linear infinite}
+#saas-app:has(> #case247-routine03){grid-template-rows:56px auto 47px minmax(0,1fr)!important}
+#saas-app > #case247-routine03{margin:6px 14px 4px;box-shadow:none}
+@media(max-width:790px){
+ #case247-routine03 .r03-card{gap:6px;padding:7px}
+ #case247-routine03 .r03-art{width:61px;height:53px;flex-basis:61px}
+ #case247-routine03 .r03-name{font-size:11px}
+ #case247-routine03 .r03-prescription{font-size:9px}
+ #case247-routine03 .r03-check{font-size:10px}
+}
+@media(max-width:620px){
+ #saas-app:has(> #case247-routine03){grid-template-rows:50px auto 88px minmax(0,1fr)!important}
+ #saas-app > #case247-routine03{margin:4px 8px 2px;padding:8px}
+ #case247-routine03 .r03-header{gap:3px;margin-bottom:6px}
+ #case247-routine03 .r03-metrics{width:100%;justify-content:space-between}
+ #case247-routine03 .r03-grid{grid-template-columns:1fr;gap:5px}
+ #case247-routine03 .r03-card{min-height:55px;padding:3px 7px}
+ #case247-routine03 .r03-art{height:46px;width:57px;flex-basis:57px}
+ #case247-routine03 .r03-check{margin-left:auto}
+}
+@media(max-height:650px){
+ #case247-routine03 .r03-grid{grid-template-columns:repeat(3,minmax(165px,1fr));overflow-x:auto}
+ #case247-routine03 .r03-card{min-height:60px}
+}
+@media(prefers-reduced-motion:reduce){
+ #case247-routine03 *,#case247-routine03 *::before,#case247-routine03 *::after{animation:none!important;transition:none!important}
+}
+</style>
+<section id="case247-routine03" aria-labelledby="r03-title">
+  <div class="r03-header">
+    <div>
+      <h2 id="r03-title">⏰ Routine Mattutina • Ore 03:00</h2>
+      <p class="r03-subtitle">Attivazione giornaliera prima di iniziare</p>
+    </div>
+    <div class="r03-metrics">
+      <div class="r03-calories" role="status" aria-live="polite">🔥 Calorie bruciate totali: <span class="r03-total" id="r03-total">0</span> kcal <span class="r03-today">(Oggi: <span id="r03-today">0</span> / 188 kcal)</span></div>
+      <button type="button" class="r03-reset" id="r03-reset" title="Azzera lo storico: le attività completate oggi restano confermate">Azzera totale</button>
+    </div>
+  </div>
+  <div class="r03-grid" id="r03-grid">
+    <article class="r03-card" data-r03-id="flessioni">
+      <svg class="r03-art" viewBox="0 0 160 94" aria-hidden="true" focusable="false">
+        <path class="r03-line" d="M6 85H154"/>
+        <path class="r03-shape" d="M15 79L28 65 48 59 63 48 85 43 111 51 124 75 128 82H117L103 65 85 60 59 70 30 81Z"/>
+        <g class="r03-push-torso">
+          <path class="r03-shape" d="M20 70L46 57 70 44 97 35 118 43 109 55 84 54 63 61 35 75Z"/>
+          <circle class="r03-shape" cx="135" cy="32" r="12"/>
+        </g>
+      </svg>
+      <div class="r03-copy"><strong class="r03-name">Flessioni</strong><span class="r03-prescription">20 rip. × 2</span><span class="r03-estimate">16 kcal</span></div>
+      <label class="r03-check"><input type="checkbox" data-r03-check="flessioni" aria-label="Fatto: flessioni"> Fatto</label>
+    </article>
+    <article class="r03-card" data-r03-id="addominali">
+      <svg class="r03-art" viewBox="0 0 160 94" aria-hidden="true" focusable="false">
+        <path class="r03-line" d="M8 85H152"/>
+        <path class="r03-shape" d="M49 75Q64 83 80 73L92 68 98 79 75 85H53Z"/>
+        <g class="r03-crunch-upper">
+          <circle class="r03-shape" cx="53" cy="24" r="12"/>
+          <path class="r03-shape" d="M52 39L68 53 79 70 66 77 43 58 39 46Z"/>
+          <path class="r03-line" d="M68 51L89 35"/>
+        </g>
+        <g class="r03-crunch-lower">
+          <path class="r03-shape" d="M81 72L109 47 129 52 118 63 93 83Z"/>
+        </g>
+      </svg>
+      <div class="r03-copy"><strong class="r03-name">Addominali</strong><span class="r03-prescription">20 rip. × 2</span><span class="r03-estimate">12 kcal</span></div>
+      <label class="r03-check"><input type="checkbox" data-r03-check="addominali" aria-label="Fatto: addominali"> Fatto</label>
+    </article>
+    <article class="r03-card" data-r03-id="tapis">
+      <svg class="r03-art" viewBox="0 0 160 94" aria-hidden="true" focusable="false">
+        <rect class="r03-shape" x="7" y="71" width="145" height="19" rx="10"/>
+        <g class="r03-wheel"><circle class="r03-line" cx="22" cy="80" r="6"/><path class="r03-line" d="M22 74V86M16 80H28"/></g>
+        <g class="r03-wheel"><circle class="r03-line" cx="137" cy="80" r="6"/><path class="r03-line" d="M137 74V86M131 80H143"/></g>
+        <path class="r03-line" d="M128 70L126 42 136 27 151 39"/>
+        <path class="r03-line r03-belt" d="M39 80h10M60 80h10M81 80h10M102 80h10"/>
+        <circle class="r03-shape" cx="87" cy="17" r="10"/>
+        <path class="r03-shape" d="M85 30L78 47 90 54 99 40Z"/>
+        <path class="r03-line" d="M80 35L65 40 62 53M96 34L111 40 118 35"/>
+        <g class="r03-run-leg-a"><path class="r03-line" d="M89 51L80 61 65 70"/></g>
+        <g class="r03-run-leg-b"><path class="r03-line" d="M89 51L97 60 109 70"/></g>
+      </svg>
+      <div class="r03-copy"><strong class="r03-name">Tapis Roulant</strong><span class="r03-prescription">20 min</span><span class="r03-estimate">160 kcal</span></div>
+      <label class="r03-check"><input type="checkbox" data-r03-check="tapis" aria-label="Fatto: tapis roulant"> Fatto</label>
+    </article>
+  </div>
+  <p class="r03-complete" id="r03-complete" hidden>✅ Routine delle 03:00 completata per oggi! Ci vediamo domani mattina.</p>
+  <p class="r03-notice" id="r03-notice" role="status" aria-live="polite"></p>
+</section>
+<script>
+(function(){
+  'use strict';
+  const root=document.getElementById('case247-routine03');
+  if(!root||root.dataset.r03Init)return;
+  root.dataset.r03Init='1';
+  const key='case247-routine03-v1';
+  const kcal={flessioni:16,addominali:12,tapis:160};
+  const keys=Object.keys(kcal);
+  const getDate=()=>{
+    const parts=new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Rome',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date());
+    const data=Object.fromEntries(parts.map(x=>[x.type,x.value]));
+    return data.year+'-'+data.month+'-'+data.day;
+  };
+  const fresh=()=>({day:getDate(),historyTotal:0,done:[]});
+  const daily=state=>state.done.reduce((sum,id)=>sum+kcal[id],0);
+  let state;
+  let canSave=true;
+  function load(){
+    try{
+      const raw=JSON.parse(localStorage.getItem(key));
+      if(!raw||typeof raw!=='object')return fresh();
+      const done=Array.isArray(raw.done)?[...new Set(raw.done.filter(id=>keys.includes(id)))]:[];
+      return {day:/^\d{4}-\d{2}-\d{2}$/.test(raw.day||'')?raw.day:getDate(),
+        historyTotal:Number.isSafeInteger(raw.historyTotal)&&raw.historyTotal>=0?raw.historyTotal:0,done};
+    }catch(_){canSave=false;return fresh()}
+  }
+  function save(){
+    try{localStorage.setItem(key,JSON.stringify(state));canSave=true}
+    catch(_){canSave=false}
+    root.querySelector('#r03-notice').textContent=canSave?'':'Memoria locale non disponibile: le spunte potrebbero non conservarsi.';
+  }
+  function rollover(){
+    const today=getDate();
+    if(state.day===today)return false;
+    if(state.day<today)state.historyTotal+=daily(state);
+    state.day=today;state.done=[];
+    save();
+    return true;
+  }
+  function render(animate){
+    const today=daily(state),value=state.historyTotal+today;
+    const total=root.querySelector('#r03-total');
+    total.textContent=String(value);
+    root.querySelector('#r03-today').textContent=String(today);
+    if(animate){
+      total.classList.remove('r03-pop');
+      void total.offsetWidth;
+      total.classList.add('r03-pop');
+    }
+    keys.forEach(id=>{
+      const card=root.querySelector('[data-r03-id="'+id+'"]');
+      const completed=state.done.includes(id);
+      card.hidden=completed;
+      card.classList.remove('r03-completing');
+      const field=card.querySelector('input');
+      field.checked=completed;field.disabled=completed;
+    });
+    const complete=state.done.length===keys.length;
+    root.querySelector('#r03-complete').hidden=!complete;
+    root.querySelector('#r03-grid').hidden=complete;
+  }
+  state=load();
+  rollover();
+  render(false);
+  root.addEventListener('change',event=>{
+    const input=event.target.closest('input[data-r03-check]');
+    if(!input||!input.checked)return;
+    state=load();rollover();
+    const id=input.dataset.r03Check;
+    if(!Object.prototype.hasOwnProperty.call(kcal,id)||state.done.includes(id)){render(false);return}
+    state.done.push(id);save();
+    const card=input.closest('.r03-card');
+    card.classList.add('r03-completing');
+    input.disabled=true;
+    const today=daily(state);
+    const total=root.querySelector('#r03-total');
+    total.textContent=String(state.historyTotal+today);
+    root.querySelector('#r03-today').textContent=String(today);
+    total.classList.remove('r03-pop');void total.offsetWidth;total.classList.add('r03-pop');
+    window.setTimeout(()=>render(false),290);
+  });
+  root.querySelector('#r03-reset').addEventListener('click',()=>{
+    if(!window.confirm('Azzerare lo storico delle calorie mantenendo gli esercizi già completati oggi?'))return;
+    state=load();rollover();state.historyTotal=0;save();render(true);
+  });
+  function refresh(){state=load();rollover();render(false)}
+  window.addEventListener('storage',event=>{if(event.key===key)refresh()});
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden)refresh()});
+  window.addEventListener('focus',refresh);
+  window.setInterval(()=>{if(getDate()!==state.day)refresh()},30000);
+  // CASE247 ora usa una shell 100vh: il widget viene montato sotto l'header
+  // della shell, prima del contenuto e del widget «Il mio Perché».
+  function placeBelowHeader(){
+    const app=document.getElementById('saas-app');
+    const header=app&&app.querySelector('.saas-header');
+    if(!header)return false;
+    if(root.parentNode!==app)header.insertAdjacentElement('afterend',root);
+    root.classList.remove('saas-legacy-hidden');
+    return true;
+  }
+  if(!placeBelowHeader()){
+    const observer=new MutationObserver(()=>{if(placeBelowHeader())observer.disconnect()});
+    observer.observe(document.documentElement,{childList:true,subtree:true});
+    document.addEventListener('DOMContentLoaded',()=>{if(placeBelowHeader())observer.disconnect()},{once:true});
+  }
+})();
+</script>
+<section id="perche-widget" aria-labelledby="perche-title"><h2 id="perche-title">🎯 Qual è il mio Perché oggi?</h2><form id="perche-form" class="perche-form"><label for="input-perche" class="perche-sr-only" style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0">La mia motivazione di oggi</label><input type="text" id="input-perche" class="perche-input" placeholder="Scrivi qui la tua motivazione di oggi..." maxlength="500" autocomplete="off" required><button type="submit" class="perche-save">Salva</button></form><p id="perche-status" class="perche-status" role="status" aria-live="polite"></p><div class="perche-ticker-viewport" aria-label="Motivazioni salvate"><div id="ticker-container"><span id="ticker-text">Inserisci il tuo primo "Perché" qui sopra per iniziare...</span></div></div></section><section class="sv-tab-box" id="sv-acquisizione" aria-label="Acquisizione · Farming Avigliana">
+<div id="sv-tab-4" class="sv-panel sv-farming-panel">
+  <p class="sv-farming-info">Centro operativo Avigliana. Checklist, registro, lettere stampabili A4/A5, quotazioni OMI verificate, dossier PDF, follow-up 14:30–16:30 e tracker dei 90 giorni. I dati del registro restano nel browser; i richiami sono visibili anche nell’Agenda.</p>
+  <iframe id="sv-farming-frame" title="Farming immobiliare Avigliana · Centro acquisizione" src="./acquisizione-farming/?omi=20261120-1&rev=20261123-letter-c-a5-pub1&embed=hide-header" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+  <p class="sv-farming-fallback">Se la schermata non è visibile: <a href="./acquisizione-farming/?rev=20261121-contatti-v2#contatti" target="_blank" rel="noopener noreferrer">apri il centro acquisizione in una nuova scheda</a>.</p>
+</div></section><div id="case247-control-center" aria-label="Control Center Immobiliare La Sacra"></div><section id="case247-two-boards" aria-label="Quadri operativi CASE247"><h1>Quadri operativi</h1><p>Due pannelli a riquadri, senza elenchi interminabili. Le funzioni non collaudate sono identificate e non dichiarate attive.</p><div class="board-grid"><a class="board-card" href="./quadro-strumenti/"><b>Quadro 1 · Strumenti</b><span>Agenda, CRM, immobili, grafiche, volantini e servizi verificabili</span></a><a class="board-card" href="./quadro-social/"><b>Quadro 2 · Social e territori</b><span>Regia editoriale, comuni censiti, stati Meta e bozze, con ricerca e paginazione</span></a></div><button id="case247-legacy-toggle" type="button" aria-pressed="false">Mostra pannello storico (solo consultazione)</button><p id="case247-legacy-note">Il vecchio pannello è nascosto, non eliminato dal repository, per evitare perdita di funzioni e dati.</p></section><script>document.addEventListener('DOMContentLoaded',()=>{const b=document.getElementById('case247-legacy-toggle');if(!b)return;b.addEventListener('click',()=>{const on=document.body.classList.toggle('case247-show-legacy');b.setAttribute('aria-pressed',String(on));b.textContent=on?'Nascondi pannello storico':'Mostra pannello storico (solo consultazione)';});});</script><section id="case247-network-41" aria-label="Rete 41 comuni Facebook Instagram" style="margin:18px 24px;padding:16px 20px;border:1px solid #39b2be;border-radius:12px;background:#103543;color:#e8fff7;display:flex;gap:14px;justify-content:space-between;align-items:center;flex-wrap:wrap"><div><strong style="font-size:17px">CASE247 · REGIA SOCIAL DEI 42 COMUNI</strong><div style="font-size:13px;margin-top:3px">42 landing · 84 destinazioni Meta previste · integrazione diretta senza Metricool · account verificati in tempo reale</div></div><a href="./territori/" style="background:#4ae0ba;color:#09271d;padding:11px 15px;border-radius:8px;font-weight:800;text-decoration:none">Gestisci tutti i 42 comuni</a><a href="./territori/account-social/" style="color:#a9e9ff;font-size:13px;text-decoration:underline;font-weight:800">OAuth Facebook e registro account</a><a href="./territori/avigliana/" style="color:#c8fff1;font-size:12px;text-decoration:underline">Pilota Avigliana</a></section><section aria-label="Studio volantini A4 orizzontali" id="case247-studio-volantini" style="margin:18px 24px;padding:18px 20px;border:2px solid #43c7ff;border-radius:14px;background:linear-gradient(105deg,#052541,#0b5381);color:#fff;display:flex;gap:16px;align-items:center;justify-content:space-between;flex-wrap:wrap"><div><strong style="font-size:20px">Studio Volantini A4 · 18 immobili</strong><div style="font-size:13px;margin-top:5px;color:#d1eaff">6 modelli premium · QR individuali · caricamento della facciata esterna · festività con avvio a −30 giorni</div></div><div style="display:flex;gap:10px;flex-wrap:wrap"><a href="./volantini-premium/" style="color:#fff;background:#087cc8;border:1px solid #63d3ff;border-radius:9px;padding:13px 19px;font-weight:800;text-decoration:none">Apri Studio Volantini Premium</a><a href="./grafiche-programmate/" style="color:#082448;background:#e7f6ff;border:1px solid #7cdbff;border-radius:9px;padding:13px 19px;font-weight:900;text-decoration:none">Vedi le grafiche programmate dall’11 novembre</a></div></section><section id="case247-volantino-approvato" aria-label="Regia volantini immobiliari A5" style="margin:18px 24px;padding:18px 20px;border:2px solid #1587e3;border-radius:14px;background:#0d2d51;color:#fff;display:flex;gap:14px;flex-wrap:wrap;align-items:center;justify-content:space-between"><div><strong style="font-size:19px">Volantino A5 · Case in Pubblicità 24/7</strong><div style="font-size:13px;margin-top:5px;color:#d1eaff">4 schede per facciata · QR alle schede immobili · ritratto Joseph sul bordo · Natale dal 1° dicembre</div></div><div style="display:flex;gap:10px;flex-wrap:wrap"><a href="../campagne/case247/review/" style="color:#fff;background:#1587e3;border-radius:9px;padding:11px 16px;font-weight:800;text-decoration:none">Approva grafiche e scarica volantino PDF</a><a href="../campagne/case247/anteprime/" style="color:#fff;border:1px solid #59b9f6;border-radius:9px;padding:11px 16px;text-decoration:none">Anteprime social approvate</a></div></section><section id="case247-clienti-scheduler" class="case-hub" style="margin:24px"><h2>Clienti · Antica Cappella</h2><a class="btn primary" href="../clienti/antica-cappella/">Apri Open Social Scheduler</a></section><div class="app"><header class="topbar"><a href="./" class="logo"><div class="logomark">24/7</div><div><strong>CASE IN PUBBLICITÀ 24/7</strong><span>Dashboard principale · Siti web e social</span></div></a><div class="topactions"><a id="case247-demo-link" class="btn" href="./dashboard-prova/">DASHBOARD DI PROVA</a><a class="btn primary" href="./ztd-routine/" title="Avvia la routine Zero to Diamond">▶ AVVIA ROUTINE MATTUTINA · ZTD</a><a class="btn primary" href="./regia-territoriale/">Regia territoriale 24/7 · 41 comuni</a><a class="btn primary" href="./censimento-aziende/#oggi" target="_blank" rel="noopener noreferrer" aria-label="Apri i contatti di lavoro di Avigliana">Aziende Avigliana · Oggi</a><a class="btn primary" href="./case247-comunicazioni/">Richieste immobili · Consensi email e WhatsApp</a><a class="btn primary" href="./whatsapp-volantini/">WhatsApp volantini · Invio dopo telefonata</a><a class="btn" href="../campagne/case247/richieste-immobili/">Modulo pubblico volontario</a><a class="btn" href="../campagne/case247/auto-feed/review/#contenuti-approvati">Apri 12 grafiche approvate · Privati/Aziende</a><a class="btn primary" href="../campagne/case247/auto-feed/review/#joseph-4xday">4 grafiche Joseph · Rivedi</a><a class="btn" href="./canali-case247/">Canali CASE 24/7 · 2 colonne</a><a class="btn outline" href="https://github.com/josephsocialmedia2-spec/joseph-link-in-bio-Copia/blob/main/campagne/CONTROLLO_LANDING.md" target="_blank" rel="noopener">Registro GitHub ↗</a><a class="btn outline" href="https://github.com/josephsocialmedia2-spec/joseph-link-in-bio-Copia/actions" target="_blank" rel="noopener">Pubblicazioni ↗</a><button id="sync" class="btn" type="button">Aggiorna da GitHub</button></div></header><section id="case247-territorio" class="case-hub"><p class="eyebrow">UNA STRUTTURA · UNA REGIA · UN CANALE PER PAESE</p><h2>Case in Pubblicità 24/7 · Rete territoriale</h2><p>Una struttura centrale. Per ogni paese: una landing immobiliare, una Pagina Facebook e un account Instagram dedicati.</p><div class="case-hub-grid"><div class="case-hub-card"><strong><span data-town-count>—</span> pagine territoriali</strong><p>Un paese, una pagina e un collegamento ai suoi canali.</p><a class="btn primary" href="../paesi/">Apri tutti i paesi ↗</a></div><div class="case-hub-card"><strong><span data-draft-count>—</span> bozze territoriali</strong><p>Contenuti associati agli annunci della fonte. Nessun invio automatico alle destinazioni non collegate.</p><a class="btn" href="../campagne/case247/territorio/bozze.json" target="_blank" rel="noopener">Vedi bozze e destinazioni ↗</a></div></div><p role="status">Caricamento del registro territoriale…</p><label>Cerca paese <input type="search" placeholder="Avigliana, Almese, Rivoli…"></label><div style="overflow:auto;margin-top:18px"><table style="width:100%;border-collapse:collapse;text-align:left"><thead><tr><th>Paese</th><th>Sito</th><th>Facebook</th><th>Instagram</th><th>Collegamento FB–IG</th><th>Controllo Joseph</th><th>Metricool</th><th>Contenuti</th><th>Stato operativo</th></tr></thead><tbody data-town-rows></tbody></table></div><p><a class="btn" href="https://www.facebook.com/profile.php?id=61596180383970" target="_blank" rel="noopener">Facebook centrale ↗</a> <a class="btn" href="https://www.instagram.com/caseinpubblicita/" target="_blank" rel="noopener">Instagram centrale ↗</a></p></section><section id="case247-all-pages" style="margin:24px 0;padding:24px;background:#fff;color:#243c3c;border:1px solid #dce7e0;border-radius:16px"><h2 style="margin:0 0 8px">Tutte le pagine dei tuoi siti</h2><p style="color:#647870">Elenco completo dei sei progetti, ricerca, filtri, preferiti e anteprime.</p><a href="./tutte-le-pagine/" style="display:inline-block;padding:12px 18px;background:#08754f;color:#fff;border-radius:8px;font-weight:700">Apri la dashboard di tutte le pagine ↗</a></section><section id="case247-latest-12" class="case-hub" style="border:2px solid #3189d2"><h2>Ultime 12 grafiche CASE IN PUBBLICITÀ 24/7</h2><p>Creatività approvate il 31 ottobre 2026, pianificate per 1–4 novembre: <strong>8 Privati e 4 Aziende</strong>. Archivio GitHub: consulta la Regia pubblicazioni per gli esiti registrati.</p><div class="case-hub-links"><a class="btn primary" href="../campagne/case247/auto-feed/review/#latest-approved">Apri le ultime grafiche nella pagina di revisione</a><a class="btn" href="../campagne/case247/auto-feed/review/#archivio-privati">Privati · 8</a><a class="btn" href="../campagne/case247/auto-feed/review/#archivio-aziende">Aziende · 4</a></div><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin-top:15px"><a href="../campagne/case247/auto-feed/review/#archivio-privati"><img loading="lazy" alt="Grafica approvata CASE247-001" style="width:100%;aspect-ratio:4/5;object-fit:contain;background:white;border-radius:9px" src="../campagne/case247/editorial-queue/2026-11-01_2026-11-04/assets/CASE247-001.jpg"><small>CASE247-001</small></a><a href="../campagne/case247/auto-feed/review/#archivio-privati"><img loading="lazy" alt="Grafica approvata CASE247-002" style="width:100%;aspect-ratio:4/5;object-fit:contain;background:white;border-radius:9px" src="../campagne/case247/editorial-queue/2026-11-01_2026-11-04/assets/CASE247-002.jpg"><small>CASE247-002</small></a><a href="../campagne/case247/auto-feed/review/#archivio-privati"><img loading="lazy" alt="Grafica approvata CASE247-003" style="width:100%;aspect-ratio:4/5;object-fit:contain;background:white;border-radius:9px" src="../campagne/case247/editorial-queue/2026-11-01_2026-11-04/assets/CASE247-003.jpg"><small>CASE247-003</small></a><a href="../campagne/case247/auto-feed/review/#archivio-privati"><img loading="lazy" alt="Grafica approvata CASE247-004" style="width:100%;aspect-ratio:4/5;object-fit:contain;background:white;border-radius:9px" src="../campagne/case247/editorial-queue/2026-11-01_2026-11-04/assets/CASE247-004.jpg"><small>CASE247-004</small></a><a href="../campagne/case247/auto-feed/review/#archivio-privati"><img loading="lazy" alt="Grafica approvata CASE247-005" style="width:100%;aspect-ratio:4/5;object-fit:contain;background:white;border-radius:9px" src="../campagne/case247/editorial-queue/2026-11-01_2026-11-04/assets/CASE247-005.jpg"><small>CASE247-005</small></a><a href="../campagne/case247/auto-feed/review/#archivio-privati"><img loading="lazy" alt="Grafica approvata CASE247-006" style="width:100%;aspect-ratio:4/5;object-fit:contain;background:white;border-radius:9px" src="../campagne/case247/editorial-queue/2026-11-01_2026-11-04/assets/CASE247-006.jpg"><small>CASE247-006</small></a><a href="../campagne/case247/auto-feed/review/#archivio-privati"><img loading="lazy" alt="Grafica approvata CASE247-007" style="width:100%;aspect-ratio:4/5;object-fit:contain;background:white;border-radius:9px" src="../campagne/case247/editorial-queue/2026-11-01_2026-11-04/assets/CASE247-007.jpg"><small>CASE247-007</small></a><a href="../campagne/case247/auto-feed/review/#archivio-privati"><img loading="lazy" alt="Grafica approvata CASE247-008" style="width:100%;aspect-ratio:4/5;object-fit:contain;background:white;border-radius:9px" src="../campagne/case247/editorial-queue/2026-11-01_2026-11-04/assets/CASE247-008.jpg"><small>CASE247-008</small></a><a href="../campagne/case247/auto-feed/review/#archivio-aziende"><img loading="lazy" alt="Grafica approvata CASE247-009" style="width:100%;aspect-ratio:4/5;object-fit:contain;background:white;border-radius:9px" src="../campagne/case247/editorial-queue/2026-11-01_2026-11-04/assets/CASE247-009.jpg"><small>CASE247-009</small></a><a href="../campagne/case247/auto-feed/review/#archivio-aziende"><img loading="lazy" alt="Grafica approvata CASE247-010" style="width:100%;aspect-ratio:4/5;object-fit:contain;background:white;border-radius:9px" src="../campagne/case247/editorial-queue/2026-11-01_2026-11-04/assets/CASE247-010.jpg"><small>CASE247-010</small></a><a href="../campagne/case247/auto-feed/review/#archivio-aziende"><img loading="lazy" alt="Grafica approvata CASE247-011" style="width:100%;aspect-ratio:4/5;object-fit:contain;background:white;border-radius:9px" src="../campagne/case247/editorial-queue/2026-11-01_2026-11-04/assets/CASE247-011.jpg"><small>CASE247-011</small></a><a href="../campagne/case247/auto-feed/review/#archivio-aziende"><img loading="lazy" alt="Grafica approvata CASE247-012" style="width:100%;aspect-ratio:4/5;object-fit:contain;background:white;border-radius:9px" src="../campagne/case247/editorial-queue/2026-11-01_2026-11-04/assets/CASE247-012.jpg"><small>CASE247-012</small></a></div></section><section id="case247-latest-gallery" class="case-hub" style="border:2px solid #54dfbe"><h2>Ultime 12 grafiche CASE247 · 8 Privati + 4 Aziende</h2><p>Contenuti approvati e archiviati, con immagini e caption: dal 1° al 4 novembre 2026. La pagina di revisione mostra ora questa galleria prima delle proposte quotidiane. <strong>Consulta il registro per distinguere pubblicati, bozze e invii mancanti.</strong></p><div class="case-hub-links"><a class="btn primary" href="../campagne/case247/auto-feed/review/#contenuti-approvati">Apri tutte le 12 grafiche</a><a class="btn" href="../campagne/case247/auto-feed/review/#archivio-privati">Privati · 8</a><a class="btn" href="../campagne/case247/auto-feed/review/#archivio-aziende">Aziende · 4</a><a class="btn" href="../campagne/case247/editorial-queue/2026-11-01_2026-11-04/">Archivio completo</a></div></section><section class="case247-review-hub" aria-label="Modulo richieste immobili e banca dati consensi">
+<h2>RICHIESTE IMMOBILI · EMAIL & WHATSAPP — CONSENSO VOLONTARIO</h2>
+<p>Nuova landing per chi cerca casa, vuole vendere o promuovere un immobile commerciale. I moduli richiedono scelte separate per email e WhatsApp; la raccolta e gli invii restano disabilitati fino a verifica privacy, anti-bot e recapiti. Nessuna lista da portali viene usata per promozioni.</p>
+<div class="topactions"><a class="btn primary" href="./case247-comunicazioni/">Gestisci richieste e campagne in bozza</a><a class="btn" href="../campagne/case247/richieste-immobili/">Apri landing immobiliare</a><a class="btn" href="../campagne/case247/privacy-richieste-immobili/">Informativa in revisione</a></div>
+</section><section id="case247-review-hub" class="case247-review-hub" aria-label="Ultimi contenuti approvati">
+  <div class="review-hub-title"><div><span class="eyebrow">ARCHIVIO GRAFICHE APPROVATE</span><h2>12 nuove grafiche CASE IN PUBBLICITÀ 24/7</h2>
+  <p>I contenuti sono già in GitHub: 8 per proprietari privati e 4 per aziende. Gli orari editoriali sono 10:00, 16:00 e 20:00 Europe/Rome. Meta non è ancora abilitato.</p>
+  </div><a class="btn primary" href="../campagne/case247/auto-feed/review/#contenuti-approvati">Apri la pagina di revisione →</a></div>
+  <div class="review-hub-sectors">
+  <a class="review-hub-sector" href="../campagne/case247/auto-feed/review/#archivio-privati"><img src="../campagne/case247/editorial-queue/2026-11-01_2026-11-04/assets/CASE247-001.jpg?v=be3b27d" loading="lazy" width="300" height="375" alt="Anteprima contenuto Privati"><span><strong>PRIVATI</strong><small>8 immagini · vai alla sezione</small></span></a>
+  <a class="review-hub-sector" href="../campagne/case247/auto-feed/review/#archivio-aziende"><img src="../campagne/case247/editorial-queue/2026-11-01_2026-11-04/assets/CASE247-009.jpg?v=be3b27d" loading="lazy" width="300" height="375" alt="Anteprima contenuto Aziende"><span><strong>AZIENDE</strong><small>4 immagini · vai alla sezione</small></span></a>
+  </div>
+</section><section class="case-hub" id="case247-email-hub" style="border:2px solid #368bcd"><h2>Distribuzione volantini via email</h2><p>Rubrica con consenso documentato, campagne Privati e Aziende, programmazione Brevo, disiscrizioni e WhatsApp 371 370 8294. Gli invii restano bloccati se mancano credenziali e destinatari idonei.</p><div class="case-hub-links"><a class="btn primary" href="./email-volantini/">Apri gestione email volantini</a><a class="btn" href="../campagne/case247/auto-feed/review/#contenuti-approvati">Scegli le grafiche approvate</a></div></section><section id="case247-hub" class="case-hub"><h2>CASE IN PUBBLICITÀ 24/7 · Regia principale</h2><p>Qui gestiamo l'inventario dei siti web e i loro contenuti, divisi tra <strong>Privati</strong> e <strong>Aziende</strong>. I nuovi canali social, i gruppi Facebook e le pubblicazioni devono essere registrati e verificati prima di essere considerati attivi.</p><div class="case-hub-grid"><div class="case-hub-card"><strong>Privati · IMM</strong><p>Vendere casa, valutazioni, vendita senza agenzia, immobili ereditati. Keyword a coda corta e lunga, contenuti e schede immobiliari.</p><a class="btn primary" href="../campagne/case247/auto-feed/review/#archivio-privati">Vedi 8 grafiche Privati</a></div><div class="case-hub-card"><strong>Aziende · COM</strong><p>Negozi, capannoni, uffici e attività commerciali. Contenuti B2B, keyword e destinazioni social dedicate.</p><a class="btn primary" href="../campagne/case247/auto-feed/review/#archivio-aziende">Vedi 4 grafiche Aziende</a></div></div><div class="case-hub-links"><a class="btn" href="./canali-case247/">Gestisci Facebook e Instagram</a><a class="btn" href="../campagne/case247/auto-feed/review/#contenuti-approvati">Rivedi le grafiche</a><a class="btn" href="../campagne/case247/editorial-queue/2026-11-01_2026-11-04/">Contenuti editoriali presenti</a><a class="btn" href="https://github.com/josephsocialmedia2-spec/joseph-link-in-bio-Copia/tree/main/campagne/case247" target="_blank" rel="noopener">Cartella contenuti GitHub</a></div><div class="case-hub-links"><a class="btn primary" id="case247-whatsapp" target="_blank" rel="noopener">WhatsApp unico · 371 370 8294</a><a class="btn" href="../campagne/case247/auto-feed/review/#keyword-archive">Archivio keyword SEO</a></div><small>Messaggio WhatsApp: Nome, Cognome, Tipo di richiesta, Sito/annuncio di riferimento. Le nuove Pagine Facebook e i profili Instagram non vengono creati da questo pannello senza autorizzazione e supporto delle piattaforme. Gruppi Facebook: ricerca, valutazione pertinenza e richiesta di iscrizione assistita; pubblicazione automatica nei gruppi non abilitata.</small></section><section class="toolbar"><div class="filters" aria-label="Filtra campagne"><button class="filter" data-filter="Tutte" aria-pressed="true">Tutte</button><button class="filter" data-filter="Immobiliare" aria-pressed="false">Immobiliare</button><button class="filter" data-filter="Immobili per l’impresa" aria-pressed="false">Immobili per l’impresa</button><button class="filter" data-filter="Servizio" aria-pressed="false">Servizio</button><button class="filter" data-filter="Da migliorare" aria-pressed="false">Da migliorare</button></div><label class="search"><span aria-hidden="true">⌕</span><input id="search" type="search" placeholder="Cerca ID, titolo, settore o percorso…" aria-label="Cerca landing"></label></section><section class="workarea"><div class="panel"><div class="panelhead"><strong>TUTTE LE PAGINE</strong><span id="results-count">43 pagine</span></div><div class="list" id="list" aria-label="Elenco pagine"></div></div><aside class="panel detail" id="detail" aria-label="Scheda di miglioramento"></aside></section><section class="toolbar" style="margin-top:18px"><div class="topactions"><button class="btn" type="button" id="checkAll">Verifica URL HTTP</button><button class="btn" type="button" id="exportCsv">Esporta registro CSV</button><button class="btn" type="button" id="exportSocial">Esporta URL social JSON</button><button class="btn" type="button" id="exportNotes">Backup note JSON</button><label class="btn" for="notesImport" style="cursor:pointer">Importa note JSON</label><input type="file" id="notesImport" accept=".json,application/json" class="hide"></div><span class="helper">Il test HTTP non verifica il rendering grafico. Inventario verificato il 24/10/2026; il template tecnico interno non è una pagina pubblica.</span></section><footer class="foot"><div>© 2026 Case in Pubblicità 24/7 · Contatti: <a href="mailto:caseinpubblicita@gmail.com">caseinpubblicita@gmail.com</a> · WhatsApp 371 370 8294 · Telefono 352 202 4365</div><div><a href="https://github.com/josephsocialmedia2-spec/joseph-link-in-bio-Copia/tree/main/gestione" target="_blank" rel="noopener">Codice dashboard ↗</a></div></footer></div><div id="toast" class="toast hide" role="status" aria-live="polite"></div><script id="landing-data" type="application/json">[{"id": "HOME", "title": "Case in Pubblicità 24/7 — Catalogo immobili", "sector": "Servizio", "path": "index.html"}, {"id": "SCOPRI", "title": "Guide e annunci immobiliari", "sector": "Servizio", "path": "scopri/index.html"}, {"id": "REGIA", "title": "Case in Pubblicità 24/7 — Regia territoriale", "sector": "Servizio", "path": "gestione/index.html"}, {"id": "PARTNER", "title": "Immobiliare La Sacra · Partner commerciale", "sector": "Servizio", "path": "agenzie-partner/index.html"}, {"id": "STRATEGIE", "title": "23 strategie per agenzie immobiliari", "sector": "Servizio", "path": "strategie-immobiliari/index.html"}, {"id": "HUB", "title": "Portale delle campagne", "sector": "Servizio", "path": "campagne/index.html"}, {"id": "PRIVACY", "title": "Privacy e censimento immobiliare", "sector": "Servizio", "path": "privacy-censimento/index.html"}, {"id": "CREATIVE", "title": "10 modelli A5 e 10 banner espositivi", "sector": "Servizio", "path": "campagne/immobiliare/materiali-promozionali/index.html"}, {"id": "IMM-HUB", "title": "Indice guide immobiliari Joseph (16 landing)", "sector": "Servizio", "path": "campagne/immobiliare/index.html"}, {"id": "IMM01", "title": "Quanto vale la mia casa?", "sector": "Immobiliare", "path": "campagne/immobiliare/valore-casa/index.html"}, {"id": "IMM02", "title": "Vendere casa in Valle di Susa", "sector": "Immobiliare", "path": "campagne/immobiliare/vendere-in-zona/index.html"}, {"id": "IMM04", "title": "Non riesco a vendere casa", "sector": "Immobiliare", "path": "campagne/immobiliare/annuncio-senza-richieste/index.html"}, {"id": "IMM06", "title": "Prezzi delle case vendute nella mia zona", "sector": "Immobiliare", "path": "campagne/immobiliare/prezzi-territorio/index.html"}, {"id": "IMM08", "title": "Come preparare casa alla vendita", "sector": "Immobiliare", "path": "campagne/immobiliare/preparare-la-casa/index.html"}, {"id": "IMM09", "title": "Video per un annuncio immobiliare efficace", "sector": "Immobiliare", "path": "campagne/immobiliare/video-immobiliari/index.html"}, {"id": "IMM10", "title": "Pubblicità immobiliare ad Avigliana", "sector": "Immobiliare", "path": "campagne/immobiliare/visibilita-locale/index.html"}, {"id": "IMM11", "title": "Quanto costa vendere casa", "sector": "Immobiliare", "path": "campagne/immobiliare/percorso-di-vendita/index.html"}, {"id": "IMM12", "title": "Documenti per vendere casa", "sector": "Immobiliare", "path": "campagne/immobiliare/informazioni-prima-di-vendere/index.html"}, {"id": "IMM13", "title": "Valutazione casa Avigliana", "sector": "Immobiliare", "path": "campagne/immobiliare/valutazione-casa-avigliana/index.html"}, {"id": "IMM14", "title": "Vendere casa senza agenzia", "sector": "Immobiliare", "path": "campagne/immobiliare/vendere-senza-agenzia/index.html"}, {"id": "IMM15", "title": "Vendere casa ereditata", "sector": "Immobiliare", "path": "campagne/immobiliare/vendere-casa-ereditata/index.html"}, {"id": "IMM17", "title": "Vendere seconda casa", "sector": "Immobiliare", "path": "campagne/immobiliare/vendere-seconda-casa/index.html"}, {"id": "IMM19", "title": "Conformità catastale nella vendita di casa", "sector": "Immobiliare", "path": "campagne/immobiliare/conformita-catastale/index.html"}, {"id": "IMM20", "title": "Valutazione casa indipendente", "sector": "Immobiliare", "path": "campagne/immobiliare/valutazione-casa-indipendente/index.html"}, {"id": "IMM21", "title": "Come scegliere un'agenzia immobiliare", "sector": "Immobiliare", "path": "campagne/immobiliare/scegliere-agenzia/index.html"}, {"id": "COM01", "title": "Immobili per ristorazione in vendita e in affitto", "sector": "Immobili per l’impresa", "path": "campagne/attivita/ristoranti-prenotazioni/index.html"}, {"id": "COM02", "title": "Locali e cessioni di bar e caffetterie", "sector": "Immobili per l’impresa", "path": "campagne/attivita/bar-fasce-orarie/index.html"}, {"id": "COM03", "title": "Immobili per laboratori e pasticcerie", "sector": "Immobili per l’impresa", "path": "campagne/attivita/pasticcerie-ordini/index.html"}, {"id": "COM04", "title": "Negozi e locali commerciali in vendita e affitto", "sector": "Immobili per l’impresa", "path": "campagne/attivita/negozi-abbigliamento/index.html"}, {"id": "COM05", "title": "Locali per saloni e centri estetici", "sector": "Immobili per l’impresa", "path": "campagne/attivita/saloni-estetica/index.html"}, {"id": "COM06", "title": "Capannoni e laboratori artigianali", "sector": "Immobili per l’impresa", "path": "campagne/attivita/artigiani-preventivi/index.html"}, {"id": "COM07", "title": "Immobili ricettivi e strutture turistiche", "sector": "Immobili per l’impresa", "path": "campagne/attivita/hotel-bnb/index.html"}, {"id": "COM08", "title": "Immobili rurali e spazi per agriturismi", "sector": "Immobili per l’impresa", "path": "campagne/attivita/agriturismi-esperienze/index.html"}, {"id": "COM09", "title": "Locali per palestre e centri fitness", "sector": "Immobili per l’impresa", "path": "campagne/attivita/palestre-iscrizioni/index.html"}, {"id": "COM10", "title": "Immobili per officine e spazi produttivi", "sector": "Immobili per l’impresa", "path": "campagne/attivita/officine-servizi/index.html"}, {"id": "COM11", "title": "Uffici e studi professionali in vendita e affitto", "sector": "Immobili per l’impresa", "path": "campagne/attivita/studi-professionali/index.html"}, {"id": "COM12", "title": "Informazioni prima di acquistare un immobile commerciale", "sector": "Immobili per l’impresa", "path": "campagne/attivita/recensioni-autentiche/index.html"}, {"id": "COM13", "title": "Investimenti e immobili a reddito", "sector": "Immobili per l’impresa", "path": "campagne/attivita/clienti-di-ritorno/index.html"}, {"id": "COM14", "title": "Immobili per eventi e ristorazione", "sector": "Immobili per l’impresa", "path": "campagne/attivita/ristoranti-eventi/index.html"}, {"id": "COM15", "title": "Spazi per imprese in Valle di Susa e Torino", "sector": "Immobili per l’impresa", "path": "campagne/attivita/partnership-locali/index.html"}, {"id": "COM16", "title": "Vendere e affittare un immobile commerciale", "sector": "Immobili per l’impresa", "path": "campagne/attivita/siti-ecommerce/index.html"}, {"id": "COM17", "title": "Promozione video di immobili commerciali", "sector": "Immobili per l’impresa", "path": "campagne/attivita/video-brevi/index.html"}, {"id": "COM18", "title": "Richiedi immobili e spazi per la tua attività", "sector": "Immobili per l’impresa", "path": "campagne/attivita/richieste-whatsapp/index.html"}, {"id": "PAESE-AVIGLIANA", "title": "Case in Pubblicità 24/7 · Avigliana", "sector": "Immobiliare", "path": "paesi/avigliana/index.html"}, {"id": "PAESE-ALMESE", "title": "Case in Pubblicità 24/7 · Almese", "sector": "Immobiliare", "path": "paesi/almese/index.html"}, {"id": "PAESE-RUBIANA", "title": "Case in Pubblicità 24/7 · Rubiana", "sector": "Immobiliare", "path": "paesi/rubiana/index.html"}, {"id": "PAESE-VILLAR-DORA", "title": "Case in Pubblicità 24/7 · Villar Dora", "sector": "Immobiliare", "path": "paesi/villar-dora/index.html"}, {"id": "PAESE-CAPRIE", "title": "Case in Pubblicità 24/7 · Caprie", "sector": "Immobiliare", "path": "paesi/caprie/index.html"}, {"id": "PAESE-CONDOVE", "title": "Case in Pubblicità 24/7 · Condove", "sector": "Immobiliare", "path": "paesi/condove/index.html"}, {"id": "PAESE-SANT-AMBROGIO-DI-TORINO", "title": "Case in Pubblicità 24/7 · Sant’Ambrogio di Torino", "sector": "Immobiliare", "path": "paesi/sant-ambrogio-di-torino/index.html"}, {"id": "PAESE-CHIUSA-DI-SAN-MICHELE", "title": "Case in Pubblicità 24/7 · Chiusa di San Michele", "sector": "Immobiliare", "path": "paesi/chiusa-di-san-michele/index.html"}, {"id": "PAESE-VAIE", "title": "Case in Pubblicità 24/7 · Vaie", "sector": "Immobiliare", "path": "paesi/vaie/index.html"}, {"id": "PAESE-SAN-DIDERO", "title": "Case in Pubblicità 24/7 · San Didero", "sector": "Immobiliare", "path": "paesi/san-didero/index.html"}, {"id": "PAESE-BORGONE-SUSA", "title": "Case in Pubblicità 24/7 · Borgone Susa", "sector": "Immobiliare", "path": "paesi/borgone-susa/index.html"}, {"id": "PAESE-BUSSOLENO", "title": "Case in Pubblicità 24/7 · Bussoleno", "sector": "Immobiliare", "path": "paesi/bussoleno/index.html"}, {"id": "PAESE-CHIANOCCO", "title": "Case in Pubblicità 24/7 · Chianocco", "sector": "Immobiliare", "path": "paesi/chianocco/index.html"}, {"id": "PAESE-SUSA", "title": "Case in Pubblicità 24/7 · Susa", "sector": "Immobiliare", "path": "paesi/susa/index.html"}, {"id": "PAESE-MOMPANTERO", "title": "Case in Pubblicità 24/7 · Mompantero", "sector": "Immobiliare", "path": "paesi/mompantero/index.html"}, {"id": "PAESE-SAN-GIORIO-DI-SUSA", "title": "Case in Pubblicità 24/7 · San Giorio di Susa", "sector": "Immobiliare", "path": "paesi/san-giorio-di-susa/index.html"}, {"id": "PAESE-VILLAR-FOCCHIARDO", "title": "Case in Pubblicità 24/7 · Villar Focchiardo", "sector": "Immobiliare", "path": "paesi/villar-focchiardo/index.html"}, {"id": "PAESE-VENAUS", "title": "Case in Pubblicità 24/7 · Venaus", "sector": "Immobiliare", "path": "paesi/venaus/index.html"}, {"id": "PAESE-GIAGLIONE", "title": "Case in Pubblicità 24/7 · Giaglione", "sector": "Immobiliare", "path": "paesi/giaglione/index.html"}, {"id": "PAESE-GRAVERE", "title": "Case in Pubblicità 24/7 · Gravere", "sector": "Immobiliare", "path": "paesi/gravere/index.html"}, {"id": "PAESE-EXILLES", "title": "Case in Pubblicità 24/7 · Exilles", "sector": "Immobiliare", "path": "paesi/exilles/index.html"}, {"id": "PAESE-SALBERTRAND", "title": "Case in Pubblicità 24/7 · Salbertrand", "sector": "Immobiliare", "path": "paesi/salbertrand/index.html"}, {"id": "PAESE-OULX", "title": "Case in Pubblicità 24/7 · Oulx", "sector": "Immobiliare", "path": "paesi/oulx/index.html"}, {"id": "PAESE-SAUZE-D-OULX", "title": "Case in Pubblicità 24/7 · Sauze d’Oulx", "sector": "Immobiliare", "path": "paesi/sauze-d-oulx/index.html"}, {"id": "PAESE-CESANA-TORINESE", "title": "Case in Pubblicità 24/7 · Cesana Torinese", "sector": "Immobiliare", "path": "paesi/cesana-torinese/index.html"}, {"id": "PAESE-CLAVIERE", "title": "Case in Pubblicità 24/7 · Claviere", "sector": "Immobiliare", "path": "paesi/claviere/index.html"}, {"id": "PAESE-NOVALESA", "title": "Case in Pubblicità 24/7 · Novalesa", "sector": "Immobiliare", "path": "paesi/novalesa/index.html"}, {"id": "PAESE-MONCENISIO", "title": "Case in Pubblicità 24/7 · Moncenisio", "sector": "Immobiliare", "path": "paesi/moncenisio/index.html"}, {"id": "PAESE-PRAGELATO", "title": "Case in Pubblicità 24/7 · Pragelato", "sector": "Immobiliare", "path": "paesi/pragelato/index.html"}, {"id": "PAESE-BARDONECCHIA", "title": "Case in Pubblicità 24/7 · Bardonecchia", "sector": "Immobiliare", "path": "paesi/bardonecchia/index.html"}, {"id": "PAESE-CHIOMONTE", "title": "Case in Pubblicità 24/7 · Chiomonte", "sector": "Immobiliare", "path": "paesi/chiomonte/index.html"}, {"id": "PAESE-SANT-ANTONINO-DI-SUSA", "title": "Case in Pubblicità 24/7 · Sant’Antonino di Susa", "sector": "Immobiliare", "path": "paesi/sant-antonino-di-susa/index.html"}, {"id": "PAESE-RIVOLI", "title": "Case in Pubblicità 24/7 · Rivoli", "sector": "Immobiliare", "path": "paesi/rivoli/index.html"}, {"id": "PAESE-GIAVENO", "title": "Case in Pubblicità 24/7 · Giaveno", "sector": "Immobiliare", "path": "paesi/giaveno/index.html"}, {"id": "PAESE-GRUGLIASCO", "title": "Case in Pubblicità 24/7 · Grugliasco", "sector": "Immobiliare", "path": "paesi/grugliasco/index.html"}, {"id": "PAESE-TORINO", "title": "Case in Pubblicità 24/7 · Torino", "sector": "Immobiliare", "path": "paesi/torino/index.html"}, {"id": "PAESE-MONCALIERI", "title": "Case in Pubblicità 24/7 · Moncalieri", "sector": "Immobiliare", "path": "paesi/moncalieri/index.html"}, {"id": "PAESE-COLLEGNO", "title": "Case in Pubblicità 24/7 · Collegno", "sector": "Immobiliare", "path": "paesi/collegno/index.html"}, {"id": "PAESE-PIANEZZA", "title": "Case in Pubblicità 24/7 · Pianezza", "sector": "Immobiliare", "path": "paesi/pianezza/index.html"}, {"id": "PAESE-BORGARO-TORINESE", "title": "Case in Pubblicità 24/7 · Borgaro Torinese", "sector": "Immobiliare", "path": "paesi/borgaro-torinese/index.html"}, {"id": "PAESE-VALGIOIE", "title": "Case in Pubblicità 24/7 · Valgioie", "sector": "Immobiliare", "path": "paesi/valgioie/index.html"}]</script><script id="hint-data" type="application/json">{"PARTNER": ["Verificare che Immobiliare La Sacra sia indicata come partner commerciale immobiliare e che le attività dei mediatori abilitati siano distinte dal marketing.", "Controllare che i pulsanti WhatsApp e telefono rimangano esclusivamente quelli di Joseph.", "Aggiornare le condizioni dei piani promozionali e le autorizzazioni."], "HOME": ["Uniformare il blu del sito alla brand identity Joseph Digital Strategist del volantino.", "Verificare link alle 16 landing e all'indice tematico.", "Mantenere distinti marketing e mediazione immobiliare, e mostrare correttamente WhatsApp/telefono."], "HUB": ["Catalogo immobiliare e pagine territoriali Case in Pubblicità 24/7."], "PRIVACY": ["Richiedere la revisione del titolare, delle finalità e delle basi giuridiche prima di utilizzare la pagina per raccogliere dati.", "Sostituire gli elementi preliminari e verificare coerenza tra informative e canali di contatto.", "Evitare l’uso della pagina come sostituto di un consenso valido, quando richiesto; controllare i link da QR."], "IMM01": ["Controllare che la landing «Quanto vale la mia casa?» occupi tutta la larghezza, senza tagli del ritratto e senza testo sovrapposto.", "Controllare la fotografia nitida, il riferimento al volantino, AgentPricing e i collegamenti alle fonti ufficiali.", "Verificare il modulo WhatsApp, le validazioni e il messaggio precompilato da smartphone."], "IMM02": ["Controllare titolo e contenuti specifici sul tema: Vendere casa in Valle di Susa.", "Verificare link AgentPricing, WhatsApp tracciato IMM02, risorsa grafica artificiale e mobile.", "Verificare che le affermazioni su territorio siano accurate e non sostituiscano la consulenza professionale."], "IMM03": ["Controllare titolo e contenuti specifici sul tema: Annuncio immobiliare efficace.", "Verificare link AgentPricing, WhatsApp tracciato IMM03, risorsa grafica artificiale e mobile.", "Verificare che le affermazioni su promozione siano accurate e non sostituiscano la consulenza professionale."], "IMM04": ["Controllare titolo e contenuti specifici sul tema: Non riesco a vendere casa.", "Verificare link AgentPricing, WhatsApp tracciato IMM04, risorsa grafica artificiale e mobile.", "Verificare che le affermazioni su difficoltà siano accurate e non sostituiscano la consulenza professionale."], "IMM05": ["Controllare titolo e contenuti specifici sul tema: Pubblicizzare casa da privato.", "Verificare link AgentPricing, WhatsApp tracciato IMM05, risorsa grafica artificiale e mobile.", "Verificare che le affermazioni su promozione siano accurate e non sostituiscano la consulenza professionale."], "IMM06": ["Controllare titolo e contenuti specifici sul tema: Prezzi delle case vendute nella mia zona.", "Verificare link AgentPricing, WhatsApp tracciato IMM06, risorsa grafica artificiale e mobile.", "Verificare che le affermazioni su valutazione siano accurate e non sostituiscano la consulenza professionale."], "IMM07": ["Controllare titolo e contenuti specifici sul tema: Casa in vendita da mesi.", "Verificare link AgentPricing, WhatsApp tracciato IMM07, risorsa grafica artificiale e mobile.", "Verificare che le affermazioni su difficoltà siano accurate e non sostituiscano la consulenza professionale."], "IMM08": ["Controllare titolo e contenuti specifici sul tema: Come preparare casa alla vendita.", "Verificare link AgentPricing, WhatsApp tracciato IMM08, risorsa grafica artificiale e mobile.", "Verificare che le affermazioni su preparazione siano accurate e non sostituiscano la consulenza professionale."], "IMM09": ["Controllare titolo e contenuti specifici sul tema: Video per un annuncio immobiliare efficace.", "Verificare link AgentPricing, WhatsApp tracciato IMM09, risorsa grafica artificiale e mobile.", "Verificare che le affermazioni su promozione siano accurate e non sostituiscano la consulenza professionale."], "IMM10": ["Controllare titolo e contenuti specifici sul tema: Pubblicità immobiliare ad Avigliana.", "Verificare link AgentPricing, WhatsApp tracciato IMM10, risorsa grafica artificiale e mobile.", "Verificare che le affermazioni su promozione siano accurate e non sostituiscano la consulenza professionale."], "IMM11": ["Controllare titolo e contenuti specifici sul tema: Quanto costa vendere casa.", "Verificare link AgentPricing, WhatsApp tracciato IMM11, risorsa grafica artificiale e mobile.", "Verificare che le affermazioni su documenti siano accurate e non sostituiscano la consulenza professionale."], "IMM12": ["Controllare titolo e contenuti specifici sul tema: Documenti per vendere casa.", "Verificare link AgentPricing, WhatsApp tracciato IMM12, risorsa grafica artificiale e mobile.", "Verificare che le affermazioni su documenti siano accurate e non sostituiscano la consulenza professionale."], "COM01": ["Creare tre proposte distinte: pranzo, cena ed eventi, ciascuna con CTA coerente.", "Rendere visibili informazioni essenziali: disponibilità, proposta gastronomica e contatto.", "Separare richieste di prenotazione, prenotazioni confermate e presenze per la misurazione."], "COM02": ["Definire una fascia oraria precisa anziché parlare genericamente di più clienti.", "Proporre campagne differenziate per colazione, pausa pranzo e aperitivo.", "Prevedere un test su margine e capacità prima di proporre sconti."], "COM03": ["Inserire un esempio di processo di preventivo per torte personalizzate.", "Spiegare anticipo, tempi, porzioni e condizioni della personalizzazione.", "Creare un percorso visivo per occasioni: compleanni, wedding, ricorrenze."], "COM04": ["Creare una galleria per outfit e nuove collezioni con foto autorizzate.", "Proporre CTA distinte: 'Chiedi taglia', 'Verifica disponibilità', 'Prenota prova'.", "Inserire un calendario comunicativo per nuovi arrivi e stagionalità."], "COM05": ["Descrivere durata e destinatari dei singoli servizi con accuratezza.", "Proporre CTA per prenotazione e richiesta informazioni senza promettere risultati estetici.", "Aggiungere una FAQ su appuntamenti, cancellazioni e prima visita."], "COM06": ["Richiedere nella CTA tipo di intervento e comune per qualificare il preventivo.", "Inserire esempi di lavori reali con autorizzazione e senza dati personali.", "Dichiarare con chiarezza aree di servizio e condizioni di sopralluogo."], "COM07": ["Dividere la proposta fra soggiorni weekend, lavoro e famiglie.", "Evidenziare dotazioni e luoghi vicini basandosi su dati aggiornati.", "Dare un percorso chiaro per richiesta disponibilità e condizioni di prenotazione."], "COM08": ["Raccontare esperienze differenti per stagione e tipologia di pubblico.", "Inserire informazioni verificate su orari, accessibilità e prenotazione.", "Creare CTA separate per ristorazione e soggiorno se entrambi disponibili."], "COM09": ["Differenziare corsi per livello e obiettivo dichiarato, senza promesse fisiche.", "Aggiungere un calendario dei corsi e una CTA per prova o informazioni.", "Mostrare istruttori e servizi solo con credenziali verificabili."], "COM10": ["Creare contenuti per tagliando, controlli e interventi più richiesti.", "Inserire indicazioni sulla zona servita e modalità di appuntamento.", "Usare CTA che chieda marca/modello e problema senza fare diagnosi online."], "COM11": ["Separare aree di competenza e rispettare le norme deontologiche della professione.", "Aggiungere credenziali e qualifiche realmente verificabili.", "Strutturare FAQ informative senza sconfinare in consulenza personalizzata."], "COM12": ["Spiegare come chiedere recensioni autentiche senza incentivi scorretti.", "Mostrare il percorso di risposta alle recensioni critiche con esempi generici.", "Definire un KPI distinto tra feedback raccolti e miglioramenti reali dell’esperienza."], "COM13": ["Separare programmi fedeltà, novità e comunicazioni periodiche.", "Specificare chiaramente l’opt-in necessario per messaggi promozionali.", "Misurare ritorni e acquisti effettivi senza attribuzioni inventate."], "COM14": ["Creare sezioni separate per cerimonie, eventi aziendali e serate speciali.", "Inserire un modulo informativo con numero ospiti, data e tipo evento, tramite backend appropriato.", "Definire funnel da richiesta a conferma, presenza e annullamento."], "COM15": ["Presentare tre esempi concreti di collaborazione tra attività complementari.", "Definire benefici, responsabilità e canale di tracciamento per ciascun partner.", "Inserire una CTA 'Contatta Joseph' con messaggio WhatsApp precompilato."], "COM16": ["Confrontare landing, sito vetrina ed e-commerce in base agli obiettivi reali.", "Mostrare tre percorsi di progetto con deliverable e criteri di preventivo.", "Inserire esempi autorizzati di lavori o mockup dichiarati come tali."], "COM17": ["Proporre tre script video: domanda frequente, dietro le quinte e prova del servizio.", "Separare KPI di visibilità da richieste e appuntamenti effettivi.", "Aggiungere un esempio di calendario di produzione sostenibile."], "COM18": ["Predisporre un percorso WhatsApp specifico per servizio e richiesta.", "Spiegare gli orari di risposta senza promettere disponibilità continua.", "Attribuire le conversazioni alla campagna con codice e messaggio precompilato."], "IMM-HUB": ["Verificare che 20 argomenti distinti più la guida video siano rintracciabili nell'indice.", "Controllare ricerca e filtri delle 16 landing da smartphone.", "Verificare la coerenza visiva con il volantino A5 e l'avviso sui visual artificiali."], "IMM13": ["Controllare titolo e contenuti specifici sul tema: Valutazione casa Avigliana.", "Verificare link AgentPricing, WhatsApp tracciato IMM13, risorsa grafica artificiale e mobile.", "Verificare che le affermazioni su valutazione siano accurate e non sostituiscano la consulenza professionale."], "IMM14": ["Controllare titolo e contenuti specifici sul tema: Vendere casa senza agenzia.", "Verificare link AgentPricing, WhatsApp tracciato IMM14, risorsa grafica artificiale e mobile.", "Verificare che le affermazioni su vendita siano accurate e non sostituiscano la consulenza professionale."], "IMM15": ["Controllare titolo e contenuti specifici sul tema: Vendere casa ereditata.", "Verificare link AgentPricing, WhatsApp tracciato IMM15, risorsa grafica artificiale e mobile.", "Verificare che le affermazioni su eredità siano accurate e non sostituiscano la consulenza professionale."], "IMM16": ["Controllare titolo e contenuti specifici sul tema: Stima immobile ereditato.", "Verificare link AgentPricing, WhatsApp tracciato IMM16, risorsa grafica artificiale e mobile.", "Verificare che le affermazioni su eredità siano accurate e non sostituiscano la consulenza professionale."], "IMM17": ["Controllare titolo e contenuti specifici sul tema: Vendere seconda casa.", "Verificare link AgentPricing, WhatsApp tracciato IMM17, risorsa grafica artificiale e mobile.", "Verificare che le affermazioni su vendita siano accurate e non sostituiscano la consulenza professionale."], "IMM18": ["Controllare titolo e contenuti specifici sul tema: Differenza tra prezzo richiesto e valore della casa.", "Verificare link AgentPricing, WhatsApp tracciato IMM18, risorsa grafica artificiale e mobile.", "Verificare che le affermazioni su valutazione siano accurate e non sostituiscano la consulenza professionale."], "IMM19": ["Controllare titolo e contenuti specifici sul tema: Conformità catastale nella vendita di casa.", "Verificare link AgentPricing, WhatsApp tracciato IMM19, risorsa grafica artificiale e mobile.", "Verificare che le affermazioni su documenti siano accurate e non sostituiscano la consulenza professionale."], "IMM20": ["Controllare titolo e contenuti specifici sul tema: Valutazione casa indipendente.", "Verificare link AgentPricing, WhatsApp tracciato IMM20, risorsa grafica artificiale e mobile.", "Verificare che le affermazioni su valutazione siano accurate e non sostituiscano la consulenza professionale."], "IMM21": ["Controllare titolo e contenuti specifici sul tema: Come scegliere un'agenzia immobiliare.", "Verificare link AgentPricing, WhatsApp tracciato IMM21, risorsa grafica artificiale e mobile.", "Verificare che le affermazioni su agenzia siano accurate e non sostituiscano la consulenza professionale."], "CREATIVE": ["Verificare le anteprime grafiche di tutti i 10 volantini A5 e 10 banner 80×200.", "Controllare l'uso della nuova foto di Joseph e le destinazioni delle landing.", "Verificare che i modelli stampabili separati siano stati sottoposti a preflight tipografico."], "REGIA": ["Una struttura centrale, un registro per paese e destinazioni social separate.", "I canali non collegati non ereditano la destinazione centrale.", "Verificare la scheda originale e approvare le bozze prima della pubblicazione."], "STRATEGIE": ["Verificare tutte le 23 strategie, la ricerca per parole chiave e i filtri tematici.", "Controllare la distinzione tra marketing Case in Pubblicità 24/7 e attività riservate agli agenti abilitati.", "Verificare contenuti, CTA WhatsApp, link alla candidatura e visualizzazione su smartphone."], "SCOPRI": ["Catalogo immobiliare e pagine territoriali Case in Pubblicità 24/7."]}</script><script>
+(function(){
+"use strict";
+var REPO="josephsocialmedia2-spec/joseph-link-in-bio-Copia";
+var ORIGIN="https://josephsocialmedia2-spec.github.io/joseph-link-in-bio-Copia/";
+var GH="https://github.com/"+REPO;
+var GHDEV="https://github.dev/"+REPO;
+var records=JSON.parse(document.getElementById("landing-data").textContent);
+var hints=JSON.parse(document.getElementById("hint-data").textContent);
+var STORAGE="rmp-workbench-v2";
+var SOCIAL=[
+ {key:"facebook",label:"Facebook",host:"facebook.com",icon:'<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M22 12A10 10 0 1 0 10.44 21.9v-6.99H7.9V12h2.54V9.8c0-2.5 1.5-3.89 3.77-3.89 1.1 0 2.26.2 2.26.2v2.48H15.2c-1.25 0-1.64.78-1.64 1.57V12h2.8l-.45 2.89h-2.35v7A10 10 0 0 0 22 12Z"/></svg>'},
+ {key:"instagram",label:"Instagram",host:"instagram.com",icon:'<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="6"/><circle cx="12" cy="12" r="4"/><circle cx="18" cy="6" r="1" fill="currentColor" stroke="none"/></svg>'},
+ {key:"linkedin",label:"LinkedIn",host:"linkedin.com",icon:'<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4.8 3.5A2.1 2.1 0 1 0 4.8 7.7a2.1 2.1 0 0 0 0-4.2ZM3 9h3.5v11H3V9Zm5.7 0H12v1.5h.1A3.6 3.6 0 0 1 15.3 8.7c3.8 0 4.5 2.4 4.5 5.4V20h-3.5v-5.3c0-1.3 0-2.9-1.9-2.9s-2.2 1.4-2.2 2.8V20H8.7V9Z"/></svg>'},
+ {key:"youtube",label:"YouTube",host:"youtube.com",icon:'<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="1" y="4.5" width="22" height="15" rx="5" fill="currentColor"/><path d="m10 8 7 4-7 4Z" fill="#fff"/></svg>'},
+ {key:"tiktok",label:"TikTok",host:"tiktok.com",icon:'<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16 2c.2 2.5 1.55 3.9 4 4v3.1c-1.8-.1-3.3-.7-4.5-1.7V15c0 3.7-2.8 6.3-6.3 6.3-3.4 0-5.8-2.4-5.8-5.7 0-3.4 2.8-5.9 6.4-5.9.4 0 .7 0 1 .1v3.1c-.3-.1-.7-.2-1-.2-1.6 0-2.8 1.2-2.8 2.8 0 1.6 1.1 2.7 2.6 2.7 1.6 0 2.7-1.2 2.7-3V2Z"/></svg>'}
+];
+var publishedSocial={};
+function urlSocial(platform,value){
+ if(typeof value!=="string"||!value.trim())return "";
+ try{
+  var u=new URL(value.trim()),p=SOCIAL.find(function(t){return t.key===platform});
+  if(!p||u.protocol!=="https:"||u.username||u.password)return "";
+  var host=u.hostname.toLowerCase();
+  if(host!==p.host&&!host.endsWith("."+p.host))return "";
+  if(u.pathname==="/"&&!u.search)return "";
+  return u.href;
+ }catch(e){return ""}
+}
+function socialUrl(id,key){
+ if(id.indexOf("PAESE-")===0){
+  var townLocal=state(id).social||{};
+  if(Object.prototype.hasOwnProperty.call(townLocal,key))return urlSocial(key,townLocal[key]);
+  return urlSocial(key,(publishedSocial[id]||{})[key]||"");
+ }
+ var realEstate=/^IMM/.test(id)||["PARTNER", "STRATEGIE", "CREATIVE", "IMM-HUB"].includes(id);
+ if(realEstate&&key==="facebook")return "https://www.facebook.com/profile.php?id=61596180383970";
+ if(realEstate&&key==="instagram")return "https://www.instagram.com/caseinpubblicita/";
+ if(key==="facebook")return "https://www.facebook.com/profile.php?id=61596180383970";
+ if(key==="instagram")return "https://www.instagram.com/caseinpubblicita/";
+ var local=state(id).social||{};
+ if(Object.prototype.hasOwnProperty.call(local,key))return urlSocial(key,local[key]);
+ return urlSocial(key,(publishedSocial[id]||{})[key]||"");
+}
+function socialIcons(r){
+ return '<span class="socialRow" aria-label="Social di '+escapeHtml(r.title)+'">'+SOCIAL.map(function(p){
+  var url=socialUrl(r.id,p.key);
+  return url
+    ?'<a class="socialIcon configured" data-network="'+p.key+'" href="'+escapeHtml(url)+'" target="_blank" rel="noopener noreferrer" title="Apri '+p.label+' — '+escapeHtml(r.title)+'" aria-label="Apri '+p.label+' di '+escapeHtml(r.title)+'">'+p.icon+'</a>'
+    :'<button type="button" data-network="'+p.key+'" data-social-config="'+escapeHtml(r.id)+'" data-platform="'+p.key+'" class="socialIcon configNeeded" title="Configura '+p.label+'" aria-label="Configura '+p.label+' per '+escapeHtml(r.title)+'">'+p.icon+'</button>';
+ }).join("")+'</span>';
+}
+function formattedDate(iso){
+ if(!iso)return "";
+ var dt=new Date(iso);
+ if(!Number.isFinite(dt.getTime()))return "";
+ return new Intl.DateTimeFormat("it-IT",{timeZone:"Europe/Rome",day:"2-digit",month:"2-digit",year:"numeric"}).format(dt);
+}
+function doneControl(r){
+ var st=state(r.id),value=formattedDate(st.doneAt);
+ return '<span class="doneGroup"><button type="button" class="doneBtn '+(value?'isDone':'')+'" data-done="'+escapeHtml(r.id)+'" aria-pressed="'+(value?'true':'false')+'" title="'+(value?'Annulla FATTO':'Segna FATTO con data')+'">✓ FATTO</button><span class="doneDate '+(value?'':'missing')+'">'+(value?'<time datetime="'+escapeHtml(st.doneAt)+'">'+value+'</time>':'Data da registrare')+'</span></span>';
+}
+function toggleDone(id){
+ var r=record(id);if(!r)return;
+ if(byId("notes"))saveFields();
+ var st=state(id),oldDate=formattedDate(st.doneAt);
+ if(oldDate){
+  if(!window.confirm("Annullare FATTO di «"+r.title+"» e cancellare la data?"))return;
+  putState(id,{doneAt:null,status:st.beforeDone||"Da revisionare",beforeDone:null});
+  toast("FATTO annullato per "+id+".");
+ }else{
+  putState(id,{doneAt:new Date().toISOString(),beforeDone:st.status==="Revisionata"?"Da revisionare":st.status,status:"Revisionata"});
+  toast("FATTO registrato con data per "+id+".");
+ }
+ renderList();if(selected===id)renderDetail();
+}
+function socialEditorInputs(){
+ return SOCIAL.map(function(p){
+  return '<div class="socialField"><label for="social-'+p.key+'"><span class="socialIcon" data-network="'+p.key+'">'+p.icon+'</span>'+p.label+'</label><input class="field" id="social-'+p.key+'" type="url" inputmode="url" placeholder="https://www.'+p.host+'/..." autocomplete="url"></div>';
+ }).join("");
+}
+function saveSocial(id){
+ var result={},errors=[];
+ SOCIAL.forEach(function(p){
+  var input=byId("social-"+p.key),value=input.value.trim(),safe=urlSocial(p.key,value);
+  if(value&&!safe)errors.push(p.label);
+  result[p.key]=safe;
+ });
+ if(errors.length){
+  toast("URL non validi o di dominio errato: "+errors.join(", "));
+  var field=SOCIAL.find(function(p){return errors.includes(p.label)});
+  if(field)byId("social-"+field.key).focus();
+  return;
+ }
+ putState(id,{social:result});
+ renderList();renderDetail();
+ toast("Collegamenti salvati nel browser per "+id+".");
+}
+function exportSocialRegistry(){
+ if(byId("notes"))saveFields();
+ var data={};
+ records.forEach(function(r){
+  data[r.id]={};
+  SOCIAL.forEach(function(p){data[r.id][p.key]=socialUrl(r.id,p.key)});
+ });
+ download("social-links.json","application/json",JSON.stringify(data,null,2)+"\n");
+ toast("Archivio esportato. Pubblicalo su GitHub in gestione/social-links.json per condividerlo tra dispositivi.");
+}
+async function loadPublishedSocial(){
+ try{
+  var res=await fetch("./social-links.json",{cache:"no-store"});
+  if(!res.ok)throw Error("HTTP "+res.status);
+  var data=await res.json();
+  if(!data||typeof data!=="object"||Array.isArray(data))throw Error("Archivio social non valido");
+  publishedSocial=data;renderList();renderDetail();
+ }catch(e){toast("Archivio social non disponibile. Restano accessibili le impostazioni locali.")}
+}
+
+var selected="IMM01",filter="Tutte",term="",http={},store={};
+function byId(id){return document.getElementById(id)}
+function safelyRead(){try{return JSON.parse(localStorage.getItem(STORAGE)||"{}")}catch(e){return {}}}
+function safelyWrite(){try{localStorage.setItem(STORAGE,JSON.stringify(store));return true}catch(e){toast("Il browser non consente il salvataggio locale.");return false}}
+function escapeHtml(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+function sourceUrl(r){return GH+"/blob/main/"+r.path}
+function editUrl(r){return GH+"/edit/main/"+r.path}
+function folderUrl(r){return GH+"/tree/main/"+r.path.replace(/\/index\.html$/,"").replace(/index\.html$/,"")}
+function pageUrl(r){return ORIGIN+(r.path==="index.html"?"":r.path.slice(0,-10))}
+function record(id){return records.find(function(x){return x.id===id})}
+function state(id){return store[id]||{status:"Da revisionare",notes:"",request:"",checks:[]}}
+function putState(id,p){var prev=state(id);store[id]=Object.assign({},prev,p);safelyWrite();updateMetrics()}
+function toast(text){var t=byId("toast");t.textContent=text;t.classList.remove("hide");clearTimeout(toast._tm);toast._tm=setTimeout(function(){t.classList.add("hide")},3300)}
+function statusLabel(r){var h=http[r.id];if(!h)return ["Da verificare",""];return h.code==="ok"?["HTTP 200","good"]:h.code==="404"?["Errore 404","bad"]:["Errore HTTP","warn"]}
+function activeRecords(){return records.filter(function(r){var category=filter==="Tutte"||filter==="Da migliorare"||r.sector===filter;var pending=filter!=="Da migliorare"||!formattedDate(state(r.id).doneAt);var found=(r.id+" "+r.title+" "+r.sector+" "+r.path).toLocaleLowerCase("it").includes(term);return category&&pending&&found})}
+function updateMetrics(){ /* Riepilogo superiore rimosso dalla vista. */ }
+function renderList(){
+ var a=activeRecords(),list=byId("list");
+ byId("results-count").textContent=a.length+" pagine";
+ function rows(items){return items.map(function(r){var st=state(r.id),flag=statusLabel(r);
+  return '<article class="pageitem '+(selected===r.id?'active':'')+'"><div class="id">'+escapeHtml(r.id)+'</div><div><h3>'+escapeHtml(r.title)+'</h3><div class="meta"><span>'+escapeHtml(r.sector)+'</span><span>·</span><span><i class="dot '+flag[1]+'"></i> '+flag[0]+'</span><span class="countbadge">'+escapeHtml(st.status)+'</span></div><div class="pageWorkflow">'+doneControl(r)+socialIcons(r)+'</div></div><div class="miniActions"><button type="button" data-pick="'+escapeHtml(r.id)+'" class="'+(selected===r.id?'selected':'')+'">Gestisci</button><a href="'+pageUrl(r)+'" target="_blank" rel="noopener">Apri ↗</a><a href="'+editUrl(r)+'" target="_blank" rel="noopener">Modifica ↗</a></div></article>';
+ }).join("");}
+ var groups=[{title:"Immobiliare",sector:"Immobiliare"},{title:"Immobili per l’impresa",sector:"Immobili per l’impresa"}];
+ list.innerHTML='<div class="sectorColumns">'+groups.map(function(g){
+ var items=a.filter(function(r){return r.sector===g.sector});
+ return '<section class="sectorPanel" aria-label="'+g.title+'"><div class="panelhead"><strong>'+g.title+'</strong><span>'+items.length+' pagine</span></div><div class="sectorList">'+(items.length?rows(items):'<div class="empty">Nessuna pagina per questo filtro.</div>')+'</div></section>';
+ }).join("")+'</div>';
+ var other=a.filter(function(r){return r.sector!=="Immobiliare"&&r.sector!=="Immobili per l’impresa"});
+ if(other.length)list.innerHTML+='<section class="sectorPanel servicePages" aria-label="Pagine di servizio"><div class="panelhead"><strong>Servizio e altre pagine</strong><span>'+other.length+' pagine</span></div>'+rows(other)+'</section>';
+}
+function renderDetail(){
+ var r=record(selected);if(!r){byId("detail").innerHTML='<div class="detailbody"><p>Scegli una pagina per iniziare.</p></div>';return}
+ var st=state(r.id),ss=hints[r.id]||["Chiarire il problema del pubblico in apertura.","Rendere il beneficio concreto con un esempio verificabile.","Controllare la CTA e la coerenza del contatto."];
+ var isPrivacy=r.id==="PRIVACY";
+ var checks=ss.map(function(s,i){return '<label class="checkrow"><input type="checkbox" data-check="'+i+'" '+(st.checks&&st.checks.includes(i)?"checked":"")+'><span>'+escapeHtml(s)+'</span></label>'}).join("");
+ byId("detail").innerHTML='<div class="panelhead"><strong>WORKSHOP / '+escapeHtml(r.id)+'</strong><span>Ramo main</span></div><div class="detailbody">'
+  +'<div class="eyebrow">'+escapeHtml(r.sector)+'</div><h2 class="detailtitle">'+escapeHtml(r.title)+'</h2>'
+  +'<p class="summaryline">Seleziona una landing, annota le modifiche e apri il file specifico nell’editor GitHub.</p>'
+  +'<div class="detailmeta"><span class="chip">'+escapeHtml(r.id)+'</span><span class="chip">'+escapeHtml(st.status)+'</span><span class="chip imp">'+statusLabel(r)[0]+'</span></div>'
+  +'<div class="actions"><a class="btn primary" href="'+editUrl(r)+'" target="_blank" rel="noopener">Modifica HTML ↗</a><a class="btn" href="'+pageUrl(r)+'" target="_blank" rel="noopener">Apri pagina ↗</a><a class="btn outline" href="'+sourceUrl(r)+'" target="_blank" rel="noopener">Vedi codice ↗</a></div>'
+  +'<p class="helper">Le modifiche si applicano solo dopo il salvataggio (commit) su GitHub. L’editor richiede il tuo accesso GitHub.</p>'
+  +'<hr class="sep"><div class="sectionlabel">Miglioramenti consigliati</div><div class="checklist">'+checks+'</div>'
+  +(isPrivacy?'<p class="helper notealert">Questa pagina contiene un’informativa preliminare: non utilizzarla per una raccolta di dati personali prima della revisione giuridica.</p>':'')
+  +'<label for="taskStatus" class="fieldlabel">Stato del lavoro</label><select id="taskStatus" class="field"><option>Da revisionare</option><option>In lavorazione</option><option>Revisionata</option></select>'
+  +'<div class="pageWorkflow" style="margin-top:13px">'+doneControl(r)+socialIcons(r)+'</div>'
+  +'<hr class="sep"><div class="sectionlabel">Social dedicati a questa pagina</div><p class="socialHelp">Le icone aprono i profili social registrati dopo aver configurato URL reali. Puoi salvare i link su questo dispositivo e poi esportare il registro JSON da pubblicare su GitHub per renderli disponibili a tutti.</p><div class="socialEditor">'+socialEditorInputs()+'</div>'
+  +'<div class="socialActions"><button class="btn primary" type="button" id="saveSocial">Salva link social</button><button class="btn" type="button" id="exportSocialDetail">Esporta JSON</button><a class="btn outline" href="'+GH+'/edit/main/gestione/social-links.json" target="_blank" rel="noopener">Archivio social GitHub ↗</a></div>'
+  +'<label for="notes" class="fieldlabel">Le mie note e le idee</label><textarea id="notes" class="field" placeholder="Cosa vuoi correggere? Inserisci qui le tue osservazioni."></textarea><p class="helper">Le note rimangono soltanto in questo browser, non sul repository. Esporta un backup per non perderle. Non inserire dati personali o password.</p>'
+  +'<label for="request" class="fieldlabel">Descrivi la modifica che vuoi realizzare</label><textarea id="request" class="field" placeholder="Per esempio: riscrivi il titolo, aggiungi una sezione FAQ, cambia la CTA..."></textarea>'
+  +'<div class="actions" style="margin-top:12px"><button type="button" id="save" class="btn primary">Salva note</button><button type="button" id="openIssue" class="btn">Crea richiesta su GitHub ↗</button><button type="button" id="copyPrompt" class="btn outline">Copia istruzioni</button></div>'
+  +'<p class="helper">“Crea richiesta” apre un nuovo Issue su GitHub precompilato: non modifica la pagina automaticamente.</p>'
+  +'<hr class="sep"><div class="sectionlabel">Percorso del file</div><div class="source"><code>'+escapeHtml(r.path)+'</code></div>'
+  +'<div class="actions" style="margin-top:11px"><a class="btn small" href="'+folderUrl(r)+'" target="_blank" rel="noopener">Apri cartella ↗</a><a class="btn small" href="'+GHDEV+'" target="_blank" rel="noopener">Editor avanzato ↗</a><button class="btn small" id="copyUrl" type="button">Copia URL</button></div></div>';
+ byId("taskStatus").value=st.status;
+ SOCIAL.forEach(function(p){byId("social-"+p.key).value=socialUrl(r.id,p.key)});
+ byId("notes").value=st.notes||"";
+ byId("request").value=st.request||"";
+ Array.from(byId("detail").querySelectorAll("input[data-check]")).forEach(function(x){x.addEventListener("change",function(){var next=Array.from(byId("detail").querySelectorAll("input[data-check]:checked")).map(function(a){return Number(a.dataset.check)});putState(r.id,{checks:next})})});
+ byId("taskStatus").addEventListener("change",function(e){
+  saveFields();
+  var prev=state(r.id),status=e.target.value,patch={status:status};
+  if(status==="Revisionata"&&!formattedDate(prev.doneAt)){patch.doneAt=new Date().toISOString();patch.beforeDone=prev.status==="Revisionata"?"Da revisionare":prev.status}
+  if(status!=="Revisionata"&&formattedDate(prev.doneAt)){patch.doneAt=null;patch.beforeDone=null}
+  putState(r.id,patch);renderList();renderDetail();
+ });
+ byId("saveSocial").addEventListener("click",function(){saveSocial(r.id)});
+ byId("exportSocialDetail").addEventListener("click",exportSocialRegistry);
+ byId("notes").addEventListener("blur",function(e){putState(r.id,{notes:e.target.value})});
+ byId("request").addEventListener("blur",function(e){putState(r.id,{request:e.target.value})});
+ byId("save").addEventListener("click",function(){saveFields();toast("Note salvate in questo browser.")});
+ byId("openIssue").addEventListener("click",function(){saveFields();var text=buildPrompt(r),link=GH+"/issues/new?title="+encodeURIComponent("Miglioramento "+r.id+": "+r.title)+"&body="+encodeURIComponent(text);window.open(link,"_blank","noopener,noreferrer")});
+ byId("copyPrompt").addEventListener("click",function(){saveFields();copyText(buildPrompt(r))});
+ byId("copyUrl").addEventListener("click",function(){copyText(pageUrl(r))});
+}
+function saveFields(){var r=record(selected);if(!r)return;putState(r.id,{notes:byId("notes").value,request:byId("request").value})}
+function buildPrompt(r){var st=state(r.id),s=hints[r.id]||[];return "RICHIESTA MODIFICA LANDING\n\nCampagna: "+r.id+" — "+r.title+"\nFile: "+r.path+"\nBranch: main\nURL: "+pageUrl(r)+"\n\nModifica desiderata:\n"+(st.request||"Analizzare e migliorare la pagina mantenendo i contatti ufficiali.")+"\n\nNote:\n"+(st.notes||"Nessuna nota")+"\n\nSuggerimenti:\n"+s.map(function(x,i){return (i+1)+". "+x}).join("\n")+"\n\nVINCOLI: mantieni email caseinpubblicita@gmail.com, WhatsApp 3713708294 e telefono 3522024365. Non inserire credenziali nel sito. Non effettuare affermazioni non dimostrate; per immobiliare rispettare i ruoli professionali. Controlla la pagina mobile e link dopo il commit."}
+async function copyText(s){try{await navigator.clipboard.writeText(s);toast("Testo copiato negli appunti.")}catch(e){window.prompt("Copia il testo:",s)}}
+function select(id){if(byId("notes")&&record(selected))saveFields();selected=id;renderList();renderDetail();if(window.innerWidth<1090)byId("detail").scrollIntoView({behavior:"smooth",block:"start"})}
+function download(name,mime,content){var url=URL.createObjectURL(new Blob([content],{type:mime}));var a=document.createElement("a");a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(url)},500)}
+function exportNotes(){if(byId("notes"))saveFields();download("case247-note-landing.json","application/json",JSON.stringify({date:new Date().toISOString(),repository:REPO,notes:store},null,2));toast("Backup delle note esportato.")}
+function exportCsv(){if(byId("notes"))saveFields();var q=function(s){return '"'+String(s).replace(/"/g,'""')+'"'};var lines=[["ID","Titolo","Settore","Stato revisione","Data FATTO","Facebook","Instagram","YouTube","TikTok","URL pubblico","File Github","Ramo","Note"].map(q).join(";")];records.forEach(function(r){var st=state(r.id);lines.push([r.id,r.title,r.sector,st.status,formattedDate(st.doneAt),socialUrl(r.id,"facebook"),socialUrl(r.id,"instagram"),socialUrl(r.id,"youtube"),socialUrl(r.id,"tiktok"),pageUrl(r),sourceUrl(r),"main",st.notes||""].map(q).join(";"))});download("registro-landing-case247.csv","text/csv;charset=utf-8","\ufeff"+lines.join("\r\n"));toast("Registro CSV esportato.")}
+async function checkAll(){
+ if(byId("notes"))saveFields();
+ var btn=byId("checkAll");btn.disabled=true;btn.textContent="Verifica in corso…";var ok=0,errors=0;
+ for(var i=0;i<records.length;i+=5){
+  await Promise.all(records.slice(i,i+5).map(async function(r){try{var res=await fetch(pageUrl(r),{method:"GET",cache:"no-store"});var response=res.status;if(res.ok){var type=res.headers.get("content-type")||"";var t=await res.text();http[r.id]={code:type.includes("html")&&/<title[\s>]/i.test(t)?"ok":"other",status:response}}else http[r.id]={code:response===404?"404":"other",status:response};}catch(e){http[r.id]={code:"error",status:"Impossibile verificare"}}}));
+  updateMetrics();renderList();if(record(selected))renderDetail();
+ }
+ Object.keys(http).forEach(function(k){if(http[k].code==="ok")ok++;else errors++});
+ btn.disabled=false;btn.textContent="Verifica URL HTTP";toast("Controllo HTTP: "+ok+" risposte valide, "+errors+" errori o non verificate. Non è un test grafico.");
+}
+async function syncFromGithub(){
+ if(byId("notes"))saveFields();
+ var btn=byId("sync");btn.disabled=true;btn.textContent="Sincronizzazione…";
+ try{
+  var res=await fetch("https://api.github.com/repos/"+REPO+"/git/trees/main?recursive=1",{headers:{"Accept":"application/vnd.github+json"}});if(!res.ok)throw Error("Risposta GitHub API "+res.status);
+  var obj=await res.json();if(obj.truncated)throw Error("Elenco GitHub troncato");
+  var existing=new Set(records.map(function(r){return r.path})),count=0;
+  obj.tree.filter(function(e){return e.type==="blob"&&e.path.endsWith("/index.html")&&e.path!=="gestione/index.html"}).forEach(function(e){
+   if(existing.has(e.path))return;
+   var parts=e.path.split("/"),name=parts[parts.length-2];if(!name)return;
+   var id="NEW"+String(++count).padStart(2,"0");
+   records.push({id:id,title:name.replace(/-/g," ").replace(/^./,function(c){return c.toUpperCase()}),sector:"Nuove",path:e.path});
+  });
+  updateMetrics();renderList();toast(count?count+" nuove pagine rilevate. Titoli ricavati dai percorsi; aggiorna l'inventario GitHub per renderle permanenti.":"Nessuna nuova pagina rispetto all'inventario.");
+ }catch(e){toast("Sincronizzazione non disponibile: "+e.message+". Resta disponibile l'inventario integrato.")}
+ btn.disabled=false;btn.textContent="Aggiorna da GitHub";
+}
+store=safelyRead();
+document.querySelectorAll("[data-filter]").forEach(function(b){b.addEventListener("click",function(){filter=b.dataset.filter;document.querySelectorAll("[data-filter]").forEach(function(t){t.setAttribute("aria-pressed",String(t===b))});renderList()})});
+byId("search").addEventListener("input",function(e){term=e.target.value.toLocaleLowerCase("it").trim();renderList()});
+function handlePageClick(event){
+ var done=event.target.closest("[data-done]");
+ if(done){toggleDone(done.dataset.done);return}
+ var missing=event.target.closest("[data-social-config]");
+ if(missing){
+  select(missing.dataset.socialConfig);
+  var input=byId("social-"+missing.dataset.platform);
+  if(input)input.focus();
+  return
+ }
+ var pick=event.target.closest("[data-pick]");
+ if(pick)select(pick.dataset.pick)
+}
+byId("list").addEventListener("click",handlePageClick);
+byId("detail").addEventListener("click",handlePageClick);
+byId("exportNotes").addEventListener("click",exportNotes);
+byId("exportCsv").addEventListener("click",exportCsv);
+byId("exportSocial").addEventListener("click",exportSocialRegistry);
+byId("checkAll").addEventListener("click",checkAll);
+byId("sync").addEventListener("click",syncFromGithub);
+byId("notesImport").addEventListener("change",async function(e){
+ var file=e.target.files&&e.target.files[0];if(!file)return;
+ try{var obj=JSON.parse(await file.text());if(obj.repository!==REPO||!obj.notes||typeof obj.notes!=="object")throw Error("File non compatibile");if(!window.confirm("Importare questo backup e sostituire le note locali correnti?"))return;store=obj.notes;safelyWrite();renderList();renderDetail();updateMetrics();toast("Backup delle note importato.")}catch(err){toast("Impossibile importare: "+err.message)}finally{e.target.value=""}
+});
+updateMetrics();renderList();renderDetail();loadPublishedSocial();
+})();
+</script><script id="case247-whatsapp-link">document.getElementById("case247-whatsapp").href="https://wa.me/393713708294?text="+encodeURIComponent("Buongiorno, contatto Case in Pubblicità 24/7.\nNome:\nCognome:\nTipo di richiesta:\nSito o annuncio di riferimento:");</script><script src="b2b-status.js" defer></script><script src="./territorio.js?v=20261103-rete-verificata" defer></script><section class="case247-property-section" data-case247-properties="all"><div class="case247-property-title"><h2>Annunci aggiornati La Sacra Immobiliare</h2><a href="https://josephsocialmedia2-spec.github.io/joseph-link-in-bio-Copia/immobili/">Catalogo completo ↗</a></div><p role="status">Caricamento catalogo…</p><div class="case247-property-grid"></div></section><script src="https://josephsocialmedia2-spec.github.io/joseph-link-in-bio-Copia/case247-design.js?v=20261103-territorio" defer></script><script src="studio-2scat.js?v=20261115" defer></script><script src="studio-2scat-ui.js?v=20261118-compact1" defer></script><script src="control-center.js?v=20261120-farming1" defer></script><script src="perche-widget.js?v=20261116-1" defer></script><script src="sv-acquisizione.js?v=20261121-no-quattro-tab1" defer></script><script src="pilastri-vendite-agenda.js?v=20261118-horizontal-1" defer></script><script src="ricerca-piva-avigliana.js?v=20261119-fullprompt1" defer></script><script src="saas-shell.js?v=20261129-aziende-oggi" defer></script><script src="agenda50.js?v=20261129-aziende-oggi" defer></script><script src="agenda-unificata.js?v=20261129-aziende-oggi" defer></script><script src="agenda-strumenti-acquisizione.js?v=20261119-remove-ops1" defer></script><script>
+(function(){
+  function moveDemoLink(){
+    const nav=document.querySelector('#saas-app .saas-tabs');
+    const link=document.getElementById('case247-demo-link');
+    if(!nav||!link)return false;
+    nav.append(link);
+    return true;
+  }
+  if(moveDemoLink())return;
+  const observer=new MutationObserver(()=>{if(moveDemoLink())observer.disconnect()});
+  observer.observe(document.body,{childList:true,subtree:true});
+})();
+</script>
+</body></html>
