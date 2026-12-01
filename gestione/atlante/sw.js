@@ -1,5 +1,5 @@
 const prefix = 'atlante-' + self.registration.scope + '-';
-const cacheName = prefix + '4';
+const cacheName = prefix + '5';
 const shell = ['./','./index.html','./style.css','./app.js','./cloud.js','./schedule-parser.mjs','./vendor/pdf.min.mjs','./vendor/pdf.worker.min.mjs'];
 self.addEventListener('install', event => {
   event.waitUntil(caches.open(cacheName).then(cache => cache.addAll(shell)).then(() => self.skipWaiting()));
