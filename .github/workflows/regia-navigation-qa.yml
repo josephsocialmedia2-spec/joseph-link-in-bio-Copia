@@ -1,7 +1,7 @@
 name: Regia - collaudo navigazione reale
 on:
   push:
-    branches: [main, regia-nav-stabile-20261201]
+    branches: [main, 'regia-*']
     paths:
       - 'gestione/regia-2-3/**'
       - 'tests/regia-navigation-smoke.cjs'
