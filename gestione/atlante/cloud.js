@@ -270,10 +270,38 @@ function homeCourses(cat){
 }
 function homePrimary(g,projects){const ready=f=>projects.some(p=>p.cloudFile===f.id&&p.cloudVersion===f.modifiedTime&&p.source.trim());return [...g.files].sort((a,b)=>Number(ready(b))-Number(ready(a))||Number(!b.external)-Number(!a.external)||Number(!b.inlineText)-Number(!a.inlineText))[0]}
 
-let homeArchive=false,homeLocal=false,homeShowAll=false,homeLimit=20;
+function homeStatistics(cat,projects,review,now=Date.now()){
+ const courses=homeCourses(cat),byFile=new Map(projects.filter(p=>p.cloudFile).map(p=>[JSON.stringify([p.cloudFile,p.cloudVersion]),p]));
+ const key=f=>JSON.stringify([f.id,f.modifiedTime]),current=f=>byFile.get(key(f)),ready=p=>!!p?.source?.trim()&&p.preparation?.version==='prep-1'&&p.preparation.subject===p.subject&&!p.ocrUnverified;
+ function counts(ps){let cards=0,correct=0,due=0,minutes=0,estimated=0;for(const p of ps){const planned=Number(p.minutes);if(p.goal?.trim()&&Number.isFinite(planned)&&planned>0){minutes+=planned;estimated++}for(const c of p.cards||[]){cards++;const r=review(c);if((r?.lastGrade||c.grade)==='Corretto')correct++;if(p.approved&&(!r||Date.parse(r.due)<=now))due++}}return{cards,correct,due,minutes,estimated}}
+ const rows=courses.map(course=>{const groups=homeGroups(cat.files||[],course),files=[...new Map(groups.flatMap(g=>g.files).map(f=>[key(f),f])).values()],local=[...new Map(files.map(current).filter(Boolean).map(p=>[p.id,p])).values()];
+  const topics=groups.length,prepared=groups.filter(g=>g.files.some(f=>!f.external)&&g.files.filter(f=>!f.external).every(f=>ready(current(f)))).length,externalOnly=groups.filter(g=>g.files.every(f=>f.external)).length;
+  return {course,topics,prepared,remaining:topics-prepared-externalOnly,externalOnly,files:files.length,imported:files.filter(f=>current(f)).length,...counts(local),projectIds:local.map(p=>p.id)};
+ });
+ const active=rows.filter(r=>r.course.courseState!=='ARCHIVED'),ids=new Set(active.flatMap(r=>r.projectIds)),totals=counts(projects.filter(p=>ids.has(p.id)));
+ return{rows,active,archives:rows.length-active.length,topics:active.reduce((a,r)=>a+r.topics,0),prepared:active.reduce((a,r)=>a+r.prepared,0),remaining:active.reduce((a,r)=>a+r.remaining,0),externalOnly:active.reduce((a,r)=>a+r.externalOnly,0),...totals};
+}
+
+let homeArchive=false,homeLocal=false,homeShowAll=false,homeLimit=20,statsCourseId='';
 const homeLabels={lettere:'Lettere',progettazione:'Progettazione / Statica',gee:'Geopedologia / Estimo',inglese:'Inglese',cantiere:'Cantiere',matematica:'Matematica',topografia:'Topografia'};
 const homeName=c=>homeLabels[subjectGroup(c.name)]||c.name;
 const homeColors={lettere:'#f2a66f',progettazione:'#c99be8',gee:'#69caff',inglese:'#5fcbb0',cantiere:'#e9c777',matematica:'#92a8cf',topografia:'#6a9fff'};
+function renderStatsBubble(){const host=el('#homeStats');if(!host||project().step!==0||inverse){if(host)host.hidden=true;return}host.hidden=false;
+ const review=c=>window.atlanteStudy?.reviewState(c)||c.review||null,stats=homeStatistics(catalog,db.projects,review),selected=stats.rows.find(r=>r.course.id===statsCourseId);
+ const ranked=stats.active.filter(r=>r.remaining>0).sort((a,b)=>b.remaining-a.remaining),heavy=ranked[0];
+ const allDue=db.projects.reduce((sum,p)=>sum+(p.approved?(p.cards||[]).filter(c=>{const r=review(c);return !r||Date.parse(r.due)<=Date.now()}).length:0),0);
+ const m=selected||stats;
+ const school=catalog.schedule,now=new Intl.DateTimeFormat('sv-SE',{year:'numeric',month:'2-digit',day:'2-digit',timeZone:'Europe/Rome'}).format(new Date()),weekday=new Intl.DateTimeFormat('it-IT',{weekday:'long',timeZone:'Europe/Rome'}).format(new Date()),valid=school?.weekStart&&school?.weekEnd&&now>=school.weekStart&&now<=school.weekEnd;
+ const today=valid?[...new Set((school.slots||[]).filter(r=>String(r[0]).toLowerCase().startsWith(weekday.toLowerCase())).map(r=>r[3]))]:[];
+ const intro=selected?'<strong>'+safe(homeName(selected.course))+'</strong>'+(selected.course.courseState==='ARCHIVED'?' · corso archiviato':''):'<strong>'+stats.active.length+' corsi non archiviati</strong> · '+stats.archives+' in archivio';
+ const advice=allDue?'Priorità: '+allDue+' ripassi in scadenza. ':'';const burden=heavy?'Maggiore coda di preparazione: '+homeName(heavy.course)+' ('+heavy.remaining+'). ':'';
+ const time=m.estimated?m.minutes+' min di studio pianificati su '+m.estimated+' progetti con obiettivo.':'Tempo di studio non ancora definito.';
+ const row=r=>{const percent=r.topics?Math.round(r.prepared/r.topics*100):0;return '<button type="button" class="stats-mini" data-stats-course="'+safe(r.course.id)+'" aria-pressed="'+(selected?.course.id===r.course.id)+'" title="Apri '+safe(homeName(r.course))+'"><span class="stats-mini-top"><b>'+safe(homeName(r.course))+'</b><strong>'+r.prepared+'/'+r.topics+'</strong></span><span class="stats-bar" role="progressbar" aria-label="Argomenti preparati" aria-valuemin="0" aria-valuemax="100" aria-valuenow="'+percent+'"><span style="width:'+percent+'%;background:'+(homeColors[subjectGroup(r.course.name)]||'#69caff')+'"></span></span><small>'+r.remaining+' da preparare · '+r.correct+'/'+r.cards+' esiti corretti</small></button>'};
+ host.innerHTML='<div class="stats-avatar" aria-hidden="true">OCME</div><div class="stats-speech"><div class="row"><strong class="stats-heading">Regia · Come regolarti oggi</strong><button type="button" data-stats-reset '+(!selected?'disabled':'')+'>Vista generale</button></div><p>'+intro+' · <b>'+m.topics+' argomenti</b> · <b>'+m.prepared+' preparati</b> · '+m.remaining+' da preparare'+(m.externalOnly?' · '+m.externalOnly+' solo risorse esterne':'')+'.</p><p><b>'+m.correct+'/'+m.cards+' schede con ultimo esito corretto</b> · '+m.due+' ripassi in scadenza nella vista. '+safe(time)+'</p><p class="stats-advice">'+safe(advice+burden+(valid?(today.length?'Oggi: '+today.join(' · ')+'.':'Oggi nessuna lezione prevista.'):'Orario non sincronizzato.'))+'</p><div class="stats-minis">'+stats.active.map(row).join('')+(selected?.course.courseState==='ARCHIVED'?row(selected):'')+'</div><small class="note">Preparato = pacchetto disponibile per tutte le risorse interne dell’argomento, non padronanza. I dati dei corsi condivisi possono ricorrere in più righe; le schede totali sono deduplicate.</small></div>';
+}
+document.addEventListener('click',e=>{const b=e.target.closest('#homeStats button');if(!b)return;if(b.hasAttribute('data-stats-reset')){statsCourseId='';renderStatsBubble();return}if(b.dataset.statsCourse){selectHomeCourse(b.dataset.statsCourse,false)}});
+window.atlanteStats={render:renderStatsBubble};
+
 function renderHomeCourses(){const host=el('#homeCourses');if(!host||project().step!==0)return;
  const courses=homeCourses(catalog),active=courses.filter(c=>c.courseState!=='ARCHIVED'),archive=courses.filter(c=>c.courseState==='ARCHIVED');
  const selected=courses.find(c=>c.id===selectedCourseId)||courses.find(c=>subjectGroup(c.name)===subjectGroup(catalogSubject||project().subject))||active[0]||archive[0];
@@ -290,8 +318,8 @@ function renderHomeCourses(){const host=el('#homeCourses');if(!host||project().s
  (selected?'<section class="home-section" id="homeLessons"><div class="row"><h2>'+safe(homeName(selected))+'</h2><small>'+groups.length+' argomenti</small></div><p class="note">'+safe(selected.name+(selected.section?' · '+selected.section:'')+(selected.courseState==='ARCHIVED'?' · corso archiviato':''))+'</p>'+(groups.length?groups.slice(0,homeLimit).map(lesson).join(''):'<p class="note">Nessun materiale catalogato per questo corso.</p>')+(groups.length>homeLimit?'<button type="button" data-home-more>Mostra altri '+Math.min(20,groups.length-homeLimit)+' argomenti</button>':'')+'</section>':'')+
  (local.length?'<details data-home-details="local" '+(opened.has('local')?'open':'')+'><summary>Lezioni personali e Scuola Audio già aperte · '+local.length+'</summary>'+local.map(p=>'<div class="home-attachment"><span>'+safe(p.subject+' · '+p.name)+'</span><button type="button" data-home-project="'+safe(p.id)+'">'+(p.source.trim()?'Comprendi':'Prima lettura')+'</button></div>').join('')+'</details>':'');
 }
-function selectHomeCourse(id){const q=homeCourses(catalog).find(c=>c.id===id);if(!q)return;selectedCourseId=q.id;catalogSubject=q.name;showAllSources=false;homeLimit=20;renderSourceCloud();el('#homeLessons')?.scrollIntoView({block:'start',behavior:'smooth'})}
-window.atlanteFocusSubject=(name)=>{const group=subjectGroup(name);const courses=homeCourses(catalog);const match=courses.find(c=>c.courseState!=='ARCHIVED'&&subjectGroup(c.name)===group)||courses.find(c=>subjectGroup(c.name)===group);if(!match){notify('Nessun corso Classroom associato a '+name+'. Consulta le materie disponibili.');return}if(project().step!==0)go(0);selectHomeCourse(match.id)};
+function selectHomeCourse(id,scroll=false){const q=homeCourses(catalog).find(c=>c.id===id);if(!q)return;selectedCourseId=q.id;catalogSubject=q.name;showAllSources=false;homeLimit=20;statsCourseId=q.id;renderSourceCloud();renderStatsBubble();if(scroll)el('#homeLessons')?.scrollIntoView({block:'start',behavior:'smooth'})}
+window.atlanteFocusSubject=(name)=>{const group=subjectGroup(name);const courses=homeCourses(catalog);const match=courses.find(c=>c.courseState!=='ARCHIVED'&&subjectGroup(c.name)===group)||courses.find(c=>subjectGroup(c.name)===group);if(!match){notify('Nessun corso Classroom associato a '+name+'. Consulta le materie disponibili.');return}if(project().step!==0)go(0);selectHomeCourse(match.id,false)};
 function openHomeProject(p){if(!p)return;openReading(p);if(p.source.trim())go(2)}
 document.addEventListener('click',e=>{const b=e.target.closest('#homeCourses button');if(!b)return;if(b.dataset.homeCourse){selectHomeCourse(b.dataset.homeCourse);return}
  if(b.hasAttribute('data-home-more')){homeLimit+=20;renderHomeCourses();return}
@@ -301,7 +329,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('#homeCourses but
 });
 
 function renderSourceCloud(){
- const host=el('#sourceCloud');if(!host||project().step!==0)return;renderHomeCourses();const wasOpen=host.querySelector('details.home-settings')?.open;
+ const host=el('#sourceCloud');if(!host||project().step!==0){renderStatsBubble();return}renderHomeCourses();renderStatsBubble();const wasOpen=host.querySelector('details.home-settings')?.open;
  const p=project(),all=catalog.files||[],selector=el('#subject');const names=[...new Set([...subjects,...(catalog.classroomCourses||[]).map(c=>c.name),...all.map(f=>f.course).filter(Boolean),p.subject,catalogSubject].filter(Boolean))];if(selector){selector.innerHTML=options(names,catalogSubject||p.subject)}const chosen=catalogSubject||p.subject,group=subjectGroup(chosen);
  const matching=all.map((f,i)=>({f,i})).filter(({f})=>showAllSources||(selectedCourseId?(f.courseRefs||[]).some(r=>r.id===selectedCourseId):f.course===chosen||subjectGroup(subject(f.course))===group||(f.courseRefs||[]).some(r=>r.name===chosen||subjectGroup(subject(r.name))===group)));
  const day=new Intl.DateTimeFormat('it-IT',{weekday:'long',timeZone:'Europe/Rome'}).format(new Date());

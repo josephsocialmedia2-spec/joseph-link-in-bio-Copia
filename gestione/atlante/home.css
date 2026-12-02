@@ -4,3 +4,18 @@
 @media(max-width:1250px){body.visual-open .focus-grid,body.visual-open .home-subjects{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:540px){.focus-grid,.home-subjects{grid-template-columns:repeat(2,minmax(0,1fr))}}
 }
+@media screen{
+#homeStats{display:flex;align-items:flex-start;gap:14px;margin:12px 0}
+.stats-avatar{flex:none;display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:#07589f;color:white;font-size:10px;font-weight:800}
+.stats-speech{position:relative;flex:1;min-width:0;background:#172333;border:1px solid #3b5871;border-radius:14px;padding:12px 14px;box-shadow:0 6px 20px #0003}
+.stats-speech:before{content:"";position:absolute;left:-7px;top:15px;width:12px;height:12px;background:#172333;border-left:1px solid #3b5871;border-bottom:1px solid #3b5871;transform:rotate(45deg)}
+.stats-heading{color:#8ed5ff;font-size:12px;text-transform:uppercase;letter-spacing:.04em}
+.stats-speech p{margin:6px 0;font-size:13px;line-height:1.45;color:#d9e8f5}
+.stats-speech p b,.stats-speech p strong{color:#fff}.stats-speech .row button{font-size:11px;padding:6px 9px}
+.stats-minis{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:7px;margin:10px 0 6px;padding-top:8px;border-top:1px solid #34465b}
+.stats-mini{display:flex;flex-direction:column;gap:5px;text-align:left;min-width:0;white-space:normal!important;padding:8px!important;font-size:11px!important}
+.stats-mini-top{display:flex;justify-content:space-between;align-items:center;gap:5px;flex-wrap:wrap;width:100%}.stats-mini-top b{overflow-wrap:anywhere}.stats-mini[aria-pressed=true]{outline:2px solid #69caff;outline-offset:-2px}
+.stats-bar{height:5px;width:100%;display:block;background:#0d2439;border-radius:4px;overflow:hidden}.stats-bar>span{display:block;height:100%;border-radius:4px}.stats-mini small{font-size:10px;font-weight:400;color:#e0efff}
+.stats-speech>.note{font-size:11px}
+@media(max-width:540px){#homeStats{gap:9px}.stats-avatar{width:30px;height:30px;font-size:8px}.stats-speech{padding:9px}.stats-minis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+}
