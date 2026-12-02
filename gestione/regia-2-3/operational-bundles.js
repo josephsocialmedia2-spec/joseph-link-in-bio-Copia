@@ -1,7 +1,7 @@
 function renderOperationalBundle(kind){
  const root=ROOT, g=root+"gestione/", sop="https://josephsocialmedia2-spec.github.io/leadcontattipdf/", radar="https://josephsocialmedia2-spec.github.io/immobili-in-zona/seller_radar_auto/dashboard.html", git="https://github.com/josephsocialmedia2-spec/joseph-link-in-bio-Copia", meta="https://business.facebook.com/", w=$("work"),d=romeNow().date;
  const specs={
- news:["Newsletter, Rivista & Email",[["Newsletter · pagina pubblica",root+"newsletter/"],["Rivista",g+"rivista/"],["Outlook / Hotmail","https://outlook.live.com/mail/"],["Gmail","https://mail.google.com/"],["Tracker Farming",g+"acquisizione-farming/"],["Newsletter · ultima esecuzione",g+"newsletter/"],["Real Estate Weekly · pubblicazione",git+"/actions/workflows/real-estate-weekly-autopub.yml"]]],
+ news:["Newsletter, Rivista & Email",[["Newsletter · modifica e stampa",g+"newsletter/"],["Rivista",g+"rivista/"],["Outlook / Hotmail","https://outlook.live.com/mail/"],["Gmail","https://mail.google.com/"],["Tracker Farming",g+"acquisizione-farming/"],["Real Estate Weekly · pubblicazione",git+"/actions/workflows/real-estate-weekly-autopub.yml"]]],
  actions:["Automazioni GitHub",[]],
  opportunities:["Opportunità immobiliari",[["Seller Radar",radar],["Immobiliare.it","https://www.immobiliare.it/"],["Idealista","https://www.idealista.it/"],["Subito · immobili","https://www.subito.it/annunci-italia/vendita/immobili/"],["CRM Farming",g+"acquisizione-farming/crm/"]]],
  groups:["Gruppi Facebook per comune",[["Registro territoriale",g+"quadro-social/"]]],
