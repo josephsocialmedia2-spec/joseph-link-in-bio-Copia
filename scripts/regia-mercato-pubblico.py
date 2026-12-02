@@ -9,6 +9,7 @@ SERIES = "https://data-api.ecb.europa.eu/service/data/MIR/M.IT.B.A2C.A.C.A.2250.
 FEEDS = [
     ("economia", "Istat", "https://www.istat.it/documenti/comunicato-stampa/feed", "istat.it"),
     ("politica", "Consiglio UE", "https://www.consilium.europa.eu/it/rss/pressreleases.ashx", "consilium.europa.eu"),
+    ("politica_italia", "Senato", "https://www.senato.it/senato/feeds/1/1252.xml", "senato.it"),
     ("attualita", "Istat", "https://www.istat.it/feed", "istat.it"),
 ]
 def read(url):
@@ -30,12 +31,22 @@ def series(raw):
 def feed(raw, category, source, domain):
     if b"<!DOCTYPE" in raw.upper() or b"<!ENTITY" in raw.upper(): raise ValueError("DTD not allowed")
     root = ET.fromstring(raw); out = []; seen = set()
-    for item in root.findall(".//item"):
-        title = " ".join((item.findtext("title") or "").split())
-        link = (item.findtext("link") or "").strip()
+    def tag(el): return el.tag.rsplit("}",1)[-1]
+    def field(el, *names):
+        return next(((x.text or x.get("href") or "").strip() for x in el if tag(x) in names), "")
+    for item in root.iter():
+        if tag(item) not in ("item","entry"): continue
+        title = " ".join(field(item,"title").split())
+        link = field(item,"link")
         u = urlparse(link)
-        if not title or u.scheme != "https" or not u.hostname or not (u.hostname == domain or u.hostname.endswith("." + domain)) or u.username or u.password or link in seen: continue
-        try: dt = parsedate_to_datetime(item.findtext("pubDate") or "").astimezone(timezone.utc)
+        if not title or u.scheme not in ("http","https") or not u.hostname or not (u.hostname == domain or u.hostname.endswith("." + domain)) or u.username or u.password: continue
+        link = u._replace(scheme="https").geturl()
+        if link in seen: continue
+        raw_date = field(item,"pubDate","date","published","updated")
+        try:
+            try: dt = parsedate_to_datetime(raw_date)
+            except (ValueError,TypeError): dt = datetime.fromisoformat(raw_date.replace("Z","+00:00"))
+            dt = dt.replace(tzinfo=timezone.utc) if dt.tzinfo is None else dt.astimezone(timezone.utc)
         except (ValueError, TypeError, OverflowError): continue
         seen.add(link)
         out.append({"title": title[:240], "url": link, "date": dt.isoformat(), "category": category, "source": source})
