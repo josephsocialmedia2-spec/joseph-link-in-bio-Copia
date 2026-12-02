@@ -1,0 +1,35 @@
+name: Real Estate Weekly · foto pertinenti N02
+on:
+  push:
+    branches: [rivista-foto-articoli-20261202]
+    paths:
+      - 'scripts/rivista_n02_foto_articoli.py'
+      - '.github/workflows/rivista-foto-articoli.yml'
+permissions:
+  contents: write
+concurrency:
+  group: rivista-foto-articoli
+  cancel-in-progress: false
+jobs:
+  illustrate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: rivista-foto-articoli-20261202
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Acquire licensed photographs and update the magazine
+        run: |
+          python -m pip install --disable-pip-version-check 'pymupdf>=1.24,<2' 'pillow>=10,<13'
+          python scripts/rivista_n02_foto_articoli.py
+      - name: Commit only final magazine assets on corrective branch
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add gestione/rivista/edizioni/auto/Real_Estate_Weekly_N02_30_Novembre_2026_FOTO_ARTICOLI.pdf gestione/rivista/edizioni/latest.pdf gestione/rivista/edizioni/lettura.json gestione/rivista/edizioni/previews/2026-11-30-foto/ gestione/rivista/edizioni/foto/2026-11-30/
+          git diff --cached --quiet && exit 0
+          git commit -m "Update N02 with seven licensed article photographs and new page previews"
+          git push origin HEAD:rivista-foto-articoli-20261202
