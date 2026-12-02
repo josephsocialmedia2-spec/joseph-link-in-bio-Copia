@@ -12,7 +12,7 @@ let schoolMode=false;
 let gToken=null,mToken=null,mRefresh=null,mExpiry=0, busy=false, opened=false;const failed=new Set();
 const gbase='https://www.googleapis.com/drive/v3', mbase='https://graph.microsoft.com/v1.0', redirect=location.origin+location.pathname;
 const safe=(v)=>esc(v), el=(s)=>document.querySelector(s);
-function persist(){localStorage.setItem(ck,JSON.stringify(cfg));localStorage.setItem(mk,JSON.stringify(catalog));window.atlanteStudy?.render()}
+function persist(){localStorage.setItem(ck,JSON.stringify(cfg));localStorage.setItem(mk,JSON.stringify(catalog));window.atlanteStudy?.render();window.atlantePrep?.status()}
 let inlineStatus='';const status=(s)=>{inlineStatus=s;const a=el('#cloudStatus');if(a)a.textContent=s;renderSourceCloud();if(!opened)notify(s)};
 function report(e){status(e.message||String(e))}
 async function req(url,token,raw=false){const u=new URL(url);if(!['www.googleapis.com','sheets.googleapis.com','classroom.googleapis.com','graph.microsoft.com'].includes(u.hostname)||u.protocol!=='https:')throw Error('Destinazione API non autorizzata.');const r=await fetch(url,{headers:{Authorization:'Bearer '+token},cache:'no-store'});if(r.status===401&&['www.googleapis.com','sheets.googleapis.com','classroom.googleapis.com'].includes(u.hostname))gToken=null;if(!r.ok){let detail='';try{const e=await r.json();const reason=e?.error?.details?.find(d=>d.reason)?.reason||e?.error?.errors?.[0]?.reason||'';detail=reason==='SERVICE_DISABLED'||reason==='accessNotConfigured'?' · API non abilitata nel progetto Google Cloud':reason==='ACCESS_TOKEN_SCOPE_INSUFFICIENT'||reason==='insufficientPermissions'?' · permessi OAuth insufficienti':reason?' · '+String(reason).slice(0,100):''}catch{}throw Error(`Fonte cloud: HTTP ${r.status}${detail|| (r.status===401?' · riconnetti l’account':r.status===403?' · verifica i permessi':'')}`)}return raw?r.blob():r.json()}
@@ -145,11 +145,11 @@ async function syncClassroom(){
  const unique=new Map();if(!complete)for(const f of catalog.files||[])unique.set(f.id,f);
  for(const f of files){const old=unique.get(f.id);if(!old||(!old.classroomDrive&&f.classroomDrive)||(f.modifiedTime||'')>(old.modifiedTime||''))unique.set(f.id,f)}
  catalog.files=[...unique.values()].sort((a,b)=>(b.modifiedTime||'').localeCompare(a.modifiedTime||''));
- catalog.classroomCourses=courses.map(c=>({id:c.id,name:c.name,alternateLink:c.alternateLink||''}));
+ catalog.classroomCourses=courses.map(c=>({id:c.id,name:c.name,alternateLink:c.alternateLink||''}));catalog.classroomComplete=complete;catalog.importIssues=catalog.importIssues||{};
  catalog.lastGoogle=new Date().toISOString();
  try{await syncScheduleFromInventory()}catch(e){errors.push('Orario: '+e.message)}
  persist();
- let count=0;{failed.clear();const pending=catalog.files.filter(f=>supported(f)&&!failed.has(f.id)&&!db.projects.some(p=>p.cloudFile===f.id&&p.cloudVersion===f.modifiedTime));for(const f of pending){try{if(await importFile(f))count++}catch(e){failed.add(f.id);errors.push(f.name+': '+e.message)}}}
+ let count=0;{failed.clear();const pending=catalog.files.filter(f=>supported(f)&&!db.projects.some(p=>p.cloudFile===f.id&&p.cloudVersion===f.modifiedTime));for(const f of pending){if(!gToken&&!f.inlineText){errors.push('Sessione Google scaduta: riconnetti per proseguire.');break}try{if(await importFile(f))count++;delete catalog.importIssues[f.id]}catch(e){failed.add(f.id);catalog.importIssues[f.id]={version:f.modifiedTime,reason:String(e.message||e).slice(0,180)};errors.push(f.name+': '+e.message)}persist();window.atlantePrep?.scan()}for(const f of catalog.files){if(!supported(f)&&!f.external)catalog.importIssues[f.id]={version:f.modifiedTime,reason:'Formato non supportato dal motore di importazione'};}persist();window.atlantePrep?.scan()}
  drawCloud();status(courses.length+' corsi · '+catalog.files.length+' materiali e risorse · '+count+' nuovi progetti · '+errors.length+' segnalazioni'+(errors.length?' · '+errors.slice(0,3).join('; '):''));
 }
 function classroomLink(v){try{const u=new URL(v);return u.protocol==='https:'||u.protocol==='http:'?u.href:''}catch{return ''}}
