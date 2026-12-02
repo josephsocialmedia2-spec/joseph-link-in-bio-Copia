@@ -3,58 +3,59 @@
 <style>
 *{box-sizing:border-box}body{margin:0;background:#eaf0f6;color:#17364f;font:15px/1.55 Arial,sans-serif}.shell{max-width:1450px;margin:auto;padding:18px}.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:12px}h1{font-size:clamp(23px,3vw,34px);line-height:1.2;margin:0}h2{font-size:18px;margin:0 0 12px}.muted{color:#536a7b;font-size:12px}.btn,button{display:inline-flex;align-items:center;justify-content:center;min-height:44px;background:#173b59;color:#fff;text-decoration:none;border:0;border-radius:6px;padding:10px 15px;font:700 13px Arial;cursor:pointer}.secondary{background:#e2ebf3;color:#173b59;border:1px solid #b6ccdf}.toolbar{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}.notice{padding:10px 12px;background:#fff5df;border:1px solid #e6d3a7;border-radius:7px;font-size:13px;margin:0 0 14px}.grid{display:grid;grid-template-columns:minmax(280px,1fr) minmax(0,1.3fr);gap:16px;align-items:start}.editor{background:#fff;border:1px solid #cbd9e4;padding:18px;border-radius:8px}.editor label{display:block;font-weight:700;font-size:12px;margin:11px 0 4px}input,textarea{width:100%;border:1px solid #b7c9d6;border-radius:5px;padding:9px;font:14px/1.5 Arial;color:#17364f}textarea{min-height:100px;resize:vertical}.paper{width:100%;max-width:210mm;margin:auto;background:white;color:#16354d;padding:clamp(20px,4vw,48px);box-shadow:0 6px 24px #172f4520;overflow-wrap:anywhere;min-height:600px}.mast{display:flex;gap:12px;align-items:center;border-bottom:3px solid #c3a269;padding:0 0 14px;margin:0 0 28px}.mast img{width:68px;height:85px;object-fit:cover;object-position:center}.brand{font:700 23px/1.15 Georgia,serif}.paper h2{font:700 29px/1.2 Georgia,serif;margin:16px 0}.paper p{white-space:pre-wrap;margin:0 0 17px;font-size:15px;line-height:1.65}.paper a{color:#0b658f;text-decoration:underline;text-underline-offset:2px}.link-editor{padding:10px 0;border-bottom:1px solid #d5dfe6}.link-editor label{margin:4px 0}.link-editor button{min-height:36px;margin-top:6px}.linked-section{margin:13px 0 19px}.linked-section h3{margin:0 0 7px;font:700 17px/1.3 Georgia,serif}.linked-section ul{padding-left:19px;margin:0}.linked-section li{margin:4px 0;break-inside:avoid}.property-note{font-size:11px!important;color:#526a7c;margin-top:8px!important}.add-row{margin-top:8px}.linked-section a{font-weight:600}.signature{border-top:1px solid #d5dfe6;margin-top:30px;padding-top:18px}.foot{border-top:1px solid #d5dfe6;padding-top:14px;margin-top:24px;color:#526a7c;font-size:11px;line-height:1.5}.subject{color:#526a7c;font-size:12px}.live{font-size:13px;color:#36546c;min-height:20px}.small{font-size:12px}button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid #176a99;outline-offset:3px}@media(max-width:850px){.grid{grid-template-columns:1fr}.shell{padding:10px}.paper{min-height:0}}@media print{body{background:white;color:#111}.shell{max-width:none;padding:0}.no-print{display:none!important}.grid{display:block}.paper{padding:0;max-width:none;min-height:0;box-shadow:none}.mast,.signature,.foot{break-inside:avoid}.paper h2{font-size:24pt}.paper p{font-size:11pt}.paper a{color:inherit;text-decoration:underline}}
 [hidden]{display:none!important}.delivery{margin:24px auto 0;background:#fff;border:1px solid #cbd9e4;border-radius:8px;padding:20px;max-width:210mm;color:#17364f}.delivery h2{margin-bottom:5px}.delivery h3{margin:16px 0 7px;border-bottom:1px solid #b7c9d6;padding-bottom:5px}.delivery h4{margin:12px 0 5px}.delivery-row{display:flex;align-items:flex-start;gap:12px;border-left:3px solid #8b9f82;padding:6px 10px;margin:6px 0;background:#f2f6f8;break-inside:avoid}.delivery-row input{width:16px;flex:none;margin-top:3px}.delivery-row a{font-size:12px;color:#0b658f;margin-right:8px}.delivery-row strong{display:block}.delivery-meta{font-size:12px;color:#536a7b}.delivery .private-label{font-size:11px;letter-spacing:1px;font-weight:700;color:#526a7c;text-transform:uppercase}@media print{.delivery{border:0;border-radius:0;padding:0;max-width:none;break-before:page;margin:0}.delivery-row{background:#fff;border-left:1px solid #777}.delivery-row input{appearance:none;border:1px solid #444;border-radius:0;width:4mm;height:4mm;padding:0}.delivery h3,.delivery h4{break-after:avoid}.delivery-row a{color:inherit}.delivery-letter-only .delivery{display:none!important}.delivery-list-only .grid{display:none!important}.delivery-list-only .delivery{break-before:auto}.delivery-row a{font-size:9pt}}
-/* PREMIUM 3.0 — unico impaginato fisico e anteprima */
+/* PREMIUM 4.0 — A5 orizzontale, piega centrale, quattro pannelli A6 */
 #paper{display:none!important}
 #a5Print{display:block;min-width:0;width:100%;max-width:100%;overflow:visible;margin:0 auto;--preview-scale:1}
-@media screen{.grid{grid-template-columns:minmax(0,1fr) minmax(0,1.3fr)}#a5Print .a5-sheet{zoom:var(--preview-scale)}@media(max-width:1050px){.grid{grid-template-columns:minmax(0,1fr)}}}
 .editor{padding:12px;font-size:12px}.editor h2{font-size:15px}.editor label{font-size:11px;margin:6px 0 3px}.editor input,.editor textarea{font:12px/1.3 Arial,sans-serif;padding:6px}.editor textarea{min-height:65px}.editor fieldset{min-width:0;font-size:11px}.editor .link-editor{padding:6px 0}.editor button{font-size:11px;min-height:32px;padding:6px 9px}.editor .muted{font-size:10px}
-.a5-sheet{width:132mm;height:194mm;min-height:194mm;box-sizing:border-box;margin:0 auto 16px;background:#fff;color:#173b59;font:10pt/1.24 Arial,Helvetica,sans-serif;overflow-wrap:break-word}
-@media screen{.a5-sheet{box-shadow:0 6px 24px #173b5924}}
-.a5-front{padding:0 0 1mm;display:flex;flex-direction:column;gap:2mm}
-.a5-head{background:#173b59;color:#fff;padding:3mm 4mm;border-bottom:1.3mm solid #c3a269}
-.a5-brand{font:bold 10.5pt/1.15 Arial,sans-serif;letter-spacing:.65pt}
-.a5-date{font:8pt/1.1 Arial,sans-serif;color:#f2d6a1;letter-spacing:1.3pt;margin-top:1mm}
-.a5-intro{padding:0 3mm}
-.a5-front h2{font:bold 21pt/1.02 Arial,sans-serif;letter-spacing:-.4pt;margin:0 0 1.7mm;text-transform:uppercase}
-.a5-front h2 span{display:block}.a5-intro p{margin:0;font:10pt/1.25 Arial,sans-serif}
-.a5-section{margin:0 3mm}
-.a5-front h3{margin:0 0 1.7mm;border-bottom:.65pt solid #c3a269;padding-bottom:1mm;font:bold 12pt/1.1 Arial,sans-serif;text-transform:uppercase;letter-spacing:.3pt}
-.a5-pills{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2.4mm}
-.a5-pill{border-left:1mm solid #c3a269;padding-left:1.6mm}
-.a5-pill strong{display:block;font:bold 10pt/1.13 Arial,sans-serif;margin:0 0 .7mm}
-.a5-pill p{font:10pt/1.15 Arial,sans-serif;margin:0}
-.a5-properties{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:3mm}
-.a5-property,.a5-pill,.a5-action,.a5-action>div:last-child{min-width:0}.a5-property img{display:block;width:100%;height:40mm;object-fit:cover}
-.a5-property strong{display:block;font:bold 10.3pt/1.12 Arial,sans-serif;margin-top:1mm}
-.a5-property p{font:10pt/1.16 Arial,sans-serif;margin:.8mm 0 0}
-.a5-property a{color:inherit;text-decoration:none}
-.a5-disclaimer{font:8pt/1.15 Arial,sans-serif;color:#536a7b;margin:1mm 0 0}
-.a5-actions{margin:auto 3mm 0;border-top:.8pt solid #c3a269;padding:2mm 2mm;background:#f3f5f6;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2mm}
-.a5-action{display:flex;align-items:center;gap:1.5mm;overflow-wrap:break-word}
-.a5-action strong{font:bold 9.5pt/1.14 Arial,sans-serif;display:block;margin:0 0 .8mm;text-transform:uppercase}
-.a5-action a{color:inherit;text-decoration:none}
-.a5-action span{font:8.5pt/1.15 Arial,sans-serif;display:block}
-.a5-code{width:26mm;height:26mm;flex:none;background:white;display:block}
+.a5-sheet{width:200mm;height:137mm;min-height:137mm;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));position:relative;box-sizing:border-box;margin:0 auto 16px;background:#fff;color:#173b59;font:9pt/1.2 Arial,Helvetica,sans-serif;overflow-wrap:break-word}
+.a5-sheet::after{content:"";position:absolute;left:50%;top:0;bottom:0;border-left:.3pt dashed #b9b9b9;pointer-events:none}
+@media screen{.grid{grid-template-columns:minmax(0,1fr) minmax(0,1.3fr)}.a5-sheet{zoom:var(--preview-scale);box-shadow:0 6px 24px #173b5924}@media(max-width:1050px){.grid{grid-template-columns:minmax(0,1fr)}}}
+.a6-panel{height:137mm;min-width:0;display:flex;flex-direction:column;gap:2mm;padding:2mm 5mm;position:relative}
+.a6-panel h2,.a6-panel h3,.a6-panel p{margin:0}
+.a6-panel a{color:inherit;text-decoration:none}
+.a6-logo{display:block;width:100%;height:17mm;object-fit:contain}
+.a6-address{font:7.6pt/1.2 Arial,sans-serif;text-align:center;color:#536a7b}
+.a6-cover{gap:2.5mm}
+.a6-band{background:#173b59;color:#fff;border-bottom:1mm solid #c3a269;padding:2.7mm 3mm;font:bold 9.5pt/1.15 Arial,sans-serif;letter-spacing:.3pt}
+.a6-band span{display:block;color:#f2d6a1;font:8pt/1.1 Arial,sans-serif;margin-top:1mm}
+.a6-cover h2{font:bold 20pt/1.02 Arial,sans-serif;text-transform:uppercase;letter-spacing:-.4pt}
+.a6-cover h2 span{display:block}
+.a6-pill{border-left:1mm solid #c3a269;padding-left:2mm;font:9pt/1.2 Arial,sans-serif}
+.a6-pill strong{display:block;margin-bottom:.6mm}
+.a5-action{display:flex;align-items:center;gap:2.5mm;background:#173b59;color:white;padding:2.5mm;border-bottom:1mm solid #c3a269;margin-top:auto;min-width:0}
+.a5-action>div:last-child{min-width:0;flex:1}
+.a5-action strong{font:bold 10pt/1.14 Arial,sans-serif;display:block;text-transform:uppercase;margin-bottom:1mm}
+.a5-action span{font:8pt/1.16 Arial,sans-serif;display:block}
+.a5-code{width:27mm;height:27mm;flex:none;display:block;background:white}
 .a5-code svg{display:block;width:100%;height:100%;shape-rendering:crispEdges}
-.a5-front-footer{display:flex;align-items:center;justify-content:space-between;margin:0 3mm;padding-top:1mm;border-top:.4pt solid #d5dfe6;font:8pt/1.1 Arial,sans-serif}
-.a5-front-footer a{white-space:nowrap;font:bold 16pt/1 Arial,sans-serif;color:#173b59;text-decoration:none}
-.a5-back{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:5mm 8mm;gap:3.3mm;border-top:2mm solid #173b59;border-bottom:2mm solid #173b59}
-.a5-logo{width:94mm;height:23mm;object-fit:contain}
-.a5-portrait{width:78mm;height:80mm;object-fit:contain;object-position:center;background:#f4f6f7}
-.a5-person{font:bold 18pt/1.05 Arial,sans-serif;margin:0}
-.a5-role{font:10pt/1.2 Arial,sans-serif;color:#536a7b;letter-spacing:.8pt;text-transform:uppercase;margin-top:1mm}
-.a5-position{font:bold 16pt/1.1 Arial,sans-serif;letter-spacing:-.2pt;margin:0;padding-top:3mm;border-top:1pt solid #c3a269}
-.a5-bio{font:11pt/1.25 Arial,sans-serif;margin:0;max-width:112mm}
-.a5-contact{background:#173b59;color:white;width:100%;padding:3mm;display:flex;flex-direction:column;gap:1.4mm;border-bottom:1mm solid #c3a269}
-.a5-contact a{color:white;text-decoration:none;font:bold 18pt/1.05 Arial,sans-serif}
-.a5-contact span{font:10pt/1.2 Arial,sans-serif}
+.a6-back{align-items:center;text-align:center;gap:2.5mm}
+.a6-portrait{width:48mm;height:48mm;object-fit:cover;object-position:center;background:#f4f6f7}
+.a6-person{font:bold 15pt/1.05 Arial,sans-serif}
+.a6-role{font:8.5pt/1.15 Arial,sans-serif;text-transform:uppercase;letter-spacing:.6pt;color:#536a7b}
+.a6-bio{font:10pt/1.22 Arial,sans-serif;padding-top:2mm;border-top:.7pt solid #c3a269}
+.a6-contact{background:#173b59;color:#fff;width:100%;margin-top:auto;padding:3mm;border-bottom:1mm solid #c3a269}
+.a6-contact a{display:block;font:bold 15pt/1.1 Arial,sans-serif;white-space:nowrap;margin:1mm 0}
+.a6-contact span{display:block;font:8pt/1.18 Arial,sans-serif}
+.a6-heading{font:bold 13pt/1.1 Arial,sans-serif;text-transform:uppercase;padding-bottom:1.6mm;border-bottom:.8pt solid #c3a269}
+.a6-featured{gap:2mm}
+.a6-featured .a6-property img{height:28mm}
+.a6-property{min-width:0}
+.a6-property img{display:block;width:100%;object-fit:cover}
+.a6-property strong{display:block;font:bold 9.5pt/1.13 Arial,sans-serif;margin-top:1mm}
+.a6-property p{font:8.5pt/1.13 Arial,sans-serif;margin-top:.6mm}
+.a6-price{display:block;color:#173b59;font:bold 11pt/1.1 Arial,sans-serif;margin-top:.7mm}
+.a6-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2mm 2.5mm}
+.a6-grid .a6-property img{height:23mm}
+.a6-grid .a6-property strong{font:bold 8.5pt/1.15 Arial,sans-serif}
+.a6-grid .a6-price{font:bold 10pt/1.1 Arial,sans-serif}
+.a6-note{font:7pt/1.13 Arial,sans-serif;color:#536a7b;margin-top:auto!important}
 @media print{
- @page{size:148mm 210mm;margin:6mm}
+ @page{size:210mm 148mm;margin:5mm}
  body{background:white!important}
  .shell{max-width:none;padding:0}
  .grid{display:block!important}
  .editor,#paper{display:none!important}
- #a5Print{display:block!important;width:136mm;max-width:136mm;overflow:visible!important;margin:0 auto!important;padding:0!important;zoom:1!important}
+ #a5Print{display:block!important;width:200mm;max-width:200mm;overflow:visible!important;margin:0 auto!important;padding:0!important;zoom:1!important}
  .a5-sheet{margin:0 auto!important;zoom:1!important;box-shadow:none!important;break-inside:avoid;page-break-inside:avoid}
  .a5-front{break-after:page;page-break-after:always}
  .a5-back{break-after:auto;page-break-after:auto}
@@ -64,9 +65,9 @@
  .delivery-list-only .delivery{break-before:auto;page-break-before:auto}
 }
 </style></head>
-<body><main class="shell"><div class="top no-print"><div><h1>Newsletter mensile</h1><p class="muted">Premium 3.0 · anteprima A5 fronte-retro identica alla stampa · editor digitale separato · nessun invio automatico</p></div><a class="btn secondary" href="../regia-2-3/?op=R01#work">← Regia operativa</a></div>
+<body><main class="shell"><div class="top no-print"><div><h1>Newsletter mensile</h1><p class="muted">Premium 4.0 · A5 orizzontale pieghevole A6 · esterno e interno · editor digitale separato · nessun invio automatico</p></div><a class="btn secondary" href="../regia-2-3/?op=R01#work">← Regia operativa</a></div>
 <div class="notice no-print"><strong>Ultima esecuzione verificata: 2 dicembre 2026, 07:34 (ora italiana).</strong> Il passaggio di invio è stato saltato. Il documento qui sotto è l’edizione editoriale ampliata di dicembre 2026, con link alle fonti e alle schede. Non è una copia certificata di una newsletter inviata. <a href="https://github.com/josephsocialmedia2-spec/joseph-link-in-bio-Copia/actions/runs/46825752197" target="_blank" rel="noopener noreferrer">Registro tecnico ↗</a></div>
-<div class="toolbar no-print"><button id="save">Salva modifiche</button><button id="printLetter">Stampa lettera A5 fronte-retro</button><button class="secondary" id="previewA5" type="button">Anteprima A5</button><button class="secondary" id="print">Stampa A5 + lista consegne</button><a class="btn secondary" href="#delivery">Lista vie ↓</a><button class="secondary" id="copy">Copia testo</button><button class="secondary" id="export">Scarica testo</button><button class="secondary" id="copyHtml">Copia newsletter con link</button><button class="secondary" id="exportHtml">Scarica HTML con link</button><button class="secondary" id="reset">Ripristina modello originale</button></div><p id="state" class="live no-print" role="status"></p>
+<div class="toolbar no-print"><button id="save">Salva modifiche</button><button id="printLetter">Stampa pieghevole A5 orizzontale</button><button class="secondary" id="previewA5" type="button">Anteprima A5</button><button class="secondary" id="print">Stampa pieghevole + lista consegne</button><a class="btn secondary" href="#delivery">Lista vie ↓</a><button class="secondary" id="copy">Copia testo</button><button class="secondary" id="export">Scarica testo</button><button class="secondary" id="copyHtml">Copia newsletter con link</button><button class="secondary" id="exportHtml">Scarica HTML con link</button><button class="secondary" id="reset">Ripristina modello originale</button></div><p id="state" class="live no-print" role="status"></p>
 <div class="grid"><section class="editor no-print"><h2>Modifica newsletter digitale</h2><p class="muted">L’edizione cartacea e il report pubblico di dicembre sono curati separatamente. Le modifiche locali qui non vengono pubblicate automaticamente.</p><a class="btn secondary" href="../../osservatorio/2026-12/" target="_blank" rel="noopener noreferrer">Apri report pubblico ↗</a><form id="fields"><label for="subject">Oggetto</label><input id="subject" maxlength="220"><label for="heading">Titolo</label><input id="heading" maxlength="150"><label for="greeting">Saluto</label><input id="greeting" maxlength="150"><label for="body">Testo introduttivo</label><textarea id="body" maxlength="5000"></textarea><label for="cta">Testo del collegamento</label><input id="cta" maxlength="160"><label for="url">Collegamento al catalogo</label><input id="url" type="url" maxlength="1000"><fieldset style="border:1px solid #cbd9e4;margin-top:16px;padding:12px"><legend>Approfondimenti · titoli e URL modificabili</legend><div id="topicEditor"></div><button class="secondary add-row" type="button" id="addTopic">+ Aggiungi approfondimento</button></fieldset><fieldset style="border:1px solid #cbd9e4;margin-top:16px;padding:12px"><legend>Schede immobili e attività</legend><div id="propertyEditor"></div><button class="secondary add-row" type="button" id="addProperty">+ Aggiungi scheda</button><p class="muted">Schede selezionate dal catalogo del 21 novembre 2026. Prima di distribuirle, verifica disponibilità e dati sul sito dell’agenzia.</p></fieldset><label for="closing">Chiusura</label><textarea id="closing" maxlength="3000"></textarea><label for="signature">Firma</label><textarea id="signature" maxlength="1000"></textarea></form><p class="muted">Le modifiche rimangono in questo browser. L'editor non modifica il generatore email, non invia messaggi e non accede agli iscritti. La disiscrizione per le email reali è gestita dal server con token individuale.</p></section>
 <article class="paper" id="paper" aria-label="Sorgente per esportazione digitale"><div class="mast"><img src="../../assets/joseph-malafronte.webp" alt="Ritratto dell'autore"><div><div class="brand">CASE IN PUBBLICITÀ 24/7</div><div class="muted">Joseph Malafronte · Dicembre 2026</div></div></div><div id="pSubject" class="subject"></div><h2 id="pHeading"></h2><p id="pGreeting"></p><p id="pBody"></p><section class="linked-section" id="topicSection"><h3>In questo numero</h3><ul id="pTopics"></ul></section><section class="linked-section" id="propertySection"><h3>Schede dal catalogo</h3><ul id="pProperties"></ul><p class="property-note">Selezione dall’archivio del 21 novembre 2026; verificare disponibilità e condizioni sulle schede ufficiali.</p></section><p><a id="pCta" target="_blank" rel="noopener noreferrer"></a></p><p id="pClosing"></p><div class="signature"><p id="pSignature"></p><a href="https://wa.me/393713708294">WhatsApp · +39 371 370 8294</a></div><div class="foot">Newsletter mensile. Le email inviate agli iscritti confermati contengono il link di disiscrizione personale. <a href="../../campagne/case247/privacy-richieste-immobili/" target="_blank" rel="noopener noreferrer">Privacy</a>.</div></article><section id="a5Print" aria-label="Anteprima lettera A5 fronte-retro"></section></div><section class="delivery" id="delivery"><div class="private-label">Registro operativo separato · non distribuire ai destinatari</div><h2>Lista vie per la consegna</h2><p>Avigliana · raggio operativo 20 km · aggiornamento automatico alle 01:00 (Europe/Rome).</p><p class="delivery-meta" id="deliveryStatus" role="status">Lettura del risultato Seller Radar…</p><div class="toolbar no-print"><button id="deliveryRefresh" type="button">Aggiorna elenco</button><button id="printDelivery" type="button" class="secondary">Stampa solo lista</button><a class="btn secondary" href="https://josephsocialmedia2-spec.github.io/immobili-in-zona/seller_radar_auto/dashboard.html" target="_blank" rel="noopener noreferrer">Seller Radar ↗</a></div><div id="deliveryRows"></div><p class="delivery-meta">Ordine per distanza in linea d'aria fra centri comunali; non distanza precisa dell'immobile. Riportate soltanto vie pubblicate, con civico se presente. Ricontrollare gli annunci prima del giro. Non utilizzare per identificare gli abitanti.</p></section></main>
 <script>
@@ -112,41 +113,43 @@ function makeCode(url,parent){
  let d="";for(let y=0;y<n;y++)for(let x=0;x<n;x++)if(qr.isDark(y,x))d+="M"+(x+4)+" "+(y+4)+"h1v1h-1z";
  const p=document.createElementNS(ns,"path");p.setAttribute("d",d);p.setAttribute("fill","#000");svg.append(p);parent.append(svg);
 }
-const REPORT="https://josephsocialmedia2-spec.github.io/joseph-link-in-bio-Copia/osservatorio/2026-12/",WA="https://wa.me/393713708294";
+const REPORT="https://josephsocialmedia2-spec.github.io/joseph-link-in-bio-Copia/osservatorio/2026-12/",WA="https://wa.me/393713708294",CATALOG="https://josephsocialmedia2-spec.github.io/joseph-link-in-bio-Copia/immobili/";
+const OFFICE="Piazza XXV Aprile, 1 · Sant’Ambrogio di Torino";
+const listings=[
+["Chalet · Avigliana","Cortile privato, terrazzino e cucina a vista.",24000,"10886810075463","chalet-ad-avigliana"],
+["Trilocale con box · Sant’Ambrogio","Due camere, due balconi, box e cantina.",83000,"11283256508743","trilocale-con-il-box"],
+["Appartamento · Villar Dora","",85000,"10596910858567","appartamento-in-vendita-a-villar-dora-libero-subito-con-cortile-privato"],
+["Piano terra · Sant’Antonino","",125000,"11038271897927","appartamento-al-piano-terra-a-santantonino-di-di-susa"],
+["Monolocale · Rubiana","",19500,"10770991481159","appartamento-a-rubiana"],
+["Casa indipendente · Sant’Ambrogio","",165000,"10656178143559","casa-indipendente-ristrutturata-in-vendita-a-sant-ambrogio-di-torino"]];
 function linked(parent,href,value,cls){const a=node("a",parent,cls||"",value);a.href=href;return a}
 function action(parent,href,title,description){const a=node("div",parent,"a5-action");makeCode(href,node("div",a,"a5-code"));const t=node("div",a);const link=linked(t,href);node("strong",link,"",title);node("span",link,"",description)}
+function brand(parent){const logo=node("img",parent,"a6-logo");logo.src=window.CASE247_LA_SACRA_LOGO;logo.alt="Logo ufficiale La Sacra Immobiliare";return logo}
+function property(parent,[title,desc,price,id,slug]){const item=node("div",parent,"a6-property"),a=linked(item,"https://lasacraimmobiliare.it/products/"+slug),im=node("img",a);im.src=id==="11283256508743"?"https://lasacraimmobiliare.it/cdn/shop/files/Cucinaluminosaconvistapanoramica.png?v=1791272576&width=832":"../../catalogo-premium/photos/"+id+".jpg";im.alt=title;node("strong",a,"",title);if(desc)node("p",item,"",desc);node("span",item,"a6-price",new Intl.NumberFormat("it-IT",{style:"currency",currency:"EUR",maximumFractionDigits:0}).format(price))}
 function build(){
  if(typeof qrcode!=="function"||!window.CASE247_LA_SACRA_LOGO)throw Error("Risorse QR o logo non caricate.");
  root.replaceChildren();
- const front=node("article",root,"a5-sheet a5-front"),head=node("header",front,"a5-head");
- node("div",head,"a5-brand","OSSERVATORIO IMMOBILIARE VALLE DI SUSA");
- node("div",head,"a5-date","DICEMBRE 2026");
- const intro=node("div",front,"a5-intro");
- const title=node("h2",intro);node("span",title,"","Quanto vale oggi");node("span",title,"","la tua casa?");
- node("p",intro,"","Scopri l’andamento dei prezzi, le opportunità immobiliari e le informazioni utili per vendere o acquistare casa con maggiore consapevolezza.");
- const market=node("section",front,"a5-section");node("h3",market,"","Il mercato in breve");
- const pills=node("div",market,"a5-pills");
- for(const [title,copy] of [["Mercato locale","Confronta prezzi e caratteristiche degli immobili in zona."],["Mutui e credito","Consulta i dati BCE e l’indagine di Banca d’Italia."],["Valorizzare casa","Prepara gli ambienti, i documenti e la presentazione."]]){
- const p=node("div",pills,"a5-pill");node("strong",p,"",title);node("p",p,"",copy);}
- const prop=node("section",front,"a5-section");node("h3",prop,"","Immobili in vetrina");const grid=node("div",prop,"a5-properties");
- for(const [title,desc,id,url] of [["Chalet ad Avigliana","Cortile privato, terrazzino panoramico e cucina a vista.","10886810075463","https://lasacraimmobiliare.it/products/chalet-ad-avigliana"],["Trilocale con box a Sant’Ambrogio","Due camere, due balconi, box e cantina.","11283256508743","https://lasacraimmobiliare.it/products/trilocale-con-il-box"]]){
- const item=node("div",grid,"a5-property"),a=linked(item,url),im=node("img",a);im.src=id==="11283256508743"?"https://lasacraimmobiliare.it/cdn/shop/files/Cucinaluminosaconvistapanoramica.png?v=1791272576&width=832":"../../catalogo-premium/photos/"+id+".jpg";im.alt=title;node("strong",a,"",title);node("p",item,"",desc);}
- node("p",prop,"a5-disclaimer","Catalogo del 21 novembre 2026. Disponibilità e condizioni da verificare sulle schede ufficiali.");
- const actions=node("div",front,"a5-actions");action(actions,REPORT,"Consulta il report completo","Fonti, rivista e tutte le proposte.");action(actions,WA,"Contattami su WhatsApp","Informazioni sulla tua casa.");
- const footer=node("footer",front,"a5-front-footer");node("span",footer,"","CASE IN PUBBLICITÀ 24/7");linked(footer,"tel:+393713708294","371 370 8294");
- const back=node("article",root,"a5-sheet a5-back"),logo=node("img",back,"a5-logo");logo.src=window.CASE247_LA_SACRA_LOGO;logo.alt="Logo ufficiale La Sacra Immobiliare";
- const photo=node("img",back,"a5-portrait");photo.src="../../assets/joseph-malafronte.webp";photo.alt="Ritratto di Joseph Malafronte";
- const ident=node("div",back);node("p",ident,"a5-person","Joseph Malafronte");node("div",ident,"a5-role","Digital Strategist");
- node("h2",back,"a5-position","LA CONOSCENZA DEL TERRITORIO INCONTRA LA STRATEGIA DIGITALE.");
- node("p",back,"a5-bio","Unisco la conoscenza del mercato immobiliare locale agli strumenti digitali per offrire maggiore visibilità agli immobili e informazioni concrete a chi desidera vendere o acquistare casa.");
- const contact=node("div",back,"a5-contact");linked(contact,WA,"371 370 8294");node("span",contact,"","Avigliana · Valle di Susa");
+ const front=node("article",root,"a5-sheet a5-front");front.setAttribute("aria-label","Esterno: quarta e prima di copertina");
+ const rear=node("section",front,"a6-panel a6-back"),logo=brand(rear);
+ const photo=node("img",rear,"a6-portrait");photo.src="../../assets/joseph-malafronte.webp";photo.alt="Ritratto di Joseph Malafronte";
+ const ident=node("div",rear);node("p",ident,"a6-person","Joseph Malafronte");node("div",ident,"a6-role","Digital Strategist");
+ node("p",rear,"a6-bio","La conoscenza della Valle di Susa unita al digitale, per dare visibilità alla tua casa.");
+ const contact=node("div",rear,"a6-contact");node("span",contact,"","WHATSAPP / TELEFONO");linked(contact,WA,"+39 371 370 8294");node("span",contact,"",OFFICE);
+ const cover=node("section",front,"a6-panel a6-cover");brand(cover);node("div",cover,"a6-address",OFFICE);
+ const band=node("div",cover,"a6-band","OSSERVATORIO IMMOBILIARE");node("span",band,"","VALLE DI SUSA · DICEMBRE 2026");
+ const title=node("h2",cover);node("span",title,"","Quanto vale oggi");node("span",title,"","la tua casa?");
+ for(const [t,p] of [["Mercato locale","Confronta prezzi e opportunità tra Avigliana e Sant’Ambrogio."],["Valorizzare casa","Scopri come preparare e presentare il tuo immobile."]]){const box=node("div",cover,"a6-pill");node("strong",box,"",t);node("p",box,"",p)}
+ action(cover,REPORT,"Report mercato & valutazione","Fonti, approfondimenti e contatto WhatsApp.");
+ const back=node("article",root,"a5-sheet a5-back");back.setAttribute("aria-label","Interno: seconda e terza di copertina");
+ const featured=node("section",back,"a6-panel a6-featured");node("h2",featured,"a6-heading","Le nostre proposte in Valle di Susa");listings.slice(0,2).forEach(x=>property(featured,x));node("p",featured,"a6-note","Prezzi da catalogo del 21/11/2026; disponibilità e condizioni da verificare.");
+ const more=node("section",back,"a6-panel");node("h2",more,"a6-heading","Altre proposte");const grid=node("div",more,"a6-grid");listings.slice(2).forEach(x=>property(grid,x));action(more,CATALOG,"Sfoglia il catalogo completo","Foto, dettagli e tutte le altre offerte.");
  return {front,logo,photo};
 }
 function verifyFit(front){
  if(!front)return false;
- return front.scrollHeight<=front.clientHeight+1&&front.scrollWidth<=front.clientWidth+1;
+ return [front,...front.querySelectorAll(".a6-panel")].every(e=>e.scrollHeight<=e.clientHeight+1&&e.scrollWidth<=e.clientWidth+1);
 }
-function fitPreview(){const scale=Math.min(1,Math.max(.1,(root.clientWidth-2)/(132*96/25.4)));root.style.setProperty("--preview-scale",String(scale));}
+function fitPreview(){const scale=Math.min(1,Math.max(.1,(root.clientWidth-2)/(200*96/25.4)));root.style.setProperty("--preview-scale",String(scale));}
 if(typeof ResizeObserver!=="undefined")new ResizeObserver(fitPreview).observe(root);window.addEventListener("resize",fitPreview);fitPreview();
 function status(t){$("state").textContent=t}
 async function prepare(print,only){
@@ -157,9 +160,9 @@ async function prepare(print,only){
  await Promise.all([...root.querySelectorAll("img")].map(i=>i.decode()));
  body.classList.remove("delivery-letter-only","delivery-list-only");
  if(only)body.classList.add("delivery-letter-only");
- status("Stampa A5 pronta: fronte-retro, lato lungo, scala 100%.");
+ status("Stampa A5 pronta: orizzontale, fronte-retro lato corto, scala 100%, piega centrale a 105 mm.");
  window.print();
- }else{root.scrollIntoView({block:"start"});status("Anteprima identica alla stampa A5: "+front.querySelectorAll(".a5-code").length+" QR individuali.");}
+ }else{root.scrollIntoView({block:"start"});status("Anteprima identica alla stampa A5: "+root.querySelectorAll(".a5-code").length+" QR individuali.");}
  }catch(e){status("Stampa A5 non disponibile: "+e.message);}
 }
 $("print").onclick=()=>prepare(true,false);
