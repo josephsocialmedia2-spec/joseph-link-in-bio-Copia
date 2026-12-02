@@ -23,3 +23,4 @@ jobs:
       - run: node gestione/atlante/classroom-audit.test.cjs
       - run: node --check gestione/atlante/boot.js && node --check gestione/atlante/project-storage.js && node --check gestione/atlante/ocr.js
       - run: node gestione/atlante/import-queue.test.cjs
+      - run: node gestione/atlante/home.test.cjs
