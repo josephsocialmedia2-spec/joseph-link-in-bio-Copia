@@ -6,7 +6,7 @@ const rows=[
 ["03","Presidio","09:00","09:30","Controlla gruppi Facebook",g+"quadro-social/","Verifica richieste locali e registra opportunità pertinenti."],
 ["04","Presidio","09:00","09:30","Verifica pubblicazioni social",g+"quadro-social/","Controlla le pubblicazioni realmente uscite."],
 ["05","Presidio","09:00","09:30","Gestisci richieste PDF",sop,"Controlla le richieste effettive e i consensi PDF."],
-["06","Preparazione","09:30","10:00","Consulta Seller Radar","https://josephsocialmedia2-spec.github.io/immobili-in-zona/seller_radar_auto/dashboard.html","Verifica opportunità e fonti; seleziona i target."],
+["06","Preparazione","09:30","10:00","Consulta Seller Radar","internal:bundle:radar","Verifica opportunità e fonti; seleziona i target."],
 ["07","Preparazione","09:30","10:00","Consulta zone e valori OMI",g+"acquisizione-farming/","Consulta le quotazioni della zona attiva."],
 ["08","Preparazione","09:30","10:00","Seleziona territorio e strade",g+"acquisizione-farming/","Definisci micro-zona, strade e percorso."],
 ["09","Preparazione","09:30","10:00","Prepara lista contatti","internal:master:queue","Ordina la coda; verifica recapiti e base di contatto, obiettivo 30–40."],
@@ -37,7 +37,7 @@ const period=[
 ["P-MONTH","Presidio","09:00","09:30","Controlla newsletter e tracker Farming",git+"/actions","Verifica esiti newsletter e controlli periodici Farming nel modulo originale."]
 ];
 function legacySteps(d){const t=new Date(d+"T12:00:00Z");if(!Number.isFinite(t.getTime()))return [];let dow=t.getUTCDay();if(dow===0)return [];let a=rows.filter(x=>dow!==6||x[1]!=="Studio");const prev=new Date(t);prev.setUTCDate(prev.getUTCDate()-1);if([1,25].includes(t.getUTCDate())||dow===1&&[1,25].includes(prev.getUTCDate()))a=[period[1],...a];if(dow===5)a.splice(a.findIndex(x=>x[0]==="25"),0,period[0]);return a.map(([id,block,start,end,title,target,proc])=>({id,block,start,end,title,target,proc}))}
-const cutoff="2026-12-01",radar="https://josephsocialmedia2-spec.github.io/immobili-in-zona/seller_radar_auto/dashboard.html";
+const cutoff="2026-12-01",radar="internal:bundle:radar";
 const consolidated=[
 ["R01","Presidio digitale","09:00","09:30","Newsletter, Rivista & Email","internal:bundle:news","Controlla newsletter, edizione pubblicata, posta e tracker Farming; il controllo non equivale a pubblicare."],
 ["R02","Presidio digitale","09:00","09:30","Automazioni GitHub (SÌ / NO)","internal:bundle:actions","Apri i registri dei workflow, registra lo stato osservato e annota eventuali anomalie."],
