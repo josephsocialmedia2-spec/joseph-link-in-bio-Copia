@@ -8,7 +8,7 @@ const subjects=['Statica','Progettazione','Geopedologia','Topografia','Matematic
 const fresh=(name='Il mio quaderno',subject='Statica')=>({id:id(),name,subject,source:'',filename:'',exercises:'',index:'',goal:'',days:'5',minutes:'100',idea:'',solution:'',vision:'',schema:'',approved:false,cards:[],active:0,step:0,filter:'Tutti',quiz:null});
 const first=fresh(), key='atlante.ocme.v1', blank={version:1,current:first.id,projects:[first],paos:Array.from({length:100},()=>({person:'',action:'',object:''}))};
 let db=blank,storageError='',inverse=false,code='00',timer,speechToken=0;
-try{const raw=localStorage.getItem(key);if(raw)db=validate(JSON.parse(raw))}catch(e){storageError='Archivio locale illeggibile. Esporta i dati originali da Progetti e backup prima di ripristinare.'}
+try{const raw=localStorage.getItem(key),stored=window.atlanteProjectStore?.initial;if(stored)db=validate(stored);else if(raw)db=validate(JSON.parse(raw))}catch(e){storageError='Archivio locale illeggibile. Esporta i dati originali da Progetti e backup prima di ripristinare.'}
 function validate(d){
  if(d?.version!==1||!Array.isArray(d.projects)||!d.projects.length||!Array.isArray(d.paos)||d.paos.length!==100)throw Error('Formato di backup non valido');
  const ids=new Set();
@@ -21,7 +21,7 @@ function validate(d){
 }
 const project=()=>db.projects.find(p=>p.id===db.current);
 const card=()=>project().cards[project().active];
-function save(){try{if(storageError)throw Error(storageError);localStorage.setItem(key,JSON.stringify(db));$('#save').textContent='Salvato su questo dispositivo';return true}catch(e){$('#save').textContent=storageError||'Memoria piena o indisponibile · esporta il backup';return false}}
+function save(){try{if(storageError)throw Error(storageError);if(window.atlanteProjectStore)return window.atlanteProjectStore.schedule(db);localStorage.setItem(key,JSON.stringify(db));$('#save').textContent='Salvato su questo dispositivo';return true}catch(e){$('#save').textContent=storageError||'Memoria piena o indisponibile · esporta il backup';return false}}
 function notify(msg){$('#notice').textContent=msg;clearTimeout(timer);timer=setTimeout(()=>$('#notice').textContent='',5000)}
 function nodes(raw){
  const path=[],counts=new Map(),out=[];let prev=-1;
@@ -99,7 +99,7 @@ else if(/\.(md|txt)$/i.test(f.name)||f.type==='text/plain')text=await f.text();e
 if(!text.trim())throw Error('Nessun testo estraibile. Per una scansione incolla una trascrizione OCR.');if(p!==project())return;p.source=text;p.filename=f.name;p.approved=false;p.quiz=null;stopSpeech();analyzeProjectC(p,true);render()}
 document.addEventListener('change',async e=>{const el=e.target,p=project();try{switch(el.id){
 case 'file':if(el.files[0]){if(p.cloudFile||p.schoolLesson){const q=fresh(el.files[0].name,catalogSubject||p.subject);db.projects.push(q);db.current=q.id;await loadFile(el.files[0],q)}else if(!p.source.trim()||confirm('Sostituire il testo della fonte? Lo schema dovrà essere riapprovato.'))await loadFile(el.files[0],p)}break;
-case 'restore':if(!el.files[0])return;const data=validate(JSON.parse(await el.files[0].text()));if(!confirm('Sostituire tutti i progetti e lo schedario con questo backup?'))return;localStorage.setItem(key,JSON.stringify(data));storageError='';db=data;migrateC();stopSpeech();inverse=false;$('#dialog').close();render();notify('Backup ripristinato.');break;
+case 'restore':if(!el.files[0])return;const data=validate(JSON.parse(await el.files[0].text()));if(!confirm('Sostituire tutti i progetti e lo schedario con questo backup?'))return;storageError='';db=data;if(!save())throw Error('Ripristino non salvato');await window.atlanteProjectStore?.flush();migrateC();stopSpeech();inverse=false;$('#dialog').close();render();notify('Backup ripristinato.');break;
 case 'projects':$('#dialog').close();openReading(db.projects.find(q=>q.id===el.value));break;
 case 'subject':catalogSubject=el.value;break;
 case 'recallImage':if(el.files[0]){const f=el.files[0];if(!['image/png','image/jpeg','image/webp'].includes(f.type)||f.size>300000)throw Error('Scegli PNG, JPEG o WebP fino a 300 KB.');const activeCard=card(),reader=new FileReader();reader.onload=()=>{activeCard.recallImage=String(reader.result);save();if(project()===p&&p.step===3)render()};reader.readAsDataURL(f)}break;
@@ -130,5 +130,5 @@ case 'printEx':case 'printTree':case 'printAll':printSheet(a);break
 $('#dialog').addEventListener('close',()=>{if(project().step===3)render()});
 document.addEventListener('keydown',e=>{if(e.target.id==='schema'&&e.key==='Tab'&&!e.shiftKey&&!e.ctrlKey){e.preventDefault();const el=e.target,start=el.value.lastIndexOf('\n',el.selectionStart-1)+1;el.setRangeText('  ',start,start,'preserve');el.dispatchEvent(new Event('input',{bubbles:true}))}});
 window.speechSynthesis?.addEventListener('voiceschanged',voices);
-migrateC();render();if('serviceWorker'in navigator&&location.protocol!=='file:'){let hadController=!!navigator.serviceWorker.controller,reloaded=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(hadController&&!reloaded&&navigator.onLine){reloaded=true;if(save())location.reload();else notify('Aggiornamento disponibile: esporta il backup prima di ricaricare.')}hadController=true});navigator.serviceWorker.register('./sw.js',{updateViaCache:'none'}).then(reg=>{if(navigator.onLine)reg.update().catch(()=>{});}).catch(()=>notify('Cache offline non disponibile su questa origine.'));}
+migrateC();render();if('serviceWorker'in navigator&&location.protocol!=='file:'){let hadController=!!navigator.serviceWorker.controller,reloaded=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(hadController&&!reloaded&&navigator.onLine){reloaded=true;if(save())Promise.resolve(window.atlanteProjectStore?.flush()).then(()=>location.reload()).catch(()=>notify('Aggiornamento non applicato: esporta il backup.'));else notify('Aggiornamento disponibile: esporta il backup prima di ricaricare.')}hadController=true});navigator.serviceWorker.register('./sw.js',{updateViaCache:'none'}).then(reg=>{if(navigator.onLine)reg.update().catch(()=>{});}).catch(()=>notify('Cache offline non disponibile su questa origine.'));}
 
