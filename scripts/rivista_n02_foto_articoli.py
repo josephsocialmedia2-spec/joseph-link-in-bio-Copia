@@ -99,7 +99,7 @@ def main():
         put_photo(p,by[6],(308,234,561,390));credit(p,by[6],34,402,size=6.5)
         p=doc[6];replace_photo(p,by[7],(34,198,561,390));remove_text(p,(34,396,562,407),WHITE);credit(p,by[7],34,404)
         p=doc[7];remove_text(p,(34,748,562,770),WHITE)
-        assert p.insert_textbox(fitz.Rect(34,750,561,772),"Pubblicazione informativa. Le fotografie sono contestuali ai temi degli articoli; non rappresentano annunci in vendita. Crediti e licenze accanto alle fotografie. Ritratti originali dell’autore.",fontsize=8,fontname="helv",color=MUTED)>=0
+        assert p.insert_textbox(fitz.Rect(34,750,561,786),"Fotografie di contesto, non annunci in vendita. Crediti e licenze accanto alle immagini. Ritratti originali dell’autore.",fontsize=7.6,fontname="helv",color=MUTED)>=0
         doc.save(TARGET,garbage=4,deflate=True)
     previews=[]
     with fitz.open(TARGET) as d,fitz.open(SOURCE) as old:
