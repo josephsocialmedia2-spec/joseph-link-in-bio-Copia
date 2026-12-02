@@ -1,0 +1,37 @@
+name: Newsletter cartacea Premium 4.0 · Bozza mensile
+on:
+  schedule:
+    - cron: '30 7 1 * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'scripts/prepare_newsletter_print_monthly.py'
+      - '.github/workflows/newsletter-print-monthly.yml'
+permissions:
+  contents: read
+concurrency:
+  group: newsletter-print-monthly
+  cancel-in-progress: false
+jobs:
+  draft:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Controllo sintassi
+        run: python -m py_compile scripts/prepare_newsletter_print_monthly.py
+      - name: Aggiorna inventario ufficiale nella copia di lavoro
+        run: python scripts/sync_sacra_catalog.py
+      - name: Genera bozza cartacea e report
+        run: python scripts/prepare_newsletter_print_monthly.py
+      - name: Salva bozza per revisione
+        uses: actions/upload-artifact@v4
+        with:
+          name: newsletter-cartacea-bozza
+          path: artifacts/newsletter-monthly/
+          if-no-files-found: error
+          retention-days: 90
