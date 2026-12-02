@@ -1,0 +1,42 @@
+name: Regia - aggiornamento quadro informativo
+on:
+  schedule:
+    - cron: '15 5 * * *'
+  workflow_dispatch:
+  push:
+    branches: [main, regia-quadro-mattino-20261202]
+    paths:
+      - 'scripts/regia-mercato-pubblico.py'
+      - '.github/workflows/regia-mercato-pubblico.yml'
+permissions:
+  contents: write
+concurrency:
+  group: regia-mercato-pubblico-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  refresh-public-data:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fetch official data and validate output
+        run: |
+          python3 scripts/regia-mercato-pubblico.py
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          p=json.loads(Path('gestione/regia-2-3/mercato-pubblico.json').read_text())
+          assert p['version']==1
+          print('ECB:',p['mortgages'].get('status'),len(p['mortgages'].get('points',[])))
+          for k,v in p['feeds'].items(): print(k,v.get('status'),len(v.get('items',[])))
+          PY
+      - name: Publish public snapshot to main
+        if: github.ref == 'refs/heads/main'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add gestione/regia-2-3/mercato-pubblico.json
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m "Update public Regia market snapshot"
+          git pull --rebase origin main
+          git push origin HEAD:main
