@@ -20,3 +20,4 @@ jobs:
       - run: python3 gestione/atlante/test_comprensione.py
       - run: node gestione/atlante/copertura.test.cjs
       - run: node --check gestione/atlante/rullino.js
+      - run: node gestione/atlante/classroom-audit.test.cjs

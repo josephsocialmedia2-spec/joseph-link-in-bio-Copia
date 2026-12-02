@@ -38,3 +38,5 @@ body.visual-open .grid{grid-template-columns:1fr}
 #visualPanel .visual-actions button{width:100%;white-space:normal}
 #visualPanel #visualStatus{overflow-wrap:anywhere}
 @media(max-width:850px){:root{--visual-w:min(630px,100vw)}#visualPanel .visual-body{grid-template-columns:minmax(0,1fr) repeat(2,minmax(0,1fr))}#visualPanel .visual-collect{padding:5px}#visualPanel .visual-collect-title{font-size:11px}#visualPanel #visualDrop{padding:5px;font-size:12px}#visualPanel #visualResults{padding:5px;gap:5px}#visualPanel .visual-result img{height:110px}}
+
+.course-audit{margin:18px 0}.audit-scroll{overflow:auto;max-height:380px}.course-audit table{border-collapse:collapse;font-size:.8rem;min-width:650px;width:100%}.course-audit th,.course-audit td{border-bottom:1px solid #c8d8d1;padding:8px;vertical-align:top;text-align:left}.course-audit th{position:sticky;top:0;background:#e3eee8;z-index:1}.course-audit small{display:block;color:#52655e;font-size:.73rem;overflow-wrap:anywhere}.course-audit td button{font-size:.77rem;padding:5px;text-align:left;white-space:normal}.course-audit .audit-error{color:#a12722}

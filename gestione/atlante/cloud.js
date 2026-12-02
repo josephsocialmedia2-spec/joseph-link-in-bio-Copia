@@ -45,7 +45,31 @@ async function downloadDrive(f){if(f.mimeType==='application/vnd.google-apps.doc
 async function importFile(f){if(!gToken&&!f.inlineText)throw Error('Connetti Google per importare il documento.');if(!supported(f))throw Error('Formato non importabile come testo; aprilo in Drive.');if(f.classroomDrive&&f.mimeType==='unknown'){const m=await req(gbase+'/files/'+encodeURIComponent(f.id)+'?fields=id,name,mimeType,size,webViewLink',gToken);f={...f,...m,classroomDrive:false};if(!supported(f))throw Error('Formato originale non convertibile in testo: usa il collegamento Originale.');}if(Number(f.size)>20*1024*1024)throw Error('File oltre il limite di 20 MB.');if(db.projects.some(p=>p.cloudFile===f.id&&p.cloudVersion===f.modifiedTime))return false;let b;try{b=f.inlineText?new Blob([f.inlineText],{type:'text/plain'}):await downloadDrive(f)}catch(e){if(/HTTP (403|404)/.test(e.message))throw Error('Allegato non accessibile dall’account attivo. Apri Originale con l’account scolastico; i permessi del docente non vengono modificati.');throw e}if(b.size>20*1024*1024)throw Error('File oltre il limite di 20 MB.');const text=(f.mimeType==='application/pdf'||f.mimeType==='application/vnd.google-apps.presentation'||/\.pdf$/i.test(f.name))?await pdfText(b):await b.text();const scan=!text.trim();if(scan&&!(f.mimeType==='application/pdf'||/\.pdf$/i.test(f.name)))throw Error('Documento privo di testo.');const p=fresh(f.name,subject(f.course));p.source=text;p.filename=f.name;p.cloudFile=f.id;p.cloudScan=scan;if(f.mimeType==='application/pdf'||f.mimeType==='application/vnd.google-apps.presentation'||/\.pdf$/i.test(f.name)){p.cloudPdfKey='pdf:'+f.id+':'+f.modifiedTime;await pdfStore(b,p.cloudPdfKey);}p.cloudVersion=f.modifiedTime;p.cloudURL=f.webViewLink||'';analyzeProjectC(p,true);db.projects.push(p);if(!save()){db.projects.pop();throw Error('Archivio locale pieno: esporta e libera spazio.')}persist();return true}
 async function walk(id,course,seen){if(seen.has(id))return [];seen.add(id);const items=await driveList(`'${id.replace(/'/g,"\\'")}' in parents and trashed = false`);const out=[];for(const f of items){if(f.mimeType===folderType)out.push(...await walk(f.id,course,seen));else if(f.shortcutDetails?.targetId){const t=await req(gbase+'/files/'+encodeURIComponent(f.shortcutDetails.targetId)+'?fields=id,name,mimeType,modifiedTime,size,webViewLink',gToken);if(t.mimeType===folderType)out.push(...await walk(t.id,course,seen));else out.push({...t,course})}else out.push({...f,course})}return out}
 async function lookupInventory(){if(cfg.inventory){const r=await req(gbase+'/files/'+encodeURIComponent(cfg.inventory)+'?fields=id,name,mimeType,trashed',gToken);if(r.trashed||r.mimeType!=='application/vnd.google-apps.spreadsheet'||!String(r.name).includes('Inventario OCME 2S CAT'))throw Error('Inventario scolastico non valido.');return [r]}return driveList("name contains 'Inventario OCME 2S CAT' and mimeType = 'application/vnd.google-apps.spreadsheet' and trashed = false")}
-async function inventoryFiles(){const hits=await lookupInventory();if(!hits.length)return [];const base='https://sheets.googleapis.com/v4/spreadsheets/'+encodeURIComponent(hits[0].id)+'/values/';const [att,resources]=await Promise.all([req(base+encodeURIComponent('ALLEGATI!A2:J'),gToken),req(base+encodeURIComponent('RISORSE!A2:J'),gToken)]);const updated=new Map((resources.values||[]).map(r=>[r[0],r[9]||r[8]||'']));const out=[];for(const r of att.values||[]){if(r[5]!=='GOOGLE DRIVE'||!r[7]||!r[6])continue;const name=r[6],mimeType=/\.pdf$/i.test(name)?'application/pdf':/\.(md|txt)$/i.test(name)?'text/plain':/docs\.google\.com\/document/.test(r[8])?'application/vnd.google-apps.document':/docs\.google\.com\/presentation/.test(r[8])?'application/vnd.google-apps.presentation':'unknown';out.push({id:r[7],name,mimeType,course:r[2]||'Altro',modifiedTime:updated.get(r[1])||'',webViewLink:r[8]||'',lesson:r[4]||''})}return out}
+function inventoryCatalog(courseRows,resourceRows,attachmentRows){
+ const kinds={MATERIALE:'courseWorkMaterials',COMPITO:'courseWork',ANNUNCIO:'announcements'};
+ const courses=courseRows.filter(r=>r[0]&&r[1]).map(r=>({id:String(r[0]),name:String(r[1]),section:String(r[2]||''),courseState:String(r[4]||''),alternateLink:String(r[5]||''),inventory:true}));
+ const byCourse=new Map(courses.map(c=>[c.id,c])),posts=new Map(),files=[];
+ for(const r of resourceRows){const kind=kinds[r[3]],cid=String(r[2]||''),itemId=String(r[0]||'').split('|').at(-1);if(!kind||!cid||!itemId)continue;
+  const course=byCourse.get(cid)||{id:cid,name:String(r[1]||'Altro'),inventory:true};if(!byCourse.has(cid)){courses.push(course);byCourse.set(cid,course)}
+  const postId='classroom:'+cid+':'+kind+':'+itemId,title=String(r[4]||'Materiale Classroom'),version=String(r[9]||r[8]||''),ref={id:cid,name:course.name,kind,postId};
+  posts.set(String(r[0]),{course,kind,postId,title,version,ref});
+  const inlineText=[r[4],r[5]].filter(Boolean).join('\n\n');
+  if(inlineText.trim())files.push({id:postId,name:title,course:course.name,courseId:cid,courseRefs:[ref],modifiedTime:version,mimeType:'text/plain',inlineText,lesson:kind,webViewLink:course.alternateLink||'',inventory:true});
+ }
+ for(const r of attachmentRows){const post=posts.get(String(r[1]));if(!post)continue;const {course,postId,version,ref,title}=post;const name=String(r[6]||r[4]||'Allegato'),url=String(r[8]||''),drive=r[5]==='GOOGLE DRIVE'&&r[7];
+  const mimeType=drive?(/\.pdf$/i.test(name)?'application/pdf':/\.(txt|md)$/i.test(name)?'text/plain':/docs\.google\.com\/document\//.test(url)?'application/vnd.google-apps.document':/docs\.google\.com\/presentation\//.test(url)?'application/vnd.google-apps.presentation':'unknown'):'external';
+  files.push({id:drive?String(r[7]):postId+':inventory:'+String(r[0]),name,course:course.name,courseId:course.id,courseRefs:[ref],modifiedTime:version,mimeType,classroomDrive:!!drive,external:!drive,lesson:title,webViewLink:url||(drive?'https://drive.google.com/open?id='+encodeURIComponent(String(r[7])):course.alternateLink||''),inventory:true});
+ }
+ return {courses,files,posts:[...posts.values()].map(x=>x.ref)};
+}
+async function inventoryFiles(){
+ const hits=await lookupInventory();if(!hits.length){catalog.inventoryRead='Inventario non trovato';return []}
+ const base='https://sheets.googleapis.com/v4/spreadsheets/'+encodeURIComponent(hits[0].id)+'/values/';
+ const [course,resources,att]=await Promise.all(['CORSI!A2:J','RISORSE!A2:J','ALLEGATI!A2:J'].map(s=>req(base+encodeURIComponent(s),gToken)));
+ const result=inventoryCatalog(course.values||[],resources.values||[],att.values||[]);
+ catalog.inventoryCourses=result.courses;catalog.inventoryPosts=result.posts;catalog.inventoryRead=new Date().toISOString();
+ return result.files;
+}
 
 async function syncScheduleFromInventory(){
  if(!gToken)throw Error('Connetti Google personale.');
@@ -69,7 +93,7 @@ async function syncScheduleFromInventory(){
  catalog.lastMail=new Date().toISOString();persist();drawCloud();
 }
 
-async function syncGoogle(){if(!gToken)throw Error('Connetti Google.');let roots=[],folderErrors=[];try{roots=await driveList("name = 'Classroom' and mimeType = '"+folderType+"' and trashed = false")}catch(e){folderErrors.push(e.message)}const folders=[];for(const root of roots)try{folders.push(...(await driveList(`'${root.id}' in parents and mimeType = '${folderType}' and trashed = false`)))}catch(e){folderErrors.push(e.message)}catalog.folders=folders;if(!cfg.initialized){cfg.folders=folders.filter(f=>isCurrent(f.name)||/Lettere 2S AFM|Welcome to your new English Class! 2 CAT S/i.test(f.name)).map(f=>f.id);cfg.initialized=true;}const files=[], errors=[...folderErrors];try{files.push(...await inventoryFiles())}catch(e){errors.push('Inventario: '+e.message)}for(const f of folders.filter(f=>cfg.folders.includes(f.id)))try{files.push(...await walk(f.id,f.name,new Set()))}catch(e){errors.push(f.name+': '+e.message)}const unique=new Map();for(const f of files){if(!unique.has(f.id))unique.set(f.id,f)}catalog.files=[...unique.values()].sort((a,b)=>(b.modifiedTime||'').localeCompare(a.modifiedTime||''));try{await syncScheduleFromInventory()}catch(e){errors.push('Orario: '+e.message)}catalog.lastGoogle=new Date().toISOString();persist();let count=0;if(cfg.auto){failed.clear();const pending=catalog.files.filter(f=>supported(f)&&!failed.has(f.id)&&!db.projects.some(p=>p.cloudFile===f.id&&p.cloudVersion===f.modifiedTime));for(const f of pending){try{if(await importFile(f))count++}catch(e){failed.add(f.id);errors.push(f.name+': '+e.message)}}}drawCloud();status(`${catalog.files.length} materiali rilevati · ${count} nuovi progetti · ${errors.length} problemi${errors.length?' · '+errors.slice(0,3).join('; '):''}`)}
+async function syncGoogle(){if(!gToken)throw Error('Connetti Google.');let roots=[],folderErrors=[];try{roots=await driveList("name = 'Classroom' and mimeType = '"+folderType+"' and trashed = false")}catch(e){folderErrors.push(e.message)}const folders=[];for(const root of roots)try{folders.push(...(await driveList(`'${root.id}' in parents and mimeType = '${folderType}' and trashed = false`)))}catch(e){folderErrors.push(e.message)}catalog.folders=folders;if(!cfg.initialized){cfg.folders=folders.filter(f=>isCurrent(f.name)||/Lettere 2S AFM|Welcome to your new English Class! 2 CAT S/i.test(f.name)).map(f=>f.id);cfg.initialized=true;}const files=[], errors=[...folderErrors];try{files.push(...await inventoryFiles())}catch(e){errors.push('Inventario: '+e.message)}for(const f of folders.filter(f=>cfg.folders.includes(f.id)))try{files.push(...await walk(f.id,f.name,new Set()))}catch(e){errors.push(f.name+': '+e.message)}catalog.files=mergeClassroomFiles(files).sort((a,b)=>(b.modifiedTime||'').localeCompare(a.modifiedTime||''));try{await syncScheduleFromInventory()}catch(e){errors.push('Orario: '+e.message)}catalog.lastGoogle=new Date().toISOString();persist();let count=0;if(cfg.auto){failed.clear();const pending=catalog.files.filter(f=>supported(f)&&!failed.has(f.id)&&!db.projects.some(p=>p.cloudFile===f.id&&p.cloudVersion===f.modifiedTime));for(const f of pending){try{if(await importFile(f))count++}catch(e){failed.add(f.id);errors.push(f.name+': '+e.message)}}}drawCloud();status(`${catalog.files.length} materiali rilevati · ${count} nuovi progetti · ${errors.length} problemi${errors.length?' · '+errors.slice(0,3).join('; '):''}`)}
 const base64url=b=>btoa(String.fromCharCode(...new Uint8Array(b))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
 async function microsoftLogin(){if(!cfg.microsoft)throw Error('Inserisci l’Application (client) ID Microsoft.');const popup=window.open('about:blank','atlante-ms','popup,width=560,height=690');if(!popup)throw Error('Consenti i popup per accedere a Hotmail.');const verifier=base64url(crypto.getRandomValues(new Uint8Array(48))),state=base64url(crypto.getRandomValues(new Uint8Array(24))),challenge=base64url(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(verifier)));sessionStorage.setItem('atlante.microsoft.pkce',JSON.stringify({verifier,state,client:cfg.microsoft}));const p=new URLSearchParams({client_id:cfg.microsoft,response_type:'code',redirect_uri:redirect,response_mode:'query',scope:'https://graph.microsoft.com/Mail.Read offline_access',state,code_challenge:challenge,code_challenge_method:'S256',prompt:'select_account'});popup.location.href='https://login.microsoftonline.com/consumers/oauth2/v2.0/authorize?'+p;status('Completa l’accesso Microsoft nella finestra aperta.');}
 async function tokenExchange(fields){const r=await fetch('https://login.microsoftonline.com/consumers/oauth2/v2.0/token',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams(fields),cache:'no-store'});const d=await r.json();if(!r.ok||!d.access_token)throw Error(d.error_description||d.error||'Accesso Microsoft non riuscito');mToken=d.access_token;mRefresh=d.refresh_token||mRefresh;mExpiry=Date.now()+Number(d.expires_in||3600)*1000}
@@ -104,16 +128,19 @@ async function schoolLogin(){
  const identity=await req(gbase+'/about?fields=user(emailAddress)',candidate);
  if(String(identity.user?.emailAddress||'').trim().toLowerCase()!==expected)throw Error('Account diverso da quello scolastico configurato. Nessuna importazione.');
  // Confirm a real Classroom response before replacing a working connection.
- await req(classroomBase+'/courses?studentId=me&pageSize=1',candidate);
+ await req(classroomBase+'/courses?pageSize=1',candidate);
  gToken=candidate;connectedEmail=expected;schoolMode=true;
  failed.clear();status('Classroom autorizzato: '+expected);
  await syncClassroom();
 }
-async function classroomPages(path,key,params={}){
- const rows=[];let pageToken;
- do{const q=new URLSearchParams(params);if(pageToken)q.set('pageToken',pageToken);
- const r=await req(classroomBase+path+'?'+q,gToken);rows.push(...(r[key]||[]));pageToken=r.nextPageToken}while(pageToken);
- return rows;
+async function classroomPages(path,key,params={},partial=false){
+ const rows=[],seen=new Set();let pageToken;
+ do{
+  try{const q=new URLSearchParams({...params,pageSize:'100'});if(pageToken){if(seen.has(pageToken))throw Error('Paginazione ripetuta');seen.add(pageToken);q.set('pageToken',pageToken)}
+   const r=await req(classroomBase+path+'?'+q,gToken);rows.push(...(r[key]||[]));pageToken=r.nextPageToken;
+  }catch(e){if(!partial)throw e;return {rows,complete:false,error:String(e.message||e)}}
+ }while(pageToken);
+ return partial?{rows,complete:true,error:''}:rows;
 }
 function classroomEntries(course,kind,item){
  const version=item.updateTime||item.creationTime||'',postId='classroom:'+course.id+':'+kind+':'+item.id;
@@ -125,32 +152,59 @@ function classroomEntries(course,kind,item){
   const d=m.driveFile?.driveFile;
   if(d?.id){const name=d.title||'Documento Drive';let mimeType=/\.pdf$/i.test(name)?'application/pdf':/\.(txt|md)$/i.test(name)?'text/plain':/docs\.google\.com\/document\//.test(d.alternateLink||'')?'application/vnd.google-apps.document':/docs\.google\.com\/presentation\//.test(d.alternateLink||'')?'application/vnd.google-apps.presentation':'unknown';out.push({id:d.id,name,course:course.name,modifiedTime:version,mimeType,classroomDrive:true,lesson:title,webViewLink:d.alternateLink||'https://drive.google.com/open?id='+encodeURIComponent(d.id)});continue}
   const link=m.link||m.youtubeVideo||m.form;
-  if(link){const url=link.url||link.alternateLink||link.formUrl||'';if(/^https?:\/\//i.test(url))out.push({id:postId+':link:'+i,name:link.title||'Risorsa esterna',course:course.name,modifiedTime:version,mimeType:'external',external:true,lesson:title,webViewLink:url})}
+  if(link){const url=link.url||link.alternateLink||link.formUrl||(m.youtubeVideo?.id?'https://www.youtube.com/watch?v='+encodeURIComponent(m.youtubeVideo.id):'');out.push({id:postId+':link:'+i,name:link.title||'Risorsa esterna',course:course.name,modifiedTime:version,mimeType:'external',external:true,lesson:title,webViewLink:/^https?:\/\//i.test(url)?url:item.alternateLink||course.alternateLink||''});continue}out.push({id:postId+':attachment:'+i,name:'Allegato di tipo non riconosciuto',course:course.name,modifiedTime:version,mimeType:'unknown',lesson:title,webViewLink:item.alternateLink||course.alternateLink||''});
  }
- if(!out.length&&item.alternateLink)out.push({id:postId,name:title,course:course.name,modifiedTime:version,mimeType:'external',external:true,lesson:kind,webViewLink:item.alternateLink});
- return out;
+ if(!out.length)out.push({id:postId,name:title,course:course.name,modifiedTime:version,mimeType:'external',external:true,lesson:kind,webViewLink:item.alternateLink||course.alternateLink||''});
+ return out.map(f=>({...f,courseId:String(course.id),courseRefs:[{id:String(course.id),name:course.name,kind,postId}],api:true}));
 }
+function mergeClassroomFiles(files){
+ const unique=new Map();
+ for(const f of files){if(!f?.id)continue;const old=unique.get(f.id);if(!old){unique.set(f.id,{...f,courseRefs:[...(f.courseRefs||[])]});continue}
+  const prefer=(!old.api&&f.api)||((!!old.api===!!f.api)&&((f.modifiedTime||'')>(old.modifiedTime||'')||(!old.classroomDrive&&f.classroomDrive)));
+  const refs=new Map([...(old.courseRefs||[]),...(f.courseRefs||[])].map(r=>[JSON.stringify([r.id,r.kind,r.postId]),r]));
+  unique.set(f.id,{...(prefer?f:old),courseRefs:[...refs.values()]});
+ }
+ // Un unico collegamento esterno per URL nello stesso post, anche se proviene da API e inventario.
+ const links=new Map();return [...unique.values()].filter(f=>{if(!f.external||!f.webViewLink)return true;const k=JSON.stringify([f.courseRefs?.[0]?.postId||f.course,f.webViewLink]);if(!links.has(k)){links.set(k,f);return true}return false});
+}
+function classroomAudit(courses,files,projects,apiLog,inventoryPosts){
+ const imported=new Set(projects.map(p=>JSON.stringify([p.cloudFile,p.cloudVersion]))),out=[];
+ for(const course of courses){const rs=files.filter(f=>f.courseRefs?.some(r=>r.id===course.id)||(!f.courseRefs?.length&&f.course===course.name));
+  const kinds={};for(const kind of ['courseWorkMaterials','courseWork','announcements']){
+   const known=new Set((inventoryPosts||[]).filter(r=>r.id===course.id&&r.kind===kind).map(r=>r.postId)),downloaded=new Set(),a=apiLog?.[course.id]?.[kind];
+   for(const f of rs){for(const ref of f.courseRefs||[]){if(ref.id!==course.id||ref.kind!==kind)continue;known.add(ref.postId);if(imported.has(JSON.stringify([f.id,f.modifiedTime])))downloaded.add(ref.postId)}}
+   kinds[kind]={api:a?.count??null,complete:a?.complete??null,error:a?.error||'',catalog:known.size,imported:downloaded.size,inventory:(inventoryPosts||[]).filter(r=>r.id===course.id&&r.kind===kind).length};
+  }out.push({course,kinds,resources:rs.length,imported:rs.filter(f=>imported.has(JSON.stringify([f.id,f.modifiedTime]))).length,external:rs.filter(f=>f.external).length});
+ }return out;
+}
+
 async function syncClassroom(){
  if(!gToken||!schoolMode)throw Error('Collega prima l’account scolastico.');
- const courses=await classroomPages('/courses','courses',{studentId:'me',pageSize:'100'});
- const files=[],errors=[];let complete=true;
+ const courseResult=await classroomPages('/courses','courses',{},true);
+ const files=[],errors=[];let complete=courseResult.complete;
+ if(!courseResult.complete)errors.push('Elenco corsi: '+courseResult.error);
+ const courses=courseResult.rows,apiLog={};
  for(const c of courses){
+  apiLog[String(c.id)]={};
   for(const [kind,key] of [['courseWorkMaterials','courseWorkMaterial'],['courseWork','courseWork'],['announcements','announcements']]){
-   try{const items=await classroomPages('/courses/'+encodeURIComponent(c.id)+'/'+kind,key,{pageSize:'100'});for(const item of items)files.push(...classroomEntries(c,kind,item))}
-   catch(e){complete=false;errors.push(c.name+' · '+kind+': '+e.message)}
+   const result=await classroomPages('/courses/'+encodeURIComponent(c.id)+'/'+kind,key,{},true);
+   apiLog[String(c.id)][kind]={count:result.rows.length,complete:result.complete,error:result.error};
+   for(const item of result.rows)files.push(...classroomEntries(c,kind,item));
+   if(!result.complete){complete=false;errors.push(c.name+' · '+kind+': '+result.error)}
   }
  }
- // The existing private inventory is complementary, never a substitute for inaccessible originals.
- try{files.push(...await inventoryFiles())}catch(e){errors.push('Inventario: '+e.message)}
- const unique=new Map();if(!complete)for(const f of catalog.files||[])unique.set(f.id,f);
- for(const f of files){const old=unique.get(f.id);if(!old||(!old.classroomDrive&&f.classroomDrive)||(f.modifiedTime||'')>(old.modifiedTime||''))unique.set(f.id,f)}
- catalog.files=[...unique.values()].sort((a,b)=>(b.modifiedTime||'').localeCompare(a.modifiedTime||''));
- catalog.classroomCourses=courses.map(c=>({id:c.id,name:c.name,alternateLink:c.alternateLink||''}));catalog.classroomComplete=complete;catalog.importIssues=catalog.importIssues||{};
+ // Inventario privato: recupera anche testi, link e corsi storici; non sostituisce le autorizzazioni Drive.
+ try{files.push(...await inventoryFiles())}catch(e){catalog.inventoryRead='Errore: '+e.message;errors.push('Inventario: '+e.message)}
+ const courseMap=new Map((catalog.inventoryCourses||[]).map(c=>[String(c.id),{...c,api:false}]));
+ if(!complete)for(const c of catalog.classroomCourses||[])if(!courseMap.has(String(c.id)))courseMap.set(String(c.id),{...c,api:false});
+ for(const c of courses)courseMap.set(String(c.id),{...courseMap.get(String(c.id)),id:String(c.id),name:c.name,section:c.section||'',courseState:c.courseState||'',alternateLink:c.alternateLink||'',api:true});
+ catalog.files=mergeClassroomFiles([...(complete?[]:catalog.files||[]),...files]).sort((a,b)=>(b.modifiedTime||'').localeCompare(a.modifiedTime||''));
+ catalog.classroomCourses=[...courseMap.values()];catalog.classroomApiLog=apiLog;catalog.classroomListError=courseResult.error;catalog.classroomComplete=complete;catalog.importIssues=catalog.importIssues||{};
  catalog.lastGoogle=new Date().toISOString();
  try{await syncScheduleFromInventory()}catch(e){errors.push('Orario: '+e.message)}
  persist();
  let count=0;{failed.clear();const pending=catalog.files.filter(f=>supported(f)&&!db.projects.some(p=>p.cloudFile===f.id&&p.cloudVersion===f.modifiedTime));for(const f of pending){if(!gToken&&!f.inlineText){errors.push('Sessione Google scaduta: riconnetti per proseguire.');break}try{if(await importFile(f))count++;delete catalog.importIssues[f.id]}catch(e){failed.add(f.id);catalog.importIssues[f.id]={version:f.modifiedTime,reason:String(e.message||e).slice(0,180)};errors.push(f.name+': '+e.message)}persist();window.atlantePrep?.scan()}for(const f of catalog.files){if(!supported(f)&&!f.external)catalog.importIssues[f.id]={version:f.modifiedTime,reason:'Formato non supportato dal motore di importazione'};}persist();window.atlantePrep?.scan()}
- drawCloud();status(courses.length+' corsi · '+catalog.files.length+' materiali e risorse · '+count+' nuovi progetti · '+errors.length+' segnalazioni'+(errors.length?' · '+errors.slice(0,3).join('; '):''));
+ drawCloud();status(catalog.classroomCourses.length+' corsi (API: '+courses.length+') · '+catalog.files.length+' materiali e risorse · '+count+' nuovi progetti · '+errors.length+' segnalazioni'+(errors.length?' · '+errors.slice(0,3).join('; '):''));
 }
 function classroomLink(v){try{const u=new URL(v);return u.protocol==='https:'||u.protocol==='http:'?u.href:''}catch{return ''}}
 
@@ -165,11 +219,12 @@ function subjectGroup(v){
  if(/topograf/.test(n))return 'topografia';
  return n;
 }
-let showAllSources=false;
+let showAllSources=false,selectedCourseId='';
+function auditPanel(){const data=classroomAudit(catalog.classroomCourses||catalog.inventoryCourses||[],catalog.files||[],db.projects,catalog.classroomApiLog||{},catalog.inventoryPosts||[]);if(!data.length)return '<p class="note">Registro corsi disponibile dopo la sincronizzazione.</p>';const cell=x=>'<b>'+safe(x.catalog)+'</b> / '+safe(x.imported)+'<small>API: '+safe(x.api===null?'—':x.api+(x.complete?'':' (parziale)'))+' · Inv: '+safe(x.inventory)+'</small>'+(x.error?'<small class="audit-error">'+safe(x.error)+'</small>':'');return '<section class="course-audit"><h3>Registro completo dei corsi Classroom</h3><p class="note">Per tipo: post catalogati / post con almeno un contenuto importato. API e inventario sono indicati separatamente. Un errore non equivale a zero materiali.</p>'+(catalog.classroomListError?'<p class="audit-error">'+safe(catalog.classroomListError)+'</p>':'')+'<div class="audit-scroll"><table><thead><tr><th>Corso / stato</th><th>Materiali</th><th>Compiti</th><th>Annunci</th><th>Risorse<br>importate</th></tr></thead><tbody>'+data.map(x=>'<tr><td><button type="button" data-audit-course="'+safe(x.course.id)+'">'+safe(x.course.name)+'</button><small>'+safe(x.course.section||'')+' · '+safe(x.course.courseState||'Stato non rilevato')+' · '+(x.course.api?'API':'Inventario / cache')+'</small></td><td>'+cell(x.kinds.courseWorkMaterials)+'</td><td>'+cell(x.kinds.courseWork)+'</td><td>'+cell(x.kinds.announcements)+'</td><td>'+safe(x.imported)+' / '+safe(x.resources)+'<small>'+safe(x.external)+' esterne</small></td></tr>').join('')+'</tbody></table></div></section>'}
 function renderSourceCloud(){
  const host=el('#sourceCloud');if(!host||project().step!==0)return;
  const p=project(),all=catalog.files||[],selector=el('#subject');const names=[...new Set([...subjects,...(catalog.classroomCourses||[]).map(c=>c.name),...all.map(f=>f.course).filter(Boolean),p.subject,catalogSubject].filter(Boolean))];if(selector){selector.innerHTML=options(names,catalogSubject||p.subject)}const chosen=catalogSubject||p.subject,group=subjectGroup(chosen);
- const matching=all.map((f,i)=>({f,i})).filter(({f})=>showAllSources||f.course===chosen||subjectGroup(subject(f.course))===group);
+ const matching=all.map((f,i)=>({f,i})).filter(({f})=>showAllSources||(selectedCourseId?(f.courseRefs||[]).some(r=>r.id===selectedCourseId):f.course===chosen||subjectGroup(subject(f.course))===group||(f.courseRefs||[]).some(r=>r.name===chosen||subjectGroup(subject(r.name))===group)));
  const day=new Intl.DateTimeFormat('it-IT',{weekday:'long',timeZone:'Europe/Rome'}).format(new Date());
  const dateKey=new Intl.DateTimeFormat('sv-SE',{year:'numeric',month:'2-digit',day:'2-digit',timeZone:'Europe/Rome'}).format(new Date());
  const sch=catalog.schedule,valid=sch?.weekStart&&sch?.weekEnd&&dateKey>=sch.weekStart&&dateKey<=sch.weekEnd;
@@ -182,14 +237,15 @@ function renderSourceCloud(){
  '<p class="note" role="status">'+safe(busy?'Sincronizzazione in corso…':inlineStatus||(!catalog.lastGoogle?'Accedi con il tuo account scolastico. I corsi e gli allegati sono acquisiti direttamente in sola lettura.':'Ultima lettura: '+catalog.lastGoogle))+'</p>'+
  '<div class="source-schedule"><b>Orario 2S CAT</b> '+(valid?(today.length?today.map(r=>'<span>'+safe(r[1])+'–'+safe(r[2])+' · '+safe(r[3])+'</span>').join(''):'<span>Nessuna lezione oggi.</span>'):(sch?'<span>Ultima settimana disponibile: '+safe(sch.weekStart||sch.name)+' – '+safe(sch.weekEnd||'')+' (non valida per oggi).</span>':'<span>Disponibile dopo il collegamento.</span>'))+(sch?'<button type="button" data-source-action="schedule">PDF orario</button>':'')+'</div>'+
  '<div class="row"><b>'+safe(showAllSources?'Tutte le materie':chosen)+' · '+matching.length+' materiali nel catalogo</b><label class="cloudcheck"><input type="checkbox" id="sourceAll" '+(showAllSources?'checked':'')+'> Tutte le materie</label></div>'+
- (matching.length?'<div class="source-list">'+matching.map(({f,i})=>{const q=db.projects.find(q=>q.cloudFile===f.id&&q.cloudVersion===f.modifiedTime);const date=(f.modifiedTime||'').slice(0,10);return '<div class="cloudfile"><div><b>'+safe(f.name)+'</b><small>'+safe(f.lesson||f.course)+' · '+safe(date)+'</small></div><div>'+(q?'<button type="button" data-source-index="'+i+'" '+(busy?'disabled':'')+'>Apri lezione</button>':supported(f)?'<button type="button" data-source-index="'+i+'" '+((!gToken&&!f.inlineText)||busy?'disabled':'')+'>Apri e importa</button>':'<span class="note">Formato non importabile</span>')+(classroomLink(f.webViewLink)?' <a href="'+safe(classroomLink(f.webViewLink))+'" target="_blank" rel="noopener noreferrer">Originale</a>':'')+'</div></div>'}).join('')+'</div>':'<p class="note">'+safe(all.length?'Nessun allegato corrispondente alla materia selezionata.':'Il catalogo non è ancora stato sincronizzato.')+'</p>')+
+ auditPanel()+(matching.length?'<div class="source-list">'+matching.map(({f,i})=>{const q=db.projects.find(q=>q.cloudFile===f.id&&q.cloudVersion===f.modifiedTime);const date=(f.modifiedTime||'').slice(0,10);return '<div class="cloudfile"><div><b>'+safe(f.name)+'</b><small>'+safe(f.lesson||f.course)+' · '+safe(date)+'</small></div><div>'+(q?'<button type="button" data-source-index="'+i+'" '+(busy?'disabled':'')+'>Apri lezione</button>':supported(f)?'<button type="button" data-source-index="'+i+'" '+((!gToken&&!f.inlineText)||busy?'disabled':'')+'>Apri e importa</button>':'<span class="note">Formato non importabile</span>')+(classroomLink(f.webViewLink)?' <a href="'+safe(classroomLink(f.webViewLink))+'" target="_blank" rel="noopener noreferrer">Originale</a>':'')+'</div></div>'}).join('')+'</div>':'<p class="note">'+safe(all.length?'Nessun allegato corrispondente alla materia selezionata.':'Il catalogo non è ancora stato sincronizzato.')+'</p>')+
  (local.length?'<details><summary>Lezioni salvate offline · '+local.length+'</summary>'+local.map(q=>'<div class="cloudfile"><b>'+safe(q.name)+'</b><button type="button" data-source-project="'+safe(q.id)+'">Apri</button></div>').join('')+'</details>':'')+
  '<p class="note">I progetti già compilati non vengono sovrascritti. Il caricamento manuale qui sotto è solo un’alternativa.</p>';
 }
 function openSourceProject(q){openReading(q)}
-document.addEventListener('change',e=>{if(e.target.id==='sourceSchool'){const v=e.target.value.trim().toLowerCase();if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)){e.target.setCustomValidity('Indirizzo scolastico non valido.');e.target.reportValidity();return}e.target.setCustomValidity('');cfg.schoolEmail=v;persist()}else if(e.target.id==='sourceAccount'){const value=e.target.value.trim().toLowerCase();if(!/^[^\s@]+@gmail\.com$/i.test(value)){e.target.setCustomValidity('Inserisci un account Gmail personale.');e.target.reportValidity();return}e.target.setCustomValidity('');if(cfg.account!==value){gToken=null;connectedEmail='';cfg.account=value;persist()}}else if(e.target.id==='sourceAll'){showAllSources=e.target.checked;renderSourceCloud()}else if(e.target.id==='subject'){showAllSources=false;renderSourceCloud()}});
+document.addEventListener('change',e=>{if(e.target.id==='sourceSchool'){const v=e.target.value.trim().toLowerCase();if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)){e.target.setCustomValidity('Indirizzo scolastico non valido.');e.target.reportValidity();return}e.target.setCustomValidity('');cfg.schoolEmail=v;persist()}else if(e.target.id==='sourceAccount'){const value=e.target.value.trim().toLowerCase();if(!/^[^\s@]+@gmail\.com$/i.test(value)){e.target.setCustomValidity('Inserisci un account Gmail personale.');e.target.reportValidity();return}e.target.setCustomValidity('');if(cfg.account!==value){gToken=null;connectedEmail='';cfg.account=value;persist()}}else if(e.target.id==='sourceAll'){showAllSources=e.target.checked;renderSourceCloud()}else if(e.target.id==='subject'){showAllSources=false;selectedCourseId='';renderSourceCloud()}});
 document.addEventListener('click',e=>{
  const b=e.target.closest('#sourceCloud button');if(!b)return;
+ if(b.dataset.auditCourse){const q=(catalog.classroomCourses||catalog.inventoryCourses||[]).find(c=>c.id===b.dataset.auditCourse);if(q){selectedCourseId=q.id;catalogSubject=q.name;showAllSources=false;renderSourceCloud()}return}
  if(b.dataset.sourceAction==='school'){run(schoolMode&&gToken&&connectedEmail===cfg.schoolEmail?syncClassroom:schoolLogin);return}
  if(b.dataset.sourceAction==='choose'){run(googleLogin);return}
  if(b.dataset.sourceAction==='connect'){if(gToken)run(schoolMode?syncClassroom:syncGoogle);else run(schoolLogin);return}
@@ -200,6 +256,6 @@ document.addEventListener('click',e=>{
 window.atlanteSourceCloud=renderSourceCloud;
 window.atlanteOpenMaterial=(id)=>run(async()=>{const f=catalog.files.find(x=>x.id===id);if(!f)throw Error('Materiale non più presente nel catalogo.');let q=db.projects.find(x=>x.cloudFile===f.id&&x.cloudVersion===f.modifiedTime);if(!q&&supported(f)){await importFile(f);q=db.projects.find(x=>x.cloudFile===f.id&&x.cloudVersion===f.modifiedTime)}if(q){openSourceProject(q);status('Lezione aperta: '+f.name);return}const url=classroomLink(f.webViewLink);if(url){throw Error('Risorsa esterna: aprila dal collegamento Originale in Classroom, nella fase Sorgente.')}throw Error('Materiale non importabile.');});
 
-async function verifyCloudConnections(){const results=[];if(gToken){try{await req(gbase+'/about?fields=kind',gToken);if(schoolMode)await req(classroomBase+'/courses?studentId=me&pageSize=1',gToken);results.push(schoolMode?'Google Drive e Classroom: accesso verificato':'Google Drive: accesso verificato')}catch(e){results.push('Google: '+e.message)}}else results.push('Google: connetti o riconnetti l’account');if(mToken||mRefresh){try{await req(mbase+'/me/mailFolders/inbox?$select=id',await mailToken());results.push('Microsoft Graph: accesso alla posta verificato')}catch(e){results.push('Microsoft: '+e.message)}}else results.push('Microsoft: non connesso (opzionale se usi ATLANTE_ORARIO)');status(results.join(' · '));drawCloud()}
+async function verifyCloudConnections(){const results=[];if(gToken){try{await req(gbase+'/about?fields=kind',gToken);if(schoolMode)await req(classroomBase+'/courses?pageSize=1',gToken);results.push(schoolMode?'Google Drive e Classroom: accesso verificato':'Google Drive: accesso verificato')}catch(e){results.push('Google: '+e.message)}}else results.push('Google: connetti o riconnetti l’account');if(mToken||mRefresh){try{await req(mbase+'/me/mailFolders/inbox?$select=id',await mailToken());results.push('Microsoft Graph: accesso alla posta verificato')}catch(e){results.push('Microsoft: '+e.message)}}else results.push('Microsoft: non connesso (opzionale se usi ATLANTE_ORARIO)');status(results.join(' · '));drawCloud()}
 init();renderSourceCloud();if(new URLSearchParams(location.search).get('fonti')==='1')openCloud();
 })();
