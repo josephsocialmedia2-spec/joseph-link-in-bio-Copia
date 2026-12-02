@@ -25,14 +25,14 @@ function alternatives(term){const raw=String(term||'').trim().slice(0,80),n=norm
 window.atlantePhoenixEngine={alternatives,lcs,normalize,phonetic};
 const by=id=>document.getElementById(id);
 let currentKey='',chosen='',selected=-1,proposals=[];
-const available=()=>typeof project==='function'&&project()?.step===3&&project()?.approved&&!inverse&&!!card();
+const available=()=>typeof project==='function'&&project()?.step===3&&project()?.approved&&!inverse&&!!card()&&window.atlanteMChain?.stage(project())===2;
 function search(q){if(available())window.atlanteVisual?.search(q)}
 function google(q){const u=new URL('https://www.google.com/search');u.searchParams.set('tbm','isch');u.searchParams.set('q',q);return u.href}
 function paint(){const host=by('phoenixAlternatives');if(!host)return;host.replaceChildren();
  const heading=document.createElement('div');heading.className='phoenix-title';heading.textContent='PHOENIX IMAGE SEARCH · 3 alternative';host.append(heading);
  const word=document.createElement('strong');word.className='phoenix-target';word.textContent=chosen||'Seleziona un termine nella scheda';host.append(word);
  for(const [i,a] of proposals.entries()){const row=document.createElement('div');row.className='phoenix-alt';const b=document.createElement('button');b.type='button';b.dataset.phoenixOption=String(i);b.setAttribute('aria-pressed',String(i===selected));const title=document.createElement('strong');title.textContent=(i+1)+'. '+a.assoc;const type=document.createElement('small');type.textContent=a.type;const note=document.createElement('small');note.className='phoenix-note';note.textContent=a.note;b.append(title,type,note);
- const link=document.createElement('a');link.textContent='Google ↗';link.href=google(a.query);link.target='_blank';link.rel='noopener noreferrer';row.append(b,link);host.append(row)}
+ const link=document.createElement('a');link.textContent='Google ↗';link.href=google(a.query);link.target='_blank';link.rel='noopener noreferrer';const use=document.createElement('button');use.type='button';use.dataset.phoenixUse=String(i);use.textContent='Usa';row.append(b,use,link);host.append(row)}
 }
 function choose(word){if(!available())return;const w=String(word||'').trim().slice(0,80);if(!normalize(w))return;
  chosen=w;proposals=alternatives(w);selected=proposals.length?0:-1;paint();
@@ -48,7 +48,7 @@ function render(){const panel=by('phoenixAlternatives'),host=by('phoenixTerms');
  const hint=document.createElement('p');hint.className='note';hint.textContent='Clicca una parola o inserisci un termine della fonte. Scegli e raccogli l’immagine prima di costruire il P.A.V.';host.append(hint)
  }paint();mark();
 }
-document.addEventListener('click',e=>{const w=e.target.closest('#phoenixTerms [data-phoenix-word]');if(w){choose(w.dataset.phoenixWord);return}const b=e.target.closest('#phoenixAlternatives [data-phoenix-option]');if(b&&available()){const i=Number(b.dataset.phoenixOption);if(proposals[i]){selected=i;paint();search(proposals[i].query)}}});
+document.addEventListener('click',e=>{const use=e.target.closest('#phoenixAlternatives [data-phoenix-use]');if(use&&available()){const a=proposals[Number(use.dataset.phoenixUse)];if(a)window.atlanteMChain?.useProposal(chosen,a);return}const w=e.target.closest('#phoenixTerms [data-phoenix-word]');if(w){choose(w.dataset.phoenixWord);return}const b=e.target.closest('#phoenixAlternatives [data-phoenix-option]');if(b&&available()){const i=Number(b.dataset.phoenixOption);if(proposals[i]){selected=i;paint();search(proposals[i].query)}}});
 document.addEventListener('submit',e=>{if(e.target.id!=='phoenixTermForm')return;e.preventDefault();if(!available())return;const raw=by('phoenixWord').value.trim(),p=project(),c=card(),source=[p.source,c.label,c.meaning].join(' ').normalize('NFC').toLocaleLowerCase('it');const tokens=raw.normalize('NFC').toLocaleLowerCase('it').match(/[\p{L}\p{M}]+/gu)||[];const vocabulary=new Set(source.match(/[\p{L}\p{M}]+/gu)||[]);if(!tokens.length||tokens.some(w=>!vocabulary.has(w))){notify('Inserisci una parola effettivamente presente nel materiale o nella scheda.');return}choose(raw)});
-window.atlantePhoenix={render};render();
+window.atlantePhoenix={render,choose};render();
 })();

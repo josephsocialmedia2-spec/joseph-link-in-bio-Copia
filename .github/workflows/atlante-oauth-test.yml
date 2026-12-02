@@ -27,3 +27,4 @@ jobs:
       - run: node gestione/atlante/home-stats.test.cjs
       - run: node gestione/atlante/phoenix-search.test.cjs
       - run: node gestione/atlante/study-notes.test.cjs
+      - run: node gestione/atlante/m-chain.test.cjs
