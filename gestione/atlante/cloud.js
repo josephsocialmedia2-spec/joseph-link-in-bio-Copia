@@ -40,9 +40,9 @@ async function googleLogin(){
 }
 async function pdfText(blob){const pdf=await import('./vendor/pdf.min.mjs');pdf.GlobalWorkerOptions.workerSrc=new URL('./vendor/pdf.worker.min.mjs',location.href).href;const doc=await pdf.getDocument({data:await blob.arrayBuffer(),isEvalSupported:false,useSystemFonts:true}).promise;try{const pages=[];for(let i=1;i<=doc.numPages;i++){const page=await doc.getPage(i);pages.push((await page.getTextContent()).items.map(x=>(x.str||'')+(x.hasEOL?'\n':' ')).join(''))}return pages.join('\n\n')}finally{await doc.destroy()}}
 async function scheduleSlots(blob){const {parseSchedule}=await import('./schedule-parser.mjs');const pdf=await import('./vendor/pdf.min.mjs');pdf.GlobalWorkerOptions.workerSrc=new URL('./vendor/pdf.worker.min.mjs',location.href).href;const doc=await pdf.getDocument({data:await blob.arrayBuffer(),isEvalSupported:false,useSystemFonts:true}).promise;try{for(let i=1;i<=doc.numPages;i++){const page=await doc.getPage(i);const slots=parseSchedule((await page.getTextContent()).items);if(slots.length)return slots}return []}finally{await doc.destroy()}}
-function supported(f){return !f.external&&(['application/pdf','text/plain','text/markdown','application/vnd.google-apps.document','application/vnd.google-apps.presentation'].includes(f.mimeType)||/\.(pdf|txt|md)$/i.test(f.name)||!!f.inlineText||f.classroomDrive===true)}
+function supported(f){return !f.external&&(['application/pdf','text/plain','text/markdown','application/vnd.google-apps.document','application/vnd.google-apps.presentation','image/png','image/jpeg','image/webp','image/tiff'].includes(f.mimeType)||/\.(pdf|txt|md)$/i.test(f.name)||!!f.inlineText||f.classroomDrive===true)}
 async function downloadDrive(f){if(f.mimeType==='application/vnd.google-apps.document')return req(gbase+'/files/'+encodeURIComponent(f.id)+'/export?mimeType=text%2Fplain',gToken,true);if(f.mimeType==='application/vnd.google-apps.presentation')return req(gbase+'/files/'+encodeURIComponent(f.id)+'/export?mimeType=application%2Fpdf',gToken,true);return req(gbase+'/files/'+encodeURIComponent(f.id)+'?alt=media',gToken,true)}
-async function importFile(f){if(!gToken&&!f.inlineText)throw Error('Connetti Google per importare il documento.');if(!supported(f))throw Error('Formato non importabile come testo; aprilo in Drive.');if(f.classroomDrive&&f.mimeType==='unknown'){const m=await req(gbase+'/files/'+encodeURIComponent(f.id)+'?fields=id,name,mimeType,size,webViewLink',gToken);f={...f,...m,classroomDrive:false};if(!supported(f))throw Error('Formato originale non convertibile in testo: usa il collegamento Originale.');}if(Number(f.size)>20*1024*1024)throw Error('File oltre il limite di 20 MB.');if(db.projects.some(p=>p.cloudFile===f.id&&p.cloudVersion===f.modifiedTime))return false;let b;try{b=f.inlineText?new Blob([f.inlineText],{type:'text/plain'}):await downloadDrive(f)}catch(e){if(/HTTP (403|404)/.test(e.message))throw Error('Allegato non accessibile dall’account attivo. Apri Originale con l’account scolastico; i permessi del docente non vengono modificati.');throw e}if(b.size>20*1024*1024)throw Error('File oltre il limite di 20 MB.');const text=(f.mimeType==='application/pdf'||f.mimeType==='application/vnd.google-apps.presentation'||/\.pdf$/i.test(f.name))?await pdfText(b):await b.text();const scan=!text.trim();if(scan&&!(f.mimeType==='application/pdf'||/\.pdf$/i.test(f.name)))throw Error('Documento privo di testo.');const p=fresh(f.name,subject(f.course));p.source=text;p.filename=f.name;p.cloudFile=f.id;p.cloudScan=scan;if(f.mimeType==='application/pdf'||f.mimeType==='application/vnd.google-apps.presentation'||/\.pdf$/i.test(f.name)){p.cloudPdfKey='pdf:'+f.id+':'+f.modifiedTime;await pdfStore(b,p.cloudPdfKey);}p.cloudVersion=f.modifiedTime;p.cloudURL=f.webViewLink||'';analyzeProjectC(p,true);db.projects.push(p);try{if(!save())throw Error('Archivio locale indisponibile');await window.atlanteProjectStore?.flush()}catch(e){db.projects.pop();save();throw Error('ARCHIVIO: '+e.message)}persist();return true}
+async function importFile(f){if(!gToken&&!f.inlineText)throw Error('Connetti Google per importare il documento.');if(!supported(f))throw Error('Formato non importabile come testo; aprilo in Drive.');if(f.classroomDrive&&f.mimeType==='unknown'){const m=await req(gbase+'/files/'+encodeURIComponent(f.id)+'?fields=id,name,mimeType,size,webViewLink',gToken);f={...f,...m,classroomDrive:false};if(!supported(f))throw Error('Formato originale non convertibile in testo: usa il collegamento Originale.');}if(Number(f.size)>20*1024*1024)throw Error('File oltre il limite di 20 MB.');if(db.projects.some(p=>p.cloudFile===f.id&&p.cloudVersion===f.modifiedTime))return false;let b;try{b=f.inlineText?new Blob([f.inlineText],{type:'text/plain'}):await downloadDrive(f)}catch(e){if(/HTTP (403|404)/.test(e.message))throw Error('Allegato non accessibile dall’account attivo. Apri Originale con l’account scolastico; i permessi del docente non vengono modificati.');throw e}if(b.size>20*1024*1024)throw Error('File oltre il limite di 20 MB.');const image=/^image\//.test(f.mimeType);const text=image?'':(f.mimeType==='application/pdf'||f.mimeType==='application/vnd.google-apps.presentation'||/\.pdf$/i.test(f.name))?await pdfText(b):await b.text();const scan=!text.trim();if(scan&&!(image||f.mimeType==='application/pdf'||/\.pdf$/i.test(f.name)))throw Error('Documento privo di testo.');const p=fresh(f.name,subject(f.course));p.source=text;p.filename=f.name;p.cloudFile=f.id;p.cloudScan=scan;if(image||f.mimeType==='application/pdf'||f.mimeType==='application/vnd.google-apps.presentation'||/\.pdf$/i.test(f.name)){p.cloudMime=f.mimeType;p.cloudPdfKey='pdf:'+f.id+':'+f.modifiedTime;await pdfStore(b,p.cloudPdfKey);}p.cloudVersion=f.modifiedTime;p.cloudURL=f.webViewLink||'';analyzeProjectC(p,true);db.projects.push(p);try{if(!save())throw Error('Archivio locale indisponibile');await window.atlanteProjectStore?.flush()}catch(e){db.projects.pop();save();throw Error('ARCHIVIO: '+e.message)}persist();return true}
 async function walk(id,course,seen){if(seen.has(id))return [];seen.add(id);const items=await driveList(`'${id.replace(/'/g,"\\'")}' in parents and trashed = false`);const out=[];for(const f of items){if(f.mimeType===folderType)out.push(...await walk(f.id,course,seen));else if(f.shortcutDetails?.targetId){const t=await req(gbase+'/files/'+encodeURIComponent(f.shortcutDetails.targetId)+'?fields=id,name,mimeType,modifiedTime,size,webViewLink',gToken);if(t.mimeType===folderType)out.push(...await walk(t.id,course,seen));else out.push({...t,course})}else out.push({...f,course})}return out}
 async function lookupInventory(){if(cfg.inventory){const r=await req(gbase+'/files/'+encodeURIComponent(cfg.inventory)+'?fields=id,name,mimeType,trashed',gToken);if(r.trashed||r.mimeType!=='application/vnd.google-apps.spreadsheet'||!String(r.name).includes('Inventario OCME 2S CAT'))throw Error('Inventario scolastico non valido.');return [r]}return driveList("name contains 'Inventario OCME 2S CAT' and mimeType = 'application/vnd.google-apps.spreadsheet' and trashed = false")}
 function inventoryCatalog(courseRows,resourceRows,attachmentRows){
@@ -178,32 +178,6 @@ function classroomAudit(courses,files,projects,apiLog,inventoryPosts){
  }return out;
 }
 
-let batchTimer=null,batchStopped=false,batchProgress='';
-function pendingImports(){return (catalog.files||[]).filter(f=>!f.external&&supported(f)&&!db.projects.some(p=>p.cloudFile===f.id&&p.cloudVersion===f.modifiedTime))}
-function canRetry(f){const i=catalog.importIssues?.[f.id];return !i||i.version!==f.modifiedTime||i.retryable&&Date.now()-(i.at||0)>60000}
-function wakeImports(delay=1500){clearTimeout(batchTimer);batchTimer=setTimeout(()=>{if(batchStopped)return;if(busy){wakeImports();return}if(pendingImports().some(f=>canRetry(f)&&(gToken||f.inlineText)))run(()=>processImports(false))},delay)}
-async function processImports(force=false){
- if(force){batchStopped=false;for(const f of pendingImports())delete (catalog.importIssues||{})[f.id]}
- catalog.importIssues=catalog.importIssues||{};let count=0;
- const candidates=pendingImports().filter(f=>canRetry(f)&&(gToken||f.inlineText));
- for(const f of candidates.slice(0,12)){
-  if(batchStopped||!navigator.onLine)break;
-  if(!gToken&&!f.inlineText)continue;
-  batchProgress='Importazione: '+f.name+' · '+pendingImports().length+' in attesa';renderSourceCloud();
-  try{if(await importFile(f))count++;delete catalog.importIssues[f.id]}
-  catch(e){const reason=String(e.message||e);if(/^ARCHIVIO:/.test(reason)){batchStopped=true;batchProgress='Coda sospesa: '+reason;break}if(!gToken&&!f.inlineText)continue;catalog.importIssues[f.id]={version:f.modifiedTime,reason:reason.slice(0,180),at:Date.now(),retryable:/HTTP (429|5\d\d)|timeout|network|fetch/i.test(reason)}}
-  persist();window.atlantePrep?.scan()
- }
- for(const f of catalog.files||[])if(!f.external&&!supported(f))catalog.importIssues[f.id]={version:f.modifiedTime,reason:'Formato non supportato: originale disponibile nel catalogo',retryable:false};
- if(!batchStopped)batchProgress=pendingImports().length?(gToken?pendingImports().length+' documenti ancora da importare · '+count+' acquisiti nel ciclo':pendingImports().length+' documenti ancora da importare · riconnetti Classroom per gli allegati'):'Coda di importazione completata';
- persist();renderSourceCloud();window.atlantePrep?.scan();
- if(!batchStopped&&pendingImports().some(f=>canRetry(f)&&(gToken||f.inlineText)))wakeImports();
-}
-function resumeImports(){if(busy)return;batchStopped=false;if(!gToken&&pendingImports().some(f=>!f.inlineText)){run(schoolLogin);return}run(()=>processImports(true))}
-window.addEventListener('online',()=>wakeImports());
-setInterval(()=>{if(!busy&&!batchStopped&&pendingImports().some(f=>canRetry(f)&&(gToken||f.inlineText)))wakeImports()},60000);
-window.atlanteImportQueue={resume:resumeImports,status:()=>({remaining:pendingImports().length,progress:batchProgress})};
-
 async function syncClassroom(){
  if(!gToken||!schoolMode)throw Error('Collega prima l’account scolastico.');
  const courseResult=await classroomPages('/courses','courses',{},true);
@@ -232,6 +206,33 @@ async function syncClassroom(){
  batchStopped=false;await processImports(false);
  drawCloud();status(catalog.classroomCourses.length+' corsi · '+catalog.files.length+' risorse · '+batchProgress+(errors.length?' · '+errors.length+' segnalazioni di catalogazione':''));
 }
+let batchTimer=null,batchStopped=false,batchProgress='';
+function pendingImports(){return (catalog.files||[]).filter(f=>!f.external&&supported(f)&&!db.projects.some(p=>p.cloudFile===f.id&&p.cloudVersion===f.modifiedTime))}
+function canRetry(f){const i=catalog.importIssues?.[f.id];return !i||i.version!==f.modifiedTime||i.retryable&&Date.now()-(i.at||0)>60000}
+function wakeImports(delay=1500){clearTimeout(batchTimer);batchTimer=setTimeout(()=>{if(batchStopped)return;if(busy){wakeImports();return}if(pendingImports().some(f=>canRetry(f)&&(gToken||f.inlineText)))run(()=>processImports(false))},delay)}
+async function processImports(force=false){
+ if(force){batchStopped=false;for(const f of pendingImports())delete (catalog.importIssues||{})[f.id]}
+ catalog.importIssues=catalog.importIssues||{};let count=0;
+ const candidates=pendingImports().filter(f=>canRetry(f)&&(gToken||f.inlineText));
+ for(const f of candidates.slice(0,12)){
+  if(batchStopped||!navigator.onLine)break;
+  if(!gToken&&!f.inlineText)continue;
+  batchProgress='Importazione: '+f.name+' · '+pendingImports().length+' in attesa';renderSourceCloud();
+  try{if(await importFile(f))count++;delete catalog.importIssues[f.id]}
+  catch(e){const reason=String(e.message||e);if(/^ARCHIVIO:/.test(reason)){batchStopped=true;batchProgress='Coda sospesa: '+reason;break}if(!gToken&&!f.inlineText)continue;catalog.importIssues[f.id]={version:f.modifiedTime,reason:reason.slice(0,180),at:Date.now(),retryable:/HTTP (429|5\d\d)|timeout|network|fetch/i.test(reason)}}
+  persist();window.atlantePrep?.scan()
+ }
+ for(const f of catalog.files||[])if(!f.external&&!supported(f))catalog.importIssues[f.id]={version:f.modifiedTime,reason:'Formato non supportato: originale disponibile nel catalogo',retryable:false};
+ if(!batchStopped)batchProgress=pendingImports().length?(gToken?pendingImports().length+' documenti ancora da importare · '+count+' acquisiti nel ciclo':pendingImports().length+' documenti ancora da importare · riconnetti Classroom per gli allegati'):'Coda di importazione completata';
+ persist();renderSourceCloud();window.atlantePrep?.scan();
+ if(!batchStopped&&pendingImports().some(f=>canRetry(f)&&(gToken||f.inlineText)))wakeImports();
+}
+function resumeImports(){if(busy)return;batchStopped=false;if(!gToken&&pendingImports().some(f=>!f.inlineText)){run(schoolLogin);return}run(()=>processImports(true))}
+window.addEventListener('online',()=>wakeImports());
+setInterval(()=>{if(!busy&&!batchStopped&&pendingImports().some(f=>canRetry(f)&&(gToken||f.inlineText)))wakeImports()},60000);
+window.atlanteImportQueue={resume:resumeImports,status:()=>({remaining:pendingImports().length,progress:batchProgress})};
+
+
 function classroomLink(v){try{const u=new URL(v);return u.protocol==='https:'||u.protocol==='http:'?u.href:''}catch{return ''}}
 
 function subjectGroup(v){
