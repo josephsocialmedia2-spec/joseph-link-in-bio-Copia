@@ -4,7 +4,7 @@ async function init(){
  const base="https://cdn.jsdelivr.net/pyodide/v0.27.7/full/";
  importScripts(base+"pyodide.js");
  const py=await loadPyodide({indexURL:base});
- const r=await fetch("./comprensione.py?v=20261201-16");
+ const r=await fetch("./comprensione.py?v=20261202-20");
  if(!r.ok)throw Error("Motore Python: HTTP "+r.status);
  py.runPython(await r.text());return py;
 }

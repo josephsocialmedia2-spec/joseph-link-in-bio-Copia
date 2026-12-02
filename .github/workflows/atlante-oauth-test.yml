@@ -16,3 +16,5 @@ jobs:
         with:
           node-version: '22'
       - run: node gestione/atlante/oauth-test.cjs
+      - run: node --check gestione/atlante/preparazione.js
+      - run: python3 gestione/atlante/test_comprensione.py
