@@ -1,8 +1,8 @@
-/* Edizione cartacea: aggiornare i dati senza modificare il layout Premium 4.0. */
+/* Dati mensili; layout Premium 4.0 bloccato. */
 window.CASE247_PRINT_EDITION = {
   "version": "4.0",
   "month": "2026-12",
-  "editionLabel": "VALLE DI SUSA · DICEMBRE 2026",
+  "editionLabel": "DICEMBRE 2026",
   "catalogDate": "21/11/2026",
   "reportUrl": "https://josephsocialmedia2-spec.github.io/joseph-link-in-bio-Copia/osservatorio/2026-12/",
   "catalogUrl": "https://josephsocialmedia2-spec.github.io/joseph-link-in-bio-Copia/immobili/",
@@ -19,7 +19,7 @@ window.CASE247_PRINT_EDITION = {
   "listings": [
     {
       "title": "Chalet · Avigliana",
-      "desc": "Cortile privato, terrazzino e cucina a vista.",
+      "desc": "",
       "price": 24000,
       "id": "10886810075463",
       "slug": "chalet-ad-avigliana",
@@ -27,11 +27,27 @@ window.CASE247_PRINT_EDITION = {
     },
     {
       "title": "Trilocale con box · Sant’Ambrogio",
-      "desc": "Due camere, due balconi, box e cantina.",
+      "desc": "",
       "price": 83000,
       "id": "11283256508743",
       "slug": "trilocale-con-il-box",
       "image": "https://lasacraimmobiliare.it/cdn/shop/files/Cucinaluminosaconvistapanoramica.png?v=1791272576&width=832"
+    },
+    {
+      "title": "Villa · Sant’Ambrogio",
+      "desc": "",
+      "price": 349000,
+      "id": "10606151008583",
+      "slug": "villa-indipendente-in-vendita-a-sant-ambrogio-di-torino-con-giardino-privato",
+      "image": "https://cdn.shopify.com/s/files/1/0940/8662/7655/files/Esterno2.jpg?v=1768467808"
+    },
+    {
+      "title": "Bilocale · Valgioie",
+      "desc": "",
+      "price": 63000,
+      "id": "11203075113287",
+      "slug": "appartamento-due-locali-a-valgioie",
+      "image": "https://cdn.shopify.com/s/files/1/0940/8662/7655/files/WhatsAppImage2026-09-22at11.04.28_1.jpg?v=1790070788"
     },
     {
       "title": "Appartamento · Villar Dora",
