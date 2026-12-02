@@ -228,7 +228,8 @@ p{font-size:9.75pt;line-height:1.48;margin:0 0 3.7mm}
 .listnum{font-size:17pt;font-family:"DejaVu Serif";color:#C5A15A;margin-right:4mm}
 .mag-cover{background:#081C34;color:#fff;padding-top:22mm}
 .mag-cover h1{font-size:36pt;color:#fff;margin-top:15mm}
-.mag-cover .portrait{position:absolute;right:0;top:74mm;width:100mm;height:117mm;object-fit:cover}
+.mag-cover .portrait{position:absolute;left:0;top:74mm;width:100mm;height:117mm;object-fit:cover}
+.last-visual{display:flex;align-items:stretch;overflow:hidden}.last-visual .illustration{width:63%;flex:0 0 63%}.last-visual .portrait{display:block;width:37%;flex:0 0 37%;height:100%;object-fit:cover;object-position:center}
 .mag-cover .cover-ribbon{position:absolute;left:17mm;right:17mm;top:206mm;border-top:.55mm solid #C5A15A;padding-top:7mm}
 .mag-cover footer{color:#c1d5e5}.mag-cover footer span:last-child{color:#C5A15A}
 .mag-cover .byline{font-size:11pt;color:#95d1ee;font-weight:700}
@@ -330,7 +331,7 @@ def write_documents(today: dt.date, news: list[dict], source_log: list[dict], se
       '<p>Per trasformare questi esempi in casi reali serviranno incarico pubblicitario, autorizzazioni fotografiche, registrazione delle attività, indicatori e fonte dei risultati. Le valutazioni professionali, le trattative e la mediazione sono riservate agli agenti abilitati.</p>',"IL METODO · 2/2"))
     magazine.append(page(8,
       '<div class="caps" style="margin-top:8mm">Joseph Malafronte / Servizi</div><h1>La tua casa merita una promozione costruita con metodo.</h1>'
-      '<div class="visual">'+feature_visual("courtyard")+'</div>'
+      '<div class="visual last-visual">'+feature_visual("courtyard")+cover_visual()+'</div>'
       '<p>Presentare un immobile richiede informazioni attendibili, fotografie professionali, testi comprensibili e una strategia di distribuzione coerente con il pubblico a cui ci si rivolge. Il lavoro di Joseph Malafronte riguarda marketing e promozione digitale, senza sostituire le attività riservate ai professionisti abilitati.</p>'
       '<div class="rule"></div><div class="two"><div><h3>Cosa posso realizzare</h3>'
       '<p>Analisi del posizionamento pubblicitario, cataloghi, contenuti fotografici e digitali, pagine dedicate, diffusione promozionale, monitoraggio e report.</p>'
