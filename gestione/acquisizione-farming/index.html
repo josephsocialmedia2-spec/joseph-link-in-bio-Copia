@@ -162,10 +162,9 @@ function renderMorning(){
    for(const x of steps.filter(y=>y.block===block)){
      const a=document.createElement("a");a.className="morning-task";a.dataset.operation=x.id;
      const state=reg.items[x.id]?.status||"pending";a.dataset.status=state;a.dataset.next=String(next?.id===x.id);
-     // Keep a single source of completion. External tools are launched through their existing Regia list.
+     // Keep a single source of completion. External tools use their original links; completion stays in Regia.
      const u=new URL("../regia-2-3/",location.href);u.searchParams.set("v","restore");
-     if(x.target.startsWith("internal:")){u.searchParams.set("op",x.id);u.searchParams.set("day",d);u.hash="work"}else{u.hash="seqRunner"}
-     a.href=u.href;
+     if(x.target.startsWith("internal:")){u.searchParams.set("op",x.id);u.searchParams.set("day",d);u.hash="work";a.href=u.href}else{a.href=x.target;a.target="_blank";a.rel="noopener noreferrer"}
      const time=document.createElement("span");time.className="morning-time";time.textContent=x.start+"–"+x.end;
      const copy=document.createElement("span"),title=document.createElement("strong"),sub=document.createElement("small");
      title.textContent=x.title;sub.textContent=x.proc;copy.append(title,sub);
