@@ -256,10 +256,10 @@ function homeGroups(files,course){
   for(const ref of refs){const k=ref.postId||'file:'+f.id;let g=map.get(k);if(!g){g={id:k,kind:ref.kind||'',files:[],date:'',title:''};map.set(k,g)}
    if(!g.files.some(x=>x.id===f.id))g.files.push(f);
    if((f.modifiedTime||'')>g.date)g.date=f.modifiedTime||'';
-   if(f.id===k&&f.inlineText)g.title=f.name;else if(!g.title)g.title=f.lesson&&!['courseWorkMaterials','courseWork','announcements'].includes(f.lesson)?f.lesson:f.name;
+   if(f.id===k&&f.inlineText)g.title=f.name;else if(!g.title)g.title=String(f.lesson&&!['courseWorkMaterials','courseWork','announcements'].includes(f.lesson)?f.lesson:f.name||'Materiale senza titolo');
   }
  }
- return [...map.values()].sort((a,b)=>b.date.localeCompare(a.date)||a.title.localeCompare(b.title,'it'));
+ return [...map.values()].sort((a,b)=>b.date.localeCompare(a.date)||String(a.title||'').localeCompare(String(b.title||''),'it'));
 }
 function homeCourses(cat){
  const list=[...(cat.classroomCourses||cat.inventoryCourses||[])],ids=new Set(list.map(c=>String(c.id)));
