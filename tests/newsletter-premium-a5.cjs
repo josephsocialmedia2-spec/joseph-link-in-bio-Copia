@@ -50,13 +50,10 @@ const {execFileSync}=require('node:child_process');
  const info=execFileSync('pdfinfo',['artifacts/newsletter/lettera-A5.pdf'],{encoding:'utf8'});console.log(info);
  assert.match(info,/Pages:\s+2\b/);const m=info.match(/Page size:\s+([\d.]+) x ([\d.]+) pts/);assert.ok(m);assert.ok(Math.abs(+m[1]-595.28)<2&&Math.abs(+m[2]-419.53)<2);
  execFileSync('pdftoppm',['-png','-r','300','artifacts/newsletter/lettera-A5.pdf','artifacts/newsletter/print-300dpi']);
- // Bleed: expand page by 3 mm per edge, extend white background and vector wave beyond trim.
- await page.addStyleTag({content:'@page{size:216mm 154mm;margin:0} #a5Print{width:216mm!important} .a5-sheet{width:216mm;height:154mm;min-height:154mm;padding:3mm} .a5-wave{height:13mm}'});
- await page.pdf({path:'artifacts/newsletter/tipografia-bleed-raw.pdf',preferCSSPageSize:true,printBackground:true});
- execFileSync('python3',['scripts/newsletter_pdf_bleed.py','artifacts/newsletter/tipografia-bleed-raw.pdf','artifacts/newsletter/tipografia-216x154.pdf']);
+ // Bleed is derived from the validated two-page A5 PDF; no browser re-pagination.
+ execFileSync('python3',['scripts/newsletter_pdf_bleed.py','artifacts/newsletter/lettera-A5.pdf','artifacts/newsletter/tipografia-216x154.pdf']);
  execFileSync('pdftoppm',['-png','-r','300','artifacts/newsletter/tipografia-216x154.pdf','artifacts/newsletter/tipografia-300dpi']);
  for(const i of [1,2]){const png=PNG.sync.read(fs.readFileSync('artifacts/newsletter/tipografia-300dpi-'+i+'.png'));assert.ok(Math.abs(png.width-216/25.4*300)<4&&Math.abs(png.height-154/25.4*300)<4,'Raster dimension');}
- await page.evaluate(()=>[...document.querySelectorAll('style')].filter(s=>s.textContent.includes('size:216mm 154mm')).forEach(s=>s.remove()));
  await page.emulateMedia({media:'screen'});await page.evaluate(()=>document.body.classList.remove('delivery-letter-only'));await page.setViewportSize({width:980,height:850});await page.waitForFunction(()=>document.querySelector('.a5-sheet').getBoundingClientRect().right<=document.querySelector('#a5Print').getBoundingClientRect().right+1);await assertBounds(page);
  await page.setViewportSize({width:390,height:844});await page.waitForFunction(()=>{const a=document.querySelector('.a5-sheet').getBoundingClientRect(),b=document.querySelector('#a5Print').getBoundingClientRect();return a.left>=b.left-1&&a.right<=b.right+1;});await assertBounds(page);await page.screenshot({path:'artifacts/newsletter/preview-mobile.png',fullPage:true});
  const report=await browser.newPage({viewport:{width:390,height:844}});
