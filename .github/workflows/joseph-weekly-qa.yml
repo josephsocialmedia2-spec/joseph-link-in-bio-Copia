@@ -55,7 +55,7 @@ jobs:
           assert 'newer?.status==="approved"' in html
           assert 'newer.qr_target===' in html
           assert 'edizioni/latest.pdf' in html
-          assert 'auto/Real_Estate_Weekly_N02_30_Novembre_2026_DEFINITIVA.pdf' in html
+          assert 'auto/Real_Estate_Weekly_N02_30_Novembre_2026_FOTO_ARTICOLI.pdf' in html
           assert Path('gestione/rivista/editoriale.html').is_file()
           print('PASS: gate di pubblicazione, formato YAML e collegamenti verificati')
           PY
