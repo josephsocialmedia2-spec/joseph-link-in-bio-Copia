@@ -29,7 +29,8 @@ for old in edition["listings"]:
         continue
     if old["price"] != p["price"]:
         notes.append(f"Prezzo aggiornato: {old['title']} — {old['price']} → {p['price']} EUR")
-    selected.append(dict(old,price=p["price"],slug=p["url"].split("/products/",1)[1],image=p["image"]))
+    chosen_image=old["image"] if old.get("image","").startswith("https://lasacraimmobiliare.it/cdn/shop/files/") else p["image"]
+    selected.append(dict(old,price=p["price"],slug=p["url"].split("/products/",1)[1],image=chosen_image))
     used.add(str(p["id"]))
 towns={"Avigliana","Sant’Ambrogio di Torino","Villar Dora","Sant’Antonino di Susa","Rubiana","Caprie","Almese","Condove","Borgone Susa","Vaie","Chiusa di San Michele","Bussoleno","Susa"}
 for p in feed["items"]:
@@ -45,7 +46,7 @@ if len(selected)!=6:
 edition.update(month=month,editionLabel=f"VALLE DI SUSA · {months[now.month-1]} {now.year}",catalogDate=stamp.astimezone(ZoneInfo("Europe/Rome")).strftime("%d/%m/%Y"),reportUrl=BASE+"osservatorio/"+month+"/",listings=selected)
 OUT.mkdir(parents=True,exist_ok=True)
 (OUT/"edizione.js").write_text("window.CASE247_PRINT_EDITION = "+json.dumps(edition,ensure_ascii=False,indent=2)+";\n",encoding="utf-8")
-notes.extend(["Controllare visivamente ogni fotografia: il nome del file non certifica il soggetto.", "Confermare le informazioni e la disponibilità con l’agenzia prima della stampa.", "Aggiornare le fonti statistiche mensili con dati e date verificati.", "Pubblicare solo dopo approvazione e collaudo; la versione corrente è intatta."])
+notes.extend(["Verificare prioritariamente le foto di Sant’Antonino e Rubiana: evitare planimetrie e vani scala.", "Controllare visivamente ogni fotografia: il nome del file non certifica il soggetto.", "Confermare le informazioni e la disponibilità con l’agenzia prima della stampa.", "Aggiornare le fonti statistiche mensili con dati e date verificati.", "Pubblicare solo dopo approvazione e collaudo; la versione corrente è intatta."])
 (OUT/"VERIFICA.md").write_text("# Bozza cartacea "+month+"\n\n"+"\n".join("- "+n for n in notes)+"\n",encoding="utf-8")
 sources=[
 ("Prezzi immobiliari",BASE+"campagne/immobiliare/prezzi-territorio/"),
