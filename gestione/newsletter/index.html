@@ -100,6 +100,7 @@ $("deliveryRefresh").onclick=load;const reset=()=>document.body.classList.remove
 </script>
 <script src="../acquisizione-farming/qrcode.js"></script>
 <script src="../volantini-premium/branding-logo.js"></script>
+<script src="edizione.js"></script>
 <script>
 (()=>{
 "use strict";
@@ -113,21 +114,16 @@ function makeCode(url,parent){
  let d="";for(let y=0;y<n;y++)for(let x=0;x<n;x++)if(qr.isDark(y,x))d+="M"+(x+4)+" "+(y+4)+"h1v1h-1z";
  const p=document.createElementNS(ns,"path");p.setAttribute("d",d);p.setAttribute("fill","#000");svg.append(p);parent.append(svg);
 }
-const REPORT="https://josephsocialmedia2-spec.github.io/joseph-link-in-bio-Copia/osservatorio/2026-12/",WA="https://wa.me/393713708294",CATALOG="https://josephsocialmedia2-spec.github.io/joseph-link-in-bio-Copia/immobili/";
+const EDITION=window.CASE247_PRINT_EDITION,WA="https://wa.me/393713708294";
 const OFFICE="Piazza XXV Aprile, 1 · Sant’Ambrogio di Torino";
-const listings=[
-["Chalet · Avigliana","Cortile privato, terrazzino e cucina a vista.",24000,"10886810075463","chalet-ad-avigliana"],
-["Trilocale con box · Sant’Ambrogio","Due camere, due balconi, box e cantina.",83000,"11283256508743","trilocale-con-il-box"],
-["Appartamento · Villar Dora","",85000,"10596910858567","appartamento-in-vendita-a-villar-dora-libero-subito-con-cortile-privato"],
-["Piano terra · Sant’Antonino","",125000,"11038271897927","appartamento-al-piano-terra-a-santantonino-di-di-susa"],
-["Monolocale · Rubiana","",19500,"10770991481159","appartamento-a-rubiana"],
-["Casa indipendente · Sant’Ambrogio","",165000,"10656178143559","casa-indipendente-ristrutturata-in-vendita-a-sant-ambrogio-di-torino"]];
+const REPORT=EDITION?.reportUrl,CATALOG=EDITION?.catalogUrl,listings=EDITION?.listings||[];
 function linked(parent,href,value,cls){const a=node("a",parent,cls||"",value);a.href=href;return a}
 function action(parent,href,title,description){const a=node("div",parent,"a5-action");makeCode(href,node("div",a,"a5-code"));const t=node("div",a);const link=linked(t,href);node("strong",link,"",title);node("span",link,"",description)}
 function brand(parent){const logo=node("img",parent,"a6-logo");logo.src=window.CASE247_LA_SACRA_LOGO;logo.alt="Logo ufficiale La Sacra Immobiliare";return logo}
-function property(parent,[title,desc,price,id,slug]){const item=node("div",parent,"a6-property"),a=linked(item,"https://lasacraimmobiliare.it/products/"+slug),im=node("img",a);im.src=id==="11283256508743"?"https://lasacraimmobiliare.it/cdn/shop/files/Cucinaluminosaconvistapanoramica.png?v=1791272576&width=832":"../../catalogo-premium/photos/"+id+".jpg";im.alt=title;node("strong",a,"",title);if(desc)node("p",item,"",desc);node("span",item,"a6-price",new Intl.NumberFormat("it-IT",{style:"currency",currency:"EUR",maximumFractionDigits:0}).format(price))}
+function property(parent,{title,desc,price,id,slug,image}){const item=node("div",parent,"a6-property"),a=linked(item,"https://lasacraimmobiliare.it/products/"+slug),im=node("img",a);im.src=image;im.alt=title;node("strong",a,"",title);if(desc)node("p",item,"",desc);node("span",item,"a6-price",new Intl.NumberFormat("it-IT",{style:"currency",currency:"EUR",maximumFractionDigits:0}).format(price))}
 function build(){
  if(typeof qrcode!=="function"||!window.CASE247_LA_SACRA_LOGO)throw Error("Risorse QR o logo non caricate.");
+ if(!EDITION||!/^\d{4}-\d{2}$/.test(EDITION.month)||listings.length!==6||EDITION.pills?.length!==2||!REPORT?.startsWith("https://")||!CATALOG?.startsWith("https://")||listings.some(x=>!x.title||!x.image||!x.slug||!Number.isFinite(x.price)||x.price<=0))throw Error("Edizione mensile non valida. Verificare i sei immobili e gli approfondimenti.");
  root.replaceChildren();
  const front=node("article",root,"a5-sheet a5-front");front.setAttribute("aria-label","Esterno: quarta e prima di copertina");
  const rear=node("section",front,"a6-panel a6-back"),logo=brand(rear);
@@ -136,12 +132,12 @@ function build(){
  node("p",rear,"a6-bio","La conoscenza della Valle di Susa unita al digitale, per dare visibilità alla tua casa.");
  const contact=node("div",rear,"a6-contact");node("span",contact,"","WHATSAPP / TELEFONO");linked(contact,WA,"+39 371 370 8294");node("span",contact,"",OFFICE);
  const cover=node("section",front,"a6-panel a6-cover");brand(cover);node("div",cover,"a6-address",OFFICE);
- const band=node("div",cover,"a6-band","OSSERVATORIO IMMOBILIARE");node("span",band,"","VALLE DI SUSA · DICEMBRE 2026");
+ const band=node("div",cover,"a6-band","OSSERVATORIO IMMOBILIARE");node("span",band,"",EDITION.editionLabel);
  const title=node("h2",cover);node("span",title,"","Quanto vale oggi");node("span",title,"","la tua casa?");
- for(const [t,p] of [["Mercato locale","Confronta prezzi e opportunità tra Avigliana e Sant’Ambrogio."],["Valorizzare casa","Scopri come preparare e presentare il tuo immobile."]]){const box=node("div",cover,"a6-pill");node("strong",box,"",t);node("p",box,"",p)}
+ for(const [t,p] of EDITION.pills){const box=node("div",cover,"a6-pill");node("strong",box,"",t);node("p",box,"",p)}
  action(cover,REPORT,"Report mercato & valutazione","Fonti, approfondimenti e contatto WhatsApp.");
  const back=node("article",root,"a5-sheet a5-back");back.setAttribute("aria-label","Interno: seconda e terza di copertina");
- const featured=node("section",back,"a6-panel a6-featured");node("h2",featured,"a6-heading","Le nostre proposte in Valle di Susa");listings.slice(0,2).forEach(x=>property(featured,x));node("p",featured,"a6-note","Prezzi da catalogo del 21/11/2026; disponibilità e condizioni da verificare.");
+ const featured=node("section",back,"a6-panel a6-featured");node("h2",featured,"a6-heading","Le nostre proposte in Valle di Susa");listings.slice(0,2).forEach(x=>property(featured,x));node("p",featured,"a6-note","Prezzi da catalogo del "+EDITION.catalogDate+"; disponibilità e condizioni da verificare.");
  const more=node("section",back,"a6-panel");node("h2",more,"a6-heading","Altre proposte");const grid=node("div",more,"a6-grid");listings.slice(2).forEach(x=>property(grid,x));action(more,CATALOG,"Sfoglia il catalogo completo","Foto, dettagli e tutte le altre offerte.");
  return {front,logo,photo};
 }
