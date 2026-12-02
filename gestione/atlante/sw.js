@@ -1,6 +1,6 @@
 const prefix = 'atlante-' + self.registration.scope + '-';
-const cacheName = prefix + '26';
-const shell = ['./','./index.html','./style.css?v=20261202-24','./app.js?v=20261202-26','./comprensione.js?v=20261201-16','./python-client.js?v=20261202-20','./python-worker.js?v=20261202-20','./comprensione.py?v=20261202-20','./preparazione.js?v=20261202-26','./cloud.js?v=20261202-26','./study-agenda.js?v=20261201-15','./school-library-data.js?v=20261201-12','./school-library.js?v=20261201-15','./rullino.js?v=20261202-22','./boot.js?v=20261202-26','./project-storage.js?v=20261202-25','./ocr.js?v=20261202-26','./schedule-parser.mjs','./vendor/pdf.min.mjs','./vendor/pdf.worker.min.mjs'];
+const cacheName = prefix + '27';
+const shell = ['./','./index.html','./dark.css?v=20261202-27','./style.css?v=20261202-24','./app.js?v=20261202-26','./comprensione.js?v=20261201-16','./python-client.js?v=20261202-20','./python-worker.js?v=20261202-20','./comprensione.py?v=20261202-20','./preparazione.js?v=20261202-26','./cloud.js?v=20261202-26','./study-agenda.js?v=20261201-15','./school-library-data.js?v=20261201-12','./school-library.js?v=20261201-15','./rullino.js?v=20261202-22','./boot.js?v=20261202-26','./project-storage.js?v=20261202-25','./ocr.js?v=20261202-26','./schedule-parser.mjs','./vendor/pdf.min.mjs','./vendor/pdf.worker.min.mjs'];
 const allowed = new Set(shell.map(p=>new URL(p,self.registration.scope).pathname));
 self.addEventListener('install', event => {
  event.waitUntil(caches.open(cacheName).then(cache=>cache.addAll(shell.map(p=>new Request(new URL(p,self.registration.scope),{cache:'reload'})))).then(()=>self.skipWaiting()));
