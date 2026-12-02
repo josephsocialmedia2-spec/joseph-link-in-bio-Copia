@@ -9,7 +9,7 @@
 /* Remove only the explicitly requested range from the initial screen.
    Original DOM order, data, and all sections after seqActive remain intact. */
 html.regia-trim #watchdog,html.regia-trim #nav2,html.regia-trim main>.top,html.regia-trim main>.watchrow,html.regia-trim #morningBrief,html.regia-trim .layout>section:first-child,html.regia-trim #seqRunner>.heading,html.regia-trim #seqRunner>.seqbody>.bar{display:none!important}
-html.regia-trim:not(.regia-operation-open) main>.layout,html.regia-trim:not(.regia-operation-open) #seqActive,html.regia-trim:not(.regia-operation-open) #seqMessage{display:none!important}
+html.regia-trim:not(.regia-operation-open) main>.layout,html.regia-trim:not(.regia-confirm-open) #seqActive,html.regia-trim:not(.regia-confirm-open) #seqMessage{display:none!important}
 html.regia-trim #excelMasterBar{display:none!important}
 html.regia-trim.regia-operation-open main:has(#work[data-master="1"]) #excelMasterBar{display:block!important}
 html.regia-trim main>.layout{grid-template-columns:minmax(0,1fr)}
