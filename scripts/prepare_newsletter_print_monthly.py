@@ -30,20 +30,20 @@ for old in edition["listings"]:
     if old["price"] != p["price"]:
         notes.append(f"Prezzo aggiornato: {old['title']} — {old['price']} → {p['price']} EUR")
     chosen_image=old["image"] if old.get("image","").startswith("https://lasacraimmobiliare.it/cdn/shop/files/") else p["image"]
-    selected.append(dict(old,price=p["price"],slug=p["url"].split("/products/",1)[1],image=chosen_image))
+    selected.append(dict(old,price=p["price"],slug=p["url"].split("/products/",1)[1],image=chosen_image,desc=""))
     used.add(str(p["id"]))
 towns={"Avigliana","Sant’Ambrogio di Torino","Villar Dora","Sant’Antonino di Susa","Rubiana","Caprie","Almese","Condove","Borgone Susa","Vaie","Chiusa di San Michele","Bussoleno","Susa"}
 for p in feed["items"]:
-    if len(selected)>=6: break
+    if len(selected)>=8: break
     if not eligible(p) or str(p["id"]) in used or p.get("municipality") not in towns: continue
     title=p["title"].strip().capitalize()
     if len(title)>62: title=title[:59].rsplit(" ",1)[0]+"…"
     selected.append(dict(title=title,desc="",price=p["price"],id=str(p["id"]),slug=p["url"].split("/products/",1)[1],image=p["image"]))
     used.add(str(p["id"]))
     notes.append(f"Nuova scheda proposta: {p['title']} — controllare titolo e foto")
-if len(selected)!=6:
-    notes.append("BLOCCO: meno di sei schede idonee; completare manualmente prima di pubblicare.")
-edition.update(month=month,editionLabel=f"VALLE DI SUSA · {months[now.month-1]} {now.year}",catalogDate=stamp.astimezone(ZoneInfo("Europe/Rome")).strftime("%d/%m/%Y"),reportUrl=BASE+"osservatorio/"+month+"/",listings=selected)
+if len(selected)!=8:
+    notes.append("BLOCCO: meno di otto schede idonee; completare manualmente prima di pubblicare.")
+edition.update(month=month,editionLabel=f"{months[now.month-1]} {now.year}",catalogDate=stamp.astimezone(ZoneInfo("Europe/Rome")).strftime("%d/%m/%Y"),reportUrl=BASE+"osservatorio/"+month+"/",listings=selected)
 OUT.mkdir(parents=True,exist_ok=True)
 (OUT/"edizione.js").write_text("window.CASE247_PRINT_EDITION = "+json.dumps(edition,ensure_ascii=False,indent=2)+";\n",encoding="utf-8")
 notes.extend(["Verificare prioritariamente le foto di Sant’Antonino e Rubiana: evitare planimetrie e vani scala.", "Controllare visivamente ogni fotografia: il nome del file non certifica il soggetto.", "Confermare le informazioni e la disponibilità con l’agenzia prima della stampa.", "Aggiornare le fonti statistiche mensili con dati e date verificati.", "Pubblicare solo dopo approvazione e collaudo; la versione corrente è intatta."])
@@ -61,5 +61,5 @@ sources=[
 ("Privacy",BASE+"campagne/case247/privacy-richieste-immobili/")]
 links="".join(f'<li><a href="{escape(u,quote=True)}">{escape(t)}</a></li>' for t,u in sources)
 props="".join(f'<article><a href="https://lasacraimmobiliare.it/products/{escape(p["slug"],quote=True)}"><img src="{escape(p["image"],quote=True)}" alt="{escape(p["title"],quote=True)}"><strong>{escape(p["title"])}</strong></a><p>{p["price"]:,.0f} EUR</p></article>' for p in selected)
-(OUT/"report-bozza.html").write_text(f'<!doctype html><html lang="it"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Bozza osservatorio {month}</title><style>*{{box-sizing:border-box}}body{{font:16px/1.5 Arial;color:#173b59;margin:0 auto;max-width:760px;padding:20px}}h1{{border-bottom:3px solid #c3a269}}section{{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}}img{{width:100%;aspect-ratio:4/3;object-fit:cover}}a{{color:inherit}}</style><h1>Osservatorio immobiliare · {escape(edition["editionLabel"])}</h1><p>BOZZA NON APPROVATA — verificare dati e disponibilità prima della pubblicazione.</p><h2>Approfondimenti e fonti</h2><ul>{links}</ul><h2>Sei immobili proposti</h2><section>{props}</section></html>',encoding="utf-8")
+(OUT/"report-bozza.html").write_text(f'<!doctype html><html lang="it"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Bozza osservatorio {month}</title><style>*{{box-sizing:border-box}}body{{font:16px/1.5 Arial;color:#173b59;margin:0 auto;max-width:760px;padding:20px}}h1{{border-bottom:3px solid #c3a269}}section{{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}}img{{width:100%;aspect-ratio:4/3;object-fit:cover}}a{{color:inherit}}</style><h1>Osservatorio immobiliare · {escape(edition["editionLabel"])}</h1><p>BOZZA NON APPROVATA — verificare dati e disponibilità prima della pubblicazione.</p><h2>Approfondimenti e fonti</h2><ul>{links}</ul><h2>Otto immobili proposti</h2><section>{props}</section></html>',encoding="utf-8")
 print("Bozza mensile generata:",month,"schede:",len(selected))
