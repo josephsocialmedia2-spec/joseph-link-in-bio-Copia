@@ -13,7 +13,7 @@ body.a5-preview .a5-sheet{box-shadow:0 3px 20px #17364f25}
 .a5-brand{font:bold 12pt/1.1 Georgia,serif}
 .a5-date,.a5-subject{font-size:7pt;color:#536a7b}
 .a5-front h2{font:bold 11pt/1.1 Georgia,serif;margin:1mm 0}
-.a5-front p{margin:0 0 .8mm;white-space:pre-wrap}
+.a5-front p{margin:0 0 .6mm;white-space:pre-wrap}
 .a5-front h3{font:bold 8.5pt/1.1 Georgia,serif;margin:1mm 0 .5mm}
 .a5-links{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 2mm}
 .a5-link{display:flex;align-items:center;justify-content:space-between;gap:1.5mm;min-height:17.5mm;border-bottom:.3pt solid #d5dfe6;font-weight:bold;font-size:7.8pt;line-height:1.13}
@@ -101,12 +101,12 @@ function build(){
  node("div",head,"a5-date",paper.querySelector(".mast .muted").textContent);
  node("div",head,"a5-subject",$("pSubject").textContent);
  node("h2",front,"",$("pHeading").textContent);
- for(const id of ["pGreeting","pBody"])node("p",front,"",$(id).textContent);
+ for(const id of ["pGreeting","pBody"])node("p",front,"",$(id).textContent.replace(/\n{2,}/g,"\n"));
  const topics=[...$("pTopics").querySelectorAll("a")];if(topics.length){node("h3",front,"","In questo numero");links(front,topics)}
  node("h3",front,"","Schede dal catalogo");
  const props=[...$("pProperties").querySelectorAll("a")];links(front,[...props,$("pCta")]);
  if(props.length)node("p",front,"a5-note",paper.querySelector(".property-note").textContent);
- node("p",front,"",$("pClosing").textContent);
+ node("p",front,"",$("pClosing").textContent.replace(/\n{2,}/g,"\n"));
  node("p",front,"a5-sign",$("pSignature").textContent);
  links(front,[paper.querySelector(".signature a"),paper.querySelector(".foot a")]);
  const foot=node("div",front,"a5-foot");foot.textContent=[...paper.querySelector(".foot").childNodes].filter(n=>n.nodeType===3).map(n=>n.textContent).join("").replace(/\s+\.$/,".").trim();
@@ -140,7 +140,7 @@ async function prepare(print,only){
 $("print").onclick=()=>prepare(true,false);
 $("printLetter").onclick=()=>prepare(true,true);
 $("previewA5").onclick=()=>prepare(false,true);
-$("fields").addEventListener("input",()=>{if(body.classList.contains("a5-preview")){try{const {front}=build();if(!verifyFit(front))status("Anteprima A5 troppo lunga: riduca il testo o i collegamenti.")}catch(e){status(e.message)}}});
+$("fields").addEventListener("input",()=>{if(body.classList.contains("a5-preview")){try{const {front}=build();if(!verifyFit(front))status("Anteprima A5 troppo lunga: riduca il testo o i collegamenti.")}catch(e){status(e.message)}}else root.replaceChildren()});
 window.addEventListener("beforeprint",()=>{if(!body.classList.contains("delivery-list-only")&&!root.children.length){try{build()}catch(e){status(e.message)}}});
 try{build()}catch(e){status(e.message)}
 })();
