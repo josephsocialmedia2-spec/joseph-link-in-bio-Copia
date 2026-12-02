@@ -49,10 +49,14 @@ jobs:
           assert "joseph_weekly_editorial.py validate" in commands
           assert "gestione/lettere-stampa" in commands
           assert 'git push' in commands
-          html=Path('gestione/rivista/sfoglia/index.html').read_text(encoding='utf-8')
-          for link in ('rivista-latest.pdf','seller-letter-latest.pdf','doppie-pagine-latest.pdf'):
-              assert link in html,link
-          assert "m.status!=='approved'" in html
+          html=Path('gestione/rivista/index.html').read_text(encoding='utf-8')
+          redirect=Path('gestione/rivista/sfoglia/index.html').read_text(encoding='utf-8')
+          assert 'location.replace("../"+location.search+location.hash)' in redirect
+          assert 'newer?.status==="approved"' in html
+          assert 'newer.qr_target===' in html
+          assert 'edizioni/latest.pdf' in html
+          assert 'auto/Real_Estate_Weekly_N02_30_Novembre_2026_DEFINITIVA.pdf' in html
+          assert Path('gestione/rivista/editoriale.html').is_file()
           print('PASS: gate di pubblicazione, formato YAML e collegamenti verificati')
           PY
       - name: Python e JavaScript sintassi
