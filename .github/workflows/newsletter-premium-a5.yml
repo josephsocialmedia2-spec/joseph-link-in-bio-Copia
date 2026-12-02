@@ -6,6 +6,7 @@ on:
       - 'gestione/newsletter/**'
       - 'osservatorio/**'
       - 'tests/newsletter-premium-a5.cjs'
+      - 'scripts/newsletter_pdf_bleed.py'
       - '.github/workflows/newsletter-premium-a5.yml'
   workflow_dispatch:
 permissions:
@@ -24,6 +25,7 @@ jobs:
           npm install --no-save --no-package-lock playwright@1.57.0 pngjs@7 jsqr@1.4.0
           npx playwright install --with-deps chromium
           sudo apt-get install -y poppler-utils
+          python3 -m pip install pypdf --break-system-packages
       - name: Test locale
         run: |
           python3 -m http.server 8765 --bind 127.0.0.1 >/tmp/newsletter-http.log 2>&1 &
