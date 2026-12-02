@@ -1,7 +1,9 @@
 """Re-illustrate existing N02 with seven distinct, licensed, article-specific photographs.
 No new market claims. The existing text and article hyperlinks remain in place."""
 from pathlib import Path
-import hashlib, json, io, shutil, urllib.request, urllib.parse, re
+import hashlib, json, io, shutil, urllib.request, urllib.parse, urllib.error, re, time
+from email.utils import parsedate_to_datetime
+from datetime import datetime, timezone
 from concurrent.futures import ThreadPoolExecutor
 import fitz
 from PIL import Image, ImageOps
@@ -32,9 +34,18 @@ def acquire(item):
     if path.exists():
         im=Image.open(path); im.verify()
     else:
-        req=urllib.request.Request(url,headers={"User-Agent":"RealEstateWeeklyEditorial/1.0 (licensed editorial image collection; josephsocialmedia2-spec.github.io)"})
-        with urllib.request.urlopen(req,timeout=45) as r:
-            raw=r.read(25_000_001)
+        # Use the standard, smaller Wikimedia rendition where the original is very large.
+        request_url=url if name=="Avigliana panorama.jpg" else url.replace("/commons/","/commons/thumb/")+"/1280px-"+encoded
+        print("Retrieving:",name,flush=True)
+        req=urllib.request.Request(request_url,headers={"User-Agent":"RealEstateWeeklyEditorial/1.0 (https://josephsocialmedia2-spec.github.io/joseph-link-in-bio-Copia/gestione/rivista/; editorial photo attribution)","Accept":"image/jpeg,image/*"})
+        try:
+            with urllib.request.urlopen(req,timeout=45) as r:
+                raw=r.read(25_000_001)
+        except urllib.error.HTTPError as e:
+            if e.code==429:
+                raise RuntimeError("Wikimedia rate limit: "+name+"; Retry-After="+str(e.headers.get("Retry-After","not specified"))+"; stopping requests without evading the limit") from e
+            raise
+        time.sleep(3)
         assert len(raw)<25_000_001,"Image too large"
         im=ImageOps.exif_transpose(Image.open(io.BytesIO(raw))).convert("RGB")
         assert im.width>=850 and im.height>=500,(name,im.size)
@@ -66,8 +77,7 @@ def put_photo(page,entry,rect):
 def main():
     ASSETS.mkdir(parents=True,exist_ok=True);PREV.mkdir(parents=True,exist_ok=True)
     assert SOURCE.is_file()
-    with ThreadPoolExecutor(max_workers=3) as pool:
-        credits=list(pool.map(acquire,enumerate(SPECS,1)))
+    credits=[acquire(item) for item in enumerate(SPECS,1)]
     assert len({c["sha256"] for c in credits})==7
     by={c["page"]:c for c in credits}
     with fitz.open(SOURCE) as doc:
@@ -78,8 +88,8 @@ def main():
         # Reflow the existing pull quote into a narrow left column to make room for a relevant photograph.
         p=doc[2];remove_text(p,(33,657,562,741),WHITE)
         q="«Una quotazione nazionale orienta la lettura del mercato. Non sostituisce l’analisi del singolo immobile.»"
-        assert p.insert_textbox(fitz.Rect(34,663,282,738),q,fontsize=14.5,fontname="tibo",color=NAVY,lineheight=1.16)>=0
-        put_photo(p,by[3],(305,628,561,722));credit(p,by[3],305,732,size=5.1)
+        assert p.insert_textbox(fitz.Rect(34,663,282,738),q,fontsize=13.2,fontname="tibo",color=NAVY,lineheight=1.1)>=0
+        put_photo(p,by[3],(305,628,561,722));credit(p,by[3],34,745,size=6.5)
         p=doc[3];put_photo(p,by[4],(34,593,561,731));credit(p,by[4],34,742)
         p=doc[4];replace_photo(p,by[5],(34,234,561,424));remove_text(p,(34,429,562,440),WHITE);credit(p,by[5],34,438)
         # Replace the overlapping credit banner with the same wording and an independent photo.
