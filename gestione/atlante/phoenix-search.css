@@ -1,0 +1,14 @@
+@media screen{
+#phoenixTerms{margin:8px 0 16px}
+.phoenix-source{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.9;background:#101b29;border:1px solid #34465b;border-radius:8px;padding:12px}
+#phoenixTerms .phoenix-keyword{padding:1px 5px!important;border-radius:4px;font-size:inherit;font-weight:600;line-height:1.4;background:#07589f!important;color:white!important}
+#phoenixTerms .phoenix-keyword[aria-pressed=true]{outline:2px solid #69caff;outline-offset:1px}
+#phoenixTermForm{display:flex;gap:6px;margin-top:8px}#phoenixWord{flex:1;min-width:0}#phoenixTermForm button{flex:none}
+#phoenixAlternatives{flex:none;max-height:min(37dvh,310px);overflow-y:auto;padding:10px 12px;background:#101b29;border-bottom:1px solid #34465b}
+.phoenix-title{font-size:11px;font-weight:700;color:#8ed5ff;letter-spacing:.05em}
+.phoenix-target{display:block;color:#fff;font-size:14px;overflow-wrap:anywhere;margin:3px 0 6px}
+.phoenix-alt{display:flex;align-items:center;gap:8px;margin:5px 0}
+#visualPanel .phoenix-alt button{flex:1;min-width:0;white-space:normal!important;text-align:left;display:flex;flex-direction:column;gap:2px;padding:7px 9px!important;overflow-wrap:anywhere}
+.phoenix-alt button strong{font-size:12px}.phoenix-alt button small{font-size:10px;font-weight:400}.phoenix-alt button[aria-pressed=true]{outline:2px solid #69caff;outline-offset:-2px}
+.phoenix-alt a{flex:none;font-size:11px;padding:5px 4px;white-space:nowrap}.phoenix-note{opacity:.85}
+}

@@ -25,3 +25,4 @@ jobs:
       - run: node gestione/atlante/import-queue.test.cjs
       - run: node gestione/atlante/home.test.cjs
       - run: node gestione/atlante/home-stats.test.cjs
+      - run: node gestione/atlante/phoenix-search.test.cjs
