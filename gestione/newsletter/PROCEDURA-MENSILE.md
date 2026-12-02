@@ -12,4 +12,4 @@ Il layout approvato è fisso: A5 orizzontale 210 × 148 mm, due pagine di stampa
 6. Verificare il workflow **Newsletter Premium A5 · QA**: due pagine A5 orizzontali, quattro pannelli, sei schede, due QR decodificabili, immagini caricate, assenza di sconfinamenti, geometria anteprima/stampa.
 7. Controllare visivamente il PDF e le immagini di stampa negli artefatti del workflow. Stampare fronte-retro lato corto, scala 100%, senza intestazioni/piè di pagina del browser. Fare una prova fisica di piega.
 
-Il file di edizione non viene aggiornato automaticamente. Nessun invio email e nessuna pubblicazione mensile automatica sono attivati da questa procedura.
+Il workflow `newsletter-print-monthly.yml` prepara una bozza ogni primo giorno del mese alle 07:30 UTC (08:30 in inverno, 09:30 in estate in Italia). Sincronizza il catalogo ufficiale in una copia temporanea, produce edizione.js, report-bozza.html e VERIFICA.md negli artefatti GitHub Actions. Non sovrascrive l'edizione pubblicata; richiede revisione delle fotografie e approvazione prima della pubblicazione. Nessun invio email.
