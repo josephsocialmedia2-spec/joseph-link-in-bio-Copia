@@ -3,6 +3,8 @@ package it.regia.diplomaguadagno;
 import android.app.*;
 import android.content.*;
 import android.media.AudioAttributes;
+import android.media.MediaPlayer;
+import java.nio.file.Files;
 import android.net.Uri;
 import android.os.*;
 import android.speech.tts.*;
@@ -18,6 +20,7 @@ public class MemoryService extends Service {
  static volatile boolean running=false;
  final Handler h=new Handler(Looper.getMainLooper());
  TextToSpeech tts; PowerManager.WakeLock wake; boolean active; int index; String[] words; String topic; int generation;
+ MediaPlayer player; File audioDir; int synthIndex; final int[] wordEnds=new int[10]; int lastPosition=-1;
  static final String[][] SEED={
  {"Progettazione · Statica: forze, reazioni e momenti","Forze verticali","Forze orizzontali","Equilibrio","Momento","Braccio perpendicolare","Cerniera","Carrello","Incastro","Carico uniforme","Risultante"},
  {"Matematica · Equazioni e sistemi","Equazione","Incognita","Membri","Sistema","Coppia di valori","Sostituzione","Eliminazione","Soluzione","Denominatore","Verifica"}
@@ -70,15 +73,83 @@ public class MemoryService extends Service {
    if(voices!=null)for(Voice v:voices)if("it".equals(v.getLocale().getLanguage())&&!v.isNetworkConnectionRequired()&&(v.getFeatures()==null||!v.getFeatures().contains(TextToSpeech.Engine.KEY_FEATURE_NOT_INSTALLED))&&(best==null||v.getQuality()>best.getQuality()))best=v;
    if(best==null||tts.setVoice(best)!=TextToSpeech.SUCCESS){fail("Scarica una voce Google italiana offline.");return;}
    tts.setSpeechRate(0.9f);tts.setAudioAttributes(new AudioAttributes.Builder().setUsage(AudioAttributes.USAGE_MEDIA).setContentType(AudioAttributes.CONTENT_TYPE_SPEECH).build());
+   try{audioDir=Files.createTempDirectory(getCacheDir().toPath(),"phoenix-").toFile();}catch(IOException e){fail("Memoria audio non disponibile.");return;}
+   synthIndex=0;
    tts.setOnUtteranceProgressListener(new UtteranceProgressListener(){
     @Override public void onStart(String id){}
-    @Override public void onDone(String id){h.post(()->{if(active&&token==generation){android.content.SharedPreferences gp=getSharedPreferences("memory_game",0);int heard=gp.getInt("heard",0);if(heard<10)gp.edit().putInt("heard",heard+1).apply();index=(index+1)%10;h.postDelayed(()->speak(token),5000);}});}
-    @Override public void onError(String id){h.post(()->{if(active&&token==generation)fail("Errore voce Google. Verifica lingua e dati vocali.");});}
-   });speak(token);
+    @Override public void onDone(String id){h.post(()->{if(!active||token!=generation||!id.equals("phoenix-file-"+token+"-"+synthIndex))return;synthIndex++;if(synthIndex<10)synthesize(token);else buildTrack(token);});}
+    @Override public void onError(String id){h.post(()->{if(active&&token==generation)fail("Errore durante la creazione della voce Google.");});}
+   });synthesize(token);
   }),GOOGLE);
  }
- void speak(int token){if(!active||token!=generation||tts==null)return;getSystemService(NotificationManager.class).notify(ID,note((index+1)+"/10 · "+words[index]+" · Ripetizione continua",true));if(tts.speak(words[index],TextToSpeech.QUEUE_FLUSH,null,"phoenix-"+token+"-"+index)==TextToSpeech.ERROR)fail("Sintesi vocale non disponibile.");}
+ void synthesize(int token){
+  if(!active||token!=generation||tts==null)return;
+  int n=synthIndex;getSystemService(NotificationManager.class).notify(ID,note("Preparazione audio "+(n+1)+"/10",true));
+  Bundle params=new Bundle();
+  if(tts.synthesizeToFile(words[n],params,new File(audioDir,"word"+n+".wav"),"phoenix-file-"+token+"-"+n)==TextToSpeech.ERROR){fail("Sintesi vocale non disponibile.");return;}
+  h.postDelayed(()->{if(active&&token==generation&&synthIndex==n)fail("Google non ha completato la sintesi audio.");},30000);
+ }
+ static int le16(byte[] b,int i){return (b[i]&255)|((b[i+1]&255)<<8);}
+ static long le32(byte[] b,int i){return (b[i]&255L)|((b[i+1]&255L)<<8)|((b[i+2]&255L)<<16)|((b[i+3]&255L)<<24);}
+ static void put16(OutputStream out,int n)throws IOException{out.write(n&255);out.write((n>>>8)&255);}
+ static void put32(OutputStream out,long n)throws IOException{for(int i=0;i<4;i++)out.write((int)(n>>>(8*i))&255);}
+ static boolean tag(byte[] a,int i,String tag){if(i<0||i+tag.length()>a.length)return false;for(int j=0;j<tag.length();j++)if(a[i+j]!=(byte)tag.charAt(j))return false;return true;}
+ static class Wave {
+  byte[] pcm; int channels,rate,bits,align;
+  Wave(File file)throws IOException{
+   if(file.length()>16*1024*1024)throw new IOException("Audio troppo grande");
+   byte[] a=Files.readAllBytes(file.toPath());
+   if(!tag(a,0,"RIFF")||!tag(a,8,"WAVE"))throw new IOException("Formato Google non WAV");
+   for(int pos=12;pos+8<=a.length;){long size=le32(a,pos+4);int off=pos+8;if(size>a.length-off)throw new IOException("WAV incompleto");
+    int len=(int)size;
+    if(tag(a,pos,"fmt ")&&len>=16){if(le16(a,off)!=1)throw new IOException("PCM non supportato");channels=le16(a,off+2);rate=(int)le32(a,off+4);align=le16(a,off+12);bits=le16(a,off+14);}
+    if(tag(a,pos,"data"))pcm=Arrays.copyOfRange(a,off,off+len);
+    pos=off+len+(len&1);
+   }
+   if(pcm==null||pcm.length==0||rate<8000||rate>96000||channels<1||channels>2||(bits!=8&&bits!=16)||align!=channels*bits/8||pcm.length%align!=0)throw new IOException("PCM non valido");
+  }
+ }
+ void buildTrack(int token){
+  final File dir=audioDir;
+  new Thread(()->{try{
+   Wave first=new Wave(new File(dir,"word0.wav"));int bytesPerSec=first.rate*first.align;
+   byte[] pause=new byte[bytesPerSec*5];if(first.bits==8)Arrays.fill(pause,(byte)128);
+   int[] ends=new int[10];ByteArrayOutputStream data=new ByteArrayOutputStream();
+   for(int i=0;i<10;i++){Wave w=i==0?first:new Wave(new File(dir,"word"+i+".wav"));
+    if(w.rate!=first.rate||w.bits!=first.bits||w.channels!=first.channels||w.align!=first.align)throw new IOException("Formato vocale variabile");
+    data.write(w.pcm);ends[i]=(int)(1000L*data.size()/bytesPerSec);data.write(pause);
+   }
+   File track=new File(dir,"loop.wav");
+   try(OutputStream out=new BufferedOutputStream(new FileOutputStream(track))){
+    out.write("RIFF".getBytes(StandardCharsets.US_ASCII));put32(out,36L+data.size()+(data.size()&1));out.write("WAVEfmt ".getBytes(StandardCharsets.US_ASCII));put32(out,16);put16(out,1);put16(out,first.channels);put32(out,first.rate);put32(out,bytesPerSec);put16(out,first.align);put16(out,first.bits);out.write("data".getBytes(StandardCharsets.US_ASCII));put32(out,data.size());data.writeTo(out);if((data.size()&1)!=0)out.write(0);
+   }
+   h.post(()->{if(!active||token!=generation){deleteAudio(dir);return;}System.arraycopy(ends,0,wordEnds,0,10);playTrack(track,token);});
+  }catch(Exception e){android.util.Log.e("Phoenix","Creazione traccia",e);h.post(()->{if(active&&token==generation)fail("Impossibile preparare la traccia continua.");else deleteAudio(dir);});}},"Phoenix-WAV").start();
+ }
+ void playTrack(File track,int token){
+  try{
+   if(tts!=null){tts.shutdown();tts=null;}
+   player=new MediaPlayer();player.setAudioAttributes(new AudioAttributes.Builder().setUsage(AudioAttributes.USAGE_MEDIA).setContentType(AudioAttributes.CONTENT_TYPE_SPEECH).build());
+   player.setWakeMode(getApplicationContext(),PowerManager.PARTIAL_WAKE_LOCK);
+   player.setDataSource(track.getAbsolutePath());
+   player.setOnErrorListener((mp,what,extra)->{if(active&&token==generation)fail("Errore riproduzione audio: "+what+"/"+extra);return true;});
+   player.setOnPreparedListener(mp->{if(!active||token!=generation||mp!=player)return;mp.setLooping(true);mp.start();if(wake!=null&&wake.isHeld())wake.release();lastPosition=-1;getSystemService(NotificationManager.class).notify(ID,note("10 parole · Audio continuo anche a schermo spento",true));trackProgress(token);});
+   player.prepareAsync();
+  }catch(Exception e){android.util.Log.e("Phoenix","Riproduzione",e);fail("Impossibile avviare la traccia audio.");}
+ }
+ void trackProgress(int token){
+  if(!active||token!=generation||player==null)return;
+  try{int pos=player.getCurrentPosition();android.content.SharedPreferences gp=getSharedPreferences("memory_game",0);
+   int heard=gp.getInt("heard",0),count=0;
+   if(lastPosition>=0&&pos<lastPosition-1000)count=10;
+   else for(int end:wordEnds)if(pos>=end)count++;
+   if(count>heard)gp.edit().putInt("heard",count).apply();
+   lastPosition=pos;
+   if(Math.max(heard,count)<10)h.postDelayed(()->trackProgress(token),250);
+  }catch(IllegalStateException e){android.util.Log.w("Phoenix","Posizione audio",e);}
+ }
+ static void deleteAudio(File dir){if(dir==null)return;File[] files=dir.listFiles();if(files!=null)for(File file:files)file.delete();dir.delete();}
  public static class Stop extends BroadcastReceiver{public void onReceive(Context c,Intent i){c.stopService(new Intent(c,MemoryService.class));}}
- @Override public void onDestroy(){active=false;running=false;generation++;h.removeCallbacksAndMessages(null);if(tts!=null){tts.stop();tts.shutdown();tts=null;}if(wake!=null&&wake.isHeld())wake.release();stopForeground(STOP_FOREGROUND_REMOVE);super.onDestroy();}
+ @Override public void onDestroy(){active=false;running=false;generation++;h.removeCallbacksAndMessages(null);if(player!=null){player.release();player=null;}deleteAudio(audioDir);if(tts!=null){tts.stop();tts.shutdown();tts=null;}if(wake!=null&&wake.isHeld())wake.release();stopForeground(STOP_FOREGROUND_REMOVE);super.onDestroy();}
  @Override public IBinder onBind(Intent i){return null;}
 }
