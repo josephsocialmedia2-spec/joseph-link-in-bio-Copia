@@ -8,9 +8,10 @@ function chunks(raw){const out=[];for(const line of text(raw).split(/\r?\n/)){fo
 function content(p,f){const notes=trim(p?.studyNotes),source=trim(p?.source),original=trim(p?.originalSource??p?.source);
  if(!source)return {ready:false,reason:p?.cloudPdfKey?'OCR o spiegazione da integrare':f?.external?'Risorsa esterna: serve trascrizione o spiegazione':'Da importare o integrare'};
  const normalized=v=>trim(v).replace(/\s+/g,' ').toLocaleLowerCase('it');
- const titleOnly=!notes&&(normalized(original)===normalized(f?.name||p.name)||normalized(original)===normalized(p.name));
+ const validScript=!!p?.oralScript&&p.oralSourceHash===fingerprint(source);
+ const titleOnly=!notes&&!validScript&&(normalized(original)===normalized(f?.name||p.name)||normalized(original)===normalized(p.name));
  if(titleOnly)return {ready:false,reason:'Solo titolo: manca la spiegazione'};
- if(p?.ocrUnverified&&!notes)return {ready:false,reason:'OCR non verificato: integra una spiegazione o conferma la trascrizione'};
+ if(p?.ocrUnverified&&!notes&&!validScript)return {ready:false,reason:'OCR non verificato: integra una spiegazione o conferma la trascrizione'};
  // Do not speak an unverified OCR when the learner has supplied a distinct explanation.
  const body=p?.ocrUnverified&&notes?notes:source;
  if(!trim(body))return {ready:false,reason:'Testo non disponibile'};
@@ -54,7 +55,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
  if(b.id==='audioOpen'){open();return}if(b.id==='audioClose'){by('audioDialog').close();return}if(b.id==='audioPlay'||b.id==='audioMiniPlay'){playOrResume();return}if(b.id==='audioStop'){stop();return}if(b.id==='audioNext'){advance(1);return}if(b.id==='audioPrev'){advance(-1);return}if(b.id==='audioAll'){refresh();mode='all';queue=makeQueue();if(queue.length)begin(queue[0]);else{message='Nessun testo pronto.';paint()}return}if(b.id==='audioRefresh'){refresh();paint();return}
  if(b.dataset.audioPlay){refresh();const x=data.find(x=>x.id===b.dataset.audioPlay);mode='all';begin(x,0,makeQueue());return}
  if(b.dataset.audioScript){const p=db.projects.find(x=>x.id===b.dataset.audioScript);if(!p)return;stop();const row=content(p);const editor=by('oralEditor');editor.dataset.project=p.id;by('oralText').value=p.oralScript||row.spoken||'';by('oralReason').textContent=row.ready?'Modifica liberamente il copione senza cambiare la fonte.':row.reason;editor.hidden=false;editor.scrollIntoView({block:'start'});return}
- if(b.id==='oralSave'){const p=db.projects.find(x=>x.id===by('oralEditor').dataset.project);if(!p)return;const result=window.atlanteOral.convert(by('oralText').value);if(!result.ok){by('oralReason').textContent='Da correggere: '+result.issues.join(', ');return}p.oralScript=result.text;p.oralSourceHash=fingerprint(p.source);save();by('oralEditor').hidden=true;refresh();paint();return}
+ if(b.id==='oralSave'){const p=db.projects.find(x=>x.id===by('oralEditor').dataset.project);if(!p)return;const result=window.atlanteOral.convert(by('oralText').value);if(!result.ok){by('oralReason').textContent='Da correggere: '+result.issues.join(', ');return}p.oralScript=result.text;p.oralSourceHash=fingerprint(p.source);save();Promise.resolve(window.atlanteProjectStore?.flush()).then(()=>{active=null;queue=[];by('oralEditor').hidden=true;refresh();paint()}).catch(e=>{by('oralReason').textContent='Salvataggio non riuscito: '+e.message});return}
  if(b.id==='oralCancel'){by('oralEditor').hidden=true;return}
  if(b.dataset.audioEdit){stop();by('audioDialog').close();openReading(db.projects.find(p=>p.id===b.dataset.audioEdit));return}
  if(b.dataset.audioImport){stop();by('audioDialog').close();window.atlanteOpenMaterial?.(b.dataset.audioImport)}

@@ -9,8 +9,9 @@ function convert(raw){let s=String(raw??'').replace(/\r\n/g,'\n').trim(),issues=
  if(/https?:\/\/|www\./i.test(s))issues.push('collegamenti web');
  if(/(^|\n)\s*\|.*\||(?:\t[^\n]*){2,}/.test(s))issues.push('tabelle o colonne');
  if(/\\|[{}\[\]∑∫√∞±∓]/u.test(s))issues.push('formule composte da esplicitare');
+ if(/\d+\s*-\s*\d+(?![\d-])/.test(s)&&!/[=+−×÷]/.test(s)&&!/\b\d{4}-\d{2}-\d{2}\b/.test(s))issues.push('intervallo o sottrazione ambigua');
  if(/\d+\.\d+/.test(s)||/\d+\s*\/\s*\d+\s*\/\s*\d+/.test(s))issues.push('notazione numerica ambigua');
- if(/(?:come (?:vedi|si vede|mostrato)|guarda (?:lo|la|il|qui)|qui sopra|qui sotto|nel grafico|nella figura|nella tabella|(?:vedi|vedere) (?:figura|tabella|schema))/i.test(s))issues.push('riferimenti visivi');
+ if(/(?:come (?:vedi|si vede|mostrato)|\bguarda (?:lo|la|il|qui)|qui sopra|qui sotto|nel grafico|nella figura|nella tabella|(?:vedi|vedere) (?:figura|tabella|schema))/i.test(s))issues.push('riferimenti visivi');
  s=s.replace(/^\s{0,3}#{1,6}\s+/gm,'').replace(/\*\*([^*\n]+)\*\*/g,'$1').replace(/__([^_\n]+)__/g,'$1').replace(/^\s*(?:[-•▪●]|\d+[.)])\s+/gm,'').replace(/^\s*[-–—]{3,}\s*$/gm,'').replace(/^\s*>\s+/gm,'');
  for(const [re,val] of [[/\bad es\./gi,'ad esempio'],[/\bes\./gi,'ad esempio'],[/\becc\./gi,'eccetera'],[/\bpag(?:g)?\.\s*/gi,'pagina '],[/\bpp\.\s*/gi,'pagine '],[/\bfig\.\s*/gi,'figura '],[/\bIMU\b/g,'imposta municipale propria'],[/\bPOS\b/g,'piano operativo di sicurezza'],[/\bPSC\b/g,'piano di sicurezza e coordinamento'],[/\bDPI\b/g,'dispositivi di protezione individuale'],[/\bDPC\b/g,'dispositivi di protezione collettiva'],[/\bPDF\b/g,'documento digitale'],[/\bpH\b/g,'pi acca'],[/\bkN\b/g,'chilonewton'],[/\bkg\b/g,'chilogrammi'],[/\bkm\b/g,'chilometri'],[/\bcm\b/g,'centimetri'],[/\bmm\b/g,'millimetri'],[/\bmq\b/g,'metri quadrati']])s=s.replace(re,val);
  s=s.replace(/\b(?:PCI|ITA|STO|EST|ING|GEO)\s+\d+\s*[—–-]\s*/g,'');
@@ -19,15 +20,18 @@ function convert(raw){let s=String(raw??'').replace(/\r\n/g,'\n').trim(),issues=
  s=s.replace(/\b([xyzmnqabc])\s*\^\s*([23])\b/gi,(_,v,n)=>letters[v.toLowerCase()]+(n==='2'?' al quadrato':' al cubo')).replace(/\b([xyzmnqabc])([²³])/gi,(_,v,n)=>letters[v.toLowerCase()]+(n==='²'?' al quadrato':' al cubo'));
  s=s.replace(/\b(\d+)\s*\/\s*(\d+)\b/g,(_,n,d)=>number(n)+' diviso '+number(d));
  if(/[\\/]/.test(s))issues.push('divisione non disambiguata');
+ s=s.replace(/\b([xyzmnqk])['′](?=\s|[=+−*<>.,;)]|$)/gi,(_,v)=>(letters[v.toLowerCase()]||'cappa')+' primo');
+ s=s.replace(/\b(mx|xy|yx|ax|bx)\b/g,v=>[...v].map(x=>letters[x]).join(' per '));
+ s=s.replace(/(?<![\p{L}\d])-(?=\s*\d)/gu,' meno ').replace(/(?<=[\dxyzmnqk])\s*-\s*(?=[\dxyzmnqk]\b|\d)/g,' meno ');
  s=s.replace(/\b(\d+(?:,\d+)?)\s*([xyzmnqabc])\b/gi,(_,v,l)=>number(v)+' '+letters[l.toLowerCase()]);
  s=s.replace(/\b([xyzmnqabc])\s*([=≠<>≤≥+−×÷⋅*/-])\s*/gi,(_,v,o)=>letters[v.toLowerCase()]+' '+ops[o]+' ');
  s=s.replace(/([=≠<>≤≥+−×÷⋅*/])\s*([xyzmnqabc])\b/gi,(_,o,v)=>' '+ops[o]+' '+letters[v.toLowerCase()]+' ');
  s=s.replace(/(?<![\p{L}\d])-(?=\s*\d)/gu,' meno ').replace(/(?<=\d)\s*-\s*(?=\d)/g,' meno ');
  s=s.replace(/[=≠<>≤≥+−×÷⋅*]/g,o=>' '+ops[o]+' ').replace(/\b\d+(?:,\d+)?\b/g,number);
- s=s.replace(/\b(?:AC|BC|AB|CD|AD|BD)\b/g,v=>[...v].map(l=>({A:'a',B:'bi',C:'ci',D:'di'}[l])).join(' ')).replace(/\b[xyzmnq]\b/g,v=>letters[v]).replace(/π/g,'pi greco').replace(/[—–]/g,', ').replace(/\s*;\s*/g,'. ').replace(/[ \t]+/g,' ').replace(/ +\n/g,'\n').trim();
+ s=s.replace(/\b(?:AC|BC|AB|CD|AD|BD)\b/g,v=>[...v].map(l=>({A:'a',B:'bi',C:'ci',D:'di'}[l])).join(' ')).replace(/\b[xyzmnqk]\b/g,v=>letters[v]||'cappa').replace(/π/g,'pi greco').replace(/[—–]/g,', ').replace(/\s*;\s*/g,'. ').replace(/[ \t]+/g,' ').replace(/ +\n/g,'\n').trim();
  if(/[\d=≠<>≤≥+−×÷⋅*/^%°€$#_|\x60\\{}[\]√∑∫∞±∓²³⁰¹⁴⁵⁶⁷⁸⁹₀₁₂₃₄₅₆₇₈₉]/u.test(s)||/[\p{Sm}\p{Sc}]/u.test(s))issues.push('simboli non convertiti');
  if(/\b[A-Z]{2,}\b/.test(s)||/\b(?:prof|dott|sig|art|cap|n|num)\./i.test(s))issues.push('sigle o abbreviazioni non riconosciute');
- if(/\b(?:mx|xy|yx|ax|bx|sin|cos|tan)\b/.test(s))issues.push('prodotto o funzione da pronunciare per esteso');
+ if(/\b(?:mx|xy|yx|ax|bx|sin|cos|tan)\b/.test(s)||/(?:\b(?:ics|ipsilon|emme|cu|zeta|cappa)\s*-|-\s*(?:uno|due|tre|quattro|cinque|sei|sette|otto|nove|zero)\b)/.test(s))issues.push('prodotto o funzione da pronunciare per esteso');
  return{ok:!issues.length&&!!s,text:s,issues:[...new Set(issues)]}}
 function sentence(s){return /[.!?]$/.test(s)?s:s+'.'}
 function make(title,body,recap){const h=convert(title),v=convert(body),r=recap?convert(recap):null,issues=[...h.issues,...v.issues,...(r?.issues||[])];if(!h.ok||!v.ok||(r&&!r.ok))return{ok:false,issues:issues.length?issues:['testo vuoto'],text:''};
