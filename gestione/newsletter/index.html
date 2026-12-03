@@ -71,8 +71,7 @@
 /* Retro: due colonne professionali, nessuna fotografia sostitutiva inventata. */
 .a6-team{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));width:100%;gap:3mm;align-items:start;margin:5mm 0 2mm}
 .a6-member{min-width:0;display:flex;flex-direction:column;align-items:center;text-align:center;gap:1.5mm}
-.a6-member .a6-portrait,.a6-portrait-missing{width:100%;height:48mm;object-fit:contain;object-position:center bottom;background:#fff;border:0}
-.a6-portrait-missing{display:flex;align-items:center;justify-content:center;text-align:center;border:.35mm solid var(--gold);padding:3mm;font:9pt/1.2 Arial,sans-serif}
+.a6-member .a6-portrait{width:100%;height:48mm;object-fit:contain;object-position:center bottom;background:#fff;border:0}
 .a6-member .a6-person{font:900 11pt/1.1 Arial,sans-serif;white-space:normal;min-height:9mm;display:flex;align-items:center;justify-content:center}
 .a6-member .a6-role{display:flex;align-items:center;justify-content:center;width:100%;min-height:10mm;letter-spacing:0;font:700 8pt/1.12 Arial,sans-serif;padding:1mm;background:var(--forest);border:.45mm solid var(--gold);color:#fff;margin:0}
 .a6-back .a6-bio{margin:2mm 0;font:italic 10.5pt/1.2 Arial,sans-serif}
@@ -144,7 +143,7 @@ function build(){
  const rear=node("section",front,"a6-panel a6-back"),logo=brand(rear);
  const team=node("div",rear,"a6-team");
  const christian=node("div",team,"a6-member");
- if(EDITION.christianPortrait){const portrait=node("img",christian,"a6-portrait");portrait.src=EDITION.christianPortrait;portrait.alt="Ritratto del Geom. Christian Raimondi";}else{node("div",christian,"a6-portrait-missing","Ritratto originale da inserire");}
+ const portrait=node("img",christian,"a6-portrait");portrait.src=EDITION.christianPortrait||"../../assets/christian-raimondi.webp";portrait.alt="Ritratto del Geom. Christian Raimondi";
  node("p",christian,"a6-person","Geom. Christian Raimondi");node("div",christian,"a6-role","Titolare");
  const joseph=node("div",team,"a6-member"),photo=node("img",joseph,"a6-portrait");photo.src="../../assets/joseph-malafronte.webp";photo.alt="Ritratto di Joseph Malafronte";
  node("p",joseph,"a6-person","Joseph Malafronte");node("div",joseph,"a6-role","Consulente marketing immobiliare");
@@ -172,7 +171,6 @@ async function prepare(print,only){
  const {front,logo,photo}=build();
  if(!verifyFit(front)||!verifyFit(root.querySelector(".a5-back")))throw Error("Il contenuto supera una facciata A5: stampa bloccata per evitare tagli.");
  if(print){
- if(!EDITION.christianPortrait)throw Error("Manca il ritratto originale del Geom. Christian Raimondi: anteprima disponibile, stampa definitiva bloccata.");
  await Promise.all([...root.querySelectorAll("img")].map(i=>i.decode()));
  body.classList.remove("delivery-letter-only","delivery-list-only");
  if(only)body.classList.add("delivery-letter-only");

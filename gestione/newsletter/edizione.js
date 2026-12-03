@@ -1,7 +1,7 @@
 /* Dati mensili; layout Premium 4.0 bloccato. */
 window.CASE247_PRINT_EDITION = {
   "version": "4.0",
-  "christianPortrait": null,
+  "christianPortrait": "../../assets/christian-raimondi.webp",
   "month": "2026-12",
   "editionLabel": "DICEMBRE 2026",
   "catalogDate": "21/11/2026",
