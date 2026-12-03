@@ -362,6 +362,7 @@ document.addEventListener('click',e=>{
  if(b.dataset.sourceProject){openSourceProject(db.projects.find(q=>q.id===b.dataset.sourceProject));return}
  if(b.dataset.sourceIndex!==undefined)run(async()=>{const f=catalog.files[Number(b.dataset.sourceIndex)];if(!f)throw Error('Materiale non disponibile.');let q=db.projects.find(q=>q.cloudFile===f.id&&q.cloudVersion===f.modifiedTime);if(!q){await importFile(f);q=db.projects.find(q=>q.cloudFile===f.id&&q.cloudVersion===f.modifiedTime)}if(!q)throw Error('Importazione non riuscita.');openSourceProject(q);status('Lezione aperta: '+f.name);});
 });
+window.atlanteAudioCatalog=()=>catalog;
 window.atlanteSourceCloud=renderSourceCloud;
 window.atlanteOriginalBlob=pdfGet;
 setTimeout(()=>wakeImports(),2500);
