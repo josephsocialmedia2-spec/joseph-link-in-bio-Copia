@@ -27,12 +27,20 @@ const {execFileSync}=require('node:child_process');
  assert.equal(edition.listings.length,8);
  assert.equal(new Set(edition.listings.map(x=>x.id)).size,8);
  assert.equal(edition.pills.length,2);
+ assert.equal(edition.catalogUrl,'https://lasacraimmobiliare.it');
+ assert.equal(await page.locator('.a6-member').count(),2);
+ assert.equal(await page.locator('.a6-member .a6-role').nth(1).textContent(),'Consulente marketing immobiliare');
+ assert.equal(await page.locator('.a5-sheet').first().evaluate(e=>getComputedStyle(e).getPropertyValue('--forest').trim().toLowerCase()),'#0b4628');
+ assert.equal(await page.locator('.a5-sheet').first().evaluate(e=>getComputedStyle(e).getPropertyValue('--gold').trim().toLowerCase()),'#c8962e');
+ assert.equal(await page.locator('.a5-wave path[fill="#0B4628"]').count(),2);
+
  assert.equal(await page.locator('.a5-back .a6-grid').count(),2);
  assert.equal(await page.locator('.a6-grid').nth(0).locator('.a6-property').count(),4);
  assert.equal(await page.locator('.a6-grid').nth(1).locator('.a6-property').count(),4);
  assert.ok(await page.locator('.a6-price').evaluateAll(a=>a.every(e=>e.textContent.startsWith('€ '))));
  const qrExpected=[edition.reportUrl,edition.catalogUrl];
  fs.mkdirSync('artifacts/newsletter',{recursive:true});
+ if(!edition.christianPortrait)fs.writeFileSync('artifacts/newsletter/LEGGIMI-BOZZA.txt','BOZZA TECNICA NON DEFINITIVA: manca il ritratto originale del Geom. Christian Raimondi. Non inviare in tipografia.\n');
  for(let i=0;i<2;i++){const buf=await page.locator('.a5-code').nth(i).screenshot();const p=PNG.sync.read(buf);const d=jsQR(new Uint8ClampedArray(p.data),p.width,p.height);assert.equal(d?.data,qrExpected[i]);}
  const geometry=()=>page.locator('.a5-sheet').evaluateAll(a=>a.map(e=>{const r=e.getBoundingClientRect();return {width:r.width,height:r.height,scroll:e.scrollHeight,children:[...e.children].map(c=>{const x=c.getBoundingClientRect();return [Math.round(x.left-r.left),Math.round(x.top-r.top),Math.round(x.width),Math.round(x.height)]})}}));
  await page.setViewportSize({width:1800,height:1100});await page.waitForFunction(()=>parseFloat(document.querySelector('#a5Print').style.getPropertyValue('--preview-scale'))===1);
