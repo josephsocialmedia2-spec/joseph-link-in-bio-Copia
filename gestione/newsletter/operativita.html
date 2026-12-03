@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Operatività quotidiana 2.4 · Avigliana</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f0f3f6;color:#17283d;font:10pt/1.22 Arial,sans-serif}
+.controls{max-width:194mm;margin:12px auto;display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:0 6px}
+button,.controls a{border:1px solid #0A3678;border-radius:4px;padding:8px 12px;color:#0A3678;background:white;font:700 13px Arial;text-decoration:none;cursor:pointer}
+#print{background:#E30613;color:white;border-color:#E30613}button:disabled{opacity:.5;cursor:default}
+#status{font:12px Arial;flex-basis:100%}#batch{font:13px Arial;padding:6px;max-width:100%}
+.sheet{width:194mm;max-width:100%;margin:12px auto;padding:0;background:#fff;box-shadow:0 3px 20px #0001}
+header{display:flex;justify-content:space-between;align-items:flex-end;gap:3mm;border-bottom:.65mm solid #E30613;padding:0 0 2mm;margin:0 0 2mm}
+h1,h2,p{margin:0}h1{font:800 17pt/1.08 Arial;color:#0A3678}header p{font:8.5pt/1.25 Arial;margin-top:1mm}
+.date{font:bold 9.5pt/1.2 Arial;text-align:right;white-space:nowrap}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:2mm;margin:0 0 2.5mm}
+.kpi{border:.3mm solid #0A3678;border-radius:1mm;padding:1.6mm 2mm;min-width:0}
+.kpi strong{display:block;color:#0A3678;font:bold 10pt/1.1 Arial}
+.kpi span{display:block;font:8pt/1.25 Arial;margin-top:.7mm}
+h2{font:bold 10pt/1.1 Arial;color:#0A3678;border-bottom:.25mm solid #0072CE;padding-bottom:.8mm;margin:1.5mm 0 1mm}
+table{width:100%;border-collapse:collapse;table-layout:fixed;font:8.5pt/1.15 Arial}
+th{text-align:left;color:#0A3678;font:700 8pt Arial;border-bottom:.3mm solid #0A3678;padding:.7mm 1mm}
+td{border-bottom:.2mm solid #d5dce3;padding:.85mm 1mm;vertical-align:middle;overflow-wrap:anywhere}
+td:nth-child(1){text-align:center}td:nth-child(2){font:8pt Arial;white-space:nowrap}td:nth-child(3){font-weight:700}td:nth-child(4){color:#536174}
+.check{display:inline-block;width:3mm;height:3mm;border:.25mm solid #17283d;border-radius:0;vertical-align:middle;flex:none}
+.route-meta{font:7.7pt/1.2 Arial;color:#35485d;margin:.5mm 0 1.5mm;overflow-wrap:anywhere}
+.route-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:4mm;row-gap:0}
+.street{display:flex;align-items:center;gap:1.5mm;min-width:0;padding:1.05mm .5mm;border-bottom:.2mm solid #d5dce3;font:8.7pt/1.15 Arial;break-inside:avoid}
+.street strong{flex:1;min-width:0;overflow-wrap:anywhere}
+.street small{white-space:nowrap;font:7.4pt Arial;color:#35485d}
+.route-note{font:7.6pt/1.2 Arial;margin:1.2mm 0}
+.closeout{display:grid;grid-template-columns:1fr 1fr;gap:3mm;margin-top:1.5mm;font:8.5pt/1.2 Arial}
+.closeout div{border-bottom:.25mm solid #74879a;padding:1.1mm 0}
+footer{font:7pt/1.15 Arial;color:#536174;margin-top:2mm;border-top:.2mm solid #d5dce3;padding-top:1mm}
+@page{size:A4 portrait;margin:8mm}
+@media print{body{background:#fff;margin:0}.controls{display:none!important}.sheet{width:194mm;max-width:none;margin:0;box-shadow:none;padding:0;break-inside:avoid;page-break-inside:avoid}.sheet *{print-color-adjust:exact;-webkit-print-color-adjust:exact}}
+@media screen and (max-width:740px){.sheet{padding:10px}.kpis{grid-template-columns:repeat(2,1fr)}}
+</style></head>
+<body><div class="controls"><a href="./">← Newsletter</a><button type="button" id="print" disabled>STAMPA OPERATIVITÀ A4</button><button type="button" id="refresh">Aggiorna Seller Radar</button><label id="batchLabel" hidden>Giro <select id="batch"></select></label><span id="status" role="status">Lettura fonte Seller Radar…</span></div>
+<main class="sheet" id="sheet"><header><div><h1>OPERATIVITÀ QUOTIDIANA 2.4</h1><p>IMMOBILIARE LA SACRA · AVIGLIANA · REGIA 2.3</p></div><div class="date" id="date"></div></header>
+<div class="kpis"><div class="kpi"><strong>30–40 contatti</strong><span>Effettuati: ______</span></div><div class="kpi"><strong>10–20 follow-up</strong><span>Effettuati: ______</span></div><div class="kpi"><strong>4–8 pubblicazioni</strong><span>Effettuate: ______</span></div><div class="kpi"><strong>1 appuntamento</strong><span>Fissati: ______</span></div></div>
+<h2>01 · OPERAZIONI DELLA GIORNATA</h2><table><colgroup><col style="width:7mm"><col style="width:28mm"><col style="width:89mm"><col></colgroup><thead><tr><th>✓</th><th>ORARIO</th><th>ATTIVITÀ</th><th>RISULTATO / NOTE</th></tr></thead><tbody id="tasks"></tbody></table>
+<h2>02 · AVIGLIANA — VIE CONSEGNA NEWSLETTER</h2>
+<p class="route-meta" id="routeMeta">Fonte: Seller Radar · in caricamento</p><div class="route-grid" id="streets"></div>
+<p class="route-note" id="routeNote"></p>
+<div class="closeout"><div>Copie stampate: ______ &nbsp; Consegnate: ______</div><div>Vie completate: ______ &nbsp; Rimanenti: ______</div><div>Priorità domani: ________________________</div><div>Richiami / appuntamenti: __________________</div></div>
+<footer>Registro interno · Non distribuire al pubblico. Vie ricavate dagli annunci pubblici: ricontrollare disponibilità e rispettare le indicazioni di divieto pubblicità. Nessuna visita ai proprietari.</footer></main>
+<script src="../regia-2-3/sequential-engine.js"></script>
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+const endpoint="https://raw.githubusercontent.com/josephsocialmedia2-spec/immobili-in-zona/main/seller_radar_auto/data/delivery_route.json";
+const date=new Intl.DateTimeFormat("sv-SE",{timeZone:"Europe/Rome",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date());
+$("date").textContent=new Intl.DateTimeFormat("it-IT",{dateStyle:"full",timeZone:"Europe/Rome"}).format(new Date());
+const el=(tag,parent,value,cls)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(value!==undefined)n.textContent=value;parent.append(n);return n};
+const check=parent=>{const x=el("span",parent,undefined,"check");x.setAttribute("aria-label","Da spuntare")};
+const safeURL=x=>{try{const u=new URL(x);return u.protocol==="https:"||u.protocol==="http:"}catch{return false}};
+let batches=[],meta="",ready=false,generation=0;
+try{const steps=createSequenceModel().steps(date);for(const x of steps){const row=el("tr",$("tasks"));check(el("td",row));el("td",row,x.start+"–"+x.end);el("td",row,x.id+" · "+x.title);el("td",row,"");}if(!steps.length){const td=el("td",el("tr",$("tasks")),"Nessuna operazione programmata oggi.");td.colSpan=4}}
+catch(e){$("status").textContent="Regia non disponibile: "+e.message;throw e}
+function draw(rows){$("streets").replaceChildren();for(const x of rows){const row=el("div",$("streets"),undefined,"street");check(row);el("strong",row,x.street);el("small",row,x.count+" ann.")}}
+function measure(){
+ const sheet=$("sheet"),style=sheet.getAttribute("style");
+ sheet.style.width="194mm";sheet.style.maxWidth="none";sheet.style.padding="0";sheet.style.position="absolute";sheet.style.left="-10000px";sheet.style.top="0";
+ const fits=sheet.scrollHeight<=279*96/25.4&&sheet.scrollWidth<=194*96/25.4+1;
+ if(style===null)sheet.removeAttribute("style");else sheet.setAttribute("style",style);
+ return fits
+}
+function renderBatch(i){const rows=batches[i]||[];draw(rows);$("routeMeta").textContent=meta+(batches.length>1?" · Giro "+(i+1)+"/"+batches.length+" · "+rows.length+" vie":"");$("routeNote").textContent=batches.length>1?"Elenco suddiviso in giri A4: le altre vie sono nei giri selezionabili prima della stampa.":"Ordine alfabetico delle vie; non è un itinerario stradale ottimizzato. Civici solo se pubblicati.";ready=measure();$("print").disabled=!ready;$("status").textContent=ready?"Foglio A4 pronto.":"Il contenuto supera un A4. Stampa bloccata."}
+function print(){if(!ready||!measure()){$("status").textContent="Stampa non disponibile: contenuto non verificato o fuori formato.";return}window.print()}
+async function load(auto=false){const seq=++generation;ready=false;$("print").disabled=true;$("status").textContent="Aggiornamento Seller Radar…";$("batchLabel").hidden=true;$("streets").replaceChildren();$("routeNote").textContent="";$("routeMeta").textContent="Fonte: Seller Radar · in caricamento";try{
+ const res=await fetch(endpoint,{cache:"no-store",signal:AbortSignal.timeout(15000)});if(!res.ok)throw Error("HTTP "+res.status);const d=await res.json();if(seq!==generation)return;
+ if(d.schema!==1||d.center!=="Avigliana"||d.radius_km!==20||!Array.isArray(d.rows)||!d.generated_at)throw Error("Archivio non valido o senza data");
+ const byStreet=new Map();for(const x of d.rows){if(typeof x.town!=="string"||x.town.trim().toLowerCase()!=="avigliana"||typeof x.street!=="string"||!x.street.trim()||!Array.isArray(x.sources))continue;const urls=x.sources.map(s=>s?.url).filter(safeURL);if(!urls.length)continue;const street=x.street.trim(),key=street.toLocaleLowerCase("it");if(!byStreet.has(key))byStreet.set(key,{street,urls:new Set()});urls.forEach(u=>byStreet.get(key).urls.add(u))}
+ const rows=[...byStreet.values()].map(x=>({street:x.street,count:x.urls.size})).sort((a,b)=>a.street.localeCompare(b.street,"it",{sensitivity:"base"}));
+ const stamp=new Date(d.generated_at);if(!Number.isFinite(stamp.getTime()))throw Error("Data fonte non valida");
+ meta="Seller Radar · "+rows.length+" vie · rilevazione "+new Intl.DateTimeFormat("it-IT",{dateStyle:"short",timeStyle:"short",timeZone:"Europe/Rome"}).format(stamp)+" · "+String(d.status||"stato non indicato");
+ $("routeMeta").textContent=meta;$("routeNote").textContent="Elenco vie pubblicate, ordine alfabetico. Verificare gli annunci prima della consegna.";
+ batches=[];let current=[];
+ for(const x of rows){draw([...current,x]);if(!measure()){if(!current.length)throw Error("Una via non entra nel formato");batches.push(current);current=[x];draw(current);if(!measure())throw Error("Una via non entra nel formato")}else current.push(x)}
+ if(current.length)batches.push(current);if(!batches.length)batches=[[]];
+ $("batch").replaceChildren();batches.forEach((v,i)=>{const o=el("option",$("batch"),"Giro "+(i+1)+" di "+batches.length+" ("+v.length+" vie)");o.value=i});
+ $("batchLabel").hidden=batches.length<=1;renderBatch(0);
+ if(!rows.length){$("routeNote").textContent="Nessuna via verificabile nell’ultima rilevazione. Nessuna via inventata.";ready=measure();$("print").disabled=!ready}
+ if(auto&&ready){await document.fonts.ready;requestAnimationFrame(()=>requestAnimationFrame(print))}
+ }catch(e){if(seq!==generation)return;$("streets").replaceChildren();$("routeMeta").textContent="Seller Radar non disponibile: "+e.message;$("routeNote").textContent="Nessun elenco simulato. Aggiorna la fonte prima della stampa.";ready=false;$("print").disabled=true;$("status").textContent="Stampa bloccata: fonte non disponibile."}}
+ $("batch").onchange=()=>renderBatch(Number($("batch").value));$("refresh").onclick=()=>load(false);$("print").onclick=print;load(new URLSearchParams(location.search).get("stampa")==="1");
+</script></body></html>
