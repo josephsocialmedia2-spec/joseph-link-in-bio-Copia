@@ -30,9 +30,13 @@ const {execFileSync}=require('node:child_process');
  assert.equal(edition.catalogUrl,'https://lasacraimmobiliare.it');
  assert.equal(await page.locator('.a6-member').count(),2);
  assert.equal(await page.locator('.a6-member .a6-role').nth(1).textContent(),'Consulente marketing immobiliare');
- assert.equal(await page.locator('.a5-sheet').first().evaluate(e=>getComputedStyle(e).getPropertyValue('--forest').trim().toLowerCase()),'#0b4628');
- assert.equal(await page.locator('.a5-sheet').first().evaluate(e=>getComputedStyle(e).getPropertyValue('--gold').trim().toLowerCase()),'#c8962e');
- assert.equal(await page.locator('.a5-wave path[fill="#0B4628"]').count(),2);
+ assert.equal(await page.locator('.a5-sheet').first().evaluate(e=>getComputedStyle(e).getPropertyValue('--sacra-navy').trim().toLowerCase()),'#0a3678');
+ assert.equal(await page.locator('.a5-sheet').first().evaluate(e=>getComputedStyle(e).getPropertyValue('--sacra-blue').trim().toLowerCase()),'#0072ce');
+ assert.equal(await page.locator('.a5-wave path[fill="#0A3678"]').count(),2);
+ assert.equal(await page.locator('.a5-wave path[fill="#0072CE"]').count(),2);
+ assert.equal(await page.locator('.a5-sheet').first().evaluate(e=>getComputedStyle(e).getPropertyValue('--sacra-red').trim().toLowerCase()),'#e30613');
+ for(const href of ['tel:+393462568685','https://wa.me/393713708294','mailto:immobiliarelasacra@gmail.com','https://lasacraimmobiliare.it'])assert.equal(await page.locator('.a6-contact a[href="'+href+'"]').count(),1);
+ assert.equal(await page.locator('.a6-trust-title').textContent(),'Perché affidarti a me?');
 
  assert.equal(await page.locator('.a5-back .a6-grid').count(),2);
  assert.equal(await page.locator('.a6-grid').nth(0).locator('.a6-property').count(),4);
