@@ -15,7 +15,7 @@ import java.util.*;
 public class MemoryService extends Service {
  static final String GOOGLE="com.google.android.tts", CHANNEL="phoenix_memory_v1";
  static final int ID=973;
- static final Handler NOOP=null;
+ static volatile boolean running=false;
  final Handler h=new Handler(Looper.getMainLooper());
  TextToSpeech tts; PowerManager.WakeLock wake; boolean active; int index; String[] words; String topic; int generation;
  static final String[][] SEED={
@@ -37,12 +37,12 @@ public class MemoryService extends Service {
   if(out.length()==0)throw new IOException("Nessun argomento idoneo");
   c.getSharedPreferences("memory",0).edit().putString("topics",out.toString()).apply();return out.length();
  }
- Notification note(String msg,boolean ongoing){Intent stop=new Intent(this,Stop.class);PendingIntent p=PendingIntent.getBroadcast(this,973,stop,PendingIntent.FLAG_IMMUTABLE|PendingIntent.FLAG_UPDATE_CURRENT);PendingIntent open=PendingIntent.getActivity(this,974,new Intent(this,MainActivity.class),PendingIntent.FLAG_IMMUTABLE|PendingIntent.FLAG_UPDATE_CURRENT);return new Notification.Builder(this,CHANNEL).setSmallIcon(android.R.drawable.ic_media_play).setContentTitle("PHOENIX · "+(topic==null?"Memoria audio":topic)).setContentText(msg).setStyle(new Notification.BigTextStyle().bigText(msg)).setOngoing(ongoing).setOnlyAlertOnce(true).setContentIntent(open).addAction(new Notification.Action.Builder(android.R.drawable.ic_media_pause,"STOP",p).build()).build();}
+ Notification note(String msg,boolean ongoing){Intent stop=new Intent(this,Stop.class);PendingIntent p=PendingIntent.getBroadcast(this,973,stop,PendingIntent.FLAG_IMMUTABLE|PendingIntent.FLAG_UPDATE_CURRENT);PendingIntent open=PendingIntent.getActivity(this,974,new Intent(this,MainActivity.class),PendingIntent.FLAG_IMMUTABLE|PendingIntent.FLAG_UPDATE_CURRENT);PendingIntent game=PendingIntent.getActivity(this,975,new Intent(this,MemoryGameActivity.class).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK|Intent.FLAG_ACTIVITY_CLEAR_TOP),PendingIntent.FLAG_IMMUTABLE|PendingIntent.FLAG_UPDATE_CURRENT);return new Notification.Builder(this,CHANNEL).setSmallIcon(android.R.drawable.ic_media_play).setContentTitle("PHOENIX · "+(topic==null?"Memoria audio":topic)).setContentText(msg).setStyle(new Notification.BigTextStyle().bigText(msg)).setOngoing(ongoing).setOnlyAlertOnce(true).setContentIntent(open).addAction(new Notification.Action.Builder(android.R.drawable.ic_media_pause,"STOP",p).build()).addAction(new Notification.Action.Builder(android.R.drawable.ic_menu_sort_by_size,"GIOCA",game).build()).build();}
  void channel(){NotificationChannel ch=new NotificationChannel(CHANNEL,"PHOENIX · Ripetizione vocale",NotificationManager.IMPORTANCE_LOW);ch.setSound(null,null);getSystemService(NotificationManager.class).createNotificationChannel(ch);}
- void fail(String msg){active=false;getSystemService(NotificationManager.class).notify(ID+1,note(msg,false));stopSelf();}
+ void fail(String msg){active=false;running=false;getSystemService(NotificationManager.class).notify(ID+1,note(msg,false));stopSelf();}
  @Override public int onStartCommand(Intent intent,int flags,int id){
   if(active)return START_NOT_STICKY;
-  active=true;int token=++generation;channel();startForeground(ID,note("Preparazione sessione…",true));
+  active=true;running=true;int token=++generation;channel();startForeground(ID,note("Preparazione sessione…",true));
   PowerManager pm=getSystemService(PowerManager.class);wake=pm.newWakeLock(PowerManager.PARTIAL_WAKE_LOCK,"Diploma:PhoenixMemory");wake.acquire();
   new Thread(()->{try{
    android.content.SharedPreferences prefs=getSharedPreferences("memory",0);String path=prefs.getString("uri","");
@@ -57,7 +57,7 @@ public class MemoryService extends Service {
    if(remaining.isEmpty()){used.clear();remaining.addAll(eligible);}
    JSONObject chosen=remaining.get(new Random().nextInt(remaining.size()));String title=chosen.getString("title");JSONArray terms=chosen.getJSONArray("words");String[] list=new String[10];for(int i=0;i<10;i++)list[i]=terms.getString(i);
    used.add(title);prefs.edit().putString("last_topic",title).putStringSet("round",used).apply();
-   h.post(()->{if(!active||token!=generation)return;topic=title;words=list;index=0;initVoice(token);});
+   h.post(()->{if(!active||token!=generation)return;topic=title;words=list;index=0;getSharedPreferences("memory_game",0).edit().putString("title",title).putString("words",terms.toString()).putInt("heard",0).apply();initVoice(token);});
   }catch(Exception e){h.post(()->{if(active&&token==generation)fail("Archivio non leggibile.");});}}).start();return START_NOT_STICKY;
  }
  void initVoice(int token){
@@ -72,13 +72,13 @@ public class MemoryService extends Service {
    tts.setSpeechRate(0.9f);tts.setAudioAttributes(new AudioAttributes.Builder().setUsage(AudioAttributes.USAGE_MEDIA).setContentType(AudioAttributes.CONTENT_TYPE_SPEECH).build());
    tts.setOnUtteranceProgressListener(new UtteranceProgressListener(){
     @Override public void onStart(String id){}
-    @Override public void onDone(String id){h.post(()->{if(active&&token==generation){index=(index+1)%10;h.postDelayed(()->speak(token),5000);}});}
+    @Override public void onDone(String id){h.post(()->{if(active&&token==generation){android.content.SharedPreferences gp=getSharedPreferences("memory_game",0);int heard=gp.getInt("heard",0);if(heard<10)gp.edit().putInt("heard",heard+1).apply();index=(index+1)%10;h.postDelayed(()->speak(token),5000);}});}
     @Override public void onError(String id){h.post(()->{if(active&&token==generation)fail("Errore voce Google. Verifica lingua e dati vocali.");});}
    });speak(token);
   }),GOOGLE);
  }
  void speak(int token){if(!active||token!=generation||tts==null)return;getSystemService(NotificationManager.class).notify(ID,note((index+1)+"/10 · "+words[index]+" · Ripetizione continua",true));if(tts.speak(words[index],TextToSpeech.QUEUE_FLUSH,null,"phoenix-"+token+"-"+index)==TextToSpeech.ERROR)fail("Sintesi vocale non disponibile.");}
  public static class Stop extends BroadcastReceiver{public void onReceive(Context c,Intent i){c.stopService(new Intent(c,MemoryService.class));}}
- @Override public void onDestroy(){active=false;generation++;h.removeCallbacksAndMessages(null);if(tts!=null){tts.stop();tts.shutdown();tts=null;}if(wake!=null&&wake.isHeld())wake.release();stopForeground(STOP_FOREGROUND_REMOVE);super.onDestroy();}
+ @Override public void onDestroy(){active=false;running=false;generation++;h.removeCallbacksAndMessages(null);if(tts!=null){tts.stop();tts.shutdown();tts=null;}if(wake!=null&&wake.isHeld())wake.release();stopForeground(STOP_FOREGROUND_REMOVE);super.onDestroy();}
  @Override public IBinder onBind(Intent i){return null;}
 }

@@ -13,6 +13,7 @@
 <application android:label="Diploma &amp; Guadagno" android:icon="@drawable/ic_regia_alarm" android:roundIcon="@drawable/ic_regia_alarm" android:theme="@android:style/Theme.Material.NoActionBar" android:allowBackup="false">
 <activity android:name=".MainActivity" android:exported="true"><intent-filter><action android:name="android.intent.action.MAIN"/><category android:name="android.intent.category.LAUNCHER"/></intent-filter></activity>
 <service android:name=".MainActivity$RingingService" android:exported="false" android:foregroundServiceType="mediaPlayback"/>
+<activity android:name=".MemoryGameActivity" android:exported="false"/>
 <service android:name=".MemoryService" android:exported="false" android:foregroundServiceType="mediaPlayback"/>
 <receiver android:name=".MemoryService$Stop" android:exported="false"/>
 <receiver android:name=".MainActivity$StopReceiver" android:exported="false"/>
