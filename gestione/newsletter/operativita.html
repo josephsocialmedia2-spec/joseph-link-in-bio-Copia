@@ -64,7 +64,7 @@ function measure(){
  return fits
 }
 function renderBatch(i){const rows=batches[i]||[];draw(rows);$("routeMeta").textContent=meta+(batches.length>1?" · Giro "+(i+1)+"/"+batches.length+" · "+rows.length+" vie":"");$("routeNote").textContent=batches.length>1?"Elenco suddiviso in giri A4: le altre vie sono nei giri selezionabili prima della stampa.":"Ordine alfabetico delle vie; non è un itinerario stradale ottimizzato. Civici solo se pubblicati.";ready=measure();$("print").disabled=!ready;$("status").textContent=ready?"Foglio A4 pronto.":"Il contenuto supera un A4. Stampa bloccata."}
-function print(){if(!ready||!measure()){$("status").textContent="Stampa non disponibile: contenuto non verificato o fuori formato.";return}window.print()}
+function requestPrint(){if(!ready||!measure()){$("status").textContent="Stampa non disponibile: contenuto non verificato o fuori formato.";return}window.print()}
 async function load(auto=false){const seq=++generation;ready=false;$("print").disabled=true;$("status").textContent="Aggiornamento Seller Radar…";$("batchLabel").hidden=true;$("streets").replaceChildren();$("routeNote").textContent="";$("routeMeta").textContent="Fonte: Seller Radar · in caricamento";try{
  const res=await fetch(endpoint,{cache:"no-store",signal:AbortSignal.timeout(15000)});if(!res.ok)throw Error("HTTP "+res.status);const d=await res.json();if(seq!==generation)return;
  if(d.schema!==1||d.center!=="Avigliana"||d.radius_km!==20||!Array.isArray(d.rows)||!d.generated_at)throw Error("Archivio non valido o senza data");
@@ -79,7 +79,7 @@ async function load(auto=false){const seq=++generation;ready=false;$("print").di
  $("batch").replaceChildren();batches.forEach((v,i)=>{const o=el("option",$("batch"),"Giro "+(i+1)+" di "+batches.length+" ("+v.length+" vie)");o.value=i});
  $("batchLabel").hidden=batches.length<=1;renderBatch(0);
  if(!rows.length){$("routeNote").textContent="Nessuna via verificabile nell’ultima rilevazione. Nessuna via inventata.";ready=measure();$("print").disabled=!ready}
- if(auto&&ready){await document.fonts.ready;requestAnimationFrame(()=>requestAnimationFrame(print))}
+ if(auto&&ready){await document.fonts.ready;requestAnimationFrame(()=>requestAnimationFrame(requestPrint))}
  }catch(e){if(seq!==generation)return;$("streets").replaceChildren();$("routeMeta").textContent="Seller Radar non disponibile: "+e.message;$("routeNote").textContent="Nessun elenco simulato. Aggiorna la fonte prima della stampa.";ready=false;$("print").disabled=true;$("status").textContent="Stampa bloccata: fonte non disponibile."}}
- $("batch").onchange=()=>renderBatch(Number($("batch").value));$("refresh").onclick=()=>load(false);$("print").onclick=print;load(new URLSearchParams(location.search).get("stampa")==="1");
+ $("batch").onchange=()=>renderBatch(Number($("batch").value));$("refresh").onclick=()=>load(false);$("print").onclick=requestPrint;load(new URLSearchParams(location.search).get("stampa")==="1");
 </script></body></html>
