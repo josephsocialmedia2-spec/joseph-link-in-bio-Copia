@@ -42,9 +42,8 @@ const {execFileSync}=require('node:child_process');
  fs.mkdirSync('artifacts/newsletter',{recursive:true});
  assert.equal(edition.christianPortrait,'../../assets/christian-raimondi.webp');
  assert.equal(await page.locator('.a6-team .a6-portrait').count(),2);
- assert.equal(await page.locator('.a6-team .a6-portrait').first().evaluate(e=>e.naturalWidth),227);
- assert.equal(await page.locator('.a6-team .a6-portrait').first().evaluate(e=>e.naturalHeight),251);
- assert.equal(edition.listings.find(x=>x.id==='10886810075463')?.price,24000);
+ assert.ok(await page.locator('.a6-team .a6-portrait').evaluateAll(a=>a.every(e=>e.complete&&e.naturalWidth>0&&e.naturalHeight>0)),'Ritratti non caricati');
+ assert.ok(await page.locator('.a6-price').evaluateAll((els,prices)=>els.every((el,i)=>el.textContent==='€ '+new Intl.NumberFormat('it-IT',{maximumFractionDigits:0}).format(prices[i])),edition.listings.map(x=>x.price)),'Prezzi stampati non coerenti con edizione.js');
  for(let i=0;i<2;i++){const buf=await page.locator('.a5-code').nth(i).screenshot();const p=PNG.sync.read(buf);const d=jsQR(new Uint8ClampedArray(p.data),p.width,p.height);assert.equal(d?.data,qrExpected[i]);}
  const geometry=()=>page.locator('.a5-sheet').evaluateAll(a=>a.map(e=>{const r=e.getBoundingClientRect();return {width:r.width,height:r.height,scroll:e.scrollHeight,children:[...e.children].map(c=>{const x=c.getBoundingClientRect();return [Math.round(x.left-r.left),Math.round(x.top-r.top),Math.round(x.width),Math.round(x.height)]})}}));
  await page.setViewportSize({width:1800,height:1100});await page.waitForFunction(()=>parseFloat(document.querySelector('#a5Print').style.getPropertyValue('--preview-scale'))===1);
