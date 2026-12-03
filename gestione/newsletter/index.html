@@ -78,6 +78,12 @@
 .a6-contact a{font-size:10.5pt}
 .a6-property strong{font-size:8.1pt}
 .a6-price{color:var(--forest)}
+/* Promessa al cliente — esclusivamente quarta di copertina */
+.a6-back .a6-team{margin:2mm 0 0}
+.a6-back .a6-member .a6-portrait{height:43mm}
+.a6-trust-box{width:100%;box-sizing:border-box;margin:1mm 0;padding:2.5mm 3mm;background:#F8F9F8;border-left:1mm solid #C8962E;text-align:left;flex:none}
+.a6-trust-box .a6-trust-title{font:800 8.5pt/1.2 Arial,sans-serif;color:#0B4628;margin:0 0 1mm}
+.a6-trust-box .a6-trust-text{font:400 7.8pt/1.3 Arial,sans-serif;color:#222222;margin:0}
 </style></head>
 <body><main class="shell"><div class="top no-print"><div><h1>Newsletter mensile</h1><p class="muted">Premium 4.0 · A5 orizzontale pieghevole A6 · esterno e interno · editor digitale separato · nessun invio automatico</p></div><a class="btn secondary" href="../regia-2-3/?op=R01#work">← Regia operativa</a></div>
 <div class="notice no-print"><strong>Ultima esecuzione verificata: 2 dicembre 2026, 07:34 (ora italiana).</strong> Il passaggio di invio è stato saltato. Il documento qui sotto è l’edizione editoriale ampliata di dicembre 2026, con link alle fonti e alle schede. Non è una copia certificata di una newsletter inviata. <a href="https://github.com/josephsocialmedia2-spec/joseph-link-in-bio-Copia/actions/runs/46825752197" target="_blank" rel="noopener noreferrer">Registro tecnico ↗</a></div>
@@ -147,7 +153,9 @@ function build(){
  node("p",christian,"a6-person","Geom. Christian Raimondi");node("div",christian,"a6-role","Titolare");
  const joseph=node("div",team,"a6-member"),photo=node("img",joseph,"a6-portrait");photo.src="../../assets/joseph-malafronte.webp";photo.alt="Ritratto di Joseph Malafronte";
  node("p",joseph,"a6-person","Joseph Malafronte");node("div",joseph,"a6-role","Consulente marketing immobiliare");
- node("p",rear,"a6-bio","La conoscenza della Valle di Susa unita al digitale, per dare visibilità alla tua casa.");
+ const trustBox=node("div",rear,"a6-trust-box");
+ node("p",trustBox,"a6-trust-title","Perché affidarti a me?");
+ node("p",trustBox,"a6-trust-text","Io mi dedico al 100% a trovare l'immobile giusto e i migliori acquirenti della zona, mentre il mio team gestisce ogni fase della vendita.");
  const contact=node("div",rear,"a6-contact");linked(contact,WA,"WhatsApp / Tel: +39 371 370 8294");node("span",contact,"",OFFICE);
  const cover=node("section",front,"a6-panel a6-cover");brand(cover);node("div",cover,"a6-address",OFFICE);
  node("div",cover,"a6-band","OSSERVATORIO IMMOBILIARE · "+EDITION.editionLabel.replace(/^VALLE DI SUSA · /,""));
