@@ -1,11 +1,12 @@
 /* Dati mensili; layout Premium 4.0 bloccato. */
 window.CASE247_PRINT_EDITION = {
   "version": "4.0",
+  "christianPortrait": null,
   "month": "2026-12",
   "editionLabel": "DICEMBRE 2026",
   "catalogDate": "21/11/2026",
   "reportUrl": "https://josephsocialmedia2-spec.github.io/joseph-link-in-bio-Copia/osservatorio/2026-12/",
-  "catalogUrl": "https://josephsocialmedia2-spec.github.io/joseph-link-in-bio-Copia/immobili/",
+  "catalogUrl": "https://lasacraimmobiliare.it",
   "pills": [
     [
       "Mercato locale",
