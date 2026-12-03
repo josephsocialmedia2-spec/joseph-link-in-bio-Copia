@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Operatività quotidiana 2.4 · Avigliana</title>
+<html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Operatività quotidiana 2.4 · Avigliana</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#f0f3f6;color:#17283d;font:10pt/1.22 Arial,sans-serif}
 .controls{max-width:194mm;margin:12px auto;display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:0 6px}
@@ -26,6 +26,13 @@ td:nth-child(1){text-align:center}td:nth-child(2){font:8pt Arial;white-space:now
 .street strong{flex:1;min-width:0;overflow-wrap:anywhere}
 .street small{white-space:nowrap;font:7.4pt Arial;color:#35485d}
 .route-note{font:7.6pt/1.2 Arial;margin:1.2mm 0}
+.shopping-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:3mm;row-gap:0}
+.shopping-item{display:flex;align-items:center;gap:1mm;min-width:0;font:8pt/1.15 Arial;padding:.65mm 0;border-bottom:.2mm solid #d5dce3;break-inside:avoid}
+.shopping-item span:last-child{overflow-wrap:anywhere}
+.shopping-meta{font:7.7pt/1.2 Arial;margin:.5mm 0 1mm;color:#35485d}
+.shopping-done{font:bold 8pt Arial;display:flex;align-items:center;gap:1mm;margin-top:1mm}
+@media screen and (max-width:480px){.shopping-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media print{.shopping-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 .closeout{display:grid;grid-template-columns:1fr 1fr;gap:3mm;margin-top:1.5mm;font:8.5pt/1.2 Arial}
 .closeout div{border-bottom:.25mm solid #74879a;padding:1.1mm 0}
 footer{font:7pt/1.15 Arial;color:#536174;margin-top:2mm;border-top:.2mm solid #d5dce3;padding-top:1mm}
@@ -33,13 +40,14 @@ footer{font:7pt/1.15 Arial;color:#536174;margin-top:2mm;border-top:.2mm solid #d
 @media print{body{background:#fff;margin:0}.controls{display:none!important}.sheet{width:194mm;max-width:none;margin:0;box-shadow:none;padding:0;break-inside:avoid;page-break-inside:avoid}.sheet *{print-color-adjust:exact;-webkit-print-color-adjust:exact}}
 @media screen and (max-width:740px){.sheet{padding:10px}.kpis{grid-template-columns:repeat(2,1fr)}}
 </style></head>
-<body><div class="controls"><a href="./">← Newsletter</a><button type="button" id="print" disabled>STAMPA OPERATIVITÀ A4</button><button type="button" id="refresh">Aggiorna Seller Radar</button><label id="batchLabel" hidden>Giro <select id="batch"></select></label><span id="status" role="status">Lettura fonte Seller Radar…</span></div>
+<body><div class="controls"><a href="./">← Newsletter</a><button type="button" id="print" disabled>STAMPA OPERATIVITÀ A4</button><button type="button" id="refresh">Aggiorna Seller Radar</button><label>Inizio ciclo (lunedì) <input id="shoppingStart" type="date" value="2026-11-30"></label><label id="batchLabel" hidden>Giro <select id="batch"></select></label><span id="status" role="status">Lettura fonte Seller Radar…</span></div>
 <main class="sheet" id="sheet"><header><div><h1>OPERATIVITÀ QUOTIDIANA 2.4</h1><p>IMMOBILIARE LA SACRA · AVIGLIANA · REGIA 2.3</p></div><div class="date" id="date"></div></header>
 <div class="kpis"><div class="kpi"><strong>30–40 contatti</strong><span>Effettuati: ______</span></div><div class="kpi"><strong>10–20 follow-up</strong><span>Effettuati: ______</span></div><div class="kpi"><strong>4–8 pubblicazioni</strong><span>Effettuate: ______</span></div><div class="kpi"><strong>1 appuntamento</strong><span>Fissati: ______</span></div></div>
 <h2>01 · OPERAZIONI DELLA GIORNATA</h2><table><colgroup><col style="width:7mm"><col style="width:28mm"><col style="width:89mm"><col></colgroup><thead><tr><th>✓</th><th>ORARIO</th><th>ATTIVITÀ</th><th>RISULTATO / NOTE</th></tr></thead><tbody id="tasks"></tbody></table>
 <h2>02 · AVIGLIANA — VIE CONSEGNA NEWSLETTER</h2>
 <p class="route-meta" id="routeMeta">Fonte: Seller Radar · in caricamento</p><div class="route-grid" id="streets"></div>
 <p class="route-note" id="routeNote"></p>
+<section id="shopping"><h2>03 · FARE LA SPESA PER DOMANI</h2><p class="shopping-meta" id="shoppingMeta"></p><div class="shopping-grid" id="shoppingItems"></div><p class="shopping-meta" id="shoppingNote"></p><div class="shopping-done"><span class="check" aria-label="Da spuntare"></span> SPESA COMPLETATA</div></section>
 <div class="closeout"><div>Copie stampate: ______ &nbsp; Consegnate: ______</div><div>Vie completate: ______ &nbsp; Rimanenti: ______</div><div>Priorità domani: ________________________</div><div>Richiami / appuntamenti: __________________</div></div>
 <footer>Registro interno · Non distribuire al pubblico. Vie ricavate dagli annunci pubblici: ricontrollare disponibilità e rispettare le indicazioni di divieto pubblicità. Nessuna visita ai proprietari.</footer></main>
 <script src="../regia-2-3/sequential-engine.js"></script>
@@ -55,16 +63,49 @@ const safeURL=x=>{try{const u=new URL(x);return u.protocol==="https:"||u.protoco
 let batches=[],meta="",ready=false,generation=0;
 try{const steps=createSequenceModel().steps(date);for(const x of steps){const row=el("tr",$("tasks"));check(el("td",row));el("td",row,x.start+"–"+x.end);el("td",row,x.id+" · "+x.title);el("td",row,"");}if(!steps.length){const td=el("td",el("tr",$("tasks")),"Nessuna operazione programmata oggi.");td.colSpan=4}}
 catch(e){$("status").textContent="Regia non disponibile: "+e.message;throw e}
+// Lista ingredienti per una porzione; nessun peso aggiunto dove non indicato.
+const shoppingWeek=[
+ [["Tonno",120,"g"],["Fagioli",80,"g"],["Pomodori",100,"g"],["Olio",25,"g"],["Yogurt greco",170,"g"],["Noci",15,"g"],["Ceci",80,"g"],["Pollo",150,"g"],["Verdure",200,"g"],["Limone"]],
+ [["Pasta cruda",80,"g"],["Tonno",100,"g"],["Olio",10,"g"],["Mandorle",20,"g"],["Fragole",100,"g"],["Yogurt greco",170,"g"],["Pollo",120,"g"],["Zucchine",200,"g"],["Brodo",300,"ml"],["Limone"]],
+ [["Lenticchie",200,"g"],["Ceci",160,"g"],["Feta",40,"g"],["Olio",10,"g"],["Yogurt greco",170,"g"],["Frutta secca",15,"g"],["Tacchino",120,"g"],["Carote",80,"g"]],
+ [["Pollo",270,"g"],["Wrap",60,"g"],["Verdure",80,"g"],["Yogurt greco",170,"g"],["Mandorle",20,"g"],["Mirtilli",80,"g"],["Pomodori",150,"g"],["Patate",80,"g"]],
+ [["Pasta",80,"g"],["Ricotta",80,"g"],["Noci",15,"g"],["Rucola",40,"g"],["Yogurt greco",170,"g"],["Ceci",80,"g"],["Lenticchie",120,"g"],["Brodo",300,"ml"],["Curcuma"]],
+ [["Patate dolci",120,"g"],["Ceci",80,"g"],["Spinaci",50,"g"],["Yogurt greco",170,"g"],["Noci",15,"g"],["Mandorle",20,"g"],["Pollo",150,"g"],["Peperoni",100,"g"],["Cipolla",50,"g"]],
+ [["Spaghetti",80,"g"],["Lenticchie",240,"g"],["Yogurt greco",170,"g"],["Ceci",80,"g"],["Brodo",300,"ml"]]
+];
+function shoppingFor(today,start){
+ const next=new Date(today+"T12:00:00Z");next.setUTCDate(next.getUTCDate()+1);
+ const first=new Date(start+"T12:00:00Z");
+ if(!Number.isFinite(first.getTime())||first.getUTCDay()!==1)throw Error("L'inizio ciclo deve essere un lunedì.");
+ const delta=Math.round((next-first)/86400000);
+ if(delta<0)return {next,week:0,items:[],note:"Il ciclo non è ancora iniziato."};
+ const day=delta%7,week=Math.floor(delta/7)%4+1;
+ let items=shoppingWeek[day].map(x=>[...x]);
+ if(week===1&&day===3){items=items.filter(x=>x[0]!=="Wrap");items.find(x=>x[0]==="Pollo")[1]=330}
+ if(week===3&&day===6)return {next,week,items:[],note:"Domenica della terza settimana non presente nel documento: nessun alimento inserito."};
+ return {next,week,items,note:"Quantità per 1 porzione; verifica le scorte. — = quantità non indicata."+(day===6?" Condimento piccante non specificato.":"")};
+}
+const startInput=$("shoppingStart");
+try{const stored=localStorage.getItem("regia.shopping.start.v1");if(stored&&new Date(stored+"T12:00:00Z").getUTCDay()===1)startInput.value=stored}catch(e){}
+function renderShopping(){
+ const result=shoppingFor(date,startInput.value);
+ $("shoppingMeta").textContent="Per "+new Intl.DateTimeFormat("it-IT",{dateStyle:"full",timeZone:"Europe/Rome"}).format(result.next)+(result.week?" · Settimana "+result.week:"");
+ $("shoppingItems").replaceChildren();
+ for(const [name,qty,unit] of result.items){const row=el("div",$("shoppingItems"),undefined,"shopping-item");check(row);el("span",row,name+" · "+(qty===undefined?"—":qty+" "+unit))}
+ $("shoppingNote").textContent=result.note;
+}
+renderShopping();
+startInput.addEventListener("change",()=>{try{renderShopping();try{localStorage.setItem("regia.shopping.start.v1",startInput.value)}catch(e){}load(false)}catch(e){$("status").textContent=e.message;ready=false;$("print").disabled=true}});
 function draw(rows){$("streets").replaceChildren();for(const x of rows){const row=el("div",$("streets"),undefined,"street");check(row);el("strong",row,x.street);el("small",row,x.count+" ann.")}}
 function measure(){
  const sheet=$("sheet"),style=sheet.getAttribute("style");
  sheet.style.width="194mm";sheet.style.maxWidth="none";sheet.style.padding="0";sheet.style.position="absolute";sheet.style.left="-10000px";sheet.style.top="0";
- const fits=sheet.scrollHeight<=279*96/25.4&&sheet.scrollWidth<=194*96/25.4+1;
+ const fits=sheet.scrollHeight<=277*96/25.4&&sheet.scrollWidth<=194*96/25.4+1;
  if(style===null)sheet.removeAttribute("style");else sheet.setAttribute("style",style);
  return fits
 }
 function renderBatch(i){const rows=batches[i]||[];draw(rows);$("routeMeta").textContent=meta+(batches.length>1?" · Giro "+(i+1)+"/"+batches.length+" · "+rows.length+" vie":"");$("routeNote").textContent=batches.length>1?"Elenco suddiviso in giri A4: le altre vie sono nei giri selezionabili prima della stampa.":"Ordine alfabetico delle vie; non è un itinerario stradale ottimizzato. Civici solo se pubblicati.";ready=measure();$("print").disabled=!ready;$("status").textContent=ready?"Foglio A4 pronto.":"Il contenuto supera un A4. Stampa bloccata."}
-function requestPrint(){if(!ready||!measure()){$("status").textContent="Stampa non disponibile: contenuto non verificato o fuori formato.";return}window.print()}
+function requestPrint(){try{renderShopping()}catch(e){$("status").textContent=e.message;return}if(!ready||!measure()){$("status").textContent="Stampa non disponibile: contenuto non verificato o fuori formato.";return}window.print()}
 async function load(auto=false){const seq=++generation;ready=false;$("print").disabled=true;$("status").textContent="Aggiornamento Seller Radar…";$("batchLabel").hidden=true;$("streets").replaceChildren();$("routeNote").textContent="";$("routeMeta").textContent="Fonte: Seller Radar · in caricamento";try{
  const res=await fetch(endpoint,{cache:"no-store",signal:AbortSignal.timeout(15000)});if(!res.ok)throw Error("HTTP "+res.status);const d=await res.json();if(seq!==generation)return;
  if(d.schema!==1||d.center!=="Avigliana"||d.radius_km!==20||!Array.isArray(d.rows)||!d.generated_at)throw Error("Archivio non valido o senza data");
@@ -72,7 +113,7 @@ async function load(auto=false){const seq=++generation;ready=false;$("print").di
  const rows=[...byStreet.values()].map(x=>({street:x.street,count:x.urls.size})).sort((a,b)=>a.street.localeCompare(b.street,"it",{sensitivity:"base"}));
  const stamp=new Date(d.generated_at);if(!Number.isFinite(stamp.getTime()))throw Error("Data fonte non valida");
  meta="Seller Radar · "+rows.length+" vie · rilevazione "+new Intl.DateTimeFormat("it-IT",{dateStyle:"short",timeStyle:"short",timeZone:"Europe/Rome"}).format(stamp)+" · "+String(d.status||"stato non indicato");
- $("routeMeta").textContent=meta;$("routeNote").textContent="Elenco vie pubblicate, ordine alfabetico. Verificare gli annunci prima della consegna.";
+ $("routeMeta").textContent=meta;$("routeNote").textContent="Elenco suddiviso in giri A4: le altre vie sono nei giri selezionabili prima della stampa.";
  batches=[];let current=[];
  for(const x of rows){draw([...current,x]);if(!measure()){if(!current.length)throw Error("Una via non entra nel formato");batches.push(current);current=[x];draw(current);if(!measure())throw Error("Una via non entra nel formato")}else current.push(x)}
  if(current.length)batches.push(current);if(!batches.length)batches=[[]];
