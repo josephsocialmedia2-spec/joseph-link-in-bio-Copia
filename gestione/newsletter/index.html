@@ -7,50 +7,50 @@
 #paper{display:none!important}
 #a5Print{display:block;min-width:0;width:100%;max-width:100%;margin:0 auto;--preview-scale:1}
 .editor{padding:12px;font-size:12px}.editor h2{font-size:15px}.editor label{font-size:11px;margin:6px 0 3px}.editor input,.editor textarea{font:12px/1.3 Arial,sans-serif;padding:6px}.editor textarea{min-height:65px}.editor fieldset{min-width:0;font-size:11px}.editor .link-editor{padding:6px 0}.editor button{font-size:11px;min-height:32px;padding:6px 9px}.editor .muted{font-size:10px}
-.a5-sheet{--navy:#08243e;--gold:#c89119;--cream:#f4efe5;width:210mm;height:148mm;min-height:148mm;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));position:relative;box-sizing:border-box;margin:0 auto 16px;background:#fff;color:#0b1c31;font:9pt/1.15 Arial,Helvetica,sans-serif;overflow-wrap:break-word}
-@media screen{.grid{grid-template-columns:minmax(0,1fr) minmax(0,1.5fr)}.a5-sheet{zoom:var(--preview-scale);box-shadow:0 6px 24px #173b5924}@media(max-width:1050px){.grid{grid-template-columns:minmax(0,1fr)}}}
+.a5-sheet{--forest:#0B4628;--gold:#C8962E;--cream:#FFFFFF;width:210mm;height:148mm;min-height:148mm;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));position:relative;box-sizing:border-box;margin:0 auto 16px;background:#fff;color:#0B4628;font:9pt/1.15 Arial,Helvetica,sans-serif;overflow-wrap:break-word}
+@media screen{.grid{grid-template-columns:minmax(0,1fr) minmax(0,1.5fr)}.a5-sheet{zoom:var(--preview-scale);box-shadow:0 6px 24px #0B462824}@media(max-width:1050px){.grid{grid-template-columns:minmax(0,1fr)}}}
 .a6-panel{height:148mm;min-width:0;display:flex;flex-direction:column;gap:2mm;padding:4mm 4.5mm 11mm;position:relative;z-index:1}
 .a6-panel h2,.a6-panel h3,.a6-panel p{margin:0}
 .a6-panel a{color:inherit;text-decoration:none}
-.a6-logo{display:block;width:100%;height:28mm;object-fit:contain;flex:none}
+.a6-logo{display:block;width:100%;height:18mm;object-fit:contain;flex:none}
 .a6-address{font:8pt/1.15 Arial,sans-serif;text-align:center}
 .a6-cover{gap:2.1mm}
-.a6-cover .a6-logo{height:25mm}
-.a6-band{background:var(--navy);color:#fff;padding:2mm 1mm;font:bold 9pt/1.1 Arial,sans-serif;text-align:center;margin:0 -4.5mm;letter-spacing:.3pt}
-.a6-cover h2{font:900 29pt/1.01 Arial,Helvetica,sans-serif;letter-spacing:-.7pt;text-align:center}
+.a6-cover .a6-logo{height:18mm}
+.a6-band{background:var(--forest);color:#fff;padding:2mm 1mm;font:bold 9pt/1.1 Arial,sans-serif;text-align:center;margin:0 -4.5mm;letter-spacing:.3pt}
+.a6-cover h2{font:900 26pt/1.01 Arial,Helvetica,sans-serif;letter-spacing:-.7pt;text-align:center}
 .a6-cover h2 span{display:block}
 .a6-cover h2::after{content:"";display:block;width:45mm;height:1.2mm;border-radius:70% 70% 0 0;background:var(--gold);margin:2mm auto .2mm;transform:rotate(-1deg)}
-.a6-pill{background:var(--cream);border-radius:4mm;display:flex;align-items:center;gap:2mm;padding:2mm 2.5mm;font:10pt/1.16 Arial,sans-serif}
+.a6-pill{border:.35mm solid var(--gold);background:#fff;border-radius:4mm;display:flex;align-items:center;gap:2mm;padding:2mm 2.5mm;font:10pt/1.16 Arial,sans-serif}
 .a6-symbol{display:flex;align-items:center;justify-content:center;flex:none;width:10mm;height:10mm;background:var(--gold);color:white;border-radius:2mm;font:bold 18pt Arial,sans-serif}
 .a6-pill p{border-left:.7pt solid var(--gold);padding-left:2mm}
-.a5-action{display:flex;align-items:center;gap:2.5mm;background:var(--navy);color:white;border-radius:2.5mm;padding:2mm 2.5mm;margin-top:auto;min-width:0}
+.a5-action{display:flex;align-items:center;gap:2.5mm;background:var(--forest);color:white;border-radius:2.5mm;padding:2mm 2.5mm;margin-top:auto;min-width:0}
 .a5-action>div:last-child{min-width:0;flex:1;border-left:1mm solid var(--gold);padding-left:2.5mm}
 .a5-action strong{font:bold 12pt/1.07 Arial,sans-serif;display:block;text-transform:uppercase;margin-bottom:1mm}
 .a5-action span{font:8pt/1.13 Arial,sans-serif;display:block;font-style:italic}
-.a5-code{width:24mm;height:24mm;flex:none;display:block;background:white}
+.a5-code{width:25mm;height:25mm;flex:none;display:block;background:white}
 .a5-code svg{display:block;width:100%;height:100%;shape-rendering:crispEdges}
-.a6-cover .a5-action{background:#fff;color:#0b1c31;padding:0 1.5mm}
+.a6-cover .a5-action{background:#fff;color:#0B4628;padding:0 1.5mm}
 .a6-cover .a5-code{width:32mm;height:32mm}
 .a6-cover .a5-action strong{font-size:14pt}
 .a6-back{align-items:center;text-align:center;gap:2mm}
-.a6-portrait{width:59mm;height:49mm;object-fit:cover;object-position:center;background:#f4f6f7;border:.7mm solid var(--gold);flex:none}
+.a6-portrait{width:59mm;height:49mm;object-fit:cover;object-position:center;background:#FFFFFF;border:.7mm solid var(--gold);flex:none}
 .a6-person{font:900 17pt/1.04 Arial,sans-serif;text-transform:uppercase;white-space:nowrap}
 .a6-role{display:inline-block;font:9pt/1.2 Arial,sans-serif;text-transform:uppercase;letter-spacing:1.3pt;background:var(--gold);color:#fff;padding:.8mm 3mm;border-radius:.8mm;margin-top:1mm}
 .a6-bio{font:italic 11pt/1.2 Arial,sans-serif;max-width:95mm}
 .a6-contact{border:.5mm solid var(--gold);border-radius:3mm;width:100%;margin-top:auto;padding:2mm 1.5mm;text-align:left}
 .a6-contact a{display:block;font:bold 11pt/1.1 Arial,sans-serif;white-space:nowrap}
 .a6-contact span{display:block;font:9pt/1.18 Arial,sans-serif;margin-top:1mm}
-.a6-heading{font:900 12.5pt/1.12 Arial,sans-serif;text-transform:uppercase;text-align:center;padding-bottom:1.7mm;border-bottom:.65mm solid var(--gold);white-space:nowrap}
+.a6-heading{font:900 12pt/1.12 Arial,sans-serif;text-transform:uppercase;text-align:center;padding-bottom:1.7mm;border-bottom:.65mm solid var(--gold);white-space:nowrap}
 .a5-back .a6-panel{gap:2mm}
-.a5-back .a6-logo{height:14mm}
+.a5-back .a6-logo{height:13mm}
 .a6-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(2,37mm);gap:2.2mm}
-.a6-property{min-width:0;background:var(--cream);border-radius:1.8mm;overflow:hidden;display:flex;flex-direction:column}
+.a6-property{min-width:0;background:#fff;border:.25mm solid var(--gold);border-radius:1.8mm;overflow:hidden;display:flex;flex-direction:column}
 .a6-property img{display:block;width:100%;height:23.5mm;object-fit:cover}
 .a6-property strong{display:block;font:bold 8.5pt/1.1 Arial,sans-serif;padding:.7mm 1.5mm 0;overflow-wrap:break-word}
-.a6-price{display:block;color:#0b1c31;font:bold 11.5pt/1.06 Arial,sans-serif;margin:auto 1.5mm .7mm;white-space:nowrap}
-.a6-valuation{background:var(--cream);border-radius:3mm;padding:2mm;display:flex;gap:2mm;align-items:center;margin-top:auto;font:9pt/1.16 Arial,sans-serif}
+.a6-price{display:block;color:#0B4628;font:bold 11.5pt/1.06 Arial,sans-serif;margin:auto 1.5mm .7mm;white-space:nowrap}
+.a6-valuation{border:.35mm solid var(--gold);background:#fff;border-radius:3mm;padding:2mm;display:flex;gap:2mm;align-items:center;margin-top:auto;font:9pt/1.16 Arial,sans-serif}
 .a6-valuation strong{display:block}
-.a6-note{font:6pt/1 Arial,sans-serif;color:#536a7b}
+.a6-note{font:6pt/1 Arial,sans-serif;color:#0B4628}
 .a5-wave{position:absolute;width:100%;height:10mm;bottom:0;left:0;z-index:0;pointer-events:none}
 @media print{
  @page{size:210mm 148mm;margin:0}
@@ -67,6 +67,18 @@
  .delivery{break-before:page;page-break-before:always;padding:5mm}
  .delivery-list-only .delivery{break-before:auto;page-break-before:auto}
 }
+
+/* Retro: due colonne professionali, nessuna fotografia sostitutiva inventata. */
+.a6-team{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));width:100%;gap:3mm;align-items:start;margin:5mm 0 2mm}
+.a6-member{min-width:0;display:flex;flex-direction:column;align-items:center;text-align:center;gap:1.5mm}
+.a6-member .a6-portrait,.a6-portrait-missing{width:100%;height:48mm;object-fit:contain;object-position:center bottom;background:#fff;border:0}
+.a6-portrait-missing{display:flex;align-items:center;justify-content:center;text-align:center;border:.35mm solid var(--gold);padding:3mm;font:9pt/1.2 Arial,sans-serif}
+.a6-member .a6-person{font:900 11pt/1.1 Arial,sans-serif;white-space:normal;min-height:9mm;display:flex;align-items:center;justify-content:center}
+.a6-member .a6-role{display:flex;align-items:center;justify-content:center;width:100%;min-height:10mm;letter-spacing:0;font:700 8pt/1.12 Arial,sans-serif;padding:1mm;background:var(--forest);border:.45mm solid var(--gold);color:#fff;margin:0}
+.a6-back .a6-bio{margin:2mm 0;font:italic 10.5pt/1.2 Arial,sans-serif}
+.a6-contact a{font-size:10.5pt}
+.a6-property strong{font-size:8.1pt}
+.a6-price{color:var(--forest)}
 </style></head>
 <body><main class="shell"><div class="top no-print"><div><h1>Newsletter mensile</h1><p class="muted">Premium 4.0 · A5 orizzontale pieghevole A6 · esterno e interno · editor digitale separato · nessun invio automatico</p></div><a class="btn secondary" href="../regia-2-3/?op=R01#work">← Regia operativa</a></div>
 <div class="notice no-print"><strong>Ultima esecuzione verificata: 2 dicembre 2026, 07:34 (ora italiana).</strong> Il passaggio di invio è stato saltato. Il documento qui sotto è l’edizione editoriale ampliata di dicembre 2026, con link alle fonti e alle schede. Non è una copia certificata di una newsletter inviata. <a href="https://github.com/josephsocialmedia2-spec/joseph-link-in-bio-Copia/actions/runs/46825752197" target="_blank" rel="noopener noreferrer">Registro tecnico ↗</a></div>
@@ -119,7 +131,7 @@ function makeCode(url,parent){
 }
 const EDITION=window.CASE247_PRINT_EDITION,WA="https://wa.me/393713708294";
 const OFFICE="Piazza XXV Aprile, 1 · Sant’Ambrogio di Torino";
-const REPORT=EDITION?.reportUrl,CATALOG=EDITION?.catalogUrl,listings=EDITION?.listings||[];
+const REPORT=EDITION?.reportUrl,CATALOG="https://lasacraimmobiliare.it",listings=EDITION?.listings||[];
 function linked(parent,href,value,cls){const a=node("a",parent,cls||"",value);a.href=href;return a}
 function action(parent,href,title,description){const a=node("div",parent,"a5-action");makeCode(href,node("div",a,"a5-code"));const t=node("div",a);const link=linked(t,href);node("strong",link,"",title);node("span",link,"",description)}
 function brand(parent){const logo=node("img",parent,"a6-logo");logo.src=window.CASE247_LA_SACRA_LOGO;logo.alt="Logo ufficiale La Sacra Immobiliare";return logo}
@@ -130,8 +142,12 @@ function build(){
  root.replaceChildren();
  const front=node("article",root,"a5-sheet a5-front");front.setAttribute("aria-label","Esterno: quarta e prima di copertina");
  const rear=node("section",front,"a6-panel a6-back"),logo=brand(rear);
- const photo=node("img",rear,"a6-portrait");photo.src="../../assets/joseph-malafronte.webp";photo.alt="Ritratto di Joseph Malafronte";
- const ident=node("div",rear);node("p",ident,"a6-person","Joseph Malafronte");node("div",ident,"a6-role","Digital Strategist");
+ const team=node("div",rear,"a6-team");
+ const christian=node("div",team,"a6-member");
+ if(EDITION.christianPortrait){const portrait=node("img",christian,"a6-portrait");portrait.src=EDITION.christianPortrait;portrait.alt="Ritratto del Geom. Christian Raimondi";}else{node("div",christian,"a6-portrait-missing","Ritratto originale da inserire");}
+ node("p",christian,"a6-person","Geom. Christian Raimondi");node("div",christian,"a6-role","Titolare");
+ const joseph=node("div",team,"a6-member"),photo=node("img",joseph,"a6-portrait");photo.src="../../assets/joseph-malafronte.webp";photo.alt="Ritratto di Joseph Malafronte";
+ node("p",joseph,"a6-person","Joseph Malafronte");node("div",joseph,"a6-role","Consulente marketing immobiliare");
  node("p",rear,"a6-bio","La conoscenza della Valle di Susa unita al digitale, per dare visibilità alla tua casa.");
  const contact=node("div",rear,"a6-contact");linked(contact,WA,"WhatsApp / Tel: +39 371 370 8294");node("span",contact,"",OFFICE);
  const cover=node("section",front,"a6-panel a6-cover");brand(cover);node("div",cover,"a6-address",OFFICE);
@@ -141,7 +157,7 @@ function build(){
  action(cover,REPORT,"Scarica il report completo e valuta casa","");
  const back=node("article",root,"a5-sheet a5-back");back.setAttribute("aria-label","Interno: seconda e terza di copertina");
  const featured=node("section",back,"a6-panel a6-featured");brand(featured);node("h2",featured,"a6-heading","Le nostre proposte in evidenza");const left=node("div",featured,"a6-grid");listings.slice(0,4).forEach(x=>property(left,x));const val=node("div",featured,"a6-valuation");node("span",val,"a6-symbol","⌂");const msg=linked(val,WA);node("strong",msg,"","Vuoi conoscere il valore reale del tuo immobile?");node("span",msg,"","Contattaci per una valutazione gratuita.");
- const more=node("section",back,"a6-panel");brand(more);node("h2",more,"a6-heading","Altre proposte");const grid=node("div",more,"a6-grid");listings.slice(4).forEach(x=>property(grid,x));action(more,CATALOG,"Sfoglia il catalogo completo","Inquadra per foto, dettagli e tutte le offerte.");for(const sheet of [front,back]){const svg=document.createElementNS("http://www.w3.org/2000/svg","svg");svg.setAttribute("class","a5-wave");svg.setAttribute("viewBox","0 0 210 10");svg.setAttribute("preserveAspectRatio","none");for(const [fill,d] of [["#c89119","M0 2 C40 12 70 -1 105 3 S170 10 210 0 V10 H0Z"],["#08243e","M0 3 C35 13 80 2 105 5 S165 12 210 3 V10 H0Z"]]){const p=document.createElementNS(svg.namespaceURI,"path");p.setAttribute("fill",fill);p.setAttribute("d",d);svg.append(p)}sheet.append(svg)}
+ const more=node("section",back,"a6-panel");brand(more);node("h2",more,"a6-heading","Altre proposte");const grid=node("div",more,"a6-grid");listings.slice(4).forEach(x=>property(grid,x));action(more,CATALOG,"Sfoglia il catalogo completo","Inquadra per foto, dettagli e tutte le offerte.");for(const sheet of [front,back]){const svg=document.createElementNS("http://www.w3.org/2000/svg","svg");svg.setAttribute("class","a5-wave");svg.setAttribute("viewBox","0 0 210 10");svg.setAttribute("preserveAspectRatio","none");for(const [fill,d] of [["#C8962E","M0 2 C40 12 70 -1 105 3 S170 10 210 0 V10 H0Z"],["#0B4628","M0 3 C35 13 80 2 105 5 S165 12 210 3 V10 H0Z"]]){const p=document.createElementNS(svg.namespaceURI,"path");p.setAttribute("fill",fill);p.setAttribute("d",d);svg.append(p)}sheet.append(svg)}
  return {front,logo,photo};
 }
 function verifyFit(front){
@@ -156,6 +172,7 @@ async function prepare(print,only){
  const {front,logo,photo}=build();
  if(!verifyFit(front)||!verifyFit(root.querySelector(".a5-back")))throw Error("Il contenuto supera una facciata A5: stampa bloccata per evitare tagli.");
  if(print){
+ if(!EDITION.christianPortrait)throw Error("Manca il ritratto originale del Geom. Christian Raimondi: anteprima disponibile, stampa definitiva bloccata.");
  await Promise.all([...root.querySelectorAll("img")].map(i=>i.decode()));
  body.classList.remove("delivery-letter-only","delivery-list-only");
  if(only)body.classList.add("delivery-letter-only");
