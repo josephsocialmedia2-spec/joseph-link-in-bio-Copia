@@ -1,14 +1,10 @@
 {
   "version": 1,
-  "updated": "2026-12-02T06:53:01.081049+00:00",
+  "updated": "2026-12-04T05:53:35.833511+00:00",
   "mortgages": {
     "status": "ok",
-    "fetched": "2026-12-02T06:53:01.081049+00:00",
+    "fetched": "2026-12-04T05:53:35.833511+00:00",
     "points": [
-      {
-        "month": "2025-10",
-        "value": 3.73
-      },
       {
         "month": "2025-11",
         "value": 3.72
@@ -52,14 +48,25 @@
       {
         "month": "2026-09",
         "value": 4.05
+      },
+      {
+        "month": "2026-10",
+        "value": 4.16
       }
     ]
   },
   "feeds": {
     "economia": {
       "status": "ok",
-      "fetched": "2026-12-02T06:53:01.081049+00:00",
+      "fetched": "2026-12-04T05:53:35.833511+00:00",
       "items": [
+        {
+          "title": "Occupati e disoccupati (dati provvisori)- Ottobre 2026",
+          "url": "https://www.istat.it/comunicato-stampa/occupati-e-disoccupati-dati-provvisori-ottobre-2026/",
+          "date": "2026-12-02T08:59:48+00:00",
+          "category": "economia",
+          "source": "Istat"
+        },
         {
           "title": "Bambini e ragazzi con certificazione di disabilità – Anno 2024",
           "url": "https://www.istat.it/comunicato-stampa/bambini-e-ragazzi-con-certificazione-di-disabilita-anno-2024/",
@@ -87,52 +94,45 @@
           "date": "2026-11-30T11:00:04+00:00",
           "category": "economia",
           "source": "Istat"
-        },
-        {
-          "title": "Prezzi al consumo (dati provvisori) – Novembre 2026",
-          "url": "https://www.istat.it/comunicato-stampa/prezzi-al-consumo-dati-provvisori-novembre-2026/",
-          "date": "2026-11-30T10:00:15+00:00",
-          "category": "economia",
-          "source": "Istat"
         }
       ]
     },
     "politica": {
       "status": "ok",
-      "fetched": "2026-12-02T06:53:01.081049+00:00",
+      "fetched": "2026-12-04T05:53:35.833511+00:00",
       "items": [
         {
-          "title": "Grids package: EU set to future-proof its energy infrastructure",
-          "url": "https://www.consilium.europa.eu/it/press/press-releases/2026/12/02/grids-package-eu-set-to-future-proof-its-energy-infrastructure/",
-          "date": "2026-12-02T00:20:00+00:00",
+          "title": "Press briefing - Employment, Social Policy, Health and Consumer Affairs Council of 7 and 8 December 2026",
+          "url": "https://www.consilium.europa.eu/it/press/press-releases/2026/12/03/press-briefing-employment-social-policy-health-and-consumer-affairs-council-of-7-and-8-december-2026/",
+          "date": "2026-12-03T17:05:00+00:00",
           "category": "politica",
           "source": "Consiglio UE"
         },
         {
-          "title": "Speech by the President of the Eurogroup, Kyriakos Pierrakakis, at the European Stability Mechanism, Luxembourg, 1 December 2026",
-          "url": "https://www.consilium.europa.eu/it/press/press-releases/2026/12/01/speech-by-the-president-of-the-eurogroup-kyriakos-pierrakakis-at-the-european-stability-mechanism-luxembourg-1-december-2026/",
-          "date": "2026-12-01T20:28:00+00:00",
+          "title": "Europol: Council appoints Jürgen Ebner as new executive director",
+          "url": "https://www.consilium.europa.eu/it/press/press-releases/2026/12/03/europol-council-appoints-jurgen-ebner-as-new-executive-director/",
+          "date": "2026-12-03T14:25:00+00:00",
           "category": "politica",
           "source": "Consiglio UE"
         },
         {
-          "title": "Simplification: Council and Parliament strike deal to cut red tape for small packaging producers",
-          "url": "https://www.consilium.europa.eu/it/press/press-releases/2026/12/01/simplification-council-and-parliament-strike-deal-to-cut-red-tape-for-small-packaging-producers/",
-          "date": "2026-12-01T17:55:00+00:00",
+          "title": "Pact on migration and asylum: Council agrees on solidarity contributions for 2027",
+          "url": "https://www.consilium.europa.eu/it/press/press-releases/2026/12/03/pact-on-migration-and-asylum-council-agrees-on-solidarity-contributions-for-2027/",
+          "date": "2026-12-03T11:24:00+00:00",
           "category": "politica",
           "source": "Consiglio UE"
         },
         {
-          "title": "Human Rights: Council renews EU sanctions regime for five years",
-          "url": "https://www.consilium.europa.eu/it/press/press-releases/2026/12/01/human-rights-council-renews-eu-sanctions-regime-for-five-years/",
-          "date": "2026-12-01T14:51:00+00:00",
+          "title": "Pacchetto controlli tecnici: accordo di Consiglio e Parlamento sulle norme aggiornate dell'UE in materia di controlli tecnici dei veicoli e della loro immatricolazione",
+          "url": "https://www.consilium.europa.eu/it/press/press-releases/2026/12/02/roadworthiness-package-council-and-parliament-agree-on-updated-eu-rules-on-inspections-of-vehicles-and-their-registration/",
+          "date": "2026-12-02T22:50:00+00:00",
           "category": "politica",
           "source": "Consiglio UE"
         },
         {
-          "title": "EU agrees on digital travel system to make travel easier and enhance security at borders",
-          "url": "https://www.consilium.europa.eu/it/press/press-releases/2026/12/01/eu-agrees-on-digital-travel-system-to-make-travel-easier-and-enhance-security-at-borders/",
-          "date": "2026-12-01T12:33:00+00:00",
+          "title": "Speech by President António Costa at the EuroComment handover event",
+          "url": "https://www.consilium.europa.eu/it/press/press-releases/2026/12/02/speech-by-president-antonio-costa-at-the-eurocomment-handover-event/",
+          "date": "2026-12-02T17:25:00+00:00",
           "category": "politica",
           "source": "Consiglio UE"
         }
@@ -143,40 +143,40 @@
     },
     "attualita": {
       "status": "ok",
-      "fetched": "2026-12-02T06:53:01.081049+00:00",
+      "fetched": "2026-12-04T05:53:35.833511+00:00",
       "items": [
         {
-          "title": "Bambini e ragazzi con certificazione di disabilità – Anno 2024",
-          "url": "https://www.istat.it/comunicato-stampa/bambini-e-ragazzi-con-certificazione-di-disabilita-anno-2024/",
-          "date": "2026-12-01T11:54:25+00:00",
+          "title": "Concorso pubblico a 46 posti di tecnologo di III livello professionale a tempo indeterminato (cod",
+          "url": "https://www.istat.it/concorso-o-selezione/concorso-pubblico-a-46-posti-di-tecnologo-di-iii-livello-professionale-a-tempo-indeterminato-cod-tec-iii-2025/",
+          "date": "2026-12-03T17:55:06+00:00",
           "category": "attualita",
           "source": "Istat"
         },
         {
-          "title": "Prezzi alla produzione dei servizi – III trimestre 2026",
-          "url": "https://www.istat.it/comunicato-stampa/prezzi-alla-produzione-dei-servizi-iii-trimestre-2026/",
-          "date": "2026-12-01T10:00:45+00:00",
+          "title": "Analisi statistica del disagio socio-economico nella Città di Bari",
+          "url": "https://www.istat.it/evento-territoriale/analisi-statistica-del-disagio-socio-economico-nella-citta-di-bari-strumenti-e-opportunita-per-la-policy-locale/",
+          "date": "2026-12-03T17:40:36+00:00",
           "category": "attualita",
           "source": "Istat"
         },
         {
-          "title": "Secular changes in the Italian economy and society",
-          "url": "https://www.istat.it/produzione-editoriale/secular-changes-in-the-italian-economy-and-society/",
-          "date": "2026-12-01T09:11:14+00:00",
+          "title": "Sicurezza stradale e territori. Dati e strumenti per le decisioni",
+          "url": "https://www.istat.it/evento/sicurezza-stradale-e-territori-dati-e-strumenti-per-le-decisioni/",
+          "date": "2026-12-03T17:26:10+00:00",
           "category": "attualita",
           "source": "Istat"
         },
         {
-          "title": "Indagine sulle spese delle famiglie: file per la ricerca",
-          "url": "https://www.istat.it/microdati/indagine-sulle-spese-delle-famiglie-file-ricerca/",
-          "date": "2026-12-01T09:10:41+00:00",
+          "title": "Indagine sulle spese delle famiglie: microdati ad uso pubblico",
+          "url": "https://www.istat.it/microdati/indagine-sulle-spese-delle-famiglie-uso-pubblico/",
+          "date": "2026-12-03T17:13:05+00:00",
           "category": "attualita",
           "source": "Istat"
         },
         {
-          "title": "Un secolo di Statistica ufficiale italiana",
-          "url": "https://www.istat.it/produzione-editoriale/un-secolo-di-statistica-ufficiale-italiana-1926-2026/",
-          "date": "2026-12-01T09:07:52+00:00",
+          "title": "Nuove modalità di accesso alla classificazione ATECO",
+          "url": "https://www.istat.it/notizia/nuove-modalita-di-accesso-alla-classificazione-ateco/",
+          "date": "2026-12-03T13:51:59+00:00",
           "category": "attualita",
           "source": "Istat"
         }
