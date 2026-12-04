@@ -7,7 +7,7 @@ const panel=by('visualPanel'),results=by('visualResults'),drop=by('visualDrop'),
 if(!panel)return;
 const DB='atlante.visual.roll.v1',KEY='atlante.visual.open.v1',MAX=15*1024*1024;
 let dbPromise,rows=[],lastUrl='',filmUrls=[],query='',continuation=null,requestSeq=0,controller=null,queue=Promise.resolve(),visible=innerWidth>850;
-try{const saved=localStorage.getItem(KEY);if(saved!==null)visible=saved==='1'}catch{}
+try{const saved=localStorage.getItem(KEY);if(saved!==null)visible=saved==='1';if(matchMedia('(max-width: 760px), (max-width: 1000px) and (pointer: coarse)').matches)visible=false}catch{}
 const allowed=new Set(['image/png','image/jpeg','image/webp','image/gif','image/avif','image/bmp']);
 function safeUrl(s){try{const u=new URL(String(s||''));return u.protocol==='https:'&&!u.username&&!u.password?u.href:''}catch{return ''}}
 function openDB(){if(!dbPromise)dbPromise=new Promise((ok,no)=>{const r=indexedDB.open(DB,1);r.onupgradeneeded=()=>r.result.createObjectStore('images',{keyPath:'id'});r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)});return dbPromise}

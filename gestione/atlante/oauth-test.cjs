@@ -60,3 +60,15 @@ assert.equal(result37.validSchedule,true);assert.equal(result37.items[0].project
 assert.equal(pr.daysUntil('2026-02-31','2026-12-04'),null);assert.equal(pr.deadlines({files:[{f:{modifiedTime:'2026-12-04'}}]},'m').length,0);
 const deadlineResult=classCtx.classroomEntries({id:'c1',name:'Matematica'},'courseWork',{id:'x',title:'Esercizi',dueDate:{year:2026,month:12,day:4}});assert.equal(deadlineResult[0].courseRefs[0].dueDate,'2026-12-04');
 console.log('PASS: priorities, verified dates only, schedule, review exclusion and unreadable source handling');
+
+const mobileSource=fs.readFileSync(__dirname+'/mobile.js','utf8'),mobileCtx={window:{matchMedia:()=>({matches:false,addEventListener:()=>{}})},document:{getElementById:()=>null,addEventListener:()=>{}}};
+vm.createContext(mobileCtx);vm.runInContext(mobileSource,mobileCtx);
+const ux=mobileCtx.window.atlanteMobile;
+assert.equal(ux.phaseTab(0),'home');assert.equal(ux.phaseTab(1),'org');assert.equal(ux.phaseTab(4),'e');
+const uxStats=ux.stats([{bankUnit:{id:'u'},approved:true,phase:4,cards:[{review:{lastGrade:'Corretto',due:'2026-12-01T10:00:00Z'}}],teachReview:{lastGrade:'Corretto',due:'2026-12-01T10:00:00Z'}},{name:'empty',cards:[]}],p=>p.phase,c=>c.review,Date.parse('2026-12-04T10:00:00Z'));
+assert.equal(uxStats.units,1);assert.equal(uxStats.c,1);assert.equal(uxStats.m,1);assert.equal(uxStats.e,1);assert.equal(uxStats.due,2);
+assert.equal(ux.scheduleSlots({weekStart:'2026-11-30',weekEnd:'2026-12-04',slots:[['venerdì','17:00','18:00','Matematica']]},new Date('2026-12-04T10:00:00Z')).length,1);
+assert.equal(ux.scheduleSlots({weekStart:'2026-11-30',weekEnd:'2026-12-04',slots:[]},new Date('2026-12-05T10:00:00Z')),null);
+const uiHTML=fs.readFileSync(__dirname+'/index.html','utf8');for(const tab of ['home','org','c','m','e'])assert.ok(uiHTML.includes('data-mobile-tab="'+tab+'"'));
+for(const n of ['app.js','ocme-method.js','ocme-bank.js','ocme-priority.js','m-chain.js','rullino.js','boot.js','sw.js'])new vm.Script(fs.readFileSync(__dirname+'/'+n,'utf8'));
+console.log('PASS: mobile navigation, real progress metrics, schedule validity, UI module syntax');

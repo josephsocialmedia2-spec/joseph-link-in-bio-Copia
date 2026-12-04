@@ -90,6 +90,7 @@ function renderPriority(){
  const row=(x,i)=>'<div class="priority-row"><span class="priority-no">'+(i+1)+'</span><div class="priority-body"><small>'+esc(x.course+' · '+x.type)+'</small><strong>'+esc(x.title)+'</strong><p>'+x.reasons.map(esc).join(' · ')+'</p></div><button type="button" class="'+(i===0?'primary':'')+'" data-priority-id="'+esc(x.id)+'">'+(i===0?'Inizia':'Apri')+'</button></div>';
  const excluded=host.querySelector('details[open]')?'open':'';
  host.innerHTML='<section class="card ocme-method priority-card"><div class="row"><div><div class="eyebrow">'+esc(result.today)+'</div><h2>Studia adesso</h2></div><small>'+result.items.length+' proposte</small></div><p class="note">Scelta automatica in base a ripassi, scadenze documentate, esiti e orario. '+(result.validSchedule?'Orario della settimana disponibile.':'Orario non sincronizzato: priorità calcolate senza orario.')+'</p>'+(first?'<div class="priority-list">'+list.map(row).join('')+'</div>':'<p>Nessun argomento pronto da proporre. Consulta l’agglomerato e collega le fonti.</p>')+(result.items.length>5?'<button type="button" id="priorityExpand">'+(expanded?'Mostra i primi 5':'Mostra tutte le proposte')+'</button>':'')+(result.blocked.length?'<details '+excluded+'><summary>Materiali da completare · '+result.blocked.length+'</summary>'+result.blocked.map(x=>'<div class="agenda-line"><div><b>'+esc(x.title)+'</b><small>'+esc(x.course+' · '+x.reason)+'</small></div></div>').join('')+'</details>':'')+'<p class="note">Regole di priorità locali, non giudizi del professore. Una scadenza Classroom indica una data pubblicata, non conferma un’interrogazione o una mancata consegna. L’elenco completo resta nell’Organizzazione.</p></section>';
+ window.atlanteMobile?.render();
 }
 function start(x){
  if(!x)return notify('Aggiorna le priorità.');
@@ -100,6 +101,6 @@ function start(x){
  stopSpeech();inverse=false;db.current=p.id;p.step=Math.min(x.target,unlocked(p));render();
 }
 document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.id==='priorityExpand'){expanded=!expanded;renderPriority()}else if(b.dataset.priorityId)start(latest.get(b.dataset.priorityId))});
-window.atlantePriority={rank,lessons,deadlines,daysUntil,render:renderPriority};
+window.atlantePriority={rank,lessons,deadlines,daysUntil,render:renderPriority,first:()=>latest.values().next().value,startFirst:()=>start(latest.values().next().value)};
 if(document.getElementById('ocmePriority'))renderPriority();
 })();
