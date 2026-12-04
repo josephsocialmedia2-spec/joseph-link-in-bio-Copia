@@ -35,6 +35,23 @@ function renderDesk(){
  '<div class="ocme-square-grid" aria-label="Le quattro fasi OCME">'+tile('org','Organizzazione','Materiali e tempo')+tile('c','Comprensione','Capire',max<2)+tile('m','Memorizzazione','Ricordare',max<3)+tile('e','Esposizione','Spiegare',max<4)+'</div>'+
  '<div class="ocme-shortcuts" aria-label="Strumenti in sequenza">'+shortcut('c','1. Cornell','Domande e risposta da 100',max<2)+shortcut('cascade','2. Cascata','Schema e parole chiave',max<2)+shortcut('palace','3. Palazzo della memoria','Immagini, scene e loci',max<3)+'</div>';
 }
+/* v40: button navigation, preserving the existing OCME phase gates. */
+let flowFilter='',flowSort='original';
+function flowButtons(){
+ const host=by('mobileHome'),course=by('simpleCourse'),topic=by('simpleTopic');
+ if(!host||!course||!topic||host.querySelector('.atlas-flow-picker'))return;
+ const root=document.createElement('section');root.className='atlas-flow-picker';
+ const style=document.createElement('style');style.textContent='.atlas-flow-picker{display:grid;gap:10px;margin:12px 0}.atlas-flow-picker button{min-height:44px;text-align:left;white-space:normal}.atlas-flow-picker button[aria-pressed=true]{outline:2px solid #60a5fa}.atlas-flow-list{display:grid;gap:6px;max-height:45vh;overflow:auto}.atlas-flow-picker input,.atlas-flow-picker select{width:100%;min-height:44px}.atlas-mobile #mobileHome .ocme-square-grid{display:grid;grid-template-columns:1fr;gap:18px}.atlas-mobile #mobileHome .ocme-square{position:relative;min-height:76px}.atlas-mobile #mobileHome .ocme-square:not(:last-child):after{content:"↓";position:absolute;bottom:-19px;left:50%;font-size:16px;line-height:18px}';root.append(style);
+ const label=document.createElement('strong');label.textContent='01 · Materia';root.append(label);
+ const make=(select,options)=>{const list=document.createElement('div');list.className='atlas-flow-list';for(const o of options){if(!o.value||o.disabled)continue;const b=document.createElement('button');b.type='button';b.textContent=o.textContent;b.setAttribute('aria-pressed',String(o.value===select.value));b.addEventListener('click',()=>{select.value=o.value;select.dispatchEvent(new Event('change',{bubbles:true}))});list.append(b)}return list};
+ root.append(make(course,[...course.options]));
+ const arrow=document.createElement('strong');arrow.textContent='↓ 02 · Argomento';root.append(arrow);
+ const filter=document.createElement('input');filter.type='search';filter.placeholder='Filtra argomenti';filter.value=flowFilter;filter.setAttribute('aria-label','Filtra argomenti');root.append(filter);
+ const sort=document.createElement('select');sort.setAttribute('aria-label','Ordine argomenti');for(const [v,t] of [['original','Ordine originale delle fonti'],['az','Alfabetico A–Z']]){const o=document.createElement('option');o.value=v;o.textContent=t;sort.append(o)}sort.value=flowSort;root.append(sort);
+ const slot=document.createElement('div');root.append(slot);
+ const refresh=()=>{flowFilter=filter.value;flowSort=sort.value;let opts=[...topic.options].filter(o=>o.textContent.toLocaleLowerCase('it').includes(flowFilter.toLocaleLowerCase('it')));if(flowSort==='az')opts.sort((a,b)=>a.textContent.localeCompare(b.textContent,'it'));slot.replaceChildren(make(topic,opts));if(!slot.querySelector('button'))slot.textContent='Nessun argomento corrispondente.'};filter.addEventListener('input',refresh);sort.addEventListener('change',refresh);refresh();
+ const end=document.createElement('strong');end.textContent='↓ 03 · Percorso OCME';root.append(end);host.querySelector('.simple-selector').after(root);
+}
 function wrapCard(id,key,title){const el=by(id),card=el?.closest('.card');if(!card||card.querySelector(':scope > details[data-mobile-fold]'))return;const detail=document.createElement('details');detail.dataset.mobileFold=key;detail.className='atlas-fold';const summary=document.createElement('summary');summary.textContent=title;detail.append(summary);const h=card.firstElementChild;if(h?.tagName==='H2')h.classList.add('atlas-fold-heading');for(const child of [...card.childNodes])detail.append(child);card.append(detail)}
 function syncFolds(p){if(p.step!==2)return;wrapCard('pythonC','analysis','Analisi delle parole e del fenomeno');wrapCard('schema','cascade','Schema a cascata');for(const d of document.querySelectorAll('#work details[data-mobile-fold]')){const k=p.id+':'+d.dataset.mobileFold;if(!d.dataset.atlasApplied){d.open=folds.has(k)?folds.get(k):['question','answer','verify'].includes(d.dataset.mobileFold);d.dataset.atlasApplied='1';d.addEventListener('toggle',()=>{if(media.matches&&project().id===p.id)folds.set(k,d.open)})}}}
 function renderMobile(){
@@ -43,7 +60,7 @@ function renderMobile(){
  const p=project(),changed=p.step!==lastPhase||p.id!==lastProject;
  if(changed&&p.step>0){panel='';view='';menu=false;document.body.classList.remove('atlas-menu');by('mobileMenu').setAttribute('aria-expanded','false')}
  document.body.dataset.atlasView=p.step===0?(view==='org'?'org':'home'):phaseTab(p.step);document.body.dataset.atlasPanel=panel;document.body.classList.toggle('atlas-blind',!!inverse);
- renderDesk();syncFolds(p);lastPhase=p.step;lastProject=p.id;
+ renderDesk();flowButtons();syncFolds(p);lastPhase=p.step;lastProject=p.id;
  by('mobileFab').hidden=true;by('mobileCascade').hidden=true;by('mobileFocus').hidden=true;
  const tools=by('mobileStudyTools');tools.hidden=p.step===0||p.step===4||inverse;
  if(!tools.hidden){tools.innerHTML=(p.step!==1?'<button type="button" data-simple-action="reading">Fonti originali</button>':'')+(p.step===1&&unlocked(p)>=2?'<button type="button" data-simple-phase="c">Apri Cornell</button>':'')+(p.step===2?'<button type="button" data-simple-action="unitplan">Tempo di studio</button>':'')+(p.step===3?'<button type="button" data-simple-action="images">Immagini</button>':'')}
@@ -74,6 +91,6 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||
  if(menu&&b.closest('header .tools'))closeMenu();
 });
 media.addEventListener('change',()=>{stamp='';renderMobile()});
-window.atlanteMobile={render:renderMobile,nav:()=>{if(media.matches&&by('mobileHome'))renderDesk()},home:renderDesk,stats,scheduleSlots,phaseTab};
+window.atlanteMobile={render:renderMobile,nav:()=>{if(media.matches&&by('mobileHome'))renderDesk();flowButtons()},home:()=>{renderDesk();flowButtons()},stats,scheduleSlots,phaseTab};
 if(by('mobileHome')){if(media.matches&&project().step>0)go(0);renderMobile()}
 })();
