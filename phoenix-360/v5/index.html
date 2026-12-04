@@ -5,44 +5,6 @@
 #cardArena{margin-top:10px} .arenaShell{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:10px;align-items:stretch}.arenaView{position:relative;min-height:290px;height:min(54vh,430px);overflow:hidden;background:#192331;border:1px solid #34445b;border-radius:14px;perspective:700px;touch-action:none}.arenaFloor{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}.floatingCard{position:absolute;left:50%;top:43%;width:clamp(110px,45%,210px);aspect-ratio:0.68;transform-style:preserve-3d;transform:translate(-50%,-50%) scale(var(--cardScale,.3)) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));will-change:transform;transition:opacity .2s; color:#20242a;touch-action:none}.cardFace{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:space-between;align-items:center;padding:10%;border-radius:8%;background:#fff;box-shadow:0 0 0 1px #bfc9d5;backface-visibility:hidden;overflow:hidden}.cardBack{transform:rotateY(180deg);background:repeating-linear-gradient(45deg,#1d3552 0 7px,#2f4d70 7px 12px);border:7px solid #f6f7fa;justify-content:center;color:white}.cardCorner{align-self:flex-start;font-weight:800;font-size:clamp(16px,3vw,29px);line-height:1}.cardCorner.end{align-self:flex-end}.cardSymbol{font-size:clamp(35px,8vw,72px);line-height:1}.cardPhrase{font-size:clamp(10px,2.4vw,16px);line-height:1.24;text-align:center;overflow-wrap:anywhere;overflow:auto;width:100%;min-height:0}.arenaCaption{position:absolute;bottom:8px;left:0;right:0;text-align:center;background:#101722d9;padding:5px;font-size:12px}.pavPanel{background:#1a2535;border:1px solid #34445b;border-radius:14px;padding:12px;min-width:0}.pavPanel h3{margin:0 0 4px;font-size:14px;color:#f1f5f9}.pavPanel p{font-size:12px;margin:0 0 7px}.pavPanel .dimmed{opacity:.48}.pavPanel dl{margin:6px 0;font-size:12px;line-height:1.35}.pavPanel dt{font-weight:bold;display:inline;color:#f1f5f9}.pavPanel dd{display:inline;margin:0;color:#c1cedd}.pavPanel dd:after{content:'';display:block;margin-bottom:5px}.swatches{display:flex;gap:4px;margin:4px 0}.swatches span{height:13px;width:20%;border-radius:3px}.arenaView.blackout{background:#000}.arenaView.blackout>*:not(.arenaCaption){visibility:hidden}.arenaView.blackout .arenaCaption{background:#000}.cardControls{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}.cardControls button{flex:1;min-width:100px}.cardTop{display:flex;gap:6px;align-items:center}.cardTop select{flex:1}.cardTop strong{white-space:nowrap}.arenaView .floatingCard.far .cardPhrase{visibility:hidden}.cardStatus{color:#8ad6cb;font-size:13px;min-height:18px}.mainNav{display:flex;gap:6px;margin-bottom:12px}.mainNav button{flex:1}@media(max-width:500px) and (orientation:portrait){.arenaShell{grid-template-columns:minmax(0,1fr) minmax(0,.92fr);gap:5px}.arenaView{height:330px;min-height:260px}.pavPanel{padding:7px}.pavPanel h3{font-size:12px}.pavPanel p,.pavPanel dl{font-size:11px}.floatingCard{width:80%}.cardPhrase{font-size:11px}}@media(orientation:landscape) and (max-height:520px){.arenaView{height:330px}.arenaShell{grid-template-columns:1.4fr 1fr}.pavPanel{padding:8px}}
 
 #locusWorld{position:absolute;inset:0;width:100%;height:100%;min-height:0;pointer-events:none}.arenaView{height:clamp(310px,55vh,480px)}.floatingCard{top:43%;width:clamp(110px,49%,220px)}.pavCheck label{display:flex;align-items:center;gap:6px;font-size:12px;color:#dce7f3}.pavCheck input{width:auto;accent-color:#8ad6cb}.pavPanel h3{color:#8ad6cb}.pavPanel{max-height:none}.arenaShell{align-items:start}.arenaCaption{font-weight:600}.mainNav button{font-size:12px;padding:8px}#gymStage{height:300px;position:relative;background:#192331;border-radius:12px;overflow:hidden}#gymCanvas{height:100%;min-height:0}#gymDark{position:absolute;inset:0;background:#000;display:grid;place-items:center;text-align:center;padding:24px;color:#bcc8d4}#recallExpected{white-space:pre-wrap;overflow-wrap:anywhere}#pavWait{font-size:12px}.cardFace{padding:9%}.cardPhrase{font-size:clamp(11px,2.4vw,16px)}@media(max-width:500px){.floatingCard{width:75%}.arenaShell{grid-template-columns:1fr .95fr}.pavPanel dl,.pavPanel p{font-size:11px}.arenaView{height:340px}.cardPhrase{font-size:11px}.mainNav{gap:4px}}@media(orientation:landscape) and (max-height:520px){.arenaShell{grid-template-columns:1.35fr 1fr}.arenaView{height:310px}}.floatingCard{width:clamp(96px,43%,175px);top:43%}.arenaView{min-height:290px}.cardArenaRecall .cardTop,.cardArenaRecall #routeSize,.cardArenaRecall #routeMode,.cardArenaRecall #startRoute{visibility:hidden}.cardArenaRecall details{display:none}.cardArenaRecall #routeProgress{visibility:hidden}#fullBlack{position:fixed;inset:0;z-index:2000;background:#000;display:grid;align-content:end;justify-items:center;padding:20px}#closeBlack{background:#101010;color:#a6a6a6;border-color:#262626;font-size:12px} @media(max-width:500px){.floatingCard{width:clamp(90px,75%,145px)}} @media(orientation:landscape) and (max-height:520px){.floatingCard{width:clamp(100px,40%,168px)}.pavPanel{max-height:310px;overflow:auto}.pavPanel dl{font-size:11px}.pavPanel p{font-size:11px}.pavCheck label{font-size:11px}} @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
-</style><style>
-body.playing{margin:0;padding:0;max-width:none;overflow:hidden;background:#e8e3d8;overscroll-behavior:none}
-body.playing>header,body.playing .mainNav,body.playing #setup5,body.playing #editor5{display:none!important}
-#p3game{position:fixed;inset:0;height:100dvh;width:100%;overflow:hidden;background:#e8e3d8;z-index:100;isolation:isolate}
-#p3view{position:absolute;inset:0;height:100%;min-height:0;border:0;border-radius:0;z-index:0;background:#e8e3d8}
-#p3canvas{position:absolute;inset:0;width:100%;height:100%;min-height:0;max-height:none;touch-action:none}
-#p3cross{color:#344355;text-shadow:0 0 2px white}
-#hud5{position:absolute;z-index:20;top:max(8px,env(safe-area-inset-top));left:10px;right:10px;display:flex;gap:8px;align-items:flex-start;pointer-events:none}
-#hud5 button{pointer-events:auto;background:#243342e8;color:white;border:1px solid #536171;min-height:40px;padding:8px;font-size:12px}
-#hudtext5{flex:1;background:#faf8eee8;color:#27323b;border-radius:9px;padding:6px 10px;min-width:0}
-#p3title{display:block;font-size:13px}#p3count{font-size:11px;color:#51616d}#p3hint{font-size:12px;color:#223a39;margin:4px 0 0}
-#touch5{position:absolute;z-index:10;bottom:max(12px,env(safe-area-inset-bottom));left:12px;right:12px;display:flex;justify-content:space-between;align-items:flex-end;gap:10px;pointer-events:none}
-#p3move{display:grid;grid-template-columns:repeat(3,50px);grid-template-rows:repeat(2,46px);gap:4px;margin:0;pointer-events:auto}
-#p3move button{background:#263746dc;color:white;border:1px solid #f5f4e976;padding:4px;min-height:44px;font-size:20px;touch-action:none}
-#p3move [data-p3move=forward]{grid-column:2;grid-row:1}#p3move [data-p3move=left]{grid-column:1;grid-row:2}#p3move [data-p3move=back]{grid-column:2;grid-row:2}#p3move [data-p3move=right]{grid-column:3;grid-row:2}
-#p3controls{display:flex;flex-direction:column;gap:6px;max-width:45%;pointer-events:auto}
-#p3controls button{background:#243342e8;color:white;border-color:#f5f4e976;font-size:12px;min-height:44px;padding:7px 10px}
-#p3controls button:not(:disabled){background:#f9f4dc;color:#283530;border-color:#d4bd78}
-#p3restart{display:none}
-#p3study{position:absolute;inset:0;display:block;background:#f7f4e81a;overflow:hidden;z-index:12;padding:0}
-#p3card{position:absolute;top:50%;left:50%;translate:-50% -50%;width:clamp(112px,25vw,220px);height:min(64%,300px);min-height:0;max-width:none;box-shadow:0 6px 20px #33415533,0 0 18px #f8edcba0;z-index:2;border:1px solid #b9b8ad;padding:10px;font-size:clamp(12px,2.2vw,17px)}
-#p3phrase{overflow:auto;line-height:1.25;overflow-wrap:anywhere;min-height:0}
-#p3card small{color:#68727a;font-size:10px}
-.beam5{position:absolute;left:50%;transform:translateX(-50%);width:clamp(70px,16vw,160px);height:50%;pointer-events:none;z-index:1;overflow:hidden}
-#top5{top:0;background:linear-gradient(to bottom,#f9e9b360,#fff4d080 70%,#fff5cd10);clip-path:polygon(42% 0,58% 0,100% 100%,0 100%)}
-#bottom5{bottom:0;background:linear-gradient(to top,#f9e9b360,#fff4d080 70%,#fff5cd10);clip-path:polygon(0 0,100% 0,58% 100%,42% 100%)}
-.beam5:after{content:'';position:absolute;inset:0;background:repeating-linear-gradient(0deg,transparent 0px,transparent 22px,#fff9e264 23px,transparent 32px);background-size:100% 32px;animation:stream5 1.6s linear infinite}#bottom5:after{animation-direction:reverse}@keyframes stream5{to{background-position:0 32px}}
-@media(prefers-reduced-motion:reduce){.beam5:after{animation:none}}
-#p3pav{position:absolute;z-index:3;right:8px;top:50%;transform:translateY(-50%);width:30%;max-width:340px;max-height:68%;padding:10px;border:1px solid #c8c0af;border-radius:12px;background:#faf8f0f2;color:#253541;font-size:12px;line-height:1.35;overflow:auto}
-#p3pav b{color:#243b46!important}#p3encode{width:100%;font-size:11px;padding:7px;min-height:40px}
-#p3mind{z-index:30;background:#000}
-#p3recall{position:absolute;z-index:25;inset:0;margin:0;border-radius:0;padding:clamp(16px,5vw,55px);background:#f5f2eafc;color:#22303c;display:flex;flex-direction:column;justify-content:center;overflow:auto}
-#p3recall textarea{background:#fff;color:#20242a;border-color:#b9c3c6;min-height:80px}
-#p3game[data-state=study] #touch5,#p3game[data-state=mind] #touch5,#p3game[data-state=recall] #touch5,#p3game[data-state=done] #touch5{display:none}
-#p3game[data-state=mind] #hud5,#p3game[data-state=recall] #hud5,#p3game[data-state=study] #p3cross{display:none}
-#replay5{display:none}#p3game[data-state=done] #replay5{display:inline-block}
-@media(orientation:portrait){#p3card{width:clamp(122px,44vw,200px);height:34%;top:40%}#p3pav{left:10px;right:10px;top:auto;bottom:9px;transform:none;width:auto;max-width:none;max-height:31%}}
-@media(orientation:landscape) and (max-height:500px){#p3card{height:67%;width:auto;aspect-ratio:.68}#p3pav{font-size:10px;max-height:76%;padding:7px}#p3move{grid-template-columns:repeat(3,46px);grid-template-rows:repeat(2,42px)}#p3move button{min-height:42px}}
 </style></head><body><header><div><b>PALESTRA MNEMONICA</b><h1>PHOENIX 360°</h1><small>L'occhio della mente · versione 5 · Gioco a tutto schermo</small></div><button id="install" class="hidden">Installa</button></header>
 <div class="mainNav"><button id="openCards" class="active">Carte · P.A.V.</button><button id="openGym">Occhio della mente</button><button id="openLegacy">Oggetti e palazzi</button><button id="openPhotoRoom">Scansione stanza</button></div><section id="cardArena">
 <div class="cardTop"><select id="deckSuit" aria-label="Seme"><option value="0">♥ Acquisizione</option><option value="1">♦ Prequalifica</option><option value="2">♣ Obiezioni</option><option value="3">♠ Negoziazione</option></select><select id="deckLetter" aria-label="Lettera"></select><strong id="deckCount">1 / 104</strong></div>
@@ -180,4 +142,42 @@ p4auto.onclick=p4extract;p4create.onclick=()=>{if(p4busy||!p4shots.every(Boolean
 E('p3new').addEventListener('click',()=>{if(p4busy)return;p4shots=['','','',''];p4duration=0;p4v.pause();p4v.removeAttribute('src');p4v.load();if(p4url)URL.revokeObjectURL(p4url);p4url='';E('p4review').hidden=true;p4say('');p4controls()});
 p4controls();
 demo5();
-})();</script></body></html>
+})();</script><style>
+body.playing{margin:0;padding:0;max-width:none;overflow:hidden;background:#e8e3d8;overscroll-behavior:none}
+body.playing>header,body.playing .mainNav,body.playing #setup5,body.playing #editor5{display:none!important}
+#p3game{position:fixed;inset:0;height:100dvh;width:100%;overflow:hidden;background:#e8e3d8;z-index:100;isolation:isolate}
+#p3view{position:absolute;inset:0;height:100%;min-height:0;border:0;border-radius:0;z-index:0;background:#e8e3d8}
+#p3canvas{position:absolute;inset:0;width:100%;height:100%;min-height:0;max-height:none;touch-action:none}
+#p3cross{color:#344355;text-shadow:0 0 2px white}
+#hud5{position:absolute;z-index:20;top:max(8px,env(safe-area-inset-top));left:10px;right:10px;display:flex;gap:8px;align-items:flex-start;pointer-events:none}
+#hud5 button{pointer-events:auto;background:#243342e8;color:white;border:1px solid #536171;min-height:40px;padding:8px;font-size:12px}
+#hudtext5{flex:1;background:#faf8eee8;color:#27323b;border-radius:9px;padding:6px 10px;min-width:0}
+#p3title{display:block;font-size:13px}#p3count{font-size:11px;color:#51616d}#p3hint{font-size:12px;color:#223a39;margin:4px 0 0}
+#touch5{position:absolute;z-index:10;bottom:max(12px,env(safe-area-inset-bottom));left:12px;right:12px;display:flex;justify-content:space-between;align-items:flex-end;gap:10px;pointer-events:none}
+#p3move{display:grid;grid-template-columns:repeat(3,50px);grid-template-rows:repeat(2,46px);gap:4px;margin:0;pointer-events:auto}
+#p3move button{background:#263746dc;color:white;border:1px solid #f5f4e976;padding:4px;min-height:44px;font-size:20px;touch-action:none}
+#p3move [data-p3move=forward]{grid-column:2;grid-row:1}#p3move [data-p3move=left]{grid-column:1;grid-row:2}#p3move [data-p3move=back]{grid-column:2;grid-row:2}#p3move [data-p3move=right]{grid-column:3;grid-row:2}
+#p3controls{display:flex;flex-direction:column;gap:6px;max-width:45%;pointer-events:auto}
+#p3controls button{background:#243342e8;color:white;border-color:#f5f4e976;font-size:12px;min-height:44px;padding:7px 10px}
+#p3controls button:not(:disabled){background:#f9f4dc;color:#283530;border-color:#d4bd78}
+#p3restart{display:none}
+#p3study{position:absolute;inset:0;display:block;background:#f7f4e81a;overflow:hidden;z-index:12;padding:0}
+#p3card{position:absolute;top:50%;left:50%;translate:-50% -50%;width:clamp(112px,25vw,220px);height:min(64%,300px);min-height:0;max-width:none;box-shadow:0 6px 20px #33415533,0 0 18px #f8edcba0;z-index:2;border:1px solid #b9b8ad;padding:10px;font-size:clamp(12px,2.2vw,17px)}
+#p3phrase{overflow:auto;line-height:1.25;overflow-wrap:anywhere;min-height:0}
+#p3card small{color:#68727a;font-size:10px}
+.beam5{position:absolute;left:50%;transform:translateX(-50%);width:clamp(70px,16vw,160px);height:50%;pointer-events:none;z-index:1;overflow:hidden}
+#top5{top:0;background:linear-gradient(to bottom,#f9e9b360,#fff4d080 70%,#fff5cd10);clip-path:polygon(42% 0,58% 0,100% 100%,0 100%)}
+#bottom5{bottom:0;background:linear-gradient(to top,#f9e9b360,#fff4d080 70%,#fff5cd10);clip-path:polygon(0 0,100% 0,58% 100%,42% 100%)}
+.beam5:after{content:'';position:absolute;inset:0;background:repeating-linear-gradient(0deg,transparent 0px,transparent 22px,#fff9e264 23px,transparent 32px);background-size:100% 32px;animation:stream5 1.6s linear infinite}#bottom5:after{animation-direction:reverse}@keyframes stream5{to{background-position:0 32px}}
+@media(prefers-reduced-motion:reduce){.beam5:after{animation:none}}
+#p3pav{position:absolute;z-index:3;right:8px;top:50%;transform:translateY(-50%);width:30%;max-width:340px;max-height:68%;padding:10px;border:1px solid #c8c0af;border-radius:12px;background:#faf8f0f2;color:#253541;font-size:12px;line-height:1.35;overflow:auto}
+#p3pav b{color:#243b46!important}#p3encode{width:100%;font-size:11px;padding:7px;min-height:40px}
+#p3mind{z-index:30;background:#000}
+#p3recall{position:absolute;z-index:25;inset:0;margin:0;border-radius:0;padding:clamp(16px,5vw,55px);background:#f5f2eafc;color:#22303c;display:flex;flex-direction:column;justify-content:center;overflow:auto}
+#p3recall textarea{background:#fff;color:#20242a;border-color:#b9c3c6;min-height:80px}
+#p3game[data-state=study] #touch5,#p3game[data-state=mind] #touch5,#p3game[data-state=recall] #touch5,#p3game[data-state=done] #touch5{display:none}
+#p3game[data-state=mind] #hud5,#p3game[data-state=recall] #hud5,#p3game[data-state=study] #p3cross{display:none}
+#replay5{display:none}#p3game[data-state=done] #replay5{display:inline-block}
+@media(orientation:portrait){#p3card{width:clamp(122px,44vw,200px);height:30%;top:50%}#p3pav{left:10px;right:10px;top:auto;bottom:9px;transform:none;width:auto;max-width:none;max-height:31%}}
+@media(orientation:landscape) and (max-height:500px){#p3card{height:67%;width:auto;aspect-ratio:.68}#p3pav{font-size:10px;max-height:76%;padding:7px}#p3move{grid-template-columns:repeat(3,46px);grid-template-rows:repeat(2,42px)}#p3move button{min-height:42px}}
+</style></body></html>
