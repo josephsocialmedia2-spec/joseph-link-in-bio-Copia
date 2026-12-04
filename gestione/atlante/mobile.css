@@ -1,5 +1,5 @@
 /* Atlante 38. Desktop remains the original workspace. */
-#mobileNav,#mobileHome,#mobileFab,#mobileCascade,#mobileMenu,#mobileFocus{display:none}
+#mobileNav,#mobileHome,#mobileFab,#mobileCascade,#mobileMenu,#mobileFocus,#mobileStudyTools{display:none}
 .cornell-meta{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0;color:var(--muted)}
 .cornell-meta span{padding:4px 10px;border-radius:20px;background:#243953;color:#d9ecff}
 .cornell-fold{border:1px solid var(--line);border-radius:12px;margin:10px 0;overflow:hidden}
@@ -49,7 +49,7 @@ body.atlas-mobile[data-atlas-view=home] #mobileHome{display:block}
 body.atlas-mobile[data-atlas-view=home] .banner,body.atlas-mobile[data-atlas-view=home] .crumb,body.atlas-mobile[data-atlas-view=home] #ocmeBank,body.atlas-mobile[data-atlas-view=home] #ocmeOrganization,body.atlas-mobile[data-atlas-view=home] #work{display:none!important}
 body.atlas-mobile[data-atlas-view=home]:not([data-atlas-panel=agenda]) #studyAgenda,body.atlas-mobile[data-atlas-view=home]:not([data-atlas-panel=progress]) #homeStats,body.atlas-mobile[data-atlas-view=home]:not([data-atlas-panel=priorities]) #ocmePriority{display:none!important}
 body.atlas-mobile[data-atlas-view=org] #ocmePriority,body.atlas-mobile[data-atlas-view=org] #homeStats,body.atlas-mobile[data-atlas-view=org] #studyAgenda{display:none!important}
-body.atlas-mobile[data-atlas-view=c] #ocmeOrganization{display:none!important}
+body.atlas-mobile[data-atlas-view=c] #ocmeOrganization:not(.atlas-plan-open){display:none!important}body.atlas-mobile #mobileStudyTools:not([hidden]){display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}.atlas-mobile #mobileStudyTools button{flex:1 1 130px;font-size:.85rem}
 .atlas-welcome{padding:6px 2px 12px}.atlas-date{font-size:12px;color:#91dcd5;text-transform:capitalize;letter-spacing:.04em}.atlas-welcome h1{font:800 clamp(28px,8vw,42px)/1.12 system-ui,sans-serif;letter-spacing:-.045em;margin:7px 0 10px}.atlas-welcome p{font-size:.91rem;margin:0;color:#bdcce0}
 .atlas-hero{position:relative;overflow:hidden;background:linear-gradient(145deg,#1c5158 0%,#18394a 52%,#202e47 100%);border:1px solid #3d8287;border-radius:22px;padding:20px;box-shadow:0 12px 34px #041e2a66;margin:8px 0 16px}
 .atlas-hero-top{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px;color:#94f3e5}.atlas-overline{font-size:.75rem;letter-spacing:.11em;font-weight:800}.atlas-hero>small{color:#bcf5ec;font-size:.8rem}.atlas-hero h2{font:800 clamp(21px,6vw,30px)/1.22 system-ui,sans-serif!important;overflow-wrap:anywhere;margin:7px 0 10px!important}.atlas-hero p{font-size:.91rem;color:#d3e6ee;margin:0 0 14px;overflow-wrap:anywhere}.atlas-hero .atlas-start{display:flex;gap:8px;align-items:center;justify-content:center;width:100%;min-height:50px!important}

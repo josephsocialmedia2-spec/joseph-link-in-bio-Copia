@@ -60,11 +60,15 @@ function syncFolds(p){
 function updateNav(){if(!media.matches)return;const p=project(),max=unlocked(p);const active=p.step===0?view:phaseTab(p.step);for(const b of by('mobileNav').querySelectorAll('button[data-mobile-tab]')){const t=b.dataset.mobileTab,n={c:2,m:3,e:4}[t];b.setAttribute('aria-current',t===active?'page':'false');b.setAttribute('aria-disabled',String(n!==undefined&&n>max));}}
 function renderMobile(){
  const on=media.matches;document.body.classList.toggle('atlas-mobile',on);if(!on){document.body.removeAttribute('data-atlas-view');document.body.removeAttribute('data-atlas-panel');document.body.classList.remove('atlas-focus');return}
- const p=project();if(p.step>0){remember(p);view='home';panel=''}
+ const p=project();if(p.step>0){remember(p);view='home';if(p.step!==lastPhase)panel=''}
  const active=p.step===0?view:phaseTab(p.step);
  if(p.step!==lastPhase){menu=false;by('mobileMenu').setAttribute('aria-expanded','false');document.body.classList.remove('atlas-menu');lastPhase=p.step;}
  document.body.dataset.atlasView=active;document.body.dataset.atlasPanel=panel;document.body.classList.toggle('atlas-focus',focus&&p.step>0);
  updateNav();showHome();syncFolds(p);
+ const tools=by('mobileStudyTools');tools.hidden=p.step===0||p.step===4||inverse;
+ if(!tools.hidden){tools.innerHTML=(p.step!==1?'<button type="button" data-mobile-action="reading">Prima lettura · Fonti</button>':'')+(p.step===1&&unlocked(p)>=2?'<button type="button" data-mobile-tab="c">Apri Cornell</button>':'')+(p.step===2?'<button type="button" data-mobile-action="unitplan">Pianifica unità</button>':'')+(p.step===3?'<button type="button" data-mobile-action="images">Apri immagini</button>':'');}
+ if(p.step===2){const plan=by('ocmeOrganization');if(plan&&!plan.hidden)plan.classList.toggle('atlas-plan-open',panel==='unitplan');}
+
  const fab=by('mobileFab'),cascade=by('mobileCascade');
  fab.hidden=!(p.step===0&&!!window.atlantePriority?.first?.());cascade.hidden=p.step!==2||inverse;
  by('mobileFocus').hidden=p.step===0;by('mobileFocus').setAttribute('aria-pressed',String(focus));by('mobileFocus').textContent=focus?'Esci dal focus':'Focus';
@@ -79,9 +83,12 @@ function jumpPanel(k){if(project().step!==0||view!=='home')navigate('home');pane
 function showCascade(){const field=by('schema');if(!field)return notify('Schema non disponibile.');if(!save())return notify('Archivio non salvato. Esporta il backup.');const finish=()=>{const d=field.closest('details');if(d){d.open=true;d.querySelector('summary')?.focus({preventScroll:true})}field.closest('.card')?.scrollIntoView({block:'start',behavior:'smooth'});notify('Cornell salvato. Completa ora la cascata.')};Promise.resolve(window.atlanteProjectStore?.flush()).then(finish).catch(()=>notify('Salvataggio non riuscito. Esporta il backup.'))}
 document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||!media.matches)return;
  if(b.dataset.mobileTab){navigate(b.dataset.mobileTab);return}if(b.dataset.mobilePanel){jumpPanel(b.dataset.mobilePanel);return}
- const a=b.dataset.mobileAction;if(a==='start'){window.atlantePriority?.startFirst();return}
+ const a=b.dataset.mobileAction;if(a==='start'){window.atlantePriority?.startFirst();if(project().step>0)window.scrollTo(0,0);return}
  if(a==='resume'){const r=resumeInfo();if(!r)return;db.current=r.p.id;go(r.phase);return}
  if(a==='cascade'){showCascade();return}
+ if(a==='reading'){go(1);return}
+ if(a==='images'){if(by('visualPanel').hidden)by('visualToggle').click();return}
+ if(a==='unitplan'){panel=panel==='unitplan'?'':'unitplan';renderMobile();if(panel)by('ocmeOrganization')?.scrollIntoView({block:'start',behavior:'smooth'});return}
  if(b.id==='mobileMenu'){menu=!menu;document.body.classList.toggle('atlas-menu',menu);b.setAttribute('aria-expanded',String(menu));return}
  if(b.id==='mobileFocus'){focus=!focus;renderMobile();return}
  if(menu&&b.closest('header .tools')){menu=false;document.body.classList.remove('atlas-menu');by('mobileMenu').setAttribute('aria-expanded','false')}
