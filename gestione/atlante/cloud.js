@@ -12,7 +12,7 @@ let schoolMode=false;
 let gToken=null,mToken=null,mRefresh=null,mExpiry=0, busy=false, opened=false;const failed=new Set();
 const gbase='https://www.googleapis.com/drive/v3', mbase='https://graph.microsoft.com/v1.0', redirect=location.origin+location.pathname;
 const safe=(v)=>esc(v), el=(s)=>document.querySelector(s);
-function persist(){localStorage.setItem(ck,JSON.stringify(cfg));localStorage.setItem(mk,JSON.stringify(catalog));window.atlanteStudy?.render();window.atlantePrep?.status()}
+function persist(){localStorage.setItem(ck,JSON.stringify(cfg));localStorage.setItem(mk,JSON.stringify(catalog));window.atlanteStudy?.render();window.atlantePrep?.status();window.atlanteBank?.render()}
 let inlineStatus='';const status=(s)=>{inlineStatus=s;const a=el('#cloudStatus');if(a)a.textContent=s;renderSourceCloud();if(!opened)notify(s)};
 function report(e){status(e.message||String(e))}
 async function req(url,token,raw=false){const u=new URL(url);if(!['www.googleapis.com','sheets.googleapis.com','classroom.googleapis.com','graph.microsoft.com'].includes(u.hostname)||u.protocol!=='https:')throw Error('Destinazione API non autorizzata.');const r=await fetch(url,{headers:{Authorization:'Bearer '+token},cache:'no-store',signal:AbortSignal.timeout(60000)});if(r.status===401&&['www.googleapis.com','sheets.googleapis.com','classroom.googleapis.com'].includes(u.hostname))gToken=null;if(!r.ok){let detail='';try{const e=await r.json();const reason=e?.error?.details?.find(d=>d.reason)?.reason||e?.error?.errors?.[0]?.reason||'';detail=reason==='SERVICE_DISABLED'||reason==='accessNotConfigured'?' · API non abilitata nel progetto Google Cloud':reason==='ACCESS_TOKEN_SCOPE_INSUFFICIENT'||reason==='insufficientPermissions'?' · permessi OAuth insufficienti':reason?' · '+String(reason).slice(0,100):''}catch{}throw Error(`Fonte cloud: HTTP ${r.status}${detail|| (r.status===401?' · riconnetti l’account':r.status===403?' · verifica i permessi':'')}`)}return raw?r.blob():r.json()}
@@ -51,7 +51,7 @@ function inventoryCatalog(courseRows,resourceRows,attachmentRows){
  const byCourse=new Map(courses.map(c=>[c.id,c])),posts=new Map(),files=[];
  for(const r of resourceRows){const kind=kinds[r[3]],cid=String(r[2]||''),itemId=String(r[0]||'').split('|').at(-1);if(!kind||!cid||!itemId)continue;
   const course=byCourse.get(cid)||{id:cid,name:String(r[1]||'Altro'),inventory:true};if(!byCourse.has(cid)){courses.push(course);byCourse.set(cid,course)}
-  const postId='classroom:'+cid+':'+kind+':'+itemId,title=String(r[4]||'Materiale Classroom'),version=String(r[9]||r[8]||''),ref={id:cid,name:course.name,kind,postId};
+  const postId='classroom:'+cid+':'+kind+':'+itemId,title=String(r[4]||'Materiale Classroom'),version=String(r[9]||r[8]||''),ref={id:cid,name:course.name,kind,postId,title,topicName:String(r[6]||'')};
   posts.set(String(r[0]),{course,kind,postId,title,version,ref});
   const inlineText=[r[4],r[5]].filter(Boolean).join('\n\n');
   if(inlineText.trim())files.push({id:postId,name:title,course:course.name,courseId:cid,courseRefs:[ref],modifiedTime:version,mimeType:'text/plain',inlineText,lesson:kind,webViewLink:course.alternateLink||'',inventory:true});
@@ -155,13 +155,13 @@ function classroomEntries(course,kind,item){
   if(link){const url=link.url||link.alternateLink||link.formUrl||(m.youtubeVideo?.id?'https://www.youtube.com/watch?v='+encodeURIComponent(m.youtubeVideo.id):'');out.push({id:postId+':link:'+i,name:link.title||'Risorsa esterna',course:course.name,modifiedTime:version,mimeType:'external',external:true,lesson:title,webViewLink:/^https?:\/\//i.test(url)?url:item.alternateLink||course.alternateLink||''});continue}out.push({id:postId+':attachment:'+i,name:'Allegato di tipo non riconosciuto',course:course.name,modifiedTime:version,mimeType:'unknown',lesson:title,webViewLink:item.alternateLink||course.alternateLink||''});
  }
  if(!out.length)out.push({id:postId,name:title,course:course.name,modifiedTime:version,mimeType:'external',external:true,lesson:kind,webViewLink:item.alternateLink||course.alternateLink||''});
- return out.map(f=>({...f,courseId:String(course.id),courseRefs:[{id:String(course.id),name:course.name,kind,postId}],api:true}));
+ return out.map(f=>({...f,courseId:String(course.id),courseRefs:[{id:String(course.id),name:course.name,kind,postId,title,topicId:String(item.topicId||'')}],api:true}));
 }
 function mergeClassroomFiles(files){
  const unique=new Map();
  for(const f of files){if(!f?.id)continue;const old=unique.get(f.id);if(!old){unique.set(f.id,{...f,courseRefs:[...(f.courseRefs||[])]});continue}
   const prefer=(!old.api&&f.api)||((!!old.api===!!f.api)&&((f.modifiedTime||'')>(old.modifiedTime||'')||(!old.classroomDrive&&f.classroomDrive)));
-  const refs=new Map([...(old.courseRefs||[]),...(f.courseRefs||[])].map(r=>[JSON.stringify([r.id,r.kind,r.postId]),r]));
+  const refs=new Map();for(const r of [...(old.courseRefs||[]),...(f.courseRefs||[])]){const k=JSON.stringify([r.id,r.kind,r.postId]),prior=refs.get(k)||{};refs.set(k,{...prior,...r,topicId:r.topicId||prior.topicId||'',topicName:r.topicName||prior.topicName||'',title:r.title||prior.title||''})}
   unique.set(f.id,{...(prefer?f:old),courseRefs:[...refs.values()]});
  }
  // Un unico collegamento esterno per URL nello stesso post, anche se proviene da API e inventario.

@@ -39,3 +39,12 @@ assert.equal(method.allocate(600).c,360);assert.equal(method.allocate(600).m,180
 assert.equal(method.cornellReady({schema:'A'}),false);assert.equal(method.cornellReady({schema:'A',cornell:{question:'Q',answer:'A',summary:'S',keywords:'K',confirmed:true,rows:[{cue:'Q',notes:'N'}]}}),true);
 new vm.Script(fs.readFileSync(__dirname+'/m-chain.js','utf8'));new vm.Script(fs.readFileSync(__dirname+'/boot.js','utf8'));
 console.log('PASS: C/M/E time totals, chronological distribution, Cornell gate');
+
+const bankSource=fs.readFileSync(__dirname+'/ocme-bank.js','utf8'),bankCtx={window:{},document:{getElementById:()=>null,addEventListener:()=>{}}};
+vm.createContext(bankCtx);vm.runInContext(bankSource,bankCtx);const bank=bankCtx.window.atlanteBank;
+const cat={classroomCourses:[{id:'course1',name:'Matematica'}],files:[{id:'f1',name:'Definizioni',modifiedTime:'v1',courseRefs:[{id:'course1',postId:'p1',topicId:'t1',topicName:'Sistemi',title:'Definizioni'}]},{id:'f2',name:'Esercizi',modifiedTime:'v1',courseRefs:[{id:'course1',postId:'p2',topicId:'t1',title:'Esercizi'}]},{id:'vid',name:'Video',external:true,courseRefs:[{id:'course1',postId:'p2',topicId:'t1',title:'Esercizi'}]}]};
+const ps=[{id:'l1',cloudFile:'f1',cloudVersion:'v1',source:'Due equazioni.'},{id:'l2',cloudFile:'f2',cloudVersion:'v1',source:'Esempio originale.'}];
+const result=bank.groupCatalog(cat,ps);assert.equal(result.length,1);assert.equal(result[0].groups.length,1);const g=result[0].groups[0];assert.equal(g.files.length,3);assert.equal(g.items.length,3);const d=bank.draft(g.items[0]);assert.equal(d.readable,2);assert.equal(d.sources.length,3);assert.ok(d.source.includes('Due equazioni.'));assert.ok(d.source.includes('Esempio originale.'));assert.ok(!d.answer.includes('Video'));assert.equal(bank.draft(g.items[2]).readable,1);assert.equal(bank.draft(g.items[2]).sources.length,2);
+assert.ok(bank.followups({cornell:{question:'Spiega il sistema',rows:[{cue:'Cosa sono le equazioni?'}]}}).includes('Cosa sono le equazioni?'));
+assert.equal(bank.groupCatalog(cat,[{...ps[0],ocrUnverified:true}])[0].groups[0].files.filter(x=>x.text.trim()).length,0);
+console.log('PASS: topic grouping, all sources, readable/external/OCR separation, exact extractive drafts, Cornell follow-ups');
