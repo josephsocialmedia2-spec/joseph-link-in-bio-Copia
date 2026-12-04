@@ -21,7 +21,7 @@ function validate(d){
 }
 const project=()=>db.projects.find(p=>p.id===db.current);
 const card=()=>project().cards[project().active];
-function save(){try{if(storageError)throw Error(storageError);if(window.atlanteProjectStore)return window.atlanteProjectStore.schedule(db);localStorage.setItem(key,JSON.stringify(db));$('#save').textContent='Salvato su questo dispositivo';return true}catch(e){$('#save').textContent=storageError||'Memoria piena o indisponibile · esporta il backup';return false}}
+function save(){try{if(storageError)throw Error(storageError);if(window.atlanteProjectStore){const ok=window.atlanteProjectStore.schedule(db);if(ok)window.atlanteSync?.enqueue(structuredClone(db));return ok;}localStorage.setItem(key,JSON.stringify(db));$('#save').textContent='Salvato su questo dispositivo';return true}catch(e){$('#save').textContent=storageError||'Memoria piena o indisponibile · esporta il backup';return false}}
 function notify(msg){$('#notice').textContent=msg;clearTimeout(timer);timer=setTimeout(()=>$('#notice').textContent='',5000)}
 function nodes(raw){
  const path=[],counts=new Map(),out=[];let prev=-1;
