@@ -25,7 +25,7 @@ function palaceOK(p){const pal=p.mPalace;return !!pal&&palaceConditions(p).every
 function assignmentsOK(p,c){if(!scenesOK(c)||!palaceOK(p))return false;const ls=route(p),by=new Map(ls.map(l=>[l.key,l]));let previous=0;const used=new Set();for(const node of p.cards){for(const scene of node.mChain?.scenes||[]){if(!scene.locus){if(node===c)return false;continue}const l=by.get(scene.locus);if(!l||l.root!==branch(node)||used.has(l.key)||l.n<=previous)return false;used.add(l.key);previous=l.n}}return true}
 function signature(p,c){const m=c.mChain;return JSON.stringify([c.label,c.meaning,m?.terms,m?.images,m?.scenes,p.mPalace])}
 function decodedOK(p,c){return assignmentsOK(p,c)&&c.mChain.decoded===signature(p,c)}
-function complete(p){return !!p.cards?.length&&p.cards.every(c=>decodedOK(p,c))}
+function complete(p){return !!p.cards?.length&&p.cards.every(c=>decodedOK(p,c))&&(p.ocmeProtocol!==35||p.ocmeLociLight===true&&p.ocmeLociDistance===true)}
 function maxStage(c){return !extractionOK(c)?1:!imagesOK(c)?2:!scenesOK(c)?3:4}
 function stage(p){const c=p.cards[p.active];return c?Math.min(state(c).stage,maxStage(c)):1}
 function reset(m,from){m.decoded='';if(from===1)m.extracted=false;else if(from===2)for(const x of m.scenes)x.confirmed=false;}
@@ -54,7 +54,7 @@ function renderView(p){const c=p.cards[p.active];if(!c)return box('Fase M','Appr
  return '<div class="m-chain">'+box('PHOENIX · Catena a 4 ingranaggi',picker+'<p>'+done+'/'+p.cards.length+' nodi con decodifica completata · Esposizione '+(complete(p)?'sbloccata':'bloccata')+'</p>'+nav)+[extractView,materialView,sceneView,(c,m)=>palaceView(p,c,m)][st-1](c,m)+checklist(p,c)+(legacy?box('Archivio della scheda precedente','<details><summary>Associazioni già salvate (non cancellate)</summary><div class="original">'+esc(legacy)+'</div></details>'):'')+box('Palestra e ripasso',button('practice','Apri livelli 100 / 200 / 400 / 800')+' '+button('nextNode','Nodo successivo',p.active>=p.cards.length-1)+' <button type="button" data-act="pao">Schedario 00–99</button> <button type="button" data-act="next" '+(complete(p)?'':'disabled')+'>Esponi →</button> <button type="button" data-act="printAll">Stampa fascicolo</button>')+'</div>'
 }
 function saveRender(){save();render()}
-function invalidateRoute(p){const pal=palace(p);pal.checks=Array(6).fill(false);for(const c of p.cards)if(c.mChain)c.mChain.decoded=''}
+function invalidateRoute(p){p.ocmeLociLight=false;p.ocmeLociDistance=false;const pal=palace(p);pal.checks=Array(6).fill(false);for(const c of p.cards)if(c.mChain)c.mChain.decoded=''}
 function onInput(e){const t=e.target,k=t.dataset.mInput;if(!k||project().step!==3||inverse)return;const p=project(),c=card(),m=state(c),[name,index]=k.split(':'),j=Number(index),v=t.value;
  if(name==='terms'){m.draft=v;reset(m,1)}
  else if(name==='obj'||name==='code'||name==='component'){const i=m.images[j];if(!i)return;i[name==='obj'?'object':name]=v;i.confirmed=false;reset(m,2);const el=document.querySelector('[data-m-check="image:'+j+'"]');if(el)el.checked=false}

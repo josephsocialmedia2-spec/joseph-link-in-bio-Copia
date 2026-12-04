@@ -29,3 +29,13 @@ rs=a.nextReview(rs,'Errore',baseTime);assert.equal(rs.level,-1);assert.equal(Dat
 const oldCard={attempts:[{grade:'Corretto',date:new Date(baseTime).toISOString()}]};assert.equal(a.reviewState(oldCard).level,0);assert.equal(a.isDue(oldCard,baseTime),false);assert.equal(a.isDue(oldCard,baseTime+D),true);assert.equal(a.isDue({},baseTime),true);
 assert.equal(a.record(oldCard,'Corretto',baseTime+D).level,1);
 console.log('PASS: spaced repetition schedule, partial/error recovery, migration from existing attempts');
+
+const methodSource=fs.readFileSync(__dirname+'/ocme-method.js','utf8');
+const methodCtx={window:{},document:{getElementById:()=>null,addEventListener:()=>{}}};
+vm.createContext(methodCtx);vm.runInNewContext(methodSource,methodCtx);
+const method=methodCtx.window.atlanteMethod;
+for(const n of [1,2,3,7,60,101,600,1201]){const a=method.allocate(n);assert.equal(a.c+a.m+a.e,n);assert.ok(a.c>=0&&a.m>=0&&a.e>=0);for(const d of [1,3,7]){const rows=method.distribute(n,d);assert.equal(rows.length,d);assert.equal(rows.reduce((sum,r)=>sum+r.reduce((x,y)=>x+y,0),0),n);assert.equal(rows.reduce((s,r)=>s+r[0],0),a.c);assert.equal(rows.reduce((s,r)=>s+r[1],0),a.m);assert.equal(rows.reduce((s,r)=>s+r[2],0),a.e)}}
+assert.equal(method.allocate(600).c,360);assert.equal(method.allocate(600).m,180);assert.equal(method.allocate(600).e,60);
+assert.equal(method.cornellReady({schema:'A'}),false);assert.equal(method.cornellReady({schema:'A',cornell:{question:'Q',answer:'A',summary:'S',keywords:'K',confirmed:true,rows:[{cue:'Q',notes:'N'}]}}),true);
+new vm.Script(fs.readFileSync(__dirname+'/m-chain.js','utf8'));new vm.Script(fs.readFileSync(__dirname+'/boot.js','utf8'));
+console.log('PASS: C/M/E time totals, chronological distribution, Cornell gate');
