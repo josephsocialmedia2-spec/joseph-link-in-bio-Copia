@@ -80,3 +80,50 @@ body.atlas-mobile.visual-open{padding-right:0!important}body.atlas-mobile #visua
 @media(prefers-reduced-motion:no-preference){.atlas-mobile button{transition:filter .15s,background-color .15s}.atlas-mobile .atlas-hero{animation:atlas-in .24s ease-out}@keyframes atlas-in{from{opacity:.7;transform:translateY(4px)}to{opacity:1;transform:none}}}
 }
 @media print{#mobileNav,#mobileHome,#mobileFab,#mobileCascade,#mobileMenu,#mobileFocus{display:none!important}}
+
+/* v39 — one workspace; no dashboard cards, floating buttons or bottom tabs. */
+@media screen{
+body.atlas-mobile.atlas-simple{--atlas-bottom:0px;--accent:#5ce8d3}
+body.atlas-mobile.atlas-simple[data-atlas-view=org]{--accent:#ffbb70}
+body.atlas-mobile.atlas-simple[data-atlas-view=c]{--accent:#87afff}
+body.atlas-mobile.atlas-simple[data-atlas-view=m]{--accent:#c4a4ff}
+body.atlas-mobile.atlas-simple[data-atlas-view=e]{--accent:#78e7ae}
+body.atlas-mobile.atlas-simple #mobileNav,body.atlas-mobile.atlas-simple #mobileFab,body.atlas-mobile.atlas-simple #mobileCascade,body.atlas-mobile.atlas-simple #mobileFocus,body.atlas-mobile.atlas-simple .banner,body.atlas-mobile.atlas-simple .crumb{display:none!important}
+body.atlas-mobile.atlas-simple main{display:flex;flex-direction:column;padding:10px 12px 30px!important;max-width:680px;gap:0}
+body.atlas-mobile.atlas-simple #mobileHome{display:block!important;order:-3}
+body.atlas-mobile.atlas-simple.atlas-blind #mobileHome{display:none!important}
+body.atlas-mobile.atlas-simple #mobileStudyTools{order:-2;margin-top:12px}
+body.atlas-mobile.atlas-simple #audioMini{order:10}
+body.atlas-mobile.atlas-simple footer{order:11}
+body.atlas-mobile.atlas-simple #studyAgenda,body.atlas-mobile.atlas-simple #homeStats,body.atlas-mobile.atlas-simple #ocmePriority,body.atlas-mobile.atlas-simple #ocmeBank,body.atlas-mobile.atlas-simple #ocmeOrganization{display:none!important}
+body.atlas-mobile.atlas-simple[data-atlas-panel=agenda] #studyAgenda:not([hidden]),body.atlas-mobile.atlas-simple[data-atlas-panel=progress] #homeStats:not([hidden]),body.atlas-mobile.atlas-simple[data-atlas-panel=priorities] #ocmePriority:not([hidden]),body.atlas-mobile.atlas-simple[data-atlas-panel=org] #ocmeBank:not([hidden]),body.atlas-mobile.atlas-simple[data-atlas-panel=org] #ocmeOrganization:not([hidden]),body.atlas-mobile.atlas-simple[data-atlas-panel=unitplan] #ocmeOrganization:not([hidden]){display:block!important}
+body.atlas-mobile.atlas-simple.home-phase #work{display:none!important}
+body.atlas-mobile.atlas-simple.home-phase[data-atlas-panel=sources] #work{display:block!important}
+body.atlas-mobile.atlas-simple:not(.home-phase) #work{display:block!important}
+body.atlas-mobile.atlas-simple #notice{bottom:15px}
+.simple-selector{display:grid;grid-template-columns:78px minmax(0,1fr);align-items:center;gap:7px;margin:2px 0 12px}
+.simple-selector label{margin:0;font-size:.86rem;font-weight:750;color:#cfd9ec}
+body.atlas-mobile .simple-selector select{height:45px;padding:8px 10px;background:#1e2e46;border:1px solid #536985;border-radius:10px;font-weight:650;min-width:0}
+.simple-status{grid-column:2;font-size:.72rem;color:#c1d3e8;margin-top:-3px}
+.ocme-square-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+body.atlas-mobile button.ocme-square{position:relative;display:grid;grid-template-columns:1fr auto;align-content:space-between;align-items:center;justify-items:start;gap:3px;min-width:0;min-height:110px;aspect-ratio:1.55;border:1px solid #ffffff37!important;border-radius:15px!important;padding:12px!important;color:white!important;text-align:left;overflow:hidden}
+body.atlas-mobile button.square-org{background:linear-gradient(145deg,#b96a26,#804316)!important}
+body.atlas-mobile button.square-c{background:linear-gradient(145deg,#356cde,#234797)!important}
+body.atlas-mobile button.square-m{background:linear-gradient(145deg,#8755c7,#543491)!important}
+body.atlas-mobile button.square-e{background:linear-gradient(145deg,#23835c,#14583e)!important}
+.ocme-square .square-icon{display:grid;place-items:center;min-height:28px}.ocme-square .square-letter{font-size:1.55rem;font-weight:850;opacity:.82}
+.ocme-square strong{grid-column:1/-1;font-size:clamp(.85rem,3.8vw,1.08rem);line-height:1.1;white-space:normal;overflow-wrap:normal}
+.ocme-square small{grid-column:1/-1;font-size:.73rem;font-weight:500;opacity:.92}
+body.atlas-mobile button.ocme-square[aria-current=step]{outline:3px solid white;outline-offset:-4px}
+body.atlas-mobile button.ocme-square[aria-disabled=true]{filter:saturate(.58);opacity:.78}
+.ocme-shortcuts{display:grid;gap:7px;margin-top:12px}
+body.atlas-mobile button.ocme-shortcut{display:flex;align-items:center;text-align:left;gap:10px;background:#1d2b42!important;border-radius:12px!important;padding:9px 11px!important;min-height:55px}
+.ocme-shortcut>span:nth-child(2){flex:1;min-width:0}.ocme-shortcut b,.ocme-shortcut small{display:block}.ocme-shortcut b{font-size:.92rem}.ocme-shortcut small{font-size:.72rem;color:#c1cee0;font-weight:500;margin-top:2px}
+.ocme-shortcut .shortcut-icon{width:31px;height:31px;flex:none;display:grid;place-items:center;border-radius:9px;background:#314768;color:#a6c5ff}
+.ocme-shortcut.shortcut-cascade .shortcut-icon{background:#304878;color:#b1ccff}.ocme-shortcut.shortcut-palace .shortcut-icon{background:#473566;color:#ddc8ff}
+.ocme-shortcut>svg{flex:none;color:#b6c7df;width:17px}
+@media(max-width:350px){.simple-selector{grid-template-columns:68px minmax(0,1fr)}body.atlas-mobile button.ocme-square{padding:9px!important;min-height:100px}.ocme-square strong{font-size:.82rem}}
+@media(max-height:430px) and (orientation:landscape){body.atlas-mobile.atlas-simple main{max-width:100%;padding:8px 12px 20px!important}.simple-selector{grid-template-columns:65px minmax(0,1fr) 85px minmax(0,1fr)}.simple-status{grid-column:2/-1}.ocme-square-grid{grid-template-columns:repeat(2,minmax(0,1fr))}body.atlas-mobile button.ocme-square{aspect-ratio:auto;min-height:75px;grid-template-columns:28px 1fr auto;align-content:center;gap:4px 8px;padding:8px!important}.ocme-square .square-letter{grid-column:3;grid-row:1}.ocme-square strong{grid-column:2;grid-row:1}.ocme-square small{grid-column:2;grid-row:2}.ocme-shortcuts{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:8px}body.atlas-mobile button.ocme-shortcut{gap:5px;padding:6px!important}.ocme-shortcut small{display:none}.ocme-shortcut b{font-size:.8rem}.ocme-shortcut .shortcut-icon{width:24px;height:24px}}
+}
+
+.simple-menu-only{display:none}body.atlas-mobile.atlas-simple .simple-menu-only{display:block}

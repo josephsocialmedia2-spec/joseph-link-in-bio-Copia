@@ -72,3 +72,7 @@ assert.equal(ux.scheduleSlots({weekStart:'2026-11-30',weekEnd:'2026-12-04',slots
 const uiHTML=fs.readFileSync(__dirname+'/index.html','utf8');for(const tab of ['home','org','c','m','e'])assert.ok(uiHTML.includes('data-mobile-tab="'+tab+'"'));
 for(const n of ['app.js','ocme-method.js','ocme-bank.js','ocme-priority.js','m-chain.js','rullino.js','boot.js','sw.js'])new vm.Script(fs.readFileSync(__dirname+'/'+n,'utf8'));
 console.log('PASS: mobile navigation, real progress metrics, schedule validity, UI module syntax');
+
+const simpleHTML=fs.readFileSync(__dirname+'/mobile.js','utf8'),simpleCSS=fs.readFileSync(__dirname+'/mobile.css','utf8');
+for(const t of ['Organizzazione','Comprensione','Memorizzazione','Esposizione','1. Cornell','2. Cascata','3. Palazzo della memoria'])assert.ok(simpleHTML.includes(t));
+assert.ok(simpleCSS.includes('ocme-square-grid'));console.log('PASS: compact four-phase interface and ordered study tools');
