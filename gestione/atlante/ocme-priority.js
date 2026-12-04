@@ -47,8 +47,8 @@ function rank({courses,projects,schedule,review,phase,now=new Date()}){
   const taskDates=dueDates.map(d=>dateReason(d.date,today,'Classroom')).filter(Boolean);
   const urgent=taskDates.filter(d=>d.days>=0).sort((a,b)=>b.score-a.score)[0];
   const reasons=[];let score=0,kind='project',cardId='',target=Math.max(1,cap),type=phaseNames[target]||'Studio';
-  if(cap>=4&&teachDue){score=135;kind='teach';type='Ripasso esposizione';reasons.push('Esposizione in scadenza · '+r.due.slice(0,10));if(priorError)reasons.push('Ultimo esito: '+r.lastGrade)}
-  else if(cap>=4&&dueCard){score=130;kind='card';cardId=dueCard.c.id;type='Ripasso mirato';reasons.push('Richiamo in scadenza · '+dueCard.c.label+' · '+dueCard.r.lastGrade)}
+  if(cap>=4&&teachDue){score=175;kind='teach';type='Ripasso esposizione';reasons.push('Esposizione in scadenza · '+r.due.slice(0,10));if(priorError)reasons.push('Ultimo esito: '+r.lastGrade)}
+  else if(cap>=4&&dueCard){score=170;kind='card';cardId=dueCard.c.id;type='Ripasso mirato';reasons.push('Richiamo in scadenza · '+dueCard.c.label+' · '+dueCard.r.lastGrade)}
   else if(cap>=4&&r&&Date.parse(r.due)>clock){if(!goal?.score&&!urgent?.score)continue;score=30;reasons.push('Ripasso ordinario non ancora in scadenza')}
   else if(cap>=1){score=cap===4?66:cap===3?58:cap===2?50:20;reasons.push(cap===4?'Esposizione da completare':'Percorso '+phaseNames[cap]+' da completare')}
   else {blocked.push({title,course,reason:'Materiale non ancora leggibile'});continue}
