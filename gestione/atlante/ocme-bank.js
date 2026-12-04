@@ -80,6 +80,7 @@ function renderBank(){
  const groupView=g=>'<details class="bank-topic" data-bank-topic="'+esc(g.id)+'" '+(openTopics.has(g.id)||filter?'open':'')+'><summary><b>'+esc(g.title)+'</b> · '+g.files.length+' materiali · '+g.items.length+' domande</summary><div class="bank-sources">'+g.files.map(x=>'<div><span>'+esc(x.f.name)+'</span><small>'+esc(x.status)+'</small>'+(url(x.f.webViewLink)?'<a href="'+esc(url(x.f.webViewLink))+'" target="_blank" rel="noopener noreferrer">Originale ↗</a>':'')+'</div>').join('')+'</div><h3>Agglomerato delle risposte da 100</h3>'+g.items.map(itemView).join('')+'</details>';
  const courseView=c=>'<details class="bank-course" data-bank-course="'+esc(c.id)+'" '+(openCourses.has(c.id)||filter?'open':'')+'><summary><b>'+esc(c.name)+'</b> · '+c.groups.length+' argomenti · '+c.groups.reduce((n,g)=>n+g.files.length,0)+' risorse</summary>'+c.groups.filter(g=>showGroup(c,g)).map(groupView).join('')+(c.groups.length?'':'<p class="note">Nessun materiale catalogato.</p>')+'</details>';
  host.innerHTML='<section class="card ocme-method"><h2>O · Agglomerato di tutto il materiale</h2><p class="note">Corsi → argomenti Classroom (se disponibili) → fonti → domande. I materiali senza argomento sono raggruppati per titolo; le classificazioni non sono inferenze semantiche.</p><div class="agenda-metrics">'+[['Corsi',active.length],['Argomenti',groups.length],['Materiali distinti',files.length],['Testi disponibili',files.filter(x=>x.text.trim()).length]].map(([l,n])=>'<div><strong>'+n+'</strong><span>'+l+'</span></div>').join('')+'</div><div class="row"><label>Filtra materia, argomento, documento<input id="bankFilter" type="search" value="'+esc(filter)+'" placeholder="Cerca…"></label><button type="button" id="bankSearch">Cerca</button><button type="button" id="bankClear">Mostra tutto</button></div>'+active.filter(showCourse).map(courseView).join('')+(archived.length?'<button type="button" id="bankArchives">'+(allCourses?'Nascondi':'Mostra')+' corsi archiviati · '+archived.length+'</button>':'')+(allCourses?archived.filter(showCourse).map(courseView).join(''):'')+(!snapshot.length?'<p class="note">Collega Classroom e importa i materiali. Non sono presenti dati fittizi.</p>':'')+'<p class="note">Le bozze estrattive si creano dai testi disponibili, conservando le fonti integrali. I riferimenti a PDF non leggibili, scansioni e video restano visibili. Una bozza non è una risposta da 100 certificata.</p><h3>Ripasso delle esposizioni complete · '+due.length+'</h3>'+(dueList||'<p class="note">Nessuna esposizione completa in scadenza.</p>')+'</section>';
+ window.atlantePriority?.render();
 }
 function selectItem(id,revision=false){
  const x=lookup.get(id);if(!x)return notify('Aggiorna l’agglomerato.');const existing=stored(id).at(-1);
@@ -91,6 +92,7 @@ function selectItem(id,revision=false){
  q.cornell={question:x.item.question,answer:d.answer,rows:d.rows,summary:'',keywords:'',confirmed:false};
  q.step=2;db.projects.push(q);db.current=q.id;inverse=false;stopSpeech();render();notify('Bozza estrattiva preparata da '+d.readable+'/'+d.sources.length+' fonti. Verifica e completa la risposta in Cornell.');
 }
+function openTeachReview(id){const p=db.projects.find(x=>x.id===id);if(!p||unlocked(p)<4)return notify('Completa prima la fase M.');db.current=p.id;inverse=false;stopSpeech();p.step=4;if(!p.teachSession||p.teachSession.grade)p.teachSession=newSession(p);render();}
 function sourcePanel(p){if(!p.bankUnit)return '';const s=p.bankUnit.sources||[],missing=s.filter(x=>x.status!=='Testo disponibile');return '<section class="card ocme-method"><h2>Fonti della risposta da 100</h2><p>'+esc(p.bankUnit.topic)+' · '+(s.length-missing.length)+'/'+s.length+' testi disponibili al momento della selezione</p>'+s.map(x=>'<div class="agenda-line"><div><b>['+x.n+'] '+esc(x.name)+'</b><small>'+esc(x.status)+'</small></div>'+(url(x.url)?'<a href="'+esc(url(x.url))+'" target="_blank" rel="noopener noreferrer">Originale ↗</a>':'')+'</div>').join('')+'<p class="note">La risposta precompilata è una selezione di citazioni, non una spiegazione completa. Le fonti integrali sono nella sezione di comprensione e prima lettura. Controlla eventuali fonti mancanti prima di approvare.</p><button id="bankPrompt" type="button">Copia prompt per elaborare la risposta da 100</button></section>'}
 function followups(p){
  const rows=p.cornell?.rows||[];
@@ -111,7 +113,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
  if(b.id==='bankClear'){filter='';renderBank();return}
  if(b.id==='bankArchives'){allCourses=!allCourses;renderBank();return}
  if(b.dataset.bankSelect||b.dataset.bankRevision){selectItem(b.dataset.bankSelect||b.dataset.bankRevision,!!b.dataset.bankRevision);return}
- if(b.dataset.bankReview){const p=db.projects.find(x=>x.id===b.dataset.bankReview);if(!p||unlocked(p)<4)return notify('Completa prima la fase M.');db.current=p.id;inverse=false;stopSpeech();p.step=4;p.teachSession=newSession(p);render();return}
+ if(b.dataset.bankReview){openTeachReview(b.dataset.bankReview);return}
  if(b.id==='bankPrompt'){const p=project(),prompt='Elabora una risposta da 100 per un’interrogazione. Usa soltanto le fonti qui riportate, cita [n] per ogni concetto, segnala ciò che manca, non inventare definizioni o formule. Produci risposta discorsiva, Cornell (domande e appunti), sintesi, schema gerarchico e parole chiave. Domanda: '+p.cornell.question+'\n\n'+p.source; if(navigator.clipboard?.writeText)navigator.clipboard.writeText(prompt).then(()=>notify('Prompt e fonti copiati.')).catch(()=>notify('Appunti non accessibili al browser.'));else notify('Copia non disponibile in questo browser.');return}
  if(!b.dataset.teach)return;const p=project(),s=p.teachSession;if(!s)return;
  if(b.dataset.teach==='next'){if(!str(s.answers[s.index]).trim())return notify('Spiega prima il concetto.');s.index++}
@@ -120,6 +122,6 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
  if(b.dataset.teach==='restart'){if(!s.grade)return;p.teachSession=newSession(p)}
  save();render();
 });
-window.atlanteBank={groupCatalog,draft,signature,followups,render:renderBank,sourcePanel,teaching};
+window.atlanteBank={groupCatalog,draft,signature,followups,render:renderBank,sourcePanel,teaching,select:selectItem,openTeachReview};
 if(document.getElementById('ocmeBank'))render();
 })();

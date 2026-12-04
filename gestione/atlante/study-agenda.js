@@ -26,7 +26,7 @@ function openProject(p,phase){if(!p)return;stopSpeech();inverse=false;db.current
 function openReview(p,c){if(!p||!c||!ready(p))return notify('Completa prima comprensione, schema e schede PHOENIX.');stopSpeech();inverse=false;db.current=p.id;p.step=4;p.filter='In scadenza';p.quiz={card:c.id,answer:'',revealed:false};render();document.getElementById('work').scrollIntoView({block:'start'});}
 function renderAgenda(){
  const host=document.getElementById('studyAgenda');if(!host)return;
- const active=project();host.hidden=active.step!==0||inverse;window.atlanteStats?.render();if(host.hidden)return;
+ const active=project();host.hidden=active.step!==0||inverse;window.atlanteStats?.render();window.atlantePriority?.render();if(host.hidden)return;
  const all=deck(),due=all.filter(x=>x.ready&&isDue(x.c)).sort((a,b)=>(a.r?Date.parse(a.r.due):0)-(b.r?Date.parse(b.r.due):0));
  const future=all.filter(x=>x.ready&&x.r&&!isDue(x.c)).sort((a,b)=>Date.parse(a.r.due)-Date.parse(b.r.due));
  const started=db.projects.filter(p=>p.source.trim()||p.goal.trim()||p.cards.length);

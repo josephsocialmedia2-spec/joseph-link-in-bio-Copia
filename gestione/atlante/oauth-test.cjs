@@ -48,3 +48,15 @@ const result=bank.groupCatalog(cat,ps);assert.equal(result.length,1);assert.equa
 assert.ok(bank.followups({cornell:{question:'Spiega il sistema',rows:[{cue:'Cosa sono le equazioni?'}]}}).includes('Cosa sono le equazioni?'));
 assert.equal(bank.groupCatalog(cat,[{...ps[0],ocrUnverified:true}])[0].groups[0].files.filter(x=>x.text.trim()).length,0);
 console.log('PASS: topic grouping, all sources, readable/external/OCR separation, exact extractive drafts, Cornell follow-ups');
+
+const prioritySource=fs.readFileSync(__dirname+'/ocme-priority.js','utf8'),priorityCtx={window:{},document:{getElementById:()=>null,addEventListener:()=>{}}};
+vm.createContext(priorityCtx);vm.runInContext(prioritySource,priorityCtx);
+const pr=priorityCtx.window.atlantePriority,now=new Date('2026-12-04T08:00:00+01:00');
+const examFiles=[{f:{id:'m1',name:'Sistemi',modifiedTime:'2026-12-03T08:00:00Z',courseRefs:[{id:'m',kind:'courseWork',postId:'a1',title:'Esercizi',dueDate:'2026-12-04'}]},text:'Definizione di sistema'}];
+const courses=[{id:'m',name:'Matematica',groups:[{title:'Sistemi',items:[{id:'i1',title:'Sistemi',files:examFiles}]}]},{id:'t',name:'Topografia',groups:[{title:'Angoli',items:[{id:'i2',title:'Angoli',files:[{f:{id:'t1',name:'Angoli'},text:'Definizioni'}]}]}]},{id:'b',name:'Inglese',groups:[{title:'Video',items:[{id:'i3',title:'Video',files:[{f:{id:'v',external:true},text:''}]}]}]}];
+const projects=[{id:'r',subject:'Estimo',name:'Valore',goal:'Spiegare il valore',cards:[],teachReview:{due:'2026-12-04T05:00:00Z',lastGrade:'Errore'},phase:4},{id:'future',subject:'Estimo',name:'Stima',goal:'Stima',cards:[],teachReview:{due:'2026-12-10T05:00:00Z',lastGrade:'Corretto'},phase:4}];
+const result37=pr.rank({courses,projects,schedule:{weekStart:'2026-11-30',weekEnd:'2026-12-04',slots:[['venerdì','17:00','18:00','Matematica']]},now,review:c=>c.review,phase:p=>p.phase});
+assert.equal(result37.validSchedule,true);assert.equal(result37.items[0].projectId,'r');assert.equal(result37.items[0].kind,'teach');assert.equal(result37.items[1].itemId,'i1');assert.ok(result37.items[1].reasons.some(x=>x.includes('Classroom · 2026-12-04')));assert.ok(result37.items[1].reasons.some(x=>x.includes('Materia in orario oggi')));assert.ok(!result37.items.some(x=>x.projectId==='future'));assert.equal(result37.blocked.length,1);
+assert.equal(pr.daysUntil('2026-02-31','2026-12-04'),null);assert.equal(pr.deadlines({files:[{f:{modifiedTime:'2026-12-04'}}]},'m').length,0);
+const deadlineResult=classCtx.classroomEntries({id:'c1',name:'Matematica'},'courseWork',{id:'x',title:'Esercizi',dueDate:{year:2026,month:12,day:4}});assert.equal(deadlineResult[0].courseRefs[0].dueDate,'2026-12-04');
+console.log('PASS: priorities, verified dates only, schedule, review exclusion and unreadable source handling');

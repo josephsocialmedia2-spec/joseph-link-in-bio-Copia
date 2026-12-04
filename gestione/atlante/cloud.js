@@ -145,6 +145,7 @@ async function classroomPages(path,key,params={},partial=false){
 function classroomEntries(course,kind,item){
  const version=item.updateTime||item.creationTime||'',postId='classroom:'+course.id+':'+kind+':'+item.id;
  const title=item.title||(kind==='announcements'?'Annuncio Classroom':'Materiale Classroom');
+ const d=item.dueDate;let dueDate='';if(kind==='courseWork'&&d&&Number.isInteger(d.year)&&Number.isInteger(d.month)&&Number.isInteger(d.day)){const v=String(d.year).padStart(4,'0')+'-'+String(d.month).padStart(2,'0')+'-'+String(d.day).padStart(2,'0');const t=Date.parse(v+'T00:00:00Z');if(Number.isFinite(t)&&new Date(t).toISOString().slice(0,10)===v)dueDate=v;}
  const out=[];
  const description=[item.title,item.description,item.text].filter(Boolean).join('\n\n');
  if(description.trim())out.push({id:postId,name:title,course:course.name,modifiedTime:version,mimeType:'text/plain',inlineText:description,lesson:kind,webViewLink:item.alternateLink||course.alternateLink||''});
@@ -155,13 +156,13 @@ function classroomEntries(course,kind,item){
   if(link){const url=link.url||link.alternateLink||link.formUrl||(m.youtubeVideo?.id?'https://www.youtube.com/watch?v='+encodeURIComponent(m.youtubeVideo.id):'');out.push({id:postId+':link:'+i,name:link.title||'Risorsa esterna',course:course.name,modifiedTime:version,mimeType:'external',external:true,lesson:title,webViewLink:/^https?:\/\//i.test(url)?url:item.alternateLink||course.alternateLink||''});continue}out.push({id:postId+':attachment:'+i,name:'Allegato di tipo non riconosciuto',course:course.name,modifiedTime:version,mimeType:'unknown',lesson:title,webViewLink:item.alternateLink||course.alternateLink||''});
  }
  if(!out.length)out.push({id:postId,name:title,course:course.name,modifiedTime:version,mimeType:'external',external:true,lesson:kind,webViewLink:item.alternateLink||course.alternateLink||''});
- return out.map(f=>({...f,courseId:String(course.id),courseRefs:[{id:String(course.id),name:course.name,kind,postId,title,topicId:String(item.topicId||'')}],api:true}));
+ return out.map(f=>({...f,courseId:String(course.id),courseRefs:[{id:String(course.id),name:course.name,kind,postId,title,topicId:String(item.topicId||''),dueDate}],api:true}));
 }
 function mergeClassroomFiles(files){
  const unique=new Map();
  for(const f of files){if(!f?.id)continue;const old=unique.get(f.id);if(!old){unique.set(f.id,{...f,courseRefs:[...(f.courseRefs||[])]});continue}
   const prefer=(!old.api&&f.api)||((!!old.api===!!f.api)&&((f.modifiedTime||'')>(old.modifiedTime||'')||(!old.classroomDrive&&f.classroomDrive)));
-  const refs=new Map();for(const r of [...(old.courseRefs||[]),...(f.courseRefs||[])]){const k=JSON.stringify([r.id,r.kind,r.postId]),prior=refs.get(k)||{};refs.set(k,{...prior,...r,topicId:r.topicId||prior.topicId||'',topicName:r.topicName||prior.topicName||'',title:r.title||prior.title||''})}
+  const refs=new Map();for(const r of [...(old.courseRefs||[]),...(f.courseRefs||[])]){const k=JSON.stringify([r.id,r.kind,r.postId]),prior=refs.get(k)||{};refs.set(k,{...prior,...r,topicId:r.topicId||prior.topicId||'',topicName:r.topicName||prior.topicName||'',title:r.title||prior.title||'',dueDate:typeof r.dueDate==='string'?r.dueDate:prior.dueDate||''})}
   unique.set(f.id,{...(prefer?f:old),courseRefs:[...refs.values()]});
  }
  // Un unico collegamento esterno per URL nello stesso post, anche se proviene da API e inventario.
