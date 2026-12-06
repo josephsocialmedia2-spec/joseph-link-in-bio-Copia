@@ -497,5 +497,127 @@ document.addEventListener('DOMContentLoaded',()=>{
 <script id="plan90-script">
 (()=>{const $=id=>document.getElementById(id),key='ztd.plan90.v1';let state={start:'',days:{}};try{const raw=localStorage.getItem(key);if(raw)state=JSON.parse(raw)}catch(e){$('p90status').textContent='Archivio non leggibile; verifica prima di salvare.';return}const today=new Intl.DateTimeFormat('sv-SE',{timeZone:'Europe/Rome'}).format(new Date());$('p90start').value=state.start||today;$('p90date').value=today;const metrics=['Telefonate','Contatti qualificati','Video pubblicati','Interviste commercianti','Volantini distribuiti','Appuntamenti con agenzia','Incarichi confermati dall’agenzia'],targets=[6500,260,65,26,32500,39,13];function save(){try{localStorage.setItem(key,JSON.stringify(state));$('p90status').textContent='Salvato in questo browser.'}catch(e){$('p90status').textContent='Salvataggio non riuscito: '+e.message}}function render(){const date=$('p90date').value,start=$('p90start').value,n=Math.round((Date.parse(date)-Date.parse(start))/86400000)+1;const tasks=$('p90tasks'),kpi=$('p90kpi');tasks.replaceChildren();kpi.replaceChildren();if(!(n>=1&&n<=90)){$('p90phase').textContent='Data fuori dal ciclo di 90 giorni';return}const phase=Math.ceil(n/30),week=Math.floor((n-1)/7),weekday=new Date(date+'T12:00:00Z').getUTCDay();$('p90phase').textContent='Giorno '+n+'/90 · '+['Notorietà territoriale','Generazione opportunità','Conversione commerciale'][phase-1];$('p90progress').value=n;const day=state.days[date]||{checks:{},values:{}};const list=weekday===0?['Verifica KPI settimanali e pianifica la prossima settimana']:weekday===6?['Presidio territoriale e distribuzione autorizzata','Prepara contenuti della prossima settimana']:['Acquisizione telefonica nel rispetto dei consensi e RPO','Aggiorna CRM e prossima azione','Follow-up autorizzati',phase===1?['Analisi mercato locale','Scrivi copioni FAQ','Registra video','Intervista commerciante','Distribuisci volantini'][week%5]:phase===2?['Qualifica richieste','Prepara analisi OMI','Verifica lead social','Coordina appuntamenti con agenzia','Rivedi conversioni'][n%5]:['Coordina opportunità con agenzia','Prepara materiali promozionali','Supporta organizzazione open house','Verifica follow-up con agenzia','Analizza risultati'][n%5]];if(n<=7&&weekday!==0)list.push(['Definisci micro-zona','Ottimizza bio social','Scrivi cinque copioni','Verifica dati OMI','Registra video','Pubblica contenuti','Rivedi risultati'][n-1]);function persist(){state.start=start;state.days[date]=day;save();totals()}list.forEach((t,i)=>{const l=document.createElement('label'),c=document.createElement('input');c.type='checkbox';c.checked=!!day.checks[i];c.onchange=()=>{day.checks[i]=c.checked;persist()};l.append(c,document.createTextNode(' '+t));tasks.append(l)});metrics.forEach((m,i)=>{const l=document.createElement('label'),v=document.createElement('input');l.textContent=m;v.type='number';v.min='0';v.step='1';v.value=day.values[i]||0;v.onchange=()=>{day.values[i]=Math.max(0,Math.floor(Number(v.value)||0));v.value=day.values[i];persist()};l.append(v);kpi.append(l)});function totals(){const sums=metrics.map((_,i)=>Object.entries(state.days).filter(([d])=>{const x=(Date.parse(d)-Date.parse(start))/86400000;return x>=0&&x<90}).reduce((a,[,d])=>a+(Number(d.values[i])||0),0));$('p90total').textContent='Totali ciclo: '+metrics.map((m,i)=>m+' '+sums[i]+'/'+targets[i]).join(' · ')}totals()}$('p90start').onchange=()=>{state.start=$('p90start').value;save();render()};$('p90date').onchange=render;render()})();
 </script>
+
+<!-- ZTD UX: additive, removable navigation layer; original engines unchanged -->
+<script id="ztd-ux-safe-20261206">
+(function ztdUX(){
+"use strict";
+function init(){
+ const d=document,$=id=>d.getElementById(id),h=d.querySelector("header.top"),legacy=d.querySelector(".layout > .nav"),mode=$("mode");
+ if(!h||!legacy||!mode||$("ztd-ux-nav")||!$("ztd-calendar")||!$("agenda-now"))return;
+ const groups=[
+ ["oggi","Oggi","Calendario e attività",[
+ ["Calendario operativo","#calendario"],["Attività di adesso","!now"],["Nuovo appuntamento o attività","!new"],["Guida di oggi","#day-form"],["Agenda condivisa SOP 01","#ztd-sop-agenda"],["Sequenza fino alle 16:00","#sequenza-16"],["CRM Professionisti e KPI","!crm"],["Allenamento obiezioni","#obiezioni-timer"]]],
+ ["territorio","Territorio & OMI","Presidio e quotazioni",[
+ ["Avigliana · Presidio OMI","#omi-presidio"],["Quotazioni OMI","#quotazioni-omi"],["Diario delle uscite","#diario-uscite"]]],
+ ["contenuti","Contenuti & Lead","Marketing e qualifica",[
+ ["Notizie, testi e qualifica","#notizie-qualifica"],["Registro notizie","!news"],["Qualifica · quattro domande","#qualifica-domande"],["WhatsApp · materiali","!wa"],["Lettere A5","#lettere-abc"]]],
+ ["sistema","Piano & Sistema","Strategia e strumenti",[
+ ["Piano acquisizione 90 giorni","#plan90"],["Primi 14 giorni","#primi-14-giorni"],["Bozze email giorni 8–11","#bozze-email"],["Attività e divieti","#attivita-divieti"],["Regole prima telefonata","#regole-telefonata"],["Controlli 30 / 60 / 90","#controlli-30-60-90"],["Report","#report-stampa"],["Strumenti e collegamenti","#strumenti-report"],["Centro controllo GDPR","../case247-conformita/"],["Backup e ripristino","#backup-ripristino"]]]
+ ];
+ const el=(tag,cls,label)=>{const n=d.createElement(tag);if(cls)n.className=cls;if(label!==undefined)n.textContent=label;return n;};
+ const nav=el("nav");nav.id="ztd-ux-nav";nav.setAttribute("aria-label","Navigazione principale CASE247");
+ const row=el("div","zux-row"), quick=el("div","zux-quick"), modeWrap=el("div","zux-mode"), primary=el("div","zux-primary"), context=el("p","zux-context");
+ const calendar=el("a","button zux-calendar","Calendario");calendar.href="#calendario";
+ const now=el("button","zux-now","Operatività quotidiana");now.type="button";now.onclick=()=>$("agenda-now").click();
+ const old=el("button","zux-original","Routine e strumenti originali");old.type="button";old.setAttribute("aria-controls","ztd-ux-original");old.setAttribute("aria-expanded","false");
+ const syncOld=()=>old.setAttribute("aria-expanded",String(d.body.classList.contains("zux-legacy")));
+ old.onclick=()=>{d.body.classList.toggle("zux-legacy");syncOld();};
+ const sop=d.querySelector("#ztd-sop-ecosystem a"),sopLink=sop?.cloneNode(true);
+ if(sopLink){sopLink.removeAttribute("style");sopLink.className="button";sopLink.textContent="SOP 01";}
+ quick.append(calendar,now,old);if(sopLink)quick.append(sopLink);
+ const modeLabel=d.querySelector('label[for="mode"]')||el("label","","Ambiente");modeLabel.htmlFor="mode";
+ const status=$("status");
+ const safety=el("details","zux-safety"),summary=el("summary","","Regole e sequenza SOP 01");safety.append(summary);
+ const sequence=d.querySelector("#ztd-sop-ecosystem span");if(sequence)safety.append(el("p","",sequence.textContent));
+ const source=d.querySelector("main > .safety");
+ if(source){const copy=el("div");const refresh=()=>{copy.replaceChildren(...Array.from(source.children,x=>el("p","",x.textContent)));};refresh();safety.append(copy);if(typeof MutationObserver!=="undefined")new MutationObserver(refresh).observe(source,{subtree:true,childList:true,characterData:true});}
+ let open=null;const records=[];
+ function close(focus=false){if(!open)return;open.menu.hidden=true;open.trigger.setAttribute("aria-expanded","false");if(focus)open.trigger.focus();open=null;}
+ function jump(id){const target=$(id);if(!target)return;if(target.tagName==="DETAILS")target.open=true;if(id==="wa-inbox")target.querySelector("details")?.setAttribute("open","");target.scrollIntoView({block:"start"});}
+ function navigate(hash,id){const finish=()=>requestAnimationFrame(()=>{if(location.hash===hash||hash==="#calendario"&&location.hash.startsWith("#calendario"))jump(id);});if(location.hash===hash||hash==="#calendario"&&location.hash.startsWith("#calendario"))finish();else{window.addEventListener("hashchange",finish,{once:true});location.hash=hash;}}
+ function action(target){switch(target){case "!now":$("agenda-now").click();break;case "!new":navigate("#calendario","zcal-new");break;case "!crm":navigate("#calendario","crm-kpi-ztd");break;case "!wa":navigate("#calendario","wa-inbox");break;case "!news":navigate("#notizie-qualifica","registro-notizie");break;}}
+ for(const [id,label,description,links] of groups){
+  const group=el("div","zux-group"),trigger=el("button","zux-trigger",label),menu=el("div","zux-menu");trigger.type="button";trigger.title=description;menu.id="zux-menu-"+id;menu.hidden=true;trigger.setAttribute("aria-controls",menu.id);trigger.setAttribute("aria-expanded","false");
+  const rec={id,label,trigger,menu,items:[]};records.push(rec);
+  for(const [name,target] of links){const isAction=target.startsWith("!"),item=el(isAction?"button":"a","",name);if(isAction){item.type="button";item.onclick=()=>action(target);}else{item.href=target;if(target==="#plan90")item.addEventListener("click",()=>{const p=$("plan90");if(p)p.open=true;});}item.addEventListener("click",()=>close());menu.append(item);rec.items.push({item,target});}
+  trigger.onclick=()=>{if(open===rec){close();return;}close();open=rec;menu.hidden=false;trigger.setAttribute("aria-expanded","true");};
+  trigger.addEventListener("keydown",e=>{if(e.key==="ArrowDown"){e.preventDefault();if(open!==rec)trigger.click();menu.firstElementChild?.focus();}});
+  group.append(trigger,menu);primary.append(group);
+ }
+ const style=el("style");style.id="ztd-ux-style";style.textContent=`
+body.zux {--zux-header:175px}
+body.zux .top{position:sticky!important;top:0;z-index:40}
+body.zux #ztd-sop-ecosystem{display:none!important}
+body.zux .layout{display:block!important;max-width:1450px!important;margin:auto;padding:14px!important}
+body.zux .layout>main{min-width:0}
+body.zux .layout>.nav{display:none!important}
+body.zux.zux-legacy .layout>.nav{display:block!important;position:static!important;max-height:none!important;margin:0 0 12px}
+body.zux[data-zux-view=section] #ztd-calendar,body.zux[data-zux-view=section] #wa-inbox,body.zux[data-zux-view=agenda] #ztd-calendar{display:none!important}
+body.zux [id]{scroll-margin-top:calc(var(--zux-header) + 10px)}
+body.zux[data-zux-mode=demo] header.top{background:#713f12;border-bottom:3px solid #fbbf24}
+body.zux .top-inner time{font-size:1.05rem!important}
+#ztd-ux-nav{max-width:1450px;margin:6px auto 0}
+#ztd-ux-nav .zux-row,#ztd-ux-nav .zux-quick,#ztd-ux-nav .zux-mode{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+#ztd-ux-nav .zux-row{justify-content:space-between}
+#ztd-ux-nav .zux-quick>a,#ztd-ux-nav .zux-quick>button{font-size:.82rem;min-height:40px}
+#ztd-ux-nav .zux-now{background:#b91c1c;color:white;border-color:#fca5a5;font-weight:750}
+#ztd-ux-nav .zux-mode{font-size:.8rem}
+#ztd-ux-nav #mode{width:auto;max-width:100%;min-height:40px}
+#ztd-ux-nav #status{font-size:.75rem;max-width:36ch;overflow-wrap:anywhere;margin:0}
+#ztd-ux-nav .zux-context{font-size:.8rem;color:var(--mint);margin:5px 0}
+#ztd-ux-nav .zux-primary{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}
+#ztd-ux-nav .zux-group{position:relative;min-width:0}
+#ztd-ux-nav .zux-trigger{width:100%;min-height:46px;font-weight:700;font-size:.92rem;background:#192d40;border:1px solid var(--line);border-radius:9px}
+#ztd-ux-nav .zux-trigger[aria-current=true]{border:2px solid var(--mint);color:var(--mint);background:#1b3d42}
+#ztd-ux-nav .zux-menu{position:absolute;top:calc(100% + 6px);left:0;width:max(100%,260px);max-width:calc(100vw - 24px);z-index:45;padding:7px;background:var(--card);border:1px solid var(--line);border-radius:10px;box-shadow:0 10px 28px #0008;max-height:58vh;overflow:auto}
+#ztd-ux-nav .zux-group:nth-last-child(-n+2) .zux-menu{left:auto;right:0}
+#ztd-ux-nav .zux-menu a,#ztd-ux-nav .zux-menu button{display:block;width:100%;min-height:44px;text-align:left;text-decoration:none;padding:10px;border:0;border-radius:6px;background:none;color:var(--text);font:inherit}
+#ztd-ux-nav .zux-menu a:hover,#ztd-ux-nav .zux-menu button:hover{background:#29465a}
+#ztd-ux-nav .zux-menu [aria-current=page]{color:var(--mint);background:#203d40}
+#ztd-ux-nav .zux-safety{font-size:.78rem;margin:5px 0 0}
+#ztd-ux-nav .zux-safety summary{color:var(--gold)}
+#ztd-ux-nav .zux-safety[open]{max-height:30vh;overflow:auto}
+@media(max-width:760px){
+body.zux{padding-bottom:calc(75px + env(safe-area-inset-bottom))}
+body.zux .top{padding:7px 9px!important}
+body.zux .layout{padding:8px!important}
+#ztd-ux-nav .zux-primary{position:fixed;bottom:0;left:0;right:0;background:#102235;z-index:60;padding:5px 5px calc(7px + env(safe-area-inset-bottom));border-top:1px solid var(--line);gap:4px}
+#ztd-ux-nav .zux-trigger{min-height:55px;font-size:.71rem;line-height:1.2;padding:6px 3px;white-space:normal;overflow-wrap:anywhere}
+#ztd-ux-nav .zux-menu{position:fixed;top:auto;bottom:calc(72px + env(safe-area-inset-bottom));left:8px!important;right:8px!important;width:auto;max-width:none;max-height:55vh}
+#ztd-ux-nav .zux-quick>a,#ztd-ux-nav .zux-quick>button{font-size:.75rem;min-height:38px;padding:5px 7px}
+#ztd-ux-nav #status{max-width:100%}
+body.zux #ztd-calendar{padding:10px!important}
+}
+@media print{#ztd-ux-nav{display:none!important}body.zux{padding:0!important}body.zux .layout{padding:0!important}}
+`;
+ // Publish the new UI only after the required original controls are present.
+ legacy.id=legacy.id||"ztd-ux-original";old.setAttribute("aria-controls",legacy.id);
+ modeWrap.append(modeLabel,mode);if(status)modeWrap.append(status);
+ row.append(quick,modeWrap);nav.append(row,context,primary,safety);d.head.append(style);h.append(nav);d.body.classList.add("zux");
+ const modeChanged=()=>{d.body.dataset.zuxMode=mode.value==="demo"?"demo":"live";};mode.addEventListener("change",modeChanged);modeChanged();
+ const aliases={"#daily":"oggi","#roads":"territorio","#startup":"sistema","#rules":"sistema","#drafts":"contenuti","#tools":"sistema","#qualifica":"contenuti","#allenamento-obiezioni":"oggi","#obiezioni":"oggi","#registro-notizie":"contenuti"};
+ const panelMap={daily:"oggi",roads:"territorio",startup:"sistema",rules:"sistema",drafts:"contenuti",tools:"sistema"};
+ function route(){
+  const hash=location.hash||"#calendario",cal=hash.startsWith("#calendario"),agenda=/^#agenda-[0-8]$/.test(hash),match=records.find(r=>r.items.some(i=>i.target===hash)),panel=$(hash.slice(1))?.closest('[role="tabpanel"]')?.id,rule=/^#regola-(?:[1-9]|10)$/.test(hash);
+  const id=cal||agenda?"oggi":match?.id||panelMap[panel]||aliases[hash]||(rule?"sistema":"oggi");
+  d.body.dataset.zuxView=cal?"calendar":agenda?"agenda":match||panel||aliases[hash]||rule?"section":"other";
+  for(const rec of records){rec.trigger.setAttribute("aria-current",String(rec.id===id));for(const {item,target} of rec.items){if(target===hash||cal&&target==="#calendario")item.setAttribute("aria-current","page");else item.removeAttribute("aria-current");}}
+  const rec=records.find(r=>r.id===id),item=rec?.items.find(i=>i.target===hash);
+  context.textContent=(rec?.label||"Oggi")+" / "+(cal?"Calendario operativo":agenda?"Attività programmata":item?.item.textContent||"Area di lavoro");
+  if(hash==="#plan90"){$("plan90")?.setAttribute("open","");}
+  close();
+ }
+ window.addEventListener("hashchange",()=>{route();requestAnimationFrame(route);});
+ d.addEventListener("pointerdown",e=>{if(open&&!open.menu.contains(e.target)&&!open.trigger.contains(e.target))close();});
+ d.addEventListener("keydown",e=>{if(e.key==="Escape"&&open){e.preventDefault();close(true);}});
+ $("zcal-routine")?.addEventListener("click",()=>{d.body.classList.toggle("zux-legacy",!d.body.classList.contains("ztd-calendar-main"));syncOld();});
+ const measure=()=>d.body.style.setProperty("--zux-header",Math.ceil(h.getBoundingClientRect().height)+"px");
+ if(typeof ResizeObserver!=="undefined")new ResizeObserver(measure).observe(h);else window.addEventListener("resize",measure);
+ route();measure();
+}
+if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init,{once:true});else init();
+})();
+</script>
 </body>
 </html>
