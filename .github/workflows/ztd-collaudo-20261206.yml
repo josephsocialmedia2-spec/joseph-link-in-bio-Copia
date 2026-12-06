@@ -1,0 +1,55 @@
+name: ZTD isolated browser collaudo
+on:
+  push:
+    branches: [ztd-collaudo-safe-20261206]
+    paths: ['.github/workflows/ztd-collaudo-20261206.yml']
+permissions:
+  contents: read
+jobs:
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630cae73d27597364a9af683
+        with:
+          persist-credentials: false
+      - name: Install isolated test dependency
+        run: npm install --prefix "$RUNNER_TEMP/ztd-qa" --no-audit --no-fund playwright@1.51.1
+      - name: Browser regression tests with synthetic local data
+        run: |
+          python3 -m http.server 8765 --bind 127.0.0.1 > /tmp/ztd-http.log 2>&1 &
+          node <<'NODE'
+          const {chromium}=require(process.env.RUNNER_TEMP+'/ztd-qa/node_modules/playwright');
+          const assert=require('node:assert/strict');
+          (async()=>{
+            const browser=await chromium.launch({executablePath:'/usr/bin/google-chrome',headless:true,args:['--no-sandbox']});
+            const base='http://127.0.0.1:8765/gestione/ztd/';
+            const ctx=await browser.newContext({timezoneId:'Europe/Rome',viewport:{width:1440,height:900}});
+            await ctx.route('**/*',r=>{const u=new URL(r.request().url());if(u.origin==='http://127.0.0.1:8765'&&u.pathname.startsWith('/gestione/ztd/'))return r.continue();return r.abort();});
+            const page=await ctx.newPage(),errors=[];
+            page.on('pageerror',e=>errors.push(String(e)));
+            const day=new Intl.DateTimeFormat('sv-SE',{timeZone:'Europe/Rome',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
+            const livePlan={start:day,days:{[day]:{checks:{0:true},values:{0:7}}}};
+            const liveKpi={[day]:{data_aggiornamento:day,ciclo_attivo:'Ciclo 1 - Avigliana',kpi_nuovi_target:10,kpi_nuovi_fatti:3,kpi_followup_target:5,kpi_followup_fatti:2,appuntamenti_fatti:1,coda_arretrati:0}};
+            await page.addInitScript(({livePlan,liveKpi,day})=>{if(!localStorage.getItem('ztd-qa-initialized')){localStorage.setItem('ztd-qa-initialized','1');localStorage.setItem('ztd.plan90.v1',JSON.stringify(livePlan));localStorage.setItem('ztd-crm-kpi-v2',JSON.stringify(liveKpi));localStorage.setItem('ztd-crm-checklist-v2',JSON.stringify({[day]:{'0-0':true}}));}},{livePlan,liveKpi,day});
+            await page.goto(base+'#calendario');
+            await page.locator('#ztd-ux-nav').waitFor();
+            const check=async(label,fn)=>{await fn();console.log('PASS '+label);};
+            const hash=async(h)=>{await page.evaluate(h=>location.hash=h,h);await page.waitForTimeout(300);};
+            const mode=async(m)=>{await page.locator('#mode').selectOption(m);await page.waitForTimeout(200);};
+            const store=async(k)=>page.evaluate(k=>JSON.parse(localStorage.getItem(k)||'null'),k);
+            const visible=async(sel)=>assert.equal(await page.locator(sel).isVisible(),true,sel+' not visible');
+            await check('calendar opens and main menu available',async()=>{await visible('#ztd-calendar');await visible('#ztd-ux-nav');await visible('#nw-calendar-quick');});
+            await check('calendar day/week/month views',async()=>{for(const v of ['day','week','month']){await page.locator('#ztd-calendar [data-view="'+v+'"]').click();assert.equal(await page.locator('#ztd-calendar [data-view="'+v+'"]').getAttribute('aria-pressed'),'true');}});
+            await check('daily route and original modules',async()=>{for(const [h,sel] of [['#daily','#daily'],['#omi-presidio','#roads'],['#primi-14-giorni','#startup'],['#attivita-divieti','#rules'],['#notizie-qualifica','#drafts'],['#strumenti-report','#tools'],['#agenda-0','#agenda-work'],['#ztd-networking','#ztd-networking'],['#plan90','#plan90']]){await hash(h);await visible(sel);}});
+            await check('existing live 90-day data loaded without changes',async()=>{assert.equal(await page.locator('#p90kpi input').first().inputValue(),'7');assert.deepEqual(await store('ztd.plan90.v1'),livePlan);});
+            await check('plan90 simulation cannot modify live state',async()=>{await mode('demo');assert.equal(await page.locator('#p90kpi input').first().inputValue(),'0');await page.locator('#p90kpi input').first().fill('11');await page.locator('#p90kpi input').first().dispatchEvent('change');assert.equal((await store('ztd.plan90.v1-demo')).days[day].values[0],11);assert.deepEqual(await store('ztd.plan90.v1'),livePlan);await mode('live');assert.equal(await page.locator('#p90kpi input').first().inputValue(),'7');});
+            await check('CRM KPI and checklist mode isolation',async()=>{await hash('#calendario');await visible('#crm-kpi-ztd');assert.match(await page.locator('#crm-kpi-ztd').innerText(),/3 \/ 10/);await mode('demo');assert.match(await page.locator('#crm-kpi-ztd').innerText(),/Nessun KPI importato/);await page.locator('#crm-kpi-ztd textarea').fill(JSON.stringify(liveKpi[day]));await page.getByRole('button',{name:'Importa KPI CRM',exact:true}).click();assert.deepEqual(await store('ztd-crm-kpi-v2-demo'),liveKpi);assert.deepEqual(await store('ztd-crm-kpi-v2'),liveKpi);await page.locator('#crm-kpi-ztd details').first().locator('summary').click();await page.locator('#crm-kpi-ztd input[type=checkbox]').first().check();assert.equal((await store('ztd-crm-checklist-v2-demo'))[day]['0-0'],true);assert.equal((await store('ztd-crm-checklist-v2'))[day]['0-0'],true);});
+            await check('calendar add demo event and live isolation',async()=>{await page.locator('#zcal-new summary').click();await page.locator('#zcal-title').fill('ZTD QA SYNTHETIC');await page.locator('#zcal-eventdate').fill(day);await page.locator('#zcal-start').fill('10:05');await page.locator('#zcal-end').fill('10:35');await page.locator('#zcal-form button[type=submit]').click();const demo=await store('case247-ztd-unificata-v1-demo');assert(demo.calendarEvents.some(e=>e.title==='ZTD QA SYNTHETIC'));await mode('live');const live=await store('case247-ztd-unificata-v1-live');assert(!live?.calendarEvents?.some(e=>e.title==='ZTD QA SYNTHETIC'));});
+            await check('networking checklist and reload persistence',async()=>{await mode('demo');await hash('#ztd-networking');await visible('#ztd-networking');await page.locator('#ztd-networking input[type=checkbox]').first().check();assert.equal((await store('ztd-real-estate-networking-v1-demo')).days[day].checks['0-0'],true);assert.equal(await store('ztd-real-estate-networking-v1-live'),null);await page.reload();await page.locator('#ztd-ux-nav').waitFor();await mode('demo');assert.equal(await page.locator('#ztd-networking input[type=checkbox]').first().isChecked(),true);});
+            await check('networking followup and KPI',async()=>{const r=page.locator('#ztd-networking');await r.getByRole('button',{name:'Follow-up',exact:true}).click();await r.locator('form input[type=text],form input:not([type])').first().fill('QA-001');await r.locator('form input[type=checkbox]').check();await r.getByRole('button',{name:'Programma richiamo',exact:true}).click();let s=await store('ztd-real-estate-networking-v1-demo');assert.equal(s.followups[0].ref,'QA-001');assert.equal(s.followups[0].due-s.followups[0].created,86400000);await r.getByRole('button',{name:'Eseguito',exact:true}).click();s=await store('ztd-real-estate-networking-v1-demo');assert.equal(s.followups[0].status,'done');await r.getByRole('button',{name:'KPI',exact:true}).click();await r.locator('input[type=number]').first().fill('4');await r.locator('input[type=number]').first().dispatchEvent('change');assert.equal((await store('ztd-real-estate-networking-v1-demo')).days[day].values[0],4);});
+            await check('mobile navigation usable at 390px',async()=>{await page.setViewportSize({width:390,height:844});await hash('#calendario');await page.locator('#ztd-ux-nav .zux-trigger').first().click();await visible('#zux-menu-oggi');await page.locator('#zux-menu-oggi a[href="#ztd-networking"]').click();await visible('#ztd-networking');const v=await page.locator('#ztd-ux-nav .zux-primary').boundingBox();assert(v.y>=0&&v.y+v.height<=845);});
+            await check('no uncaught browser errors',async()=>assert.deepEqual(errors,[]));
+            await browser.close();console.log('ZTD BROWSER QA COMPLETE');
+          })().catch(e=>{console.error(e);process.exit(1)});
+          NODE
