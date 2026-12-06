@@ -67,6 +67,28 @@ jobs:
             await check('restored values visible after reload; original navigation available',async()=>{await p.evaluate(()=>location.hash='#plan90');await p.waitForTimeout(200);assert.equal(await p.locator('#p90kpi input').first().inputValue(),'91');await p.evaluate(()=>location.hash='#calendario');await p.waitForTimeout(200);assert.match(await p.locator('#crm-kpi-ztd').innerText(),/9 \/ 10/);await p.locator('#ztd-calendar [data-view="week"]').click();assert.equal(await p.locator('#ztd-calendar [data-view="week"]').getAttribute('aria-pressed'),'true');});
             await check('missing keys restored without deleting existing or absent-from-file keys',async()=>{await p.evaluate(()=>{localStorage.removeItem('ztd-real-estate-networking-v1-demo');location.hash='#backup-ripristino';});await p.waitForTimeout(200);await p.locator('#ztd-full-backup summary').click();await p.locator('#ztd-full-restore-scope').selectOption('demo');await load(backup);assert.equal(await entry('ztd-real-estate-networking-v1-demo').isChecked(),true);await prepare();await click('#ztd-full-apply');await p.locator('#ztd-full-reload').waitFor();const s=await store();assert.equal(s['ztd-real-estate-networking-v1-demo'],before['ztd-real-estate-networking-v1-demo']);assert.equal(s['UNRELATED_APP_SECRET'],before['UNRELATED_APP_SECRET']);assert.equal(JSON.parse(s['ztd.plan90.v1']).days[day].values[0],91);await p.locator('#ztd-full-reload-now').click();await p.locator('#ztd-full-export').waitFor({state:'attached'});});
             await check('mobile backup accessible and legacy backup retained',async()=>{await p.setViewportSize({width:390,height:844});await p.evaluate(()=>location.hash='#backup-ripristino');await p.waitForTimeout(200);await p.locator('#ztd-full-backup summary').click();assert(await p.locator('#ztd-full-export').isVisible());assert(await p.locator('#backup').isVisible());assert(await p.locator('#restore').isVisible());});
+            await check('all environments restore into a fresh browser without modifying shared keys',async()=>{
+              const fresh=await browser.newContext({timezoneId:'Europe/Rome',viewport:{width:1440,height:900},acceptDownloads:true});
+              await fresh.route('**/*',r=>{const u=new URL(r.request().url());return u.protocol==='blob:'||u.protocol==='data:'||u.origin==='http://127.0.0.1:8765'&&u.pathname.startsWith('/gestione/ztd/')?r.continue():r.abort();});
+              const q=await fresh.newPage(),errs=[];q.on('pageerror',e=>errs.push(String(e)));q.on('dialog',dlg=>dlg.accept());
+              await q.goto(base+'#backup-ripristino');await q.locator('#ztd-full-export').waitFor({state:'attached'});
+              await q.evaluate(()=>{localStorage.setItem('UNRELATED_FRESH','untouched');localStorage.setItem('sop_dashboard_v1','{"fresh":true}');});
+              await q.locator('#ztd-full-backup summary').click();await q.locator('#ztd-full-restore-scope').selectOption('all');
+              await q.locator('#ztd-full-file').setInputFiles({name:'qa-full.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify(backup))});
+              await q.waitForFunction(()=>/File convalidato/.test(document.getElementById('ztd-full-status').textContent));
+              const shared=['sop_dashboard_v1','sop_leads_v1','case247-sop01-appointments-v1'];
+              assert.equal(await q.locator('#ztd-full-preview input:checked').count(),backup.entries.filter(e=>!shared.includes(e.key)).length);
+              await q.evaluate(()=>{window.__safety=null;const old=URL.createObjectURL.bind(URL);URL.createObjectURL=b=>{b.text().then(x=>window.__safety=x);return old(b);};});
+              await q.locator('#ztd-full-safety').evaluate(e=>e.scrollIntoView({block:'center'}));await q.locator('#ztd-full-safety').click();await q.waitForFunction(()=>window.__safety);
+              assert.equal(JSON.parse(await q.evaluate(()=>window.__safety)).entries.some(e=>e.key==='UNRELATED_FRESH'),false);
+              await q.locator('#ztd-full-ack').check();await q.locator('#ztd-full-apply').evaluate(e=>e.scrollIntoView({block:'center'}));await q.locator('#ztd-full-apply').click();await q.locator('#ztd-full-reload').waitFor();
+              const after=await q.evaluate(()=>Object.fromEntries(Array.from({length:localStorage.length},(_,i)=>localStorage.key(i)).map(k=>[k,localStorage.getItem(k)])));
+              for(const e of backup.entries.filter(e=>!shared.includes(e.key)))assert.equal(after[e.key],e.raw,e.key);
+              assert.equal(after.sop_dashboard_v1,'{"fresh":true}');assert.equal(after.sop_leads_v1,undefined);assert.equal(after['case247-sop01-appointments-v1'],undefined);assert.equal(after.UNRELATED_FRESH,'untouched');
+              await q.locator('#ztd-full-reload-now').click();await q.locator('#ztd-full-export').waitFor({state:'attached'});
+              await q.evaluate(()=>location.hash='#plan90');await q.waitForTimeout(200);assert.equal(await q.locator('#p90kpi input').first().inputValue(),'7');
+              await q.locator('#mode').selectOption('demo');assert.equal(await q.locator('#p90kpi input').first().inputValue(),'7');assert.deepEqual(errs,[]);await fresh.close();
+            });
             await check('no uncaught browser errors',async()=>assert.deepEqual(errors,[]));
             console.log('ZTD BACKUP QA COMPLETE',JSON.stringify(failures));await browser.close();assert.deepEqual(failures,[]);
           })().catch(e=>{console.error(e);process.exit(1)});
