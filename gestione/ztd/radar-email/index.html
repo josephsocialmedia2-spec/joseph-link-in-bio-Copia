@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'"><title>ZTD · Radar annunci da email</title>
+<style>
+:root{color-scheme:dark;font:16px/1.5 system-ui,sans-serif;background:#111827;color:#f8fafc}*{box-sizing:border-box}body{margin:0;padding:24px}main{max-width:780px;margin:auto}h1{font-size:clamp(25px,4vw,36px);line-height:1.15;margin:6px 0 12px}p{margin:0 0 14px}.eyebrow{font-size:12px;letter-spacing:.13em;color:#93c5fd;font-weight:800}.panel{border:1px solid #475569;background:#1f2937;border-radius:14px;padding:20px;margin:16px 0}.flow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:.88rem;color:#cbd5e1}.node{background:#172132;border:1px solid #475569;border-radius:8px;padding:7px 10px}.btn,button{display:inline-block;font:inherit;font-weight:700;border-radius:8px;border:1px solid #64748b;background:#172132;color:#f8fafc;padding:10px 14px;text-decoration:none;cursor:pointer;margin:4px 4px 4px 0}.primary{background:#1d4ed8;border-color:#93c5fd}.muted{color:#cbd5e1;font-size:.9rem}input{display:block;width:100%;font:inherit;background:#111827;color:#f8fafc;border:1px solid #64748b;border-radius:8px;padding:12px;margin:7px 0}summary{cursor:pointer;font-weight:700}a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{outline:2px solid #93c5fd;outline-offset:3px}[hidden]{display:none!important}
+</style></head>
+<body><main><p class="eyebrow">ZTD · ACQUISIZIONE IMMOBILIARE</p><h1>Radar annunci da email</h1><p class="muted">Dagli alert ricevuti alla coda delle opportunità, senza duplicare il CRM.</p>
+<div class="flow" aria-label="Flusso operativo"><span class="node">Email portali</span><span>→</span><span class="node">Filtro e deduplica</span><span>→</span><span class="node">Radar privato</span><span>→</span><span class="node">Verifica e CRM</span></div>
+<section class="panel"><h2>Archivio privato</h2><p>Apri il registro riservato per esaminare gli annunci, i KPI, il log delle scansioni e il dossier comparativo.</p><a id="open" class="btn primary" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer" hidden>Apri radar privato →</a><p id="status" role="status" class="muted"></p><details id="config"><summary>Configura il collegamento al foglio privato</summary><label for="sheet">URL Google Sheets o ID del foglio</label><input id="sheet" autocomplete="off" spellcheck="false" placeholder="https://docs.google.com/spreadsheets/d/…/edit"><button type="button" id="save">Salva collegamento</button><button type="button" id="clear">Dimentica collegamento</button><p class="muted">Si conserva soltanto l'ID del foglio nel browser. Nessuna credenziale, dato immobiliare o recapito viene salvato in questa pagina pubblica. Il foglio resta protetto dai permessi Google.</p></details></section>
+<section class="panel"><h2>Prossima azione</h2><p>Verifica disponibilità, natura del venditore, raggio territoriale e presupposto di contatto. Solo gli esiti reali passano al CRM operativo. Le quotazioni OMI non rappresentano prezzi di compravendita effettivi.</p><a class="btn" href="../../acquisizione-farming/crm/">CRM acquisizione</a><a class="btn" href="../#omi-presidio">Presidio OMI</a></section><a class="btn" href="../#ztd-networking">← Torna alla mappa concettuale</a></main>
+<script>
+"use strict";
+const KEY="ztd-radar-email-private-sheet-v1";
+const $=id=>document.getElementById(id);
+function sheetId(raw){
+ const value=String(raw||"").trim();
+ if(/^[A-Za-z0-9_-]{20,150}$/.test(value))return value;
+ return value.match(/^https:\/\/docs\.google\.com\/spreadsheets\/d\/([A-Za-z0-9_-]{20,150})(?:\/[^\s]*)?$/)?.[1]||"";
+}
+function read(){try{return sheetId(localStorage.getItem(KEY));}catch{return "";}}
+function show(id,notice){$("open").hidden=!id;if(id)$("open").href="https://docs.google.com/spreadsheets/d/"+id+"/edit";else $("open").removeAttribute("href");$("status").textContent=notice||(id?"Collegamento configurato. Apri il foglio con il tuo account autorizzato.":"Collega il registro privato una sola volta.");$("config").open=!id;$("sheet").value=id||"";}
+function save(id){try{localStorage.setItem(KEY,id);show(id);return true;}catch{show(id,"Collegamento utilizzabile in questa sessione; salvataggio locale non disponibile.");return false;}}
+let existing=read(),incoming="";
+try{incoming=sheetId(new URLSearchParams(location.hash.slice(1)).get("sheet"));}catch{}
+if(incoming&&!existing){save(incoming);}else if(incoming&&existing!==incoming){show(existing,"È presente un collegamento diverso. Verifica prima di sostituirlo.");$("config").open=true;$("sheet").value=incoming;}else{show(existing);}
+if(location.hash){history.replaceState(null,"",location.pathname+location.search);}
+$("save").onclick=()=>{const id=sheetId($("sheet").value);if(!id){$("status").textContent="Inserisci un ID o URL Google Sheets valido.";return;}const previous=read();if(previous&&previous!==id&&!confirm("Sostituire soltanto il collegamento locale al foglio?"))return;save(id);};
+$("clear").onclick=()=>{if(!confirm("Dimenticare il collegamento locale? I dati del foglio non verranno modificati."))return;try{localStorage.removeItem(KEY);}catch{}show("");};
+</script></body></html>
