@@ -766,7 +766,7 @@ const opsRotation=[
 ];
 const opsResults=["Pubblicazioni effettive e richieste PDF","Esiti reali nel CRM","Nessuna attività programmata","KPI aggregati","Materiali controllati","Esiti e diario","KPI e piano successivo","Orario effettivo da verificare su Classroom","Studio secondo disponibilità"];
 const opsPaths={farming:"../acquisizione-farming/",crm:"../acquisizione-farming/crm/",history:"../acquisizione-farming/storico/",letters:"../lettere-stampa/",avi1:"../lettere-stampa/mercato/?zona=AVI-01",avi2:"../lettere-stampa/mercato/?zona=AVI-02",editorial:"../piano-editoriale/",magazine:"../rivista/",reader:"../rivista/sfoglia/",omi:"#omi-presidio",report:"#report-stampa",sop:"https://josephsocialmedia2-spec.github.io/leadcontattipdf/"};
-const ops=el("section",undefined,"nw-ops"),opsTitle=el("h3","Giornata operativa"),opsDaily=el("div"),opsDayMenu=el("div",undefined,"row"),opsWeekly=el("div"),opsFocus=el("p","","muted");
+const ops=el("section",undefined,"nw-ops"),opsTitle=el("h3","Giornata operativa"),opsDaily=el("div"),opsDayMenu=el("div",undefined,"row"),opsFocus=el("p","","muted");
 ops.id="nw-operativita-giornaliera";ops.append(opsTitle,el("p","Routine ricorrente dal 2 dicembre 2026. La guida storica e la SOP non costituiscono orari aggiuntivi. Il calendario esistente rimane il registro degli eventi effettivi. Le attività di networking della mappa sono azioni da coordinare con queste fasce, non nuovi appuntamenti.","muted"),opsDayMenu,opsFocus,opsDaily);
 function opsLink(label,href){return link(label,href);}
 function opsLinks(items){const a=el("div",undefined,"row");for(const [title,href] of items)a.append(opsLink(title,href));return a;}
@@ -784,7 +784,8 @@ const letterSpecs=[
 letterSpecs.forEach(([title,headline,price,href],i)=>{const a=el("article",undefined,"entry");a.append(el("h3",title),el("strong",headline),el("p",price),el("p","A5 orizzontale fronte/retro · ritratto · tre immobili · QR rivista · OMI sul retro. Bozza da controllare e stampare nel modulo originale.","muted"),opsLinks([["Apri lettera e stampa",href],["Rivista sfogliabile",opsPaths.reader]]));const roadList=el("div");for(const [n,street] of opsRoads[i].entries()){const line=el("div",undefined,"nw-ops-road");line.append(el("span",(n+1)+". "+street),opsLink("Mappa",opsMap(street)));roadList.append(line);}a.append(opsDetail(opsRoads[i].length+" vie commerciali",roadList));lettersGrid.append(a);});
 opsReference.append(lettersGrid);
 const rotations=opsTable(["Giorno","Zona / attività","Percorso"],opsRotation.map((x,i)=>[weekDays[i][0],...x]));
-opsReference.append(opsDetail("Rotazione settimanale presidio OMI",rotations),opsLinks([["Farming e registro consegne",opsPaths.farming],["Diario storico",opsPaths.history],["Lettere e archivio",opsPaths.letters],["Presidio OMI e dossier",opsPaths.omi]]));
+const territorialNotes=el("div");for(const v of opsData.streets){const card=el("article",undefined,"entry");card.append(el("strong",(v.code||"Zona da verificare")+" · "+v.street),el("p",v.note,"muted"),opsLink("Mappa",opsMap(v.street)));territorialNotes.append(card);}
+opsReference.append(opsDetail("Rotazione settimanale presidio OMI",rotations),opsDetail("8 vie del presidio OMI · verifiche e mappe",territorialNotes),opsLinks([["Farming e registro consegne",opsPaths.farming],["Diario storico",opsPaths.history],["Lettere e archivio",opsPaths.letters],["Presidio OMI e dossier",opsPaths.omi]]));
 const quotes=opsData.omi.quotes,zoneSelect=el("select"),quoteResults=el("div");
 for(const v of ["Tutte",...new Set(quotes.map(q=>q.zone))]){const o=el("option",v);o.value=v;zoneSelect.append(o);}
 const zl=el("label","Filtra per zona OMI");zl.append(zoneSelect);
@@ -797,8 +798,9 @@ opsReference.append(opsDetail("Facebook Avigliana · 20 bozze dicembre 2026",fbB
 const opsResource=el("div");opsResource.append(opsLinks([["Farming immobiliare",opsPaths.farming],["CRM acquisizione",opsPaths.crm],["Storico Farming",opsPaths.history],["Lettere e stampa",opsPaths.letters],["Piano editoriale",opsPaths.editorial],["Centro editoriale rivista",opsPaths.magazine],["SOP Lead PDF",opsPaths.sop],["Report e KPI",opsPaths.report]]),el("p","Gli archivi delle lettere AVI-01/AVI-02 e del registro strade Farming restano nei moduli originali: non risultano esplicitamente inclusi nel backup generale ZTD censito. Questa vista non effettua migrazioni o nuovi salvataggi.","muted"));
 opsReference.append(opsDetail("Strumenti e registri collegati",opsResource));
 ops.append(opsReference);
+let opsStamp="";
 function renderOperational(){
- const iso=selected(),start=monday(iso),wd=new Date(iso+"T12:00:00Z").getUTCDay();opsDayMenu.replaceChildren();opsDaily.replaceChildren();opsWeekly.replaceChildren();
+ const iso=selected(),start=monday(iso),wd=new Date(iso+"T12:00:00Z").getUTCDay(),stamp=iso+"|"+today()+"|"+typeof window.ZTDOperationalReadModel;if(opsStamp===stamp)return;opsStamp=stamp;opsDayMenu.replaceChildren();opsDaily.replaceChildren();
  for(let i=0;i<6;i++){const day=addDays(start,i),b=btn(weekDays[i][0],()=>{date.value=day;render();});b.setAttribute("aria-pressed",String(day===iso));opsDayMenu.append(b);}
  opsTitle.textContent="Giornata operativa · "+showDay(iso)+(iso===today()?" · OGGI":"");
  if(wd===0){opsFocus.textContent="Domenica: nessuna routine ricorrente. Seleziona un giorno lavorativo.";return;}
@@ -814,7 +816,7 @@ function renderOperational(){
  for(const [i,e] of events.entries()){
   const a=el("article",undefined,"entry");a.append(el("p",e.start+" – "+e.end,"gold"),el("h3",e.title),el("p",e.notes),el("p","Risultato da registrare: "+opsResults[i],"muted"));
   if(e.kind==="Social")a.append(el("p","Cinque profili: apri ciascuno, verifica il testo e registra solo pubblicazioni effettive nel modulo originale.","muted"),opsLinks([["SOP Lead PDF",opsPaths.sop],["Post e materiali",opsPaths.editorial]]));
-  if(e.id.endsWith("immobiliare-v2")){a.append(el("strong","Dove: "+rot.join(" — ")),el("p","Farming: punti caldi (30 min), censimento (15 min), notizia e qualifica. Registra fonte, zona, via/civico, note e presupposto di contatto nel CRM. Richiamo richiesto entro 2 ore; nessuna chiamata automatica.","muted"),opsLinks([["Farming",opsPaths.farming],["CRM",opsPaths.crm],["Lettere A5 AVI-01",opsPaths.avi1],["Lettere A5 AVI-02",opsPaths.avi2],["SOP timer 50/10",opsPaths.sop]]));}
+  if(e.id.endsWith("immobiliare-v2")){a.append(el("strong","Dove: "+rot.join(" — ")),el("p","Farming: punti caldi (30 min), censimento (15 min), notizia e qualifica. Registra fonte, zona, via/civico, note e presupposto di contatto nel CRM. Richiamo richiesto entro 2 ore; nessuna chiamata automatica.","muted"),opsLinks([["Farming",opsPaths.farming],["CRM",opsPaths.crm],["Lettere A5 AVI-01",opsPaths.avi1],["Lettere A5 AVI-02",opsPaths.avi2],["SOP timer 50/10",opsPaths.sop]]));const streets=opsData.streets.filter(v=>v.code===rot[0]);for(const v of streets){const road=el("div",undefined,"entry");road.append(el("strong",v.street),el("p",v.note,"muted"),opsLink("Apri mappa della via",opsMap(v.street)));a.append(road);}}
   if(e.id.endsWith("marketing-v2"))a.append(opsLinks([["Lettere e stampa",opsPaths.letters],["Rivista",opsPaths.magazine],["Piano editoriale",opsPaths.editorial]]));
   if(e.id.endsWith("followup-v2"))a.append(btn("Apri coda follow-up Networking",()=>select(2)));
   if(e.id.endsWith("piano-v2"))a.append(btn("Apri KPI Networking",()=>select(3)),opsLink("Report ZTD",opsPaths.report));
