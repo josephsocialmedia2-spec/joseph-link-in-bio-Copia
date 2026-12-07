@@ -246,7 +246,7 @@ document.addEventListener('DOMContentLoaded',()=>{
  ];
  const fbLinks=[['Joseph Malafronte','https://www.facebook.com/profile.php?id=61595642657897'],['Case in Vendita Almese','https://www.facebook.com/profile.php?id=61597100575007'],['Case in Vendita Avigliana','https://www.facebook.com/profile.php?id=61597000709278'],['Josephsocialmedia','https://www.facebook.com/josephsocial.official/'],['Case in Vendita Villar Dora','https://www.facebook.com/profile.php?id=61597036888260']];
  const workLinks={letters:[['Lettere A, B, C','../acquisizione-farming/#lettere'],['Stampa AVI-01','../lettere-stampa/mercato/?zona=AVI-01'],['Stampa AVI-02','../lettere-stampa/mercato/?zona=AVI-02']], magazine:[['Rivista sfogliabile','../rivista/sfoglia/'],['Gestione rivista','../rivista/']], editorial:[['Piano editoriale','../piano-editoriale/']], territory:[['Presidio OMI e vie','#roads'],['Acquisizione territoriale','../acquisizione-farming/']], school:[['Scuola Audio OCME','../scuola-audio/'],['Classroom','https://classroom.google.com/']]};
- function recurring(date){
+ function recurring(date, materialRequest){
  const weekday=new Date(date+'T12:00:00Z').getUTCDay();if(weekday===0||date<'2026-11-30')return [];
  const p=editorialTopics[weekday-1],monday=date==='2026-11-30',weekNumber=Math.floor((+new Date(date+'T12:00:00Z')-+new Date('2026-11-30T12:00:00Z'))/604800000),newWeek=weekNumber===0;
  const signature='\n\nJoseph Malafronte · Marketing e visibilità immobiliare\nWhatsApp 371 370 8294\nVisite e trattative: agenzia immobiliare partner.';
@@ -254,6 +254,7 @@ document.addEventListener('DOMContentLoaded',()=>{
  const video='APERTURA: '+p.hook+'\nSVILUPPO: '+p.body+'\nCHIUSURA: Se vuoi approfondire il percorso di promozione di casa tua, scrivimi al 371 370 8294.\nVISUAL: '+p.visual+'\nUsa solo immagini proprie o autorizzate.';
  const letter='Gentile Proprietario/a,\n\n'+p.letter+'\n\nSe desidera approfondire, può contattarmi senza impegno.\nCordiali saluti'+signature;
  const article=p.theme+' a '+p.town+'\n\n'+p.hook+'\n\n'+p.body+'\n\nPer chi sta valutando la vendita, è utile organizzare le informazioni disponibili e confrontarsi con professionisti competenti. Non si tratta di una stima del prezzo né di una promessa di vendita.';
+ if(materialRequest==="ztd-read-materials")return {town:p.town,theme:p.theme,hook:p.hook,body:p.body,visual:p.visual,post,video,letter,article};
  const result=[];const add=(id,start,end,title,kind,notes,links=[],draft='',extra={})=>result.push({id:'routine-'+date+'-'+id,date,start,end,title,kind,notes,links,draft,done:false,...extra});
  const editorialNote=newWeek?'Testi della settimana predisposti: controlla prima dell’utilizzo.':'Modello ricorrente: contenuto da aggiornare prima della pubblicazione; nessuna notizia nuova verificata.';
  if(date>='2026-12-02'){
@@ -280,6 +281,8 @@ document.addEventListener('DOMContentLoaded',()=>{
  if(!monday)add('report','15:40','16:00','Report e pianificazione','Report','Registra risultati e priorità per domani.',[['CRM',files.crm],['Report ZTD','#report-stampa']]);
  return result;
  }
+ // Modello consultivo della routine: nessuna scrittura nel calendario o nel CRM.
+ window.ZTDOperationalReadModel=iso=>({events:recurring(iso),materials:recurring(iso,"ztd-read-materials")});
  const routineDates=()=>{const days=new Set();const start=weekStart(chosen),monthStart=chosen.slice(0,7)+'-01';for(let i=-7;i<49;i++)days.add(addDays(monthStart,i));for(let i=-7;i<14;i++)days.add(addDays(start,i));return [...days];};
 
 
@@ -746,7 +749,83 @@ const dialogButtons=el("div",undefined,"row");dialogButtons.append(btn("Copia te
 dialog.append(dialogTitle,contactLabel,scriptText,el("p","Verifica il ruolo, il contesto e il canale prima dell’uso. Nessun invio automatico.","muted"),dialogMsg,dialogButtons);
 const objectionBox=el("div",undefined,"row");for(const [title,body] of weekObjections)objectionBox.append(btn(title,()=>openWeekScript(title,body)));
 const weekLinks=el("div",undefined,"row");weekLinks.append(link("Presidio OMI","#omi-presidio"),link("Agenda ZTD","#calendario"),link("CRM operativo","../acquisizione-farming/crm/"),link("SOP Lead PDF","https://josephsocialmedia2-spec.github.io/leadcontattipdf/"),btn("Coda follow-up",()=>select(2)),btn("KPI networking",()=>select(3)));
-weekPane.append(el("h3","Mappa operativa settimanale · Esperto di zona"),el("p","Da lunedì a sabato: 12 attività di networking, complementari alla guida ZTD e alla SOP. Le spunte indicano l’esecuzione di queste attività, non il completamento automatico delle fasce o dei KPI.","muted"),weekProfile,weekNav,weekStatus,weekBar,weekGrid,el("h3","Gestione delle obiezioni"),objectionBox,el("h3","Collegamenti operativi"),weekLinks,dialog);
+
+/* Vista operativa integrata: routine corrente + materiali e fonti del supplemento 16.
+   Non salva nuovi contatori e non programma pubblicazioni o consegne. */
+const opsRoads=[["Via Francesca e Giovanni Falcone","Via Carlo Alberto dalla Chiesa","Via Paolo Borsellino","Via dei Testa","Via Mompellato","Via Don Balbiano","Via Carlo Collodi","Via Salvo D’Acquisto","Piazzale Salvo D’Acquisto","Via Benedetto Croce","Corso Torino","Strada Antica di Francia","Nuova Strada","Via Rossetti"],["Via Monte Cuneo","Via Ceresole","Via Chiattera","Via Domenico Micheletta","Via delle Vigne","Via Don Alberto Milano"]];
+const opsFbSlots=[["1","2026-12-01 12:00","Chalet a Avigliana: Soggiorno con cucina a vista e stufa a pellet.","1","435706732","Bozza"],["2","2026-12-02 16:00","Cessione attività a Avigliana: Attività avviata con locali già arredati.","1","435707084","Bozza"],["3","2026-12-03 18:00","Cessione attività a Avigliana: Bar, ristorante e tabacchi con una lunga storia. Attività avviata con locali già arredati.","1","435707260","Bozza"],["4","2026-12-04 20:00","Chalet a Avigliana: Chalet con cortile privato e terrazzino. Soggiorno con cucina a vista e stufa a pellet.","1","435707306","Bozza"],["5","2026-12-07 08:00","APPARTAMENTO IN VENDITA A SANT’AMBROGIO DI TORINO IN PIAZZA DEL COMUNE","1","421950888","Bozza"],["6","2026-12-08 12:00","BILOCALE IN VENDITA A SANT’AMBROGIO","1","421951238","Bozza"],["7","2026-12-09 16:00","MAGAZZINO IN VENDITA A SANT’AMBROGIO DI TORINO DI 40 MQ","1","421951337","Bozza"],["8","2026-12-10 18:00","BILOCALE IN VENDITA A SANT’AMBROGIO DISPONIBILE SUBITO","1","421952809","Bozza"],["9","2026-12-11 20:00","CASA IN VENDITA A SANT’AMBROGIO CON DOPPIA ESPOSIZIONE E RISCALDAMENTO AUTONOMO","1","421953063","Bozza"],["10","2026-12-14 08:00","CASA INDIPENDENTE IN VENDITA A SANT'AMBROGIO DI TORINO CON TERRAZZO E GIARDINO","1","421953181","Bozza"],["11","2026-12-15 12:00","MAGAZZINO IN VENDITA A SANT’AMBROGIO DI TORINO DI 40 MQ","1","421953285","Bozza"],["12","2026-12-16 16:00","PORZIONE DI VILLA IN VENDITA A SANT’AMBROGIO CON GIARDINO E PISCINA","1","421953396","Bozza"],["13","2026-12-17 18:00","TERRENO AGRICOLO IN VENDITA A SANT’AMBROGIO DI TORINO DI CIRCA 2.000 MQ","1","421953530","Bozza"],["14","2026-12-18 20:00","MAGAZZINO IN VENDITA A SANT’AMBROGIO DI TORINO DI 40 MQ","1","421953701","Bozza"],["15","2026-12-21 08:00","Bilocale a Sant'Ambrogio di Torino: Due locali in centro paese.","1","435705896","Bozza"],["16","2026-12-22 12:00","Appartamento a Torino: A Torino, in Corso Francia, con cucina abitabile.","1","435705940","Bozza"],["17","2026-12-23 16:00","Monolocale a Rubiana: 30 mq con bagno e disimpegno.","1","435705985","Bozza"],["18","2026-12-24 18:00","Bilocale a Collegno: 55 mq con due locali e cantina da verificare.","1","435706038","Bozza"],["19","2026-12-25 20:00","Bilocale a Sant'Ambrogio di Torino: 50 mq, balcone e servizi a portata di mano.","1","435706082","Bozza"],["20","2026-12-28 08:00","Appartamento a Torino: Due camere, bagno e cantina, al terzo piano.","1","435706124","Bozza"]];
+const opsFarmSource="b3320518ef2d47996eb3ad6cb758bfaa57ce6d30";
+const opsData=JSON.parse($("source-data").textContent);
+const opsRotation=[
+ ["C1","Via Suppo · Via Reano · Via Sant’Agostino"],
+ ["C2","Corso Europa"],
+ ["B2B","Studi professionali · contatti consentiti"],
+ ["D1","Via Drubiaglio · Via Villardora"],
+ ["Recupero","Verifiche, recuperi e follow-up"],
+ ["Presidio sociale","Nessuna nuova via OMI assegnata dal piano"]
+];
+const opsResults=["Pubblicazioni effettive e richieste PDF","Esiti reali nel CRM","Nessuna attività programmata","KPI aggregati","Materiali controllati","Esiti e diario","KPI e piano successivo","Orario effettivo da verificare su Classroom","Studio secondo disponibilità"];
+const opsPaths={farming:"../acquisizione-farming/",crm:"../acquisizione-farming/crm/",history:"../acquisizione-farming/storico/",letters:"../lettere-stampa/",avi1:"../lettere-stampa/mercato/?zona=AVI-01",avi2:"../lettere-stampa/mercato/?zona=AVI-02",editorial:"../piano-editoriale/",magazine:"../rivista/",reader:"../rivista/sfoglia/",omi:"#omi-presidio",report:"#report-stampa",sop:"https://josephsocialmedia2-spec.github.io/leadcontattipdf/"};
+const ops=el("section",undefined,"nw-ops"),opsTitle=el("h3","Giornata operativa"),opsDaily=el("div"),opsDayMenu=el("div",undefined,"row"),opsWeekly=el("div"),opsFocus=el("p","","muted");
+ops.id="nw-operativita-giornaliera";ops.append(opsTitle,el("p","Routine ricorrente dal 2 dicembre 2026. La guida storica e la SOP non costituiscono orari aggiuntivi. Il calendario esistente rimane il registro degli eventi effettivi. Le attività di networking della mappa sono azioni da coordinare con queste fasce, non nuovi appuntamenti.","muted"),opsDayMenu,opsFocus,opsDaily);
+function opsLink(label,href){return link(label,href);}
+function opsLinks(items){const a=el("div",undefined,"row");for(const [title,href] of items)a.append(opsLink(title,href));return a;}
+function opsDetail(title,body){const d=el("details",undefined,"entry");d.append(el("summary",title));if(body)d.append(body);return d;}
+function opsDraft(title,body){const pre=el("pre",body),status=el("p","","muted");status.setAttribute("role","status");return opsDetail(title,(()=>{const a=el("div");a.append(pre,btn("Copia testo",async()=>{try{await navigator.clipboard.writeText(body);status.textContent="Bozza copiata. Verifica prima di pubblicare.";}catch{const sel=window.getSelection();if(sel){const range=document.createRange();range.selectNodeContents(pre);sel.removeAllRanges();sel.addRange(range);}status.textContent="Copia manualmente il testo selezionato con Ctrl+C.";}}),status);return a;})());}
+function opsTable(headers,rows){const wrap=el("div",undefined,"nw-ops-table"),t=el("table"),head=el("thead"),tr=el("tr"),body=el("tbody");for(const h of headers){const th=el("th",h);th.scope="col";tr.append(th);}head.append(tr);for(const row of rows){const a=el("tr");for(const c of row)a.append(el("td",String(c??"")));body.append(a);}t.append(head,body);wrap.append(t);return wrap;}
+function opsMap(street){return "https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(street+", Avigliana, Italia");}
+const opsReference=el("div");
+opsReference.append(el("h3","Territorio, materiali e fonti operative"),el("p","Microzone commerciali AVI e zone OMI non coincidono necessariamente. Verificare civici, perimetri e divieti prima di stampare o consegnare; nessun percorso è attestato come eseguito.","muted"));
+const lettersGrid=el("div",undefined,"nw-grid");
+const letterSpecs=[
+ ["AVI-01 · Falcone / Dalla Chiesa","Quanto vale oggi la tua casa ad Avigliana?","C2 abitazioni civili normale: 900–1.350 €/m²; D1: 990–1.450 €/m².",opsPaths.avi1],
+ ["AVI-02 · Monte Cuneo / Ville","Quanto vale oggi la tua villa ad Avigliana?","C1/C2/E1 ville e villini normale: 1.050–1.550 €/m²; D4: 1.150–1.700 €/m².",opsPaths.avi2]
+];
+letterSpecs.forEach(([title,headline,price,href],i)=>{const a=el("article",undefined,"entry");a.append(el("h3",title),el("strong",headline),el("p",price),el("p","A5 orizzontale fronte/retro · ritratto · tre immobili · QR rivista · OMI sul retro. Bozza da controllare e stampare nel modulo originale.","muted"),opsLinks([["Apri lettera e stampa",href],["Rivista sfogliabile",opsPaths.reader]]));const roadList=el("div");for(const [n,street] of opsRoads[i].entries()){const line=el("div",undefined,"nw-ops-road");line.append(el("span",(n+1)+". "+street),opsLink("Mappa",opsMap(street)));roadList.append(line);}a.append(opsDetail(opsRoads[i].length+" vie commerciali",roadList));lettersGrid.append(a);});
+opsReference.append(lettersGrid);
+const rotations=opsTable(["Giorno","Zona / attività","Percorso"],opsRotation.map((x,i)=>[weekDays[i][0],...x]));
+opsReference.append(opsDetail("Rotazione settimanale presidio OMI",rotations),opsLinks([["Farming e registro consegne",opsPaths.farming],["Diario storico",opsPaths.history],["Lettere e archivio",opsPaths.letters],["Presidio OMI e dossier",opsPaths.omi]]));
+const quotes=opsData.omi.quotes,zoneSelect=el("select"),quoteResults=el("div");
+for(const v of ["Tutte",...new Set(quotes.map(q=>q.zone))]){const o=el("option",v);o.value=v;zoneSelect.append(o);}
+const zl=el("label","Filtra per zona OMI");zl.append(zoneSelect);
+function renderQuotes(){const q=quotes.filter(x=>zoneSelect.value==="Tutte"||x.zone===zoneSelect.value);quoteResults.replaceChildren(el("p",q.length+" quotazioni · vendita €/m² · locazione €/m²/mese · superficie L","muted"),opsTable(["Zona","Tipologia","Stato","Vendita min–max","Locazione min–max"],q.map(x=>[x.zone,x.type,x.condition,x.min+"–"+x.max,x.rentMin+"–"+x.rentMax])));}
+zoneSelect.onchange=renderQuotes;zoneSelect.value="Tutte";renderQuotes();
+const omiBody=el("div");omiBody.append(el("p","Avigliana · semestre "+opsData.omi.meta.semester+" · elaborazione riportata "+opsData.omi.meta.elaborated+". Fonte del dataset nel codice: "+opsData.omi.meta.source+". Intervalli indicativi, non valutazioni puntuali; fonte non verificata indipendentemente.","muted"),zl,quoteResults,opsLink("Apri perimetri e diario",opsPaths.omi));opsReference.append(opsDetail("35 quotazioni OMI · 7 zone",omiBody));
+const rulesBody=el("div");for(const [title,task,limit] of opsData.rules){const a=el("article",undefined,"entry");a.append(el("h3",title),el("p",task),el("p",limit,"muted"));rulesBody.append(a);}opsReference.append(opsDetail("10 regole operative di acquisizione · sorgente ZTD",rulesBody));
+const fbBody=el("div");fbBody.append(el("p","20 slot originali censiti nel modulo Farming il 7 dicembre 2026 · tutti Bozza nel sorgente, non prova di programmazione. Prima di riutilizzare recuperare caption e foto originali, verificare disponibilità, autorizzazioni e quota Metricool. Gli orari mensili non sostituiscono la routine 09:00.","muted"),opsTable(["N.","Data e ora (Italia)","Contenuto sorgente","Media","ID","Stato"],opsFbSlots),opsLinks([["Apri piano originale",opsPaths.farming+"#avigliana-social-dicembre"],["Apri Metricool","https://app.metricool.com/"]]),el("p","Snapshot di riferimento: blob Farming "+opsFarmSource+". Consultare il modulo originale per gli aggiornamenti.","muted"));
+opsReference.append(opsDetail("Facebook Avigliana · 20 bozze dicembre 2026",fbBody));
+const opsResource=el("div");opsResource.append(opsLinks([["Farming immobiliare",opsPaths.farming],["CRM acquisizione",opsPaths.crm],["Storico Farming",opsPaths.history],["Lettere e stampa",opsPaths.letters],["Piano editoriale",opsPaths.editorial],["Centro editoriale rivista",opsPaths.magazine],["SOP Lead PDF",opsPaths.sop],["Report e KPI",opsPaths.report]]),el("p","Gli archivi delle lettere AVI-01/AVI-02 e del registro strade Farming restano nei moduli originali: non risultano esplicitamente inclusi nel backup generale ZTD censito. Questa vista non effettua migrazioni o nuovi salvataggi.","muted"));
+opsReference.append(opsDetail("Strumenti e registri collegati",opsResource));
+ops.append(opsReference);
+function renderOperational(){
+ const iso=selected(),start=monday(iso),wd=new Date(iso+"T12:00:00Z").getUTCDay();opsDayMenu.replaceChildren();opsDaily.replaceChildren();opsWeekly.replaceChildren();
+ for(let i=0;i<6;i++){const day=addDays(start,i),b=btn(weekDays[i][0],()=>{date.value=day;render();});b.setAttribute("aria-pressed",String(day===iso));opsDayMenu.append(b);}
+ opsTitle.textContent="Giornata operativa · "+showDay(iso)+(iso===today()?" · OGGI":"");
+ if(wd===0){opsFocus.textContent="Domenica: nessuna routine ricorrente. Seleziona un giorno lavorativo.";return;}
+ if(iso<"2026-12-02"){opsFocus.textContent="La routine corrente è attiva dal 2 dicembre 2026. Per date anteriori consulta il calendario storico.";opsDaily.append(opsLink("Calendario della data","#calendario-"+iso));return;}
+ const rot=opsRotation[wd-1];opsFocus.textContent="Presidio territoriale Avigliana: "+rot.join(" — ")+". Tema networking: "+weekDays[wd-1][1]+".";
+ if(typeof window.ZTDOperationalReadModel!=="function"){opsDaily.append(el("p","Modello calendario non disponibile. Apri il calendario originale.","muted"),opsLink("Calendario della data","#calendario-"+iso));return;}
+ let model;try{model=window.ZTDOperationalReadModel(iso);}catch(e){opsDaily.append(el("p","Routine non disponibile: "+e.message,"muted"));return;}
+ const {events,materials}=model;const m=materials;
+ if(!m||!m.town||!Array.isArray(events)){opsDaily.append(el("p","Routine non disponibile.","muted"));return;}
+ const editorial=el("article",undefined,"entry");editorial.append(el("h3","Piano editoriale · "+m.town),el("strong",m.theme),el("p",m.hook),el("p","Indicazione grafica: "+m.visual,"muted"),el("p","Testi del generatore originale: verifica firma, recapito, disponibilità e autorizzazioni prima di usare. Nessuna pubblicazione automatica.","muted"),opsDraft("Post completo",m.post),opsDraft("Reel / video completo",m.video),opsDraft("Lettera informativa · modello testuale",m.letter),opsDraft("Articolo per rivista",m.article),opsLinks([["Piano editoriale",opsPaths.editorial],["Centro rivista",opsPaths.magazine],["Calendario della data","#calendario-"+iso]]));
+ const sameDay=opsFbSlots.filter(x=>x[1].startsWith(iso+" "));if(sameDay.length)editorial.append(el("h3","Bozze Facebook mensili per questa data"),opsTable(["Data e ora","Contenuto","ID","Stato"],sameDay.map(x=>[x[1],x[2],x[4],x[5]])),opsLink("Apri piano mensile originale",opsPaths.farming+"#avigliana-social-dicembre"));
+ const sequence=el("div",undefined,"nw-ops-sequence");
+ for(const [i,e] of events.entries()){
+  const a=el("article",undefined,"entry");a.append(el("p",e.start+" – "+e.end,"gold"),el("h3",e.title),el("p",e.notes),el("p","Risultato da registrare: "+opsResults[i],"muted"));
+  if(e.kind==="Social")a.append(el("p","Cinque profili: apri ciascuno, verifica il testo e registra solo pubblicazioni effettive nel modulo originale.","muted"),opsLinks([["SOP Lead PDF",opsPaths.sop],["Post e materiali",opsPaths.editorial]]));
+  if(e.id.endsWith("immobiliare-v2")){a.append(el("strong","Dove: "+rot.join(" — ")),el("p","Farming: punti caldi (30 min), censimento (15 min), notizia e qualifica. Registra fonte, zona, via/civico, note e presupposto di contatto nel CRM. Richiamo richiesto entro 2 ore; nessuna chiamata automatica.","muted"),opsLinks([["Farming",opsPaths.farming],["CRM",opsPaths.crm],["Lettere A5 AVI-01",opsPaths.avi1],["Lettere A5 AVI-02",opsPaths.avi2],["SOP timer 50/10",opsPaths.sop]]));}
+  if(e.id.endsWith("marketing-v2"))a.append(opsLinks([["Lettere e stampa",opsPaths.letters],["Rivista",opsPaths.magazine],["Piano editoriale",opsPaths.editorial]]));
+  if(e.id.endsWith("followup-v2"))a.append(btn("Apri coda follow-up Networking",()=>select(2)));
+  if(e.id.endsWith("piano-v2"))a.append(btn("Apri KPI Networking",()=>select(3)),opsLink("Report ZTD",opsPaths.report));
+  if(e.links?.length)a.append(opsLinks(e.links));
+  sequence.append(a);
+ }
+ opsDaily.append(editorial,el("h3","Sequenza della giornata · orari e risultati"),sequence,opsLink("Apri calendario operativo per questa data","#calendario-"+iso));
+}
+const opsStyle=el("style");opsStyle.textContent="#ztd-networking .nw-ops{margin:18px 0;padding:14px;border:1px solid var(--line);border-radius:12px}#ztd-networking .nw-ops-table{overflow-x:auto;max-width:100%;margin:8px 0}#ztd-networking .nw-ops-table table{width:100%;border-collapse:collapse;font-size:.85rem}#ztd-networking .nw-ops-table td,#ztd-networking .nw-ops-table th{text-align:left;padding:7px;border-bottom:1px solid var(--line);vertical-align:top}#ztd-networking .nw-ops-road{display:flex;align-items:center;justify-content:space-between;gap:6px;border-bottom:1px solid var(--line);padding:4px 0}#ztd-networking .nw-ops-sequence{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:8px}#ztd-networking .nw-ops [aria-pressed=true]{border:2px solid var(--mint);color:var(--mint)}";d.head.append(opsStyle);
+
+weekPane.append(el("h3","Mappa operativa settimanale · Esperto di zona"),el("p","Da lunedì a sabato: 12 attività di networking, complementari alla guida ZTD e alla SOP. Le spunte indicano l’esecuzione di queste attività, non il completamento automatico delle fasce o dei KPI.","muted"),weekProfile,weekNav,weekStatus,weekBar,ops,el("h3","Checklist networking · 12 azioni complementari"),weekGrid,el("h3","Gestione delle obiezioni"),objectionBox,el("h3","Collegamenti operativi"),weekLinks,dialog);
 function renderWeek(s){
  const p=s.profile||{name:"",agency:"",zone:"",role:"network"},stamp=JSON.stringify(p),env=key();
  if(stamp!==profileStamp||env!==profileEnvironment){for(const [k,i] of Object.entries(profileInputs))i.value=p[k];profileStamp=stamp;profileEnvironment=env;}
@@ -754,7 +833,7 @@ function renderWeek(s){
  for(const [i,[title,theme,color,...items]] of weekDays.entries()){
   const iso=addDays(start,i),card=el("article",undefined,"entry"),v=s.days[iso]?.weekChecks||{};
   card.style.borderTop="4px solid "+color;if(iso===now){card.style.outline="2px solid var(--mint)";card.setAttribute("aria-current","date");}
-  card.append(el("h3",title+" · "+showDay(iso)+(iso===now?" · OGGI":"")),el("p",theme,"muted"));
+  card.append(el("h3",title+" · "+showDay(iso)+(iso===now?" · OGGI":"")),el("p",theme,"muted"),btn("Apri giornata completa",()=>{date.value=iso;render();ops.scrollIntoView({block:"start"});}));
   for(const [j,[task,desc,template]] of items.entries()){
    const slot=j===0?"am":"pm",row=el("div",undefined,"nw-week-task"),box=el("input");box.type="checkbox";box.checked=v[slot]===true;if(box.checked)total++;
    box.setAttribute("aria-label","Completa "+task+" del "+title);box.onchange=()=>{const checked=box.checked;if(!change(s=>{const rec=s.days[iso]??={checks:{},values:{},targets:{}};(rec.weekChecks??={})[slot]=checked;},renderKey))box.checked=!checked;};
@@ -762,7 +841,7 @@ function renderWeek(s){
   }
   weekGrid.append(card);
  }
- weekStatus.textContent=showDay(start)+" – "+showDay(addDays(start,5))+" · "+total+"/12 attività completate";weekBar.value=total;
+ weekStatus.textContent=showDay(start)+" – "+showDay(addDays(start,5))+" · "+total+"/12 attività completate";weekBar.value=total;renderOperational();
 }
 const weeklyStyle=el("style");weeklyStyle.textContent="#ztd-networking .nw-week-task{display:grid;grid-template-columns:24px minmax(0,1fr);align-items:start;gap:8px;padding:10px 0;border-top:1px solid var(--line)}#ztd-networking .nw-week-task p{font-size:.85rem;margin:.25rem 0}#ztd-networking .nw-week-task input{margin-top:5px}#ztd-networking progress{width:100%;margin-bottom:12px}#ztd-networking dialog::backdrop{background:rgba(0,0,0,.7)}";d.head.append(weeklyStyle);
 
