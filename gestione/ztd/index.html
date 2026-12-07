@@ -643,6 +643,7 @@ const today=()=>new Intl.DateTimeFormat("sv-SE",{timeZone:"Europe/Rome",year:"nu
 const fmt=t=>new Intl.DateTimeFormat("it-IT",{timeZone:"Europe/Rome",dateStyle:"short",timeStyle:"short"}).format(new Date(t));
 const key=()=> "ztd-real-estate-networking-v1-"+(mode.value==="demo"?"demo":"live");
 const empty=()=>({version:1,days:{},followups:[]});
+const validProfile=p=>p&&typeof p==="object"&&!Array.isArray(p)&&Object.keys(p).length===4&&["name","agency","zone"].every(k=>typeof p[k]==="string"&&p[k].length<=120)&&["network","agent"].includes(p.role);
 const msg=el("p","","muted");msg.setAttribute("role","status");const count=el("p","","gold"),dayLabel=el("p","","muted"),overview=el("div",undefined,"row");
 const date=el("input");date.type="date";date.value=today();date.setAttribute("aria-label","Giornata networking");const dateLabel=el("label","Giornata da consultare");dateLabel.append(date);
 const pillars=[
@@ -665,7 +666,7 @@ const scripts=[
 const metrics=[...pillars.map(p=>[p.metric,p.target]),["Conversazioni sfera d’influenza",1],["Collaborazioni avviate",0],["Segnalazioni spontanee",0],["Richieste di appuntamento da inoltrare all’agente",0]];
 const planned=el("div",undefined,"nw-grid"),kpis=el("div",undefined,"nw-grid"),queue=el("div"),qSummary=el("p","","gold");
 const safeRef=x=>typeof x==="string"&&/^[A-Za-z0-9_-]{1,40}$/.test(x);
-function valid(x){if(!x||x.version!==1||!x.days||Array.isArray(x.days)||typeof x.days!=="object"||!Array.isArray(x.followups)||x.followups.length>10000||Object.keys(x.days).length>3660)throw Error("Formato non valido.");const out=empty();for(const [day,v] of Object.entries(x.days)){if(!/^\d{4}-\d{2}-\d{2}$/.test(day)||!v||typeof v!=="object")throw Error("Giornata non valida.");const checks={},values={},targets={};for(const [k,b] of Object.entries(v.checks||{})){if(!/^[0-3]-[0-3]$/.test(k)||typeof b!=="boolean")throw Error("Checklist non valida.");checks[k]=b;}for(const [src,dest] of [[v.values||{},values],[v.targets||{},targets]])for(const [k,n] of Object.entries(src)){if(!/^[0-7]$/.test(k)||!Number.isInteger(n)||n<0||n>9999)throw Error("KPI non valido.");dest[k]=n;}out.days[day]={checks,values,targets};}
+function valid(x){if(!x||x.version!==1||!x.days||Array.isArray(x.days)||typeof x.days!=="object"||!Array.isArray(x.followups)||x.followups.length>10000||Object.keys(x.days).length>3660)throw Error("Formato non valido.");const out=empty();for(const [day,v] of Object.entries(x.days)){if(!/^\d{4}-\d{2}-\d{2}$/.test(day)||!v||typeof v!=="object")throw Error("Giornata non valida.");const checks={},values={},targets={};for(const [k,b] of Object.entries(v.checks||{})){if(!/^[0-3]-[0-3]$/.test(k)||typeof b!=="boolean")throw Error("Checklist non valida.");checks[k]=b;}for(const [src,dest] of [[v.values||{},values],[v.targets||{},targets]])for(const [k,n] of Object.entries(src)){if(!/^[0-7]$/.test(k)||!Number.isInteger(n)||n<0||n>9999)throw Error("KPI non valido.");dest[k]=n;}out.days[day]={checks,values,targets};if(v.weekChecks!==undefined){if(!v.weekChecks||typeof v.weekChecks!=="object"||Array.isArray(v.weekChecks)||!Object.entries(v.weekChecks).every(([k,b])=>["am","pm"].includes(k)&&typeof b==="boolean"))throw Error("Mappa settimanale non valida.");out.days[day].weekChecks={...v.weekChecks};}}if(x.profile!==undefined){if(!validProfile(x.profile))throw Error("Configurazione mappa non valida.");out.profile={name:x.profile.name,agency:x.profile.agency,zone:x.profile.zone,role:x.profile.role};}
 const seen=new Set();for(const v of x.followups){if(!v||!safeRef(v.id)||seen.has(v.id)||!safeRef(v.ref)||!["WhatsApp","LinkedIn","Email","Telefono","Incontro"].includes(v.channel)||!["24h","periodico"].includes(v.kind)||!["pending","done","stopped"].includes(v.status)||!Number.isFinite(v.created)||!Number.isFinite(v.due)||!Number.isFinite(new Date(v.created).getTime())||!Number.isFinite(new Date(v.due).getTime())||v.due<v.created)throw Error("Richiamo non valido.");seen.add(v.id);out.followups.push({id:v.id,ref:v.ref,channel:v.channel,kind:v.kind,status:v.status,created:v.created,due:v.due});}return out;}
 function read(){const raw=localStorage.getItem(key());return raw?valid(JSON.parse(raw)):empty();}
 function save(s){localStorage.setItem(key(),JSON.stringify(valid(s)));}
@@ -674,10 +675,11 @@ function selected(){return date.value||today();}
 function day(s){return s.days[selected()]??={checks:{},values:{},targets:{}};}
 const modeName=()=>mode.value==="demo"?"PROVA · simulazione separata":"OPERATIVO · dati locali";
 function render(){
-let s;try{s=read();}catch(e){msg.textContent="Archivio non leggibile: "+e.message;planned.replaceChildren();kpis.replaceChildren();queue.replaceChildren();qSummary.textContent="Archivio non disponibile.";count.textContent="Dati non disponibili";return;}
+let s;try{s=read();}catch(e){msg.textContent="Archivio non leggibile: "+e.message;planned.replaceChildren();kpis.replaceChildren();queue.replaceChildren();weekGrid.replaceChildren();weekStatus.textContent="Archivio non disponibile.";qSummary.textContent="Archivio non disponibile.";count.textContent="Dati non disponibili";return;}
 const renderKey=key(),renderDate=selected(),v=s.days[renderDate]||{checks:{},values:{},targets:{}},n=Object.values(v.checks).filter(Boolean).length,pending=s.followups.filter(x=>x.status==="pending"),due=pending.filter(x=>x.due<=Date.now()).length;
 dayLabel.textContent=modeName()+" · "+selected();count.textContent="Checklist "+n+"/16 · Richiami aperti "+pending.length+" · In scadenza "+due;
 overview.textContent="Networking · "+n+"/16 attività · "+due+" richiami in scadenza";
+renderWeek(s);
 planned.replaceChildren();kpis.replaceChildren();queue.replaceChildren();
 pillars.forEach((p,i)=>{const card=el("div",undefined,"entry");card.append(el("h3",p.name));p.tasks.forEach((t,j)=>{const id=i+"-"+j,lab=el("label"),c=el("input");c.type="checkbox";c.checked=!!v.checks[id];c.onchange=()=>{const checked=c.checked;if(!change(s=>{(s.days[renderDate]??={checks:{},values:{},targets:{}}).checks[id]=checked;},renderKey))c.checked=!checked;};lab.append(c,d.createTextNode(" "+t));card.append(lab);});planned.append(card);});
 metrics.forEach(([name,defaultTarget],i)=>{const card=el("div",undefined,"entry"),a=el("input"),b=el("input");a.type=b.type="number";a.min=b.min="0";a.max=b.max="9999";a.step=b.step="1";a.value=v.values[i]??0;b.value=v.targets[i]??defaultTarget;const set=(input,field)=>{const old=field==="values"?(v.values[i]??0):(v.targets[i]??defaultTarget);input.onchange=()=>{const number=Number(input.value);if(!input.checkValidity()||input.value===""||!Number.isInteger(number)||number<0||number>9999){input.value=old;msg.textContent="Inserire un numero intero da 0 a 9999.";return;}if(!change(s=>{(s.days[renderDate]??={checks:{},values:{},targets:{}})[field][i]=number;},renderKey))input.value=old;};};set(a,"values");set(b,"targets");const la=el("label","Effettivo"),lb=el("label","Target indicativo");la.append(a);lb.append(b);card.append(el("h3",name),la,lb);kpis.append(card);});
@@ -687,10 +689,82 @@ if(!s.followups.length)queue.append(el("p","Nessun richiamo registrato nel modul
 }
 const style=el("style");style.textContent="#ztd-networking .nw-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:10px}#ztd-networking .nw-grid .entry{margin:0}#ztd-networking label{margin:.5rem 0}#ztd-networking pre{white-space:pre-wrap;overflow-wrap:anywhere}#ztd-networking .nw-script{padding:10px;border:1px solid var(--line);border-radius:8px}#ztd-networking .nw-section{margin:18px 0}#ztd-networking input[type=checkbox]{margin-right:5px}#ztd-networking button,#ztd-networking .button{min-height:42px}#ztd-networking .nw-nav{display:flex;flex-wrap:wrap;gap:6px}#ztd-networking .nw-nav button{flex:1 1 130px}#ztd-networking .nw-tab[aria-pressed=true]{border:2px solid var(--mint);color:var(--mint)}#ztd-networking .nw-pane{padding-top:12px}@media print{#ztd-networking,#nw-calendar-quick,#nw-agenda-quick{display:none!important}}";d.head.append(style);
 root.append(el("p","Marketing e comunicazione: Joseph. Visite, trattative, mediazione e incarichi: agente immobiliare abilitato. Offri valore prima di chiedere. Nessun contatto promozionale automatico, nessun invio o trasferimento di dati senza presupposto valido.","muted"),dayLabel,count,dateLabel,msg);
-const tabs=el("div",undefined,"nw-nav"),panes=[],labels=["Checklist","Script","Follow-up","KPI","Archivio"];
+const tabs=el("div",undefined,"nw-nav"),panes=[],labels=["Checklist","Script","Follow-up","KPI","Archivio","Mappa settimanale"];
 function select(i){panes.forEach((p,j)=>p.hidden=j!==i);Array.from(tabs.children).forEach((b,j)=>b.setAttribute("aria-pressed",String(j===i)));}
-labels.forEach((t,i)=>{const b=btn(t,()=>select(i));b.className="nw-tab";tabs.append(b);const p=el("div",undefined,"nw-pane");panes.push(p);});root.append(tabs,...panes);select(0);
+labels.forEach((t,i)=>{const b=btn(t,()=>select(i));b.className="nw-tab";tabs.append(b);const p=el("div",undefined,"nw-pane");panes.push(p);});root.append(tabs,...panes);select(5);
 panes[0].append(el("h3","Sequenza giornaliera"),el("p","09:00 presidio digitale · 09:30 territorio · 14:00 B2B · 15:30 follow-up · 16:40 consuntivo. Riferimenti alle fasce SOP esistenti: nessuna modifica automatica al calendario.","muted"),planned);
+
+/* Mappa settimanale integrata: stesso archivio Networking, stesso ambiente, nessuna duplicazione CRM. */
+const weekDays=[
+ ["Lunedì","Tecnici e zona","#60a5fa",
+  ["Contatto geometri e architetti","Seleziona 3–5 tecnici e proponi un incontro di 10 minuti.","Buongiorno {contact}, sono {name}{org}. {intro} in {zone}. Vorrei conoscere le sue specializzazioni e capire quali informazioni pratiche possiamo condividere. Possiamo fissare un breve incontro di dieci minuti, senza scambiare dati dei clienti?"],
+  ["Analisi prezzi e portali","Aggiorna il presidio OMI e la ricerca annunci; prepara le visite.","1. Consulta nuovi annunci e quotazioni OMI per {zone}.\n2. Annota fonte, data e prezzi richiesti al m² per tipologia; non confonderli con prezzi di compravendita.\n3. Aggiorna il diario e prepara 5–6 attività locali da visitare."]],
+ ["Martedì","Commercianti e follow-up","#34d399",
+  ["Giro negozi e bar","Entra come cliente, ascolta e lascia il recapito se gradito.","Buongiorno {contact}, sono {name}{org}. {intro} in {zone}. Come va il lavoro qui? Sto conoscendo meglio il quartiere. Se le fa piacere, le lascio il mio recapito da condividere con chi chiede informazioni; non occorre comunicarmi i dati di nessuno."],
+  ["Follow-up tecnici entro 24 ore","Breve messaggio individuale sul canale concordato.","Buongiorno {contact}, sono {name}{org}. Grazie per il confronto di ieri. Come concordato, le lascio il mio recapito. Se le fa piacere possiamo aggiornarci sui temi professionali di {zone}. Buon lavoro!"]],
+ ["Mercoledì","Studi e amministratori","#a78bfa",
+  ["Amministratori, avvocati e commercialisti","Conosci 2–3 studi e proponi una risorsa utile.","Buongiorno {contact}, sono {name}{org}. {intro} in {zone}. Mi piacerebbe confrontarmi sulle informazioni generali utili in tema di immobili, successioni e problematiche condominiali, nel rispetto della riservatezza. Possiamo fissare un breve incontro?"],
+  ["Follow-up commercianti entro 24 ore","Solo messaggio contestuale se concordato; niente allegati non richiesti.","Ciao {contact}, sono {name}{org}, ci siamo conosciuti ieri. Grazie per le due chiacchiere! Come concordato, ti lascio il mio recapito per eventuali informazioni su {zone}. Buon lavoro!"]],
+ ["Giovedì","Digitale e cerchia","#22d3ee",
+  ["Sfera d’influenza e passaparola","Contatta 3–5 conoscenze con approccio rispettoso.","Ciao {contact}, come stai? {intro} in {zone}. Se ti capita di parlare con qualcuno che cerca informazioni immobiliari, puoi condividere il mio recapito se ti fa piacere. Nessun impegno e non serve mandarmi dati di altre persone."],
+  ["Gruppi locali, LinkedIn e follow-up","Risposte pertinenti, follow-up studi di mercoledì e zero spam.","LinkedIn: Buongiorno {contact}, grazie per il confronto di ieri. Mi farebbe piacere restare in contatto sui temi professionali di {zone}, se lo desidera. Un saluto, {name}.\n\nGruppi locali: rispondi a domande concrete con fonti; rispetta le regole del gruppo; non pubblicare annunci indesiderati né raccogliere recapiti senza richiesta."]],
+ ["Venerdì","Incontri e ricerca","#fbbf24",
+  ["Caffè conoscitivi B2B","Incontri di dieci minuti già concordati.","1. Ascolta il professionista e chiedi di cosa si occupa in {zone}.\n2. Proponi uno scambio di risorse professionali senza garantire incarichi.\n3. Concorda eventuale prossima azione e canale.\n4. Registra solo ciò che è necessario nel CRM."],
+  ["Ricerca notizie e cartelli privati","Mappa fonti pubbliche e segnali di mercato; verifica prima di contattare.","1. Registra fonte pubblica, indirizzo dell’immobile e data del rilevamento, senza nominativi non necessari.\n2. Verifica prima di qualunque contatto il presupposto applicabile e le opposizioni.\n3. Se autorizzato: Buongiorno {contact}, sono {name}{org}. {intro} in {zone}. Ho visto il cartello di vendita. Posso chiederle se desidera informazioni generali? Le visite, trattative e incarichi competono all’agente immobiliare abilitato."]],
+ ["Sabato","Presidio e bilancio","#f472b6",
+  ["Presidio sociale","Frequenta mercato e negozi già conosciuti.","1. Fai un giro nei punti di passaggio di {zone}.\n2. Saluta i commercianti già conosciuti, senza insistere.\n3. Offri informazioni utili se richieste e lascia il recapito a chi lo desidera."],
+  ["Revisione CRM e piano lunedì","Controlla richiami, aggiorna KPI e prepara il prossimo ciclo.","1. Verifica la coda dei follow-up entro 24 ore e quelli concordati.\n2. Aggiorna CRM e KPI con risultati reali, senza duplicare i contatti SOP.\n3. Rispetta revoche e opposizioni.\n4. Prepara la lista dei professionisti per lunedì."]]
+];
+const weekObjections=[
+ ["Non voglio agenzie","Capisco e rispetto la sua scelta. Non intendo insistere. Buona giornata."],
+ ["Collaboro già con un altro studio","La ringrazio per avermelo detto. Rispetto la collaborazione in corso e non intendo interferire."],
+ ["Non ho tempo","Non la trattengo. Se preferisce, possiamo concordare un altro momento; altrimenti non la disturbo oltre."],
+ ["Non mi contatti più","Rispetto la sua richiesta. Registrerò l’opposizione per evitare ulteriori contatti. Buona giornata."]
+];
+const weekPane=panes[5],weekGrid=el("div",undefined,"nw-grid"),weekStatus=el("p","","gold"),weekBar=el("progress");weekBar.max=12;weekBar.value=0;weekBar.setAttribute("aria-label","Avanzamento settimanale");
+const weekProfile=el("form"),weekFields=el("div",undefined,"nw-grid"),profileInputs={};
+for(const [k,t] of [["name","Nome"],["agency","Agenzia (facoltativa)"],["zone","Zona"]]){const i=el("input");i.maxLength=120;i.autocomplete="off";i.placeholder=k==="zone"?"Comune o microzona":t;profileInputs[k]=i;const l=el("label",t);l.append(i);weekFields.append(l);}
+const role=el("select");for(const [v,t] of [["network","Marketing e networking"],["agent","Agente immobiliare abilitato (solo se effettivamente abilitato)"]]){const o=el("option",t);o.value=v;role.append(o);}profileInputs.role=role;const roleLabel=el("label","Ruolo effettivo");roleLabel.append(role);weekFields.append(roleLabel);
+const saveProfile=el("button","Salva configurazione");saveProfile.type="submit";weekProfile.append(weekFields,saveProfile);
+let profileStamp="",profileEnvironment="";
+const profileValue=()=>Object.fromEntries(Object.entries(profileInputs).map(([k,i])=>[k,i.value.trim()]));
+weekProfile.onsubmit=e=>{e.preventDefault();const p=profileValue();if(!validProfile(p)){msg.textContent="Configurazione non valida.";return;}if(p.role==="agent"&&!confirm("Confermi di essere un agente immobiliare abilitato?"))return;change(s=>{s.profile=p;});};
+const addDays=(iso,n)=>{const a=new Date(iso+"T12:00:00Z");a.setUTCDate(a.getUTCDate()+n);return a.toISOString().slice(0,10);};
+const monday=iso=>addDays(iso,-((new Date(iso+"T12:00:00Z").getUTCDay()+6)%7));
+const showDay=iso=>new Intl.DateTimeFormat("it-IT",{timeZone:"UTC",day:"2-digit",month:"2-digit",year:"numeric"}).format(new Date(iso+"T12:00:00Z"));
+const weekNav=el("div",undefined,"row");
+function moveWeek(n){date.value=addDays(monday(selected()),n*7);render();}
+weekNav.append(btn("Settimana precedente",()=>moveWeek(-1)),btn("Oggi",()=>{date.value=today();render();}),btn("Settimana successiva",()=>moveWeek(1)));
+const dialog=el("dialog");dialog.style.cssText="width:min(94vw,640px);max-height:90vh;overflow:auto;background:var(--card);color:var(--text);border:1px solid var(--line);border-radius:12px;padding:20px";
+const dialogTitle=el("h3"),contact=el("input"),scriptText=el("textarea"),dialogMsg=el("p","","muted");contact.placeholder="Nome del contatto (facoltativo)";contact.maxLength=120;scriptText.rows=10;scriptText.setAttribute("aria-label","Script modificabile");dialogMsg.setAttribute("role","status");let activeTemplate="";
+function refreshWeekScript(){const p=profileValue(),a={contact:contact.value.trim()||"[Nome contatto]",name:p.name||"[Nome]",org:p.agency?" di "+p.agency:"",zone:p.zone||"[Zona]",intro:p.role==="agent"?"Opero come agente immobiliare abilitato":"Mi occupo di marketing e comunicazione immobiliare"};scriptText.value=activeTemplate.replace(/\{(contact|name|org|zone|intro)\}/g,(_,k)=>a[k]);dialogMsg.textContent="";}
+contact.oninput=refreshWeekScript;
+function openWeekScript(title,template){dialogTitle.textContent=title;activeTemplate=template;contact.value="";refreshWeekScript();dialog.showModal();}
+const contactLabel=el("label","Nome del contatto (non salvato)");contactLabel.append(contact);
+const dialogButtons=el("div",undefined,"row");dialogButtons.append(btn("Copia testo",async()=>{try{await navigator.clipboard.writeText(scriptText.value);dialogMsg.textContent="Testo copiato.";}catch{scriptText.focus();scriptText.select();dialogMsg.textContent="Testo selezionato: premi Ctrl+C.";}}),btn("Chiudi",()=>dialog.close()));
+dialog.append(dialogTitle,contactLabel,scriptText,el("p","Verifica il ruolo, il contesto e il canale prima dell’uso. Nessun invio automatico.","muted"),dialogMsg,dialogButtons);
+const objectionBox=el("div",undefined,"row");for(const [title,body] of weekObjections)objectionBox.append(btn(title,()=>openWeekScript(title,body)));
+const weekLinks=el("div",undefined,"row");weekLinks.append(link("Presidio OMI","#omi-presidio"),link("Agenda ZTD","#calendario"),link("CRM operativo","../acquisizione-farming/crm/"),link("SOP Lead PDF","https://josephsocialmedia2-spec.github.io/leadcontattipdf/"),btn("Coda follow-up",()=>select(2)),btn("KPI networking",()=>select(3)));
+weekPane.append(el("h3","Mappa operativa settimanale · Esperto di zona"),el("p","Da lunedì a sabato: 12 attività di networking, complementari alla guida ZTD e alla SOP. Le spunte indicano l’esecuzione di queste attività, non il completamento automatico delle fasce o dei KPI.","muted"),weekProfile,weekNav,weekStatus,weekBar,weekGrid,el("h3","Gestione delle obiezioni"),objectionBox,el("h3","Collegamenti operativi"),weekLinks,dialog);
+function renderWeek(s){
+ const p=s.profile||{name:"",agency:"",zone:"",role:"network"},stamp=JSON.stringify(p),env=key();
+ if(stamp!==profileStamp||env!==profileEnvironment){for(const [k,i] of Object.entries(profileInputs))i.value=p[k];profileStamp=stamp;profileEnvironment=env;}
+ const start=monday(selected()),renderKey=key(),now=today();let total=0;weekGrid.replaceChildren();
+ for(const [i,[title,theme,color,...items]] of weekDays.entries()){
+  const iso=addDays(start,i),card=el("article",undefined,"entry"),v=s.days[iso]?.weekChecks||{};
+  card.style.borderTop="4px solid "+color;if(iso===now){card.style.outline="2px solid var(--mint)";card.setAttribute("aria-current","date");}
+  card.append(el("h3",title+" · "+showDay(iso)+(iso===now?" · OGGI":"")),el("p",theme,"muted"));
+  for(const [j,[task,desc,template]] of items.entries()){
+   const slot=j===0?"am":"pm",row=el("div",undefined,"nw-week-task"),box=el("input");box.type="checkbox";box.checked=v[slot]===true;if(box.checked)total++;
+   box.setAttribute("aria-label","Completa "+task+" del "+title);box.onchange=()=>{const checked=box.checked;if(!change(s=>{const rec=s.days[iso]??={checks:{},values:{},targets:{}};(rec.weekChecks??={})[slot]=checked;},renderKey))box.checked=!checked;};
+   const b=btn(task,()=>openWeekScript(task,template));b.style.cssText="text-align:left;width:100%";const body=el("div");body.append(el("p",j===0?"MATTINA":"POMERIGGIO","muted"),b,el("p",desc,"muted"));row.append(box,body);card.append(row);
+  }
+  weekGrid.append(card);
+ }
+ weekStatus.textContent=showDay(start)+" – "+showDay(addDays(start,5))+" · "+total+"/12 attività completate";weekBar.value=total;
+}
+const weeklyStyle=el("style");weeklyStyle.textContent="#ztd-networking .nw-week-task{display:grid;grid-template-columns:24px minmax(0,1fr);align-items:start;gap:8px;padding:10px 0;border-top:1px solid var(--line)}#ztd-networking .nw-week-task p{font-size:.85rem;margin:.25rem 0}#ztd-networking .nw-week-task input{margin-top:5px}#ztd-networking progress{width:100%;margin-bottom:12px}#ztd-networking dialog::backdrop{background:rgba(0,0,0,.7)}";d.head.append(weeklyStyle);
+
 const sample=el("p","Segnaposto tra parentesi quadre: sostituire prima dell'uso. Adattare al contesto e controllare il consenso o il presupposto applicabile. Nessun invio automatico.","muted");panes[1].append(sample);
 scripts.forEach(([name,when,why,body])=>{const detail=el("details",undefined,"nw-script");detail.append(el("summary",name),el("p","Quando usarlo: "+when),el("p","Perché funziona: "+why),el("pre",body),btn("Copia script",async()=>{try{await navigator.clipboard.writeText(body);msg.textContent="Script copiato.";}catch{msg.textContent="Copia non disponibile: seleziona e copia il testo manualmente.";}}));panes[1].append(detail);});
 const form=el("form"),ref=el("input"),channel=el("select"),kind=el("select"),dueDate=el("input"),permission=el("input"),submit=el("button","Programma richiamo");ref.required=true;ref.maxLength=40;ref.pattern="[A-Za-z0-9_-]+";ref.placeholder="Es. CRM-042";dueDate.type="datetime-local";permission.type="checkbox";permission.required=true;submit.type="submit";
@@ -762,7 +836,9 @@ if(!obj(v)||v.version!==1||!obj(v.days)||Object.keys(v.days).length>3660||!Array
 for(const [day,x] of Object.entries(v.days)){
 if(!date(day)||!obj(x)||!booleans(x.checks||{})||!Object.keys(x.checks||{}).every(k=>/^[0-3]-[0-3]$/.test(k)))return false;
 for(const k of ["values","targets"]){if(!numbers(x[k]||{})||!Object.entries(x[k]||{}).every(([i,n])=>/^[0-7]$/.test(i)&&n<=9999))return false;}
+if(x.weekChecks!==undefined&&(!obj(x.weekChecks)||!booleans(x.weekChecks)||!Object.keys(x.weekChecks).every(k=>["am","pm"].includes(k))))return false;
 }
+if(v.profile!==undefined&&(!obj(v.profile)||Object.keys(v.profile).length!==4||!["name","agency","zone"].every(k=>str(v.profile[k])&&v.profile[k].length<=120)||!["network","agent"].includes(v.profile.role)))return false;
 const ref=x=>str(x)&&/^[A-Za-z0-9_-]{1,40}$/.test(x);
 return unique(v.followups,x=>obj(x)&&ref(x.id)&&ref(x.ref)&&["WhatsApp","LinkedIn","Email","Telefono","Incontro"].includes(x.channel)&&["24h","periodico"].includes(x.kind)&&["pending","done","stopped"].includes(x.status)&&Number.isFinite(x.created)&&Number.isFinite(x.due)&&Number.isFinite(new Date(x.created).getTime())&&Number.isFinite(new Date(x.due).getTime())&&x.due>=x.created);
 }
