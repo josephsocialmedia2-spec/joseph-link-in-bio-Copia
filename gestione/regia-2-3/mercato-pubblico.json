@@ -1,8 +1,8 @@
 {
   "version": 1,
-  "updated": "2026-12-07T16:54:36.745140+00:00",
+  "updated": "2026-12-08T16:36:12.443462+00:00",
   "mortgages": {
-    "status": "ok",
+    "status": "error",
     "fetched": "2026-12-07T16:54:36.745140+00:00",
     "points": [
       {
@@ -58,7 +58,7 @@
   "feeds": {
     "economia": {
       "status": "ok",
-      "fetched": "2026-12-07T16:54:36.745140+00:00",
+      "fetched": "2026-12-08T16:36:12.443462+00:00",
       "items": [
         {
           "title": "Tv, radio e informazione – Anni 2024-2025",
@@ -99,40 +99,40 @@
     },
     "politica": {
       "status": "ok",
-      "fetched": "2026-12-07T16:54:36.745140+00:00",
+      "fetched": "2026-12-08T16:36:12.443462+00:00",
       "items": [
         {
-          "title": "Simplification: Council and Parliament strike deal to streamline environmental rules on spatial data",
-          "url": "https://www.consilium.europa.eu/it/press/press-releases/2026/12/07/simplification-council-and-parliament-strike-deal-to-streamline-environmental-rules-on-spatial-data/",
-          "date": "2026-12-07T16:37:00+00:00",
+          "title": "Council backs simpler EU rules for medical devices while safeguarding patient safety",
+          "url": "https://www.consilium.europa.eu/it/press/press-releases/2026/12/08/council-backs-simpler-eu-rules-for-medical-devices-while-safeguarding-patient-safety/",
+          "date": "2026-12-08T13:55:00+00:00",
           "category": "politica",
           "source": "Consiglio UE"
         },
         {
-          "title": "ESSPASS: Council backs digital social security documents to facilitate free movement in the EU",
-          "url": "https://www.consilium.europa.eu/it/press/press-releases/2026/12/07/esspass-council-backs-digital-social-security-documents-to-facilitate-free-movement-in-the-eu/",
-          "date": "2026-12-07T10:55:00+00:00",
+          "title": "Press briefing - Agriculture and Fisheries Council of 14 and 15 December 2026",
+          "url": "https://www.consilium.europa.eu/it/press/press-releases/2026/12/08/press-briefing-agriculture-and-fisheries-council-of-14-and-15-december-2026/",
+          "date": "2026-12-08T11:25:00+00:00",
           "category": "politica",
           "source": "Consiglio UE"
         },
         {
-          "title": "Press briefing - Transport, Telecommunications and Energy Council (Energy) of 10 December and Environment Council of 11 December 2026",
-          "url": "https://www.consilium.europa.eu/it/press/press-releases/2026/12/07/press-briefing-transport-telecommunications-and-energy-council-energy-of-10-december-and-environment-council-of-11-december-2026/",
-          "date": "2026-12-07T10:36:00+00:00",
+          "title": "Council recommends regular health checks to prevent deaths from heart disease",
+          "url": "https://www.consilium.europa.eu/it/press/press-releases/2026/12/08/council-recommends-regular-health-checks-to-prevent-deaths-from-heart-disease/",
+          "date": "2026-12-08T10:25:00+00:00",
           "category": "politica",
           "source": "Consiglio UE"
         },
         {
-          "title": "Il Consiglio adotta nuove norme per modernizzare la legislazione dell'UE sul materiale riproduttivo vegetale",
-          "url": "https://www.consilium.europa.eu/it/press/press-releases/2026/12/07/council-adopts-new-rules-to-modernise-eu-legislation-on-plant-reproductive-material/",
-          "date": "2026-12-07T08:50:00+00:00",
+          "title": "Fight against illicit drugs: Council and Parliament agree on new rules for chemicals used to make illegal drugs",
+          "url": "https://www.consilium.europa.eu/it/press/press-releases/2026/12/07/fight-against-illicit-drugs-council-and-parliament-agree-on-new-rules-for-chemicals-used-to-make-illegal-drugs/",
+          "date": "2026-12-07T18:55:00+00:00",
           "category": "politica",
           "source": "Consiglio UE"
         },
         {
-          "title": "Statement by the EU, E5, NATO and Ukraine on today's Ukraine Peace and Security Consultation",
-          "url": "https://www.consilium.europa.eu/it/press/press-releases/2026/12/04/statement-by-the-eu-e5-nato-and-ukraine-on-today-s-ukraine-peace-and-security-consultation/",
-          "date": "2026-12-04T22:05:00+00:00",
+          "title": "Media advisory - Health Council of 8 December 2026",
+          "url": "https://www.consilium.europa.eu/it/press/press-releases/2026/12/07/media-advisory-health-council-of-8-december-2026/",
+          "date": "2026-12-07T17:00:00+00:00",
           "category": "politica",
           "source": "Consiglio UE"
         }
@@ -143,7 +143,7 @@
     },
     "attualita": {
       "status": "ok",
-      "fetched": "2026-12-07T16:54:36.745140+00:00",
+      "fetched": "2026-12-08T16:36:12.443462+00:00",
       "items": [
         {
           "title": "Concorso pubblico a 54 posti di ricercatore di III livello professionale a tempo indeterminato (cod",
