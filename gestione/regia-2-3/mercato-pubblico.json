@@ -1,9 +1,9 @@
 {
   "version": 1,
-  "updated": "2026-12-08T16:36:12.443462+00:00",
+  "updated": "2026-12-09T18:52:38.706150+00:00",
   "mortgages": {
-    "status": "error",
-    "fetched": "2026-12-07T16:54:36.745140+00:00",
+    "status": "ok",
+    "fetched": "2026-12-09T18:52:38.706150+00:00",
     "points": [
       {
         "month": "2025-11",
@@ -58,7 +58,7 @@
   "feeds": {
     "economia": {
       "status": "ok",
-      "fetched": "2026-12-08T16:36:12.443462+00:00",
+      "fetched": "2026-12-09T18:52:38.706150+00:00",
       "items": [
         {
           "title": "Tv, radio e informazione – Anni 2024-2025",
@@ -99,40 +99,40 @@
     },
     "politica": {
       "status": "ok",
-      "fetched": "2026-12-08T16:36:12.443462+00:00",
+      "fetched": "2026-12-09T18:52:38.706150+00:00",
       "items": [
         {
-          "title": "Council backs simpler EU rules for medical devices while safeguarding patient safety",
-          "url": "https://www.consilium.europa.eu/it/press/press-releases/2026/12/08/council-backs-simpler-eu-rules-for-medical-devices-while-safeguarding-patient-safety/",
-          "date": "2026-12-08T13:55:00+00:00",
+          "title": "EU-India: Council greenlights signature of historic free trade agreement",
+          "url": "https://www.consilium.europa.eu/it/press/press-releases/2026/12/09/eu-india-council-greenlights-signature-of-historic-free-trade-agreement/",
+          "date": "2026-12-09T16:40:00+00:00",
           "category": "politica",
           "source": "Consiglio UE"
         },
         {
-          "title": "Press briefing - Agriculture and Fisheries Council of 14 and 15 December 2026",
-          "url": "https://www.consilium.europa.eu/it/press/press-releases/2026/12/08/press-briefing-agriculture-and-fisheries-council-of-14-and-15-december-2026/",
-          "date": "2026-12-08T11:25:00+00:00",
+          "title": "Media advisory - Eurogroup meeting of 10 December and Economic and Financial Affairs Council of 11 December 2026",
+          "url": "https://www.consilium.europa.eu/it/press/press-releases/2026/12/09/media-advisory-eurogroup-meeting-of-10-december-and-economic-and-financial-affairs-council-of-11-december-2026/",
+          "date": "2026-12-09T16:15:00+00:00",
           "category": "politica",
           "source": "Consiglio UE"
         },
         {
-          "title": "Council recommends regular health checks to prevent deaths from heart disease",
-          "url": "https://www.consilium.europa.eu/it/press/press-releases/2026/12/08/council-recommends-regular-health-checks-to-prevent-deaths-from-heart-disease/",
-          "date": "2026-12-08T10:25:00+00:00",
+          "title": "Press briefing - European Council meeting of 17-18 December 2026",
+          "url": "https://www.consilium.europa.eu/it/press/press-releases/2026/12/09/press-briefing-european-council-meeting-of-17-18-december-2026/",
+          "date": "2026-12-09T15:25:00+00:00",
           "category": "politica",
           "source": "Consiglio UE"
         },
         {
-          "title": "Fight against illicit drugs: Council and Parliament agree on new rules for chemicals used to make illegal drugs",
-          "url": "https://www.consilium.europa.eu/it/press/press-releases/2026/12/07/fight-against-illicit-drugs-council-and-parliament-agree-on-new-rules-for-chemicals-used-to-make-illegal-drugs/",
-          "date": "2026-12-07T18:55:00+00:00",
+          "title": "Human Rights Day: Statement by the High Representative on behalf of the EU",
+          "url": "https://www.consilium.europa.eu/it/press/press-releases/2026/12/09/human-rights-day-statement-by-the-high-representative-on-behalf-of-the-eu-10-december-2026/",
+          "date": "2026-12-09T14:15:00+00:00",
           "category": "politica",
           "source": "Consiglio UE"
         },
         {
-          "title": "Media advisory - Health Council of 8 December 2026",
-          "url": "https://www.consilium.europa.eu/it/press/press-releases/2026/12/07/media-advisory-health-council-of-8-december-2026/",
-          "date": "2026-12-07T17:00:00+00:00",
+          "title": "Statement by the High Representative on behalf of the EU on the alignment of certain countries concerning restrictive measures against serious human rights violations and abuses",
+          "url": "https://www.consilium.europa.eu/it/press/press-releases/2026/12/09/statement-by-the-high-representative-on-behalf-of-the-eu-on-the-alignment-of-certain-countries-concerning-restrictive-measures-against-serious-human-rights-violations-and-abuses/",
+          "date": "2026-12-09T13:33:00+00:00",
           "category": "politica",
           "source": "Consiglio UE"
         }
@@ -143,12 +143,33 @@
     },
     "attualita": {
       "status": "ok",
-      "fetched": "2026-12-08T16:36:12.443462+00:00",
+      "fetched": "2026-12-09T18:52:38.706150+00:00",
       "items": [
+        {
+          "title": "CIG BD74203D05 – Servizi congressuali integrati per la realizzazione della XVI Conferenza Nazionale di Statistica",
+          "url": "https://www.istat.it/bando-di-gara/cig-bd74203d05-servizi-congressuali-integrati-per-la-realizzazione-della-xvi-conferenza-nazionale-di-statistica/",
+          "date": "2026-12-09T13:57:03+00:00",
+          "category": "attualita",
+          "source": "Istat"
+        },
+        {
+          "title": "#IstatNewsletter",
+          "url": "https://www.istat.it/newsletter/online-istatnewsletter-la-newsletter-dellistat/",
+          "date": "2026-12-09T11:55:19+00:00",
+          "category": "attualita",
+          "source": "Istat"
+        },
+        {
+          "title": "Concorso pubblico a 46 posti di tecnologo di III livello professionale a tempo indeterminato (cod",
+          "url": "https://www.istat.it/concorso-o-selezione/concorso-pubblico-a-46-posti-di-tecnologo-di-iii-livello-professionale-a-tempo-indeterminato-cod-tec-iii-2025/",
+          "date": "2026-12-09T09:50:00+00:00",
+          "category": "attualita",
+          "source": "Istat"
+        },
         {
           "title": "Concorso pubblico a 54 posti di ricercatore di III livello professionale a tempo indeterminato (cod",
           "url": "https://www.istat.it/concorso-o-selezione/concorso-pubblico-a-54-posti-di-ricercatore-di-iii-livello-professionale-a-tempo-indeterminato-cod-ric-iii-2025/",
-          "date": "2026-12-04T13:50:00+00:00",
+          "date": "2026-12-09T09:50:00+00:00",
           "category": "attualita",
           "source": "Istat"
         },
@@ -156,27 +177,6 @@
           "title": "Fifth Workshop on Methodologies for Official Statistics",
           "url": "https://www.istat.it/evento/fifth-workshop-on-methodologies-for-official-statistics/",
           "date": "2026-12-04T11:15:16+00:00",
-          "category": "attualita",
-          "source": "Istat"
-        },
-        {
-          "title": "Tv, radio e informazione – Anni 2024-2025",
-          "url": "https://www.istat.it/comunicato-stampa/tv-radio-e-informazione-anni-2024-2025/",
-          "date": "2026-12-04T11:00:57+00:00",
-          "category": "attualita",
-          "source": "Istat"
-        },
-        {
-          "title": "Commercio al dettaglio – Ottobre 2026",
-          "url": "https://www.istat.it/comunicato-stampa/commercio-al-dettaglio-ottobre-2026/",
-          "date": "2026-12-04T10:00:32+00:00",
-          "category": "attualita",
-          "source": "Istat"
-        },
-        {
-          "title": "Concorso pubblico a 46 posti di tecnologo di III livello professionale a tempo indeterminato (cod",
-          "url": "https://www.istat.it/concorso-o-selezione/concorso-pubblico-a-46-posti-di-tecnologo-di-iii-livello-professionale-a-tempo-indeterminato-cod-tec-iii-2025/",
-          "date": "2026-12-03T17:55:06+00:00",
           "category": "attualita",
           "source": "Istat"
         }
