@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-11-03",
+  "updated_at": "2026-12-09",
   "note": "Una struttura centrale. I profili per paese sono censiti separatamente in config/case247-territorio.json. I collegamenti non autorizzano da soli pubblicazioni.",
   "lines": {
     "imprese": {
@@ -109,7 +109,74 @@
   "groups": {
     "automation": "NO_API_FACEBOOK_GROUPS; MANUAL_COMPLIANT_POSTING_ONLY",
     "approval_required": true,
-    "items": []
+    "items": [
+      {
+        "name": "Sei di Avigliana se.........",
+        "url": "https://www.facebook.com/groups/610839258988493/",
+        "town": "Avigliana",
+        "members": 12486,
+        "status": "ISCRIZIONE_IN_ATTESA",
+        "max_posts_per_day": 1,
+        "rule": "Solo Avigliana; attività fuori comune escluse; conferma admin per immobili."
+      },
+      {
+        "name": "e sei di Avigliana",
+        "url": "https://www.facebook.com/groups/1379531742319838/",
+        "town": "Avigliana",
+        "members": 9784,
+        "status": "REGOLAMENTO_DA_VERIFICARE"
+      },
+      {
+        "name": "Avigliana Notizie",
+        "url": "https://www.facebook.com/groups/296952020645211/",
+        "town": "Avigliana",
+        "members": 7843,
+        "status": "REGOLAMENTO_DA_VERIFICARE"
+      },
+      {
+        "name": "Avigliana: cittadini a confronto",
+        "url": "https://www.facebook.com/groups/968085819967688/",
+        "town": "Avigliana",
+        "members": 2313,
+        "status": "REGOLAMENTO_DA_VERIFICARE"
+      },
+      {
+        "name": "Sei di Vaie se...",
+        "url": "https://www.facebook.com/groups/845417339181627/",
+        "town": "Vaie",
+        "members": 3075,
+        "status": "CONFERMA_ADMIN_DA_VERIFICARE",
+        "max_posts_per_week": 1,
+        "rule": "Attività operanti a Vaie; no spam/autopromozione non ammessa."
+      },
+      {
+        "name": "Vendo, compro, Val di Susa",
+        "status": "REGOLAMENTO_DA_VERIFICARE"
+      },
+      {
+        "name": "Cerco, Offro lavoro Avigliana e d'intorni",
+        "status": "SOLO_CONTENUTI_PERTINENTI_PREVIA_VERIFICA"
+      },
+      {
+        "name": "bacheca annunci Avigliana Almese Caselette",
+        "status": "REGOLAMENTO_DA_VERIFICARE"
+      },
+      {
+        "name": "Valmessa Usa e Riusa",
+        "status": "ESCLUSO_NO_PUBBLICITA"
+      },
+      {
+        "name": "Sei della Val di Susa se ami la Val di Susa",
+        "status": "ESCLUSO_NO_PROMOZIONE_COMMERCIALE"
+      },
+      {
+        "name": "Sostieni e promuovi l'economia della Valle",
+        "url": "https://www.facebook.com/groups/8457944604241702",
+        "status": "REGOLAMENTO_DA_VERIFICARE"
+      }
+    ],
+    "updated_at": "2026-12-09",
+    "publication_status": "NESSUNA_PUBBLICAZIONE_VERIFICATA"
   },
   "security": "Pubblicazione non attiva. Vietato salvare OAuth, password o chiavi in GitHub Pages.",
   "territorial": {
