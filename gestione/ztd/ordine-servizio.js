@@ -16,7 +16,7 @@ const delta=Math.floor((Date.parse(monday(iso)+"T12:00:00Z")-Date.parse(monday(a
 const calls=dow===0?0:dow===1||dow===2?5:3;
 const field=dow===0?"Riposo e programmazione facoltativa.":dow===1||dow===2?"Entra in 3 attività delle vie indicate. Presentati dopo un acquisto o un caffè; proponi un breve incontro e lascia il recapito se gradito.":dow===3||dow===4?"Visita 3 attività già contattate e 2 nuove attività. Osserva i cartelli pubblici di vendita e registra solo le informazioni sull'immobile utili al radar. Rispetta accessi, opposizioni e divieti.":dow===5?"Fai 3 follow-up concordati e prepara un contenuto locale verificato: foto o breve video. Controlla gli esiti prima del prossimo giro.":"Recupera gli incontri concordati e prepara il giro successivo. Niente distribuzione a tappeto.";
 const addr=r=>r+", "+z[1]+", Torino, Italia",maps="https://www.google.com/maps/dir/?api=1&origin="+encodeURIComponent(addr(roads[0]))+"&destination="+encodeURIComponent(addr(roads[1]))+"&travelmode="+(week===2||week===4?"driving":"walking"),search="https://www.google.com/maps/search/?api=1&query="+encodeURIComponent("attività commerciali "+addr(roads[0]));
-const script="Buongiorno, sono [Nome], mi occupo di marketing e comunicazione immobiliare in "+z[1]+".\nSto costruendo una rete di riferimenti locali: se qualcuno desidera informazioni, può condividere il mio recapito, senza passarmi dati di terzi.\nSe le fa piacere, possiamo concordare un breve incontro o un caffè?";
+const script=dow===5?"Buongiorno, sono [Nome], ci siamo conosciuti durante il giro in zona.\nCome concordato, la ricontatto per sapere se desidera aggiornamenti sul mercato locale.\nSe preferisce non essere ricontattato, rispetto la sua scelta.":dow===0?"Nessuna chiamata obbligatoria.":"Buongiorno, sono [Nome], mi occupo di marketing e comunicazione immobiliare in "+z[1]+".\nSto costruendo una rete di riferimenti locali: se qualcuno desidera informazioni, può condividere il mio recapito, senza passarmi dati di terzi.\nSe le fa piacere, possiamo concordare un breve incontro o un caffè?";
 return {iso,week,z,dow,roads,calls,field,maps,search,script};}
 const css=`
 .ztd-coach-red{box-sizing:border-box;display:block;width:100%;margin:0 0 14px;padding:15px 18px;min-height:64px;border:2px solid #fca5a5;border-radius:12px;background:#b91c1c;color:#fff;font:800 clamp(18px,2.4vw,25px)/1.2 system-ui,sans-serif;letter-spacing:.015em;text-align:center;cursor:pointer;box-shadow:0 3px 12px #0005}
@@ -45,7 +45,7 @@ function input(type,value){const i=el("input");i.type=type;i.value=value;return 
 function box(title){const a=el("section",undefined,"coach-box");a.append(el("h3",title));return a;}
 function stop(){voiceToken++;if(playing&&window.speechSynthesis)window.speechSynthesis.cancel();utter=null;playing=false;}
 function open(){
-stop();contextEnv=env();let state,err="";try{state=read(contextEnv);}catch(e){state={anchor:DEFAULT,days:{}};err=e.message;}
+stop();if(demoPage){const pause=document.getElementById("pause");if(pause&&!pause.disabled)pause.click();}contextEnv=env();let state,err="";try{state=read(contextEnv);}catch(e){state={anchor:DEFAULT,days:{}};err=e.message;}
 if(!dialog){dialog=el("dialog");dialog.id="ztd-coach-dialog";dialog.setAttribute("aria-label","Ordine di servizio giornaliero");document.body.append(dialog);dialog.addEventListener("close",stop);dialog.addEventListener("cancel",stop);}
 dialog.replaceChildren();let date=today(),anchor=state.anchor,override=null;
 const h=el("div",undefined,"coach-head"),ht=el("div");ht.append(el("div","ACQUISIZIONE · ORDINE DI SERVIZIO","coach-eyebrow"),el("h2","Cosa faccio oggi?"),el("p",contextEnv==="demo"?"DEMO · dati fittizi, nessuna scrittura negli archivi reali":"OPERATIVO · salvataggio locale separato da CRM e KPI","coach-muted"));h.append(ht,btn("Chiudi ×",()=>dialog.close()));dialog.append(h);
@@ -62,5 +62,5 @@ function render(){
 di.onchange=()=>{if(valid(di.value)){date=di.value;override=null;render();}else status.textContent="Data non valida.";};ai.onchange=()=>{if(valid(ai.value)){anchor=monday(ai.value);override=null;render();status.textContent="Anteprima della partenza. Premi Salva partenza per confermare.";}};render();if(!dialog.open)dialog.showModal();
 }
 function mount(){if(document.getElementById("ztd-coach-launch"))return;const header=demoPage?document.querySelector("main > header"):document.querySelector("#ztd-networking .nw-map-header");if(!header)return;document.head.append(el("style",css));const b=btn("COSA FACCIO OGGI?",open,"ztd-coach-red");b.id="ztd-coach-launch";b.append(el("small","ORDINE DI SERVIZIO · 4 ZONE · MAPS · TELEFONATE · TERRITORIO"));header.after(b);}
-if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",mount,{once:true});else mount();
+if(document.readyState==="complete")mount();else document.addEventListener("DOMContentLoaded",mount,{once:true});
 })();
