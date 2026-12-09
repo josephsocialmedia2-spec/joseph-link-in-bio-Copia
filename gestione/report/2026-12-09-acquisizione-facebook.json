@@ -1,0 +1,95 @@
+{
+  "date": "2026-12-09",
+  "project": "Case in Pubblicità 24/7",
+  "status": "WORK_IN_PROGRESS",
+  "partner": "Immobiliare La Sacra",
+  "completed": [
+    "Copertina Facebook generata; caricamento e rinomina non verificati",
+    "Script telefonico e bozze post acquisizione",
+    "Censimento gruppi in gestione/social-routing.json",
+    "Due schede immobiliari e due attività commerciali selezionate",
+    "Verifica calendario Metricool"
+  ],
+  "audience": {
+    "known_groups": 5,
+    "memberships": 35501,
+    "note": "Somma iscrizioni, non reach unica né risultati"
+  },
+  "businesses": [
+    {
+      "name": "Avigliana Party",
+      "address": "Corso Laghi 213, Avigliana",
+      "followers": 5323,
+      "phone": "+393248727750",
+      "status": "DA_CONTATTARE_SU_APPUNTAMENTO"
+    },
+    {
+      "name": "Avigliana Fashion Outlet",
+      "address": "Viale Gandhi 5, Avigliana",
+      "followers": 18908,
+      "phone": "+390119342083",
+      "status": "DA_CONTATTARE"
+    }
+  ],
+  "properties": [
+    {
+      "town": "Avigliana",
+      "name": "Chalet",
+      "price_eur": 24000,
+      "url": "https://lasacraimmobiliare.it/products/chalet-ad-avigliana",
+      "status": "BOZZA_DA_CONFERMARE"
+    },
+    {
+      "town": "Avigliana",
+      "name": "Attività bar ristorante tabacchi lotto",
+      "price_eur": 150000,
+      "url": "https://lasacraimmobiliare.it/products/attivita-bar-ristorante-tabacchi-lotto",
+      "status": "GIA_IN_CALENDARIO_METRICOOL_12_DICEMBRE_MANUALE"
+    }
+  ],
+  "promotion": {
+    "mode": "organico, nessuna spesa pubblicitaria",
+    "brand_id": 7844901,
+    "facebook_id": "1402024242991896",
+    "central_identity": "DA_VERIFICARE_CON_META",
+    "territorial_pages": "NON_COLLEGATE",
+    "groups": "MANUALE_PREVIA_VERIFICA_REGOLE",
+    "cta": "https://wa.me/393713708294",
+    "schedule_existing": [
+      {
+        "date": "2026-12-10T18:30:00+01:00",
+        "town": "Valgioie",
+        "mode": "manuale"
+      },
+      {
+        "date": "2026-12-11T11:00:00+01:00",
+        "town": "Rivoli",
+        "mode": "manuale"
+      },
+      {
+        "date": "2026-12-12T18:30:00+01:00",
+        "town": "Avigliana",
+        "mode": "manuale"
+      }
+    ],
+    "policy": "Verificare disponibilità e prezzo; non duplicare appuntamenti; nessun fallback automatico centrale per pagine comunali"
+  },
+  "monthly_targets": {
+    "actions": 1000,
+    "contacts": "30-50",
+    "valuations": "10-15",
+    "appointments": "5-10",
+    "potential_acquisitions": "2-4",
+    "note": "Ipotesi da misurare, non garanzie"
+  },
+  "next_session": {
+    "date": "2026-12-10",
+    "tasks": [
+      "Verificare ammissioni e regole gruppi",
+      "Confermare inventario La Sacra e fotografie",
+      "Verificare identità pagina centrale e autorizzare pagine territoriali",
+      "Controllare calendario e attivare pubblicazione solo su destinazioni verificate",
+      "Effettuare 50 azioni e registrare esiti"
+    ]
+  }
+}
