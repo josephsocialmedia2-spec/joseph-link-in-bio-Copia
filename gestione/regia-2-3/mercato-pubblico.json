@@ -1,9 +1,9 @@
 {
   "version": 1,
-  "updated": "2026-12-09T18:52:38.706150+00:00",
+  "updated": "2026-12-10T20:48:02.472013+00:00",
   "mortgages": {
     "status": "ok",
-    "fetched": "2026-12-09T18:52:38.706150+00:00",
+    "fetched": "2026-12-10T20:48:02.472013+00:00",
     "points": [
       {
         "month": "2025-11",
@@ -58,8 +58,22 @@
   "feeds": {
     "economia": {
       "status": "ok",
-      "fetched": "2026-12-09T18:52:38.706150+00:00",
+      "fetched": "2026-12-10T20:48:02.472013+00:00",
       "items": [
+        {
+          "title": "Fragilità dei comuni italiani – Anni 2021-2023",
+          "url": "https://www.istat.it/comunicato-stampa/fragilita-dei-comuni-italiani-anni-2021-2023/",
+          "date": "2026-12-10T11:00:00+00:00",
+          "category": "economia",
+          "source": "Istat"
+        },
+        {
+          "title": "Noi Italia – 100 statistiche per capire il Paese in cui viviamo",
+          "url": "https://www.istat.it/comunicato-stampa/noi-italia-100-statistiche-per-capire-il-paese-in-cui-viviamo-edizione-2026-2/",
+          "date": "2026-12-10T10:01:52+00:00",
+          "category": "economia",
+          "source": "Istat"
+        },
         {
           "title": "Tv, radio e informazione – Anni 2024-2025",
           "url": "https://www.istat.it/comunicato-stampa/tv-radio-e-informazione-anni-2024-2025/",
@@ -80,59 +94,45 @@
           "date": "2026-12-02T08:59:48+00:00",
           "category": "economia",
           "source": "Istat"
-        },
-        {
-          "title": "Bambini e ragazzi con certificazione di disabilità – Anno 2024",
-          "url": "https://www.istat.it/comunicato-stampa/bambini-e-ragazzi-con-certificazione-di-disabilita-anno-2024/",
-          "date": "2026-12-01T11:54:25+00:00",
-          "category": "economia",
-          "source": "Istat"
-        },
-        {
-          "title": "Prezzi alla produzione dei servizi – III trimestre 2026",
-          "url": "https://www.istat.it/comunicato-stampa/prezzi-alla-produzione-dei-servizi-iii-trimestre-2026/",
-          "date": "2026-12-01T10:00:45+00:00",
-          "category": "economia",
-          "source": "Istat"
         }
       ]
     },
     "politica": {
       "status": "ok",
-      "fetched": "2026-12-09T18:52:38.706150+00:00",
+      "fetched": "2026-12-10T20:48:02.472013+00:00",
       "items": [
         {
-          "title": "EU-India: Council greenlights signature of historic free trade agreement",
-          "url": "https://www.consilium.europa.eu/it/press/press-releases/2026/12/09/eu-india-council-greenlights-signature-of-historic-free-trade-agreement/",
-          "date": "2026-12-09T16:40:00+00:00",
+          "title": "Remarks by Kyriakos Pierrakakis following the Eurogroup meeting of 10 December 2026",
+          "url": "https://www.consilium.europa.eu/it/press/press-releases/2026/12/10/remarks-by-kyriakos-pierrakakis-following-the-eurogroup-meeting-of-10-december-2026/",
+          "date": "2026-12-10T19:43:00+00:00",
           "category": "politica",
           "source": "Consiglio UE"
         },
         {
-          "title": "Media advisory - Eurogroup meeting of 10 December and Economic and Financial Affairs Council of 11 December 2026",
-          "url": "https://www.consilium.europa.eu/it/press/press-releases/2026/12/09/media-advisory-eurogroup-meeting-of-10-december-and-economic-and-financial-affairs-council-of-11-december-2026/",
-          "date": "2026-12-09T16:15:00+00:00",
+          "title": "Media advisory - Environment Council of 11 December 2026",
+          "url": "https://www.consilium.europa.eu/it/press/press-releases/2026/12/10/media-advisory-environment-council-of-11-december-2026/",
+          "date": "2026-12-10T16:00:00+00:00",
           "category": "politica",
           "source": "Consiglio UE"
         },
         {
-          "title": "Press briefing - European Council meeting of 17-18 December 2026",
-          "url": "https://www.consilium.europa.eu/it/press/press-releases/2026/12/09/press-briefing-european-council-meeting-of-17-18-december-2026/",
-          "date": "2026-12-09T15:25:00+00:00",
+          "title": "Eurogroup statement on the draft budgetary plans for 2027",
+          "url": "https://www.consilium.europa.eu/it/press/press-releases/2026/12/10/eurogroup-statement-on-the-draft-budgetary-plans-for-2027/",
+          "date": "2026-12-10T16:00:00+00:00",
           "category": "politica",
           "source": "Consiglio UE"
         },
         {
-          "title": "Human Rights Day: Statement by the High Representative on behalf of the EU",
-          "url": "https://www.consilium.europa.eu/it/press/press-releases/2026/12/09/human-rights-day-statement-by-the-high-representative-on-behalf-of-the-eu-10-december-2026/",
-          "date": "2026-12-09T14:15:00+00:00",
+          "title": "Macroeconomic dialogue with the social partners on 10 December 2026",
+          "url": "https://www.consilium.europa.eu/it/press/press-releases/2026/12/10/macroeconomic-dialogue-with-the-social-partners-on-10-december-2026/",
+          "date": "2026-12-10T13:55:00+00:00",
           "category": "politica",
           "source": "Consiglio UE"
         },
         {
-          "title": "Statement by the High Representative on behalf of the EU on the alignment of certain countries concerning restrictive measures against serious human rights violations and abuses",
-          "url": "https://www.consilium.europa.eu/it/press/press-releases/2026/12/09/statement-by-the-high-representative-on-behalf-of-the-eu-on-the-alignment-of-certain-countries-concerning-restrictive-measures-against-serious-human-rights-violations-and-abuses/",
-          "date": "2026-12-09T13:33:00+00:00",
+          "title": "Press briefing - Foreign Affairs Council of 14 December 2026",
+          "url": "https://www.consilium.europa.eu/it/press/press-releases/2026/12/10/press-briefing-foreign-affairs-council-of-14-december-2026/",
+          "date": "2026-12-10T12:44:00+00:00",
           "category": "politica",
           "source": "Consiglio UE"
         }
@@ -143,40 +143,40 @@
     },
     "attualita": {
       "status": "ok",
-      "fetched": "2026-12-09T18:52:38.706150+00:00",
+      "fetched": "2026-12-10T20:48:02.472013+00:00",
       "items": [
         {
-          "title": "CIG BD74203D05 – Servizi congressuali integrati per la realizzazione della XVI Conferenza Nazionale di Statistica",
-          "url": "https://www.istat.it/bando-di-gara/cig-bd74203d05-servizi-congressuali-integrati-per-la-realizzazione-della-xvi-conferenza-nazionale-di-statistica/",
-          "date": "2026-12-09T13:57:03+00:00",
+          "title": "CIG BDB0E1173E – Servizio di catering per la quinta edizione del “Workshop on Methodologies for Official Statistics”",
+          "url": "https://www.istat.it/bando-di-gara/cig-bdb0e1173e-servizio-di-catering-per-la-quinta-edizione-del-workshop-on-methodologies-for-official-statistics/",
+          "date": "2026-12-10T15:32:04+00:00",
           "category": "attualita",
           "source": "Istat"
         },
         {
-          "title": "#IstatNewsletter",
-          "url": "https://www.istat.it/newsletter/online-istatnewsletter-la-newsletter-dellistat/",
-          "date": "2026-12-09T11:55:19+00:00",
+          "title": "Fragilità dei comuni italiani – Anni 2021-2023",
+          "url": "https://www.istat.it/comunicato-stampa/fragilita-dei-comuni-italiani-anni-2021-2023/",
+          "date": "2026-12-10T11:00:00+00:00",
           "category": "attualita",
           "source": "Istat"
         },
         {
-          "title": "Concorso pubblico a 46 posti di tecnologo di III livello professionale a tempo indeterminato (cod",
-          "url": "https://www.istat.it/concorso-o-selezione/concorso-pubblico-a-46-posti-di-tecnologo-di-iii-livello-professionale-a-tempo-indeterminato-cod-tec-iii-2025/",
-          "date": "2026-12-09T09:50:00+00:00",
+          "title": "Noi Italia – 100 statistiche per capire il Paese in cui viviamo",
+          "url": "https://www.istat.it/comunicato-stampa/noi-italia-100-statistiche-per-capire-il-paese-in-cui-viviamo-edizione-2026-2/",
+          "date": "2026-12-10T10:01:52+00:00",
           "category": "attualita",
           "source": "Istat"
         },
         {
-          "title": "Concorso pubblico a 54 posti di ricercatore di III livello professionale a tempo indeterminato (cod",
-          "url": "https://www.istat.it/concorso-o-selezione/concorso-pubblico-a-54-posti-di-ricercatore-di-iii-livello-professionale-a-tempo-indeterminato-cod-ric-iii-2025/",
-          "date": "2026-12-09T09:50:00+00:00",
+          "title": "Noi Italia – 100 statistiche per capire il Paese in cui viviamo Edizione 2026",
+          "url": "https://www.istat.it/produzione-editoriale/noi-italia-100-statistiche-per-capire-il-paese-in-cui-viviamo-edizione-2026/",
+          "date": "2026-12-10T10:00:00+00:00",
           "category": "attualita",
           "source": "Istat"
         },
         {
-          "title": "Fifth Workshop on Methodologies for Official Statistics",
-          "url": "https://www.istat.it/evento/fifth-workshop-on-methodologies-for-official-statistics/",
-          "date": "2026-12-04T11:15:16+00:00",
+          "title": "4th Workshop on Methodologies for Official Statistics – 2025 – Proceedings",
+          "url": "https://www.istat.it/produzione-editoriale/4th-workshop-on-methodologies-for-official-statistics-2025-proceedings/",
+          "date": "2026-12-10T08:00:00+00:00",
           "category": "attualita",
           "source": "Istat"
         }
