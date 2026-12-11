@@ -1,0 +1,235 @@
+"""One cloud cycle. All provider writes require a pushed intent and a full preflight."""
+import datetime as dt
+import json, os, re, subprocess, sys, time
+import urllib.request as http, urllib.error as errors
+from urllib.parse import urlencode, urlsplit
+from pathlib import Path
+from zoneinfo import ZoneInfo
+
+REPO='josephsocialmedia2-spec/joseph-link-in-bio-Copia'
+FB='1402024242991896'
+IG='17841415827906266'
+STATE=Path('stato_avanzamento_case247.json')
+CONFIG=Path('config/case247-cloud.json')
+ROME=ZoneInfo('Europe/Rome')
+SCOPES={'pages_show_list','pages_manage_posts','pages_read_engagement','instagram_basic','instagram_content_publish'}
+ENV=os.environ
+class Block(Exception): pass
+class Rejected(Block): pass
+class Limit(Block): pass
+
+def need(ok,code):
+    if not ok: raise Block(code)
+
+def clock(cron,now):
+    return not cron or cron==now.astimezone(ROME).replace(hour=21,minute=0).astimezone(dt.timezone.utc).strftime('0 %H * * *')
+
+def git(*args):
+    return subprocess.check_output(['git',*args],stderr=subprocess.PIPE,text=True).strip()
+
+def save(s,action,row=None):
+    s['verificate']=sum(p['stato']=='PUBBLICATO' and bool(p.get('post_id') and p.get('permalink')) for p in s['pagine'])
+    event=dict(utc=dt.datetime.now(dt.timezone.utc).isoformat(),azione=action,ordine=row and row['ordine'],run=ENV['GITHUB_RUN_ID'])
+    s['ultimo_passaggio']=action
+    s['eventi'].append(event)
+    tmp=STATE.with_suffix('.tmp')
+    tmp.write_text(json.dumps(s,ensure_ascii=False,indent=2)+'\n',encoding='utf8')
+    tmp.replace(STATE)
+    git('add','--',str(STATE))
+    git('-c','user.name=github-actions[bot]','-c','user.email=41898282+github-actions[bot]@users.noreply.github.com','commit','-m','CASE247 cloud checkpoint '+action,'--',str(STATE))
+    for i in range(3):
+        try:
+            git('push','origin','HEAD:refs/heads/main')
+            print(action,event['ordine'],s['verificate'],'/50',flush=True)
+            return
+        except subprocess.CalledProcessError:
+            if i==2: raise
+            git('fetch','origin','main')
+            if git('rev-parse','HEAD')==git('rev-parse','FETCH_HEAD'): return
+            # Do not combine a changed plan, code or ledger with an older validated run.
+            changed=git('diff','--name-only','HEAD^','FETCH_HEAD','--',str(STATE),str(CONFIG),'scripts/case247_cloud.py','.github/workflows/case247_autopublish.yml')
+            if changed: raise
+            git('rebase','FETCH_HEAD')
+
+class NoRedirect(http.HTTPRedirectHandler):
+    def redirect_request(self,*a): return None
+
+def graph(token,path,data=None):
+    need(bool(token),'TOKEN_MISSING')
+    req=http.Request('https://graph.facebook.com/v26.0/'+path,data=urlencode(data).encode() if data is not None else None,headers={'Authorization':'Bearer '+token})
+    try:
+        with http.build_opener(NoRedirect).open(req,timeout=30) as f: return json.load(f)
+    except errors.HTTPError as e:
+        try: detail=json.loads(e.read()).get('error',{})
+        except Exception: detail={}
+        code=detail.get('code')
+        sub=detail.get('error_subcode')
+        msg='HTTP_%d_META_%s_%s'%(e.code,code if type(code)==int else 0,sub if type(sub)==int else 0)
+        if code==190:msg='TOKEN_EXPIRED_OR_INVALID_'+msg
+        if e.code==429 or code in (4,17,32,613,80001): raise Limit(msg) from None
+        if 400<=e.code<500 and e.code!=408 and code and not detail.get('is_transient'): raise Rejected(msg) from None
+        raise Block(msg) from None
+    except (OSError,ValueError):raise Block('NETWORK_OR_UNKNOWN_RESPONSE') from None
+
+def identity(token,fb,ig=None):
+    me=graph(token,'me?fields=id,instagram_business_account')
+    need(me.get('id')==fb,'PAGE_MISMATCH')
+    scopes={x['permission'] for x in graph(token,'me/permissions').get('data',[]) if x.get('status')=='granted'}
+    need(SCOPES<=scopes,'PERMISSIONS_UNVERIFIED')
+    need(isinstance(graph(token,fb+'/published_posts?fields=id&limit=1').get('data'),list),'FB_READ')
+    if ig:
+        need((me.get('instagram_business_account') or {}).get('id')==ig,'IG_LINK')
+        need(graph(token,ig+'?fields=id').get('id')==ig,'IG_ID')
+        need(isinstance(graph(token,ig+'/media?fields=id&limit=1').get('data'),list),'IG_READ')
+        quota=graph(token,ig+'/content_publishing_limit?fields=config,quota_usage').get('data',[])
+        need(quota and quota[0]['quota_usage']<quota[0]['config']['quota_total'],'IG_QUOTA')
+
+def number(x):return isinstance(x,str) and re.fullmatch('[1-9][0-9]{1,30}',x)
+def plan(s,c):
+    ds=c['destinations']
+    need(c['cycle']==s['cycle'] and len(ds)==50,'NEED_50_DESTINATIONS')
+    seen=set()
+    for i,(p,d) in enumerate(zip(s['pagine'],ds),1):
+        need(p['ordine']==d['ordine']==i and d['network'] in ('facebook','instagram'),'ORDER_OR_NETWORK')
+        need(number(d['id']) and number(d['page_id']) and d['id'] not in seen,'DUPLICATE_OR_INVALID_ID')
+        seen.add(d['id'])
+        need((d['network']=='facebook')==(d['id']==d['page_id']),'INVALID_PARENT')
+        need(d.get('approved') is True and d['content_id'] and d['caption'].strip(),'NOT_APPROVED')
+        need(p['id'] in (None,d['id']) and p['contenuto'] in (None,d['content_id']),'TARGET_CHANGED')
+        u=urlsplit(d['image_url'])
+        need(u.scheme=='https' and u.netloc=='josephsocialmedia2-spec.github.io' and u.path.startswith('/joseph-link-in-bio-Copia/') and '..' not in u.path and not u.query and not u.fragment,'MEDIA_ORIGIN')
+        need(dt.datetime.fromisoformat(d['valid_until'])>dt.datetime.now(dt.timezone.utc) or p['stato']=='PUBBLICATO','APPROVAL_EXPIRED')
+    return ds
+
+def media(url):
+    try:
+        with http.build_opener(NoRedirect).open(http.Request(url,method='HEAD'),timeout=20) as f:
+            need(f.headers.get_content_type()=='image/jpeg' and 0<int(f.headers.get('Content-Length','0'))<=8*1024*1024,'MEDIA_INVALID')
+    except (ValueError,OSError): raise Block('MEDIA_UNAVAILABLE') from None
+
+def verify(p,d,t):
+    ig=d['network']=='instagram'
+    field='permalink' if ig else 'permalink_url'
+    owner='owner' if ig else 'from'
+    post=graph(t,p['post_id']+'?fields=id,'+field+','+owner)
+    link=post.get(field,'')
+    need(post.get('id')==p['post_id'] and (post.get(owner) or {}).get('id')==d['id'],'POST_IDENTITY_UNCONFIRMED')
+    url=urlsplit(link)
+    host='instagram.com' if ig else 'facebook.com'
+    need(url.scheme=='https' and url.hostname in (host,'www.'+host) and url.path not in ('','/'),'PERMALINK_UNCONFIRMED')
+    p.update(permalink=link,stato='PUBBLICATO',errore=None)
+
+def send(s,p,d,t):
+    if p.get('post_id'):
+        verify(p,d,t)
+        return
+    need(p['stato'] not in ('INTENT','ESITO_INCERTO'),'RECONCILE_BEFORE_RETRY')
+    need(s['dry_run'] is False and s['fase']==2,'DRY_RUN_LOCK')
+    need(dt.datetime.fromisoformat(d['valid_until'])>dt.datetime.now(dt.timezone.utc),'APPROVAL_EXPIRED')
+    ig=d['network']=='instagram'
+    if ig:
+        if not p.get('container'):
+            obj=graph(t,d['id']+'/media',{'image_url':d['image_url'],'caption':d['caption']})
+            need(number(obj.get('id')),'CONTAINER_MISSING')
+            p['container']=obj['id']
+            save(s,'CONTAINER',p)
+        for _ in range(8):
+            status=graph(t,p['container']+'?fields=status_code').get('status_code')
+            if status=='FINISHED':break
+            if status in ('ERROR','EXPIRED'):
+                p.pop('container')
+                raise Block('CONTAINER_'+status)
+            if status=='PUBLISHED':
+                p['stato']='ESITO_INCERTO'
+                raise Block('RECONCILE_BEFORE_RETRY')
+            time.sleep(5)
+        else:raise Block('CONTAINER_PENDING')
+        path,data='/media_publish',{'creation_id':p['container']}
+    else:
+        path,data='/photos',{'message':d['caption'],'url':d['image_url'],'published':'true'}
+    p['stato']='INTENT'
+    save(s,'INTENT',p)
+    try:
+        result=graph(t,d['id']+path,data)
+        pid=result.get('id' if ig else 'post_id')
+        need(isinstance(pid,str) and re.fullmatch('[0-9]+(_[0-9]+)?',pid),'POST_ID_MISSING')
+    except Rejected:
+        p['stato']='ERRORE'
+        raise
+    except Block:
+        p['stato']='ESITO_INCERTO'
+        raise
+    p.update(post_id=pid,stato='DA_VERIFICARE')
+    save(s,'POST_ID',p)
+    verify(p,d,t)
+
+def run(s):
+    s.update(dry_run=True,fase=1,stato='COLLAUDO',prossimo='Verifica token e piano',errore=None)
+    save(s,'DRY_RUN')
+    t=ENV.get('META_PAGE_ACCESS_TOKEN')
+    identity(t,FB,IG)
+    save(s,'META_OK')
+    ds=plan(s,json.loads(CONFIG.read_text()))
+    tokens=json.loads(ENV.get('CASE247_PAGE_TOKENS') or '{}')
+    tokens[FB]=t
+    need(not any(ENV.get(k,'').lower()=='true' for k in ('OTHER_B2B','OTHER_TERRITORY')),'OTHER_PUBLISHER_ACTIVE')
+    bad=False
+    for p,d in zip(s['pagine'],ds):
+        if p['stato']=='PUBBLICATO':continue
+        try:
+            token=tokens.get(d['page_id'])
+            identity(token,d['page_id'],d['id'] if d['network']=='instagram' else None)
+            media(d['image_url'])
+            p.update(id=d['id'],contenuto=d['content_id'],errore=None)
+            if p['stato']=='DA_IDENTIFICARE':p['stato']='PRONTO'
+            save(s,'CHECK_OK',p)
+        except Block as e:
+            p['errore']=str(e)
+            save(s,'CHECK_FAILED',p)
+            if isinstance(e,Limit):raise
+            bad=True
+        time.sleep(2)
+    need(not bad,'PREFLIGHT_FAILED')
+    s.update(stato='COLLAUDO_OK',prossimo='Ciclo 1-50')
+    save(s,'PREFLIGHT_OK')
+    if ENV.get('REQUEST_LIVE')!='true' or ENV.get('GITHUB_EVENT_NAME') not in ('schedule','workflow_dispatch'):return
+    s.update(dry_run=False,fase=2,stato='IN_CORSO')
+    for p,d in zip(s['pagine'],ds):
+        if p['stato']=='PUBBLICATO':continue
+        if not p.get('post_id') and p['stato'] in ('INTENT','ESITO_INCERTO'):continue
+        p['tentativi']+=1
+        save(s,'ATTEMPT',p)
+        try:
+            send(s,p,d,tokens[d['page_id']])
+            save(s,'VERIFIED',p)
+        except Block as e:
+            p['errore']=str(e)
+            save(s,'FAILED',p)
+            if isinstance(e,Limit):raise
+        time.sleep(30)
+    need(s['verificate']==50,'PARTIAL_RETRY_NEXT_CYCLE')
+    s.update(stato='COMPLETATO',prossimo=None)
+
+def main():
+    if '--clock' in sys.argv:
+        ok=clock(ENV.get('CRON'),dt.datetime.now(ROME))
+        with open(ENV['GITHUB_OUTPUT'],'a') as f:print('run='+str(ok).lower(),file=f)
+        return 0
+    need(ENV.get('GITHUB_REPOSITORY')==REPO and ENV.get('GITHUB_REF')=='refs/heads/main' and ENV.get('GITHUB_ACTIONS')=='true','CLOUD_ONLY')
+    s=json.loads(STATE.read_text())
+    need(s['repository']==REPO and len(s['pagine'])==50,'STATE')
+    if s['verificate']==50 and all(p['stato']=='PUBBLICATO' and p.get('post_id') and p.get('permalink') for p in s['pagine']):return 0
+    rc=0
+    try:run(s)
+    except subprocess.CalledProcessError:
+        print('CHECKPOINT_FAILED - review remote ledger before retry')
+        return 1
+    except Exception as e:
+        msg=str(e) if isinstance(e,Block) else type(e).__name__
+        print('::error::'+msg)
+        s.update(stato='BLOCCATO' if s['fase']==1 else 'PARZIALE',errore=msg,prossimo='Riconciliare e riprovare solo le voci non verificate')
+        rc=1
+    s.update(dry_run=True,dry_run_richiesto=True)
+    save(s,s['stato'])
+    return rc
+if __name__=='__main__':sys.exit(main())

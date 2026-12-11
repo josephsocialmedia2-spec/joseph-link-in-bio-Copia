@@ -1,0 +1,530 @@
+{
+  "repository": "josephsocialmedia2-spec/joseph-link-in-bio-Copia",
+  "fuso": "Europe/Rome",
+  "fase": 1,
+  "stato": "ATTESA_COLLAUDO_CLOUD",
+  "dry_run_richiesto": true,
+  "ultimo_passaggio": "Migrazione del registro",
+  "prossimo": "Verifica Meta in sola lettura",
+  "obiettivo": 50,
+  "verificate": 0,
+  "ultimo_reset": null,
+  "ripresa": null,
+  "risorse_da_confermare": {
+    "facebook": "1402024242991896",
+    "instagram": "17841415827906266",
+    "app": null
+  },
+  "pagine": [
+    {
+      "ordine": 1,
+      "id": null,
+      "contenuto": null,
+      "post_id": null,
+      "permalink": null,
+      "stato": "DA_IDENTIFICARE",
+      "tentativi": 0
+    },
+    {
+      "ordine": 2,
+      "id": null,
+      "contenuto": null,
+      "post_id": null,
+      "permalink": null,
+      "stato": "DA_IDENTIFICARE",
+      "tentativi": 0
+    },
+    {
+      "ordine": 3,
+      "id": null,
+      "contenuto": null,
+      "post_id": null,
+      "permalink": null,
+      "stato": "DA_IDENTIFICARE",
+      "tentativi": 0
+    },
+    {
+      "ordine": 4,
+      "id": null,
+      "contenuto": null,
+      "post_id": null,
+      "permalink": null,
+      "stato": "DA_IDENTIFICARE",
+      "tentativi": 0
+    },
+    {
+      "ordine": 5,
+      "id": null,
+      "contenuto": null,
+      "post_id": null,
+      "permalink": null,
+      "stato": "DA_IDENTIFICARE",
+      "tentativi": 0
+    },
+    {
+      "ordine": 6,
+      "id": null,
+      "contenuto": null,
+      "post_id": null,
+      "permalink": null,
+      "stato": "DA_IDENTIFICARE",
+      "tentativi": 0
+    },
+    {
+      "ordine": 7,
+      "id": null,
+      "contenuto": null,
+      "post_id": null,
+      "permalink": null,
+      "stato": "DA_IDENTIFICARE",
+      "tentativi": 0
+    },
+    {
+      "ordine": 8,
+      "id": null,
+      "contenuto": null,
+      "post_id": null,
+      "permalink": null,
+      "stato": "DA_IDENTIFICARE",
+      "tentativi": 0
+    },
+    {
+      "ordine": 9,
+      "id": null,
+      "contenuto": null,
+      "post_id": null,
+      "permalink": null,
+      "stato": "DA_IDENTIFICARE",
+      "tentativi": 0
+    },
+    {
+      "ordine": 10,
+      "id": null,
+      "contenuto": null,
+      "post_id": null,
+      "permalink": null,
+      "stato": "DA_IDENTIFICARE",
+      "tentativi": 0
+    },
+    {
+      "ordine": 11,
+      "id": null,
+      "contenuto": null,
+      "post_id": null,
+      "permalink": null,
+      "stato": "DA_IDENTIFICARE",
+      "tentativi": 0
+    },
+    {
+      "ordine": 12,
+      "id": null,
+      "contenuto": null,
+      "post_id": null,
+      "permalink": null,
+      "stato": "DA_IDENTIFICARE",
+      "tentativi": 0
+    },
+    {
+      "ordine": 13,
+      "id": null,
+      "contenuto": null,
+      "post_id": null,
+      "permalink": null,
+      "stato": "DA_IDENTIFICARE",
+      "tentativi": 0
+    },
+    {
+      "ordine": 14,
+      "id": null,
+      "contenuto": null,
+      "post_id": null,
+      "permalink": null,
+      "stato": "DA_IDENTIFICARE",
+      "tentativi": 0
+    },
+    {
+      "ordine": 15,
+      "id": null,
+      "contenuto": null,
+      "post_id": null,
+      "permalink": null,
+      "stato": "DA_IDENTIFICARE",
+      "tentativi": 0
+    },
+    {
+      "ordine": 16,
+      "id": null,
+      "contenuto": null,
+      "post_id": null,
+      "permalink": null,
+      "stato": "DA_IDENTIFICARE",
+      "tentativi": 0
+    },
+    {
+      "ordine": 17,
+      "id": null,
+      "contenuto": null,
+      "post_id": null,
+      "permalink": null,
+      "stato": "DA_IDENTIFICARE",
+      "tentativi": 0
+    },
+    {
+      "ordine": 18,
+      "id": null,
+      "contenuto": null,
+      "post_id": null,
+      "permalink": null,
+      "stato": "DA_IDENTIFICARE",
+      "tentativi": 0
+    },
+    {
+      "ordine": 19,
+      "id": null,
+      "contenuto": null,
+      "post_id": null,
+      "permalink": null,
+      "stato": "DA_IDENTIFICARE",
+      "tentativi": 0
+    },
+    {
+      "ordine": 20,
+      "id": null,
+      "contenuto": null,
+      "post_id": null,
+      "permalink": null,
+      "stato": "DA_IDENTIFICARE",
+      "tentativi": 0
+    },
+    {
+      "ordine": 21,
+      "id": null,
+      "contenuto": null,
+      "post_id": null,
+      "permalink": null,
+      "stato": "DA_IDENTIFICARE",
+      "tentativi": 0
+    },
+    {
+      "ordine": 22,
+      "id": null,
+      "contenuto": null,
+      "post_id": null,
+      "permalink": null,
+      "stato": "DA_IDENTIFICARE",
+      "tentativi": 0
+    },
+    {
+      "ordine": 23,
+      "id": null,
+      "contenuto": null,
+      "post_id": null,
+      "permalink": null,
+      "stato": "DA_IDENTIFICARE",
+      "tentativi": 0
+    },
+    {
+      "ordine": 24,
+      "id": null,
+      "contenuto": null,
+      "post_id": null,
+      "permalink": null,
+      "stato": "DA_IDENTIFICARE",
+      "tentativi": 0
+    },
+    {
+      "ordine": 25,
+      "id": null,
+      "contenuto": null,
+      "post_id": null,
+      "permalink": null,
+      "stato": "DA_IDENTIFICARE",
+      "tentativi": 0
+    },
+    {
+      "ordine": 26,
+      "id": null,
+      "contenuto": null,
+      "post_id": null,
+      "permalink": null,
+      "stato": "DA_IDENTIFICARE",
+      "tentativi": 0
+    },
+    {
+      "ordine": 27,
+      "id": null,
+      "contenuto": null,
+      "post_id": null,
+      "permalink": null,
+      "stato": "DA_IDENTIFICARE",
+      "tentativi": 0
+    },
+    {
+      "ordine": 28,
+      "id": null,
+      "contenuto": null,
+      "post_id": null,
+      "permalink": null,
+      "stato": "DA_IDENTIFICARE",
+      "tentativi": 0
+    },
+    {
+      "ordine": 29,
+      "id": null,
+      "contenuto": null,
+      "post_id": null,
+      "permalink": null,
+      "stato": "DA_IDENTIFICARE",
+      "tentativi": 0
+    },
+    {
+      "ordine": 30,
+      "id": null,
+      "contenuto": null,
+      "post_id": null,
+      "permalink": null,
+      "stato": "DA_IDENTIFICARE",
+      "tentativi": 0
+    },
+    {
+      "ordine": 31,
+      "id": null,
+      "contenuto": null,
+      "post_id": null,
+      "permalink": null,
+      "stato": "DA_IDENTIFICARE",
+      "tentativi": 0
+    },
+    {
+      "ordine": 32,
+      "id": null,
+      "contenuto": null,
+      "post_id": null,
+      "permalink": null,
+      "stato": "DA_IDENTIFICARE",
+      "tentativi": 0
+    },
+    {
+      "ordine": 33,
+      "id": null,
+      "contenuto": null,
+      "post_id": null,
+      "permalink": null,
+      "stato": "DA_IDENTIFICARE",
+      "tentativi": 0
+    },
+    {
+      "ordine": 34,
+      "id": null,
+      "contenuto": null,
+      "post_id": null,
+      "permalink": null,
+      "stato": "DA_IDENTIFICARE",
+      "tentativi": 0
+    },
+    {
+      "ordine": 35,
+      "id": null,
+      "contenuto": null,
+      "post_id": null,
+      "permalink": null,
+      "stato": "DA_IDENTIFICARE",
+      "tentativi": 0
+    },
+    {
+      "ordine": 36,
+      "id": null,
+      "contenuto": null,
+      "post_id": null,
+      "permalink": null,
+      "stato": "DA_IDENTIFICARE",
+      "tentativi": 0
+    },
+    {
+      "ordine": 37,
+      "id": null,
+      "contenuto": null,
+      "post_id": null,
+      "permalink": null,
+      "stato": "DA_IDENTIFICARE",
+      "tentativi": 0
+    },
+    {
+      "ordine": 38,
+      "id": null,
+      "contenuto": null,
+      "post_id": null,
+      "permalink": null,
+      "stato": "DA_IDENTIFICARE",
+      "tentativi": 0
+    },
+    {
+      "ordine": 39,
+      "id": null,
+      "contenuto": null,
+      "post_id": null,
+      "permalink": null,
+      "stato": "DA_IDENTIFICARE",
+      "tentativi": 0
+    },
+    {
+      "ordine": 40,
+      "id": null,
+      "contenuto": null,
+      "post_id": null,
+      "permalink": null,
+      "stato": "DA_IDENTIFICARE",
+      "tentativi": 0
+    },
+    {
+      "ordine": 41,
+      "id": null,
+      "contenuto": null,
+      "post_id": null,
+      "permalink": null,
+      "stato": "DA_IDENTIFICARE",
+      "tentativi": 0
+    },
+    {
+      "ordine": 42,
+      "id": null,
+      "contenuto": null,
+      "post_id": null,
+      "permalink": null,
+      "stato": "DA_IDENTIFICARE",
+      "tentativi": 0
+    },
+    {
+      "ordine": 43,
+      "id": null,
+      "contenuto": null,
+      "post_id": null,
+      "permalink": null,
+      "stato": "DA_IDENTIFICARE",
+      "tentativi": 0
+    },
+    {
+      "ordine": 44,
+      "id": null,
+      "contenuto": null,
+      "post_id": null,
+      "permalink": null,
+      "stato": "DA_IDENTIFICARE",
+      "tentativi": 0
+    },
+    {
+      "ordine": 45,
+      "id": null,
+      "contenuto": null,
+      "post_id": null,
+      "permalink": null,
+      "stato": "DA_IDENTIFICARE",
+      "tentativi": 0
+    },
+    {
+      "ordine": 46,
+      "id": null,
+      "contenuto": null,
+      "post_id": null,
+      "permalink": null,
+      "stato": "DA_IDENTIFICARE",
+      "tentativi": 0
+    },
+    {
+      "ordine": 47,
+      "id": null,
+      "contenuto": null,
+      "post_id": null,
+      "permalink": null,
+      "stato": "DA_IDENTIFICARE",
+      "tentativi": 0
+    },
+    {
+      "ordine": 48,
+      "id": null,
+      "contenuto": null,
+      "post_id": null,
+      "permalink": null,
+      "stato": "DA_IDENTIFICARE",
+      "tentativi": 0
+    },
+    {
+      "ordine": 49,
+      "id": null,
+      "contenuto": null,
+      "post_id": null,
+      "permalink": null,
+      "stato": "DA_IDENTIFICARE",
+      "tentativi": 0
+    },
+    {
+      "ordine": 50,
+      "id": null,
+      "contenuto": null,
+      "post_id": null,
+      "permalink": null,
+      "stato": "DA_IDENTIFICARE",
+      "tentativi": 0
+    }
+  ],
+  "eventi": [
+    {
+      "data": "2026-12-11",
+      "azione": "diagnosi GitHub preesistente",
+      "run": 48752605596,
+      "ora": "10:17",
+      "esito": "TOKEN_EXPIRED",
+      "dry_run": true,
+      "publish": "skipped",
+      "meta_write_attempted": false
+    },
+    {
+      "data": "2026-12-11",
+      "azione": "test publisher locali",
+      "ok": 44,
+      "errori": 0
+    },
+    {
+      "data": "2026-12-11",
+      "azione": "controllo sessione Facebook",
+      "esito": "SCADUTA"
+    },
+    {
+      "data": "2026-12-11",
+      "azione": "inizializzazione registro",
+      "esito": "nessun token aggiornato, nessun invio"
+    },
+    {
+      "data": "2026-12-11",
+      "azione": "creazione attività 21 Europe/Rome",
+      "esito": "too_many_active_automations 5/5"
+    },
+    {
+      "data": "2026-12-11",
+      "azione": "Promemoria hotspot sospeso",
+      "esito": "OK"
+    },
+    {
+      "data": "2026-12-11",
+      "azione": "Ciclo notturno CASE247 attivato e verificato per le 21:00 Europe/Rome",
+      "esito": "OK"
+    },
+    {
+      "data": "2026-12-11",
+      "azione": "Lettura registro v2",
+      "esito": "0/50"
+    },
+    {
+      "data": "2026-12-11",
+      "azione": "Verifica browser",
+      "esito": "Solo remoto. Nessun accesso Windows verificabile"
+    },
+    {
+      "data": "2026-12-11",
+      "azione": "Modifica ciclo 21 Europe/Rome",
+      "esito": "Attivo, nessun nuovo login"
+    }
+  ],
+  "avvio_richiesto": "2026-12-11T21:00:00+01:00",
+  "cycle": "CASE247-50-001"
+}

@@ -1,0 +1,52 @@
+name: CASE247 cloud 50
+on:
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: Solo verifica, nessun invio a Meta
+        type: boolean
+        default: true
+  schedule:
+    - cron: '0 19 * * *'
+    - cron: '0 20 * * *'
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/case247_autopublish.yml'
+      - 'scripts/case247_cloud.py'
+      - 'scripts/test_case247_cloud.py'
+      - 'config/case247-cloud.json'
+permissions:
+  contents: write
+concurrency:
+  group: case247-cloud-50
+  cancel-in-progress: false
+jobs:
+  cycle:
+    if: github.repository == 'josephsocialmedia2-spec/joseph-link-in-bio-Copia' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 110
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Seleziona il cron delle 21 italiane
+        id: clock
+        env:
+          CRON: ${{ github.event.schedule }}
+        run: |
+          python3 scripts/case247_cloud.py --clock
+      - name: Test offline
+        if: steps.clock.outputs.run == 'true'
+        run: |
+          python3 scripts/test_case247_cloud.py
+          python3 scripts/test_case247_b2b_publish.py
+      - name: Diagnosi e ciclo verificato
+        if: steps.clock.outputs.run == 'true'
+        env:
+          META_PAGE_ACCESS_TOKEN: ${{ secrets.META_PAGE_ACCESS_TOKEN }}
+          CASE247_PAGE_TOKENS: ${{ secrets.CASE247_PAGE_TOKENS }}
+          REQUEST_LIVE: ${{ github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.dry_run == false) }}
+          OTHER_B2B: ${{ vars.CASE247_B2B_SCHEDULE }}
+          OTHER_TERRITORY: ${{ vars.CASE247_TERRITORIAL_LIVE }}
+        run: python3 scripts/case247_cloud.py
