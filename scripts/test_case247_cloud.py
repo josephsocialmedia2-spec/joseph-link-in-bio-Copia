@@ -77,4 +77,19 @@ class Tests(unittest.TestCase):
         self.ds[0]['image_url']='https://josephsocialmedia2-spec.github.io/joseph-link-in-bio-Copia/campagne/case247/editorial-queue/2026-11-01_2026-11-04/a.jpg'
         with self.assertRaisesRegex(c.Block,'LEGACY_EDITORIAL_QUEUE'):
             c.plan(self.s,{'cycle':self.s['cycle'],'destinations':self.ds})
+    def test_page_scope_debug_alternative(self):
+        debug={'data':{'is_valid':True,'app_id':'1639756567549382','scopes':list(c.SCOPES)}}
+        with patch.dict(c.ENV,{'CASE247_META_SYSTEM_USER_TOKEN':'system'}),patch.object(c,'graph',side_effect=[c.Rejected('HTTP_400_META_100_0'),debug]) as g:
+            self.assertEqual(c.page_scopes('page'),c.SCOPES)
+            self.assertEqual(g.call_args.args[0],'system')
+    def test_page_scope_debug_wrong_app_blocks(self):
+        debug={'data':{'is_valid':True,'app_id':'wrong','scopes':list(c.SCOPES)}}
+        with patch.dict(c.ENV,{'CASE247_META_SYSTEM_USER_TOKEN':'system'}),patch.object(c,'graph',side_effect=[c.Rejected('HTTP_400_META_100_0'),debug]):
+            with self.assertRaisesRegex(c.Block,'PAGE_TOKEN_DEBUG_INVALID'):
+                c.page_scopes('page')
+    def test_page_scope_no_fallback_on_rate_limit(self):
+        with patch.dict(c.ENV,{'CASE247_META_SYSTEM_USER_TOKEN':'system'}),patch.object(c,'graph',side_effect=c.Limit('HTTP_429')) as g:
+            with self.assertRaises(c.Limit):
+                c.page_scopes('page')
+            self.assertEqual(g.call_count,1)
 if __name__=='__main__':unittest.main()

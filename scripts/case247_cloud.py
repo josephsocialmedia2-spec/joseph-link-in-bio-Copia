@@ -85,7 +85,7 @@ def system_page_tokens(system_token,wanted):
     after=None
     seen=set()
     for _ in range(100):
-        obj=graph(system_token,base+('&'+urlencode({'after':after}) if after else ''))
+        obj=checked_read(system_token,base+('&'+urlencode({'after':after}) if after else ''),'SYSTEM_USER_ACCOUNTS')
         items=obj.get('data')
         need(isinstance(items,list),'SYSTEM_USER_ACCOUNT_LIST_INVALID')
         for item in items:
@@ -103,17 +103,45 @@ def system_page_tokens(system_token,wanted):
         seen.add(after)
     raise Block('SYSTEM_USER_PAGE_ASSIGNMENT_OR_TOKEN_MISSING')
 
+def checked_read(token,path,label):
+    # Fixed labels only: never print request URLs, response bodies or tokens.
+    print('META_READ '+label,flush=True)
+    try:
+        result=graph(token,path)
+    except Block as exc:
+        print('META_READ_FAILED '+label+' '+str(exc),flush=True)
+        raise
+    print('META_READ_OK '+label,flush=True)
+    return result
+
+def page_scopes(token):
+    try:
+        entries=checked_read(token,'me/permissions','PAGE_PERMISSIONS').get('data',[])
+        return {x['permission'] for x in entries if x.get('status')=='granted'}
+    except Rejected as exc:
+        # Page tokens may reject the user-only permissions edge.
+        # Meta's official debug_token endpoint is a read-only alternative.
+        system=ENV.get('CASE247_META_SYSTEM_USER_TOKEN')
+        if not system or str(exc)!='HTTP_400_META_100_0':
+            raise
+        debug=checked_read(system,'debug_token?'+urlencode({'input_token':token}),'PAGE_TOKEN_DEBUG').get('data',{})
+        need(debug.get('is_valid') is True and str(debug.get('app_id'))=='1639756567549382','PAGE_TOKEN_DEBUG_INVALID_OR_APP_MISMATCH')
+        scopes=debug.get('scopes')
+        need(isinstance(scopes,list) and all(isinstance(x,str) for x in scopes),'PERMISSIONS_UNVERIFIED')
+        return set(scopes)
+
 def identity(token,fb,ig=None):
-    me=graph(token,'me?fields=id,instagram_business_account')
+    me=checked_read(token,'me?fields=id,instagram_business_account','PAGE_IDENTITY')
     need(me.get('id')==fb,'PAGE_MISMATCH')
-    scopes={x['permission'] for x in graph(token,'me/permissions').get('data',[]) if x.get('status')=='granted'}
+    scopes=page_scopes(token)
     need(SCOPES<=scopes,'PERMISSIONS_UNVERIFIED')
-    need(isinstance(graph(token,fb+'/published_posts?fields=id&limit=1').get('data'),list),'FB_READ')
+    print('META_SCOPE_CHECK_OK',flush=True)
+    need(isinstance(checked_read(token,fb+'/published_posts?fields=id&limit=1','FB_HISTORY').get('data'),list),'FB_READ')
     if ig:
         need((me.get('instagram_business_account') or {}).get('id')==ig,'IG_LINK')
-        need(graph(token,ig+'?fields=id').get('id')==ig,'IG_ID')
-        need(isinstance(graph(token,ig+'/media?fields=id&limit=1').get('data'),list),'IG_READ')
-        quota=graph(token,ig+'/content_publishing_limit?fields=config,quota_usage').get('data',[])
+        need(checked_read(token,ig+'?fields=id','IG_IDENTITY').get('id')==ig,'IG_ID')
+        need(isinstance(checked_read(token,ig+'/media?fields=id&limit=1','IG_HISTORY').get('data'),list),'IG_READ')
+        quota=checked_read(token,ig+'/content_publishing_limit?fields=config,quota_usage','IG_QUOTA').get('data',[])
         need(quota and quota[0]['quota_usage']<quota[0]['config']['quota_total'],'IG_QUOTA')
 
 def number(x):return isinstance(x,str) and re.fullmatch('[1-9][0-9]{1,30}',x)
