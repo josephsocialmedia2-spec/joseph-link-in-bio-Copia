@@ -241,7 +241,15 @@ def run(s):
     s.update(dry_run=True,fase=1,stato='COLLAUDO',prossimo='Verifica token e piano',errore=None)
     save(s,'DRY_RUN')
     t=ENV.get('META_PAGE_ACCESS_TOKEN')
-    identity(t,FB,IG)
+    try:
+        identity(t,FB,IG)
+    except Block as exc:
+        system_token=ENV.get('CASE247_META_SYSTEM_USER_TOKEN')
+        expired=str(exc).startswith('TOKEN_EXPIRED_OR_INVALID_')
+        if not system_token or not (expired or str(exc)=='TOKEN_MISSING'):
+            raise
+        t=system_page_tokens(system_token,{FB})[FB]
+        identity(t,FB,IG)
     save(s,'META_OK')
     ds=plan(s,json.loads(CONFIG.read_text()))
     tokens=json.loads(ENV.get('CASE247_PAGE_TOKENS') or '{}')
