@@ -39,7 +39,7 @@ class Tests(unittest.TestCase):
     def test_token(self):
         with self.assertRaisesRegex(c.Block,'TOKEN_MISSING'):c.identity('',c.FB,c.IG)
     def test_no_push_publish(self):
-        with patch.object(c,'save'),patch.object(c,'identity'),patch.object(c,'media'),patch.object(c,'remote_match',return_value=False),patch.object(c,'plan',return_value=self.ds),patch.object(c,'census_assigned',return_value={'complete':True}),patch.object(c.time,'sleep'),patch.dict(c.ENV,{'GITHUB_EVENT_NAME':'push','REQUEST_LIVE':'true','CASE247_PAGE_TOKENS':json.dumps({d['page_id']:'test' for d in self.ds})}),patch.object(c,'send') as send:
+        with patch.object(c,'save'),patch.object(c,'identity'),patch.object(c,'media'),patch.object(c,'remote_match',return_value=False),patch.object(c,'plan',return_value=self.ds),patch.object(c,'census_assigned',return_value={'complete':True}),patch.object(c,'census_owned_case247',return_value={'complete':True}),patch.object(c.time,'sleep'),patch.dict(c.ENV,{'GITHUB_EVENT_NAME':'push','REQUEST_LIVE':'true','CASE247_PAGE_TOKENS':json.dumps({d['page_id']:'test' for d in self.ds})}),patch.object(c,'send') as send:
             c.run(self.s)
             send.assert_not_called()
     def test_existing_remote_caption_blocks_before_post(self):
@@ -117,4 +117,23 @@ class Tests(unittest.TestCase):
             self.assertEqual(c.census_assigned('system')['assigned_facebook_count'],0)
             self.assertIn('after=opaque',g.call_args.args[1])
             self.assertNotIn('hidden',g.call_args.args[1])
+    def test_portfolio_only_owned_case_candidates(self):
+        items={'data':[{'id':c.FB,'name':'Caseinpubblicita'},{'id':'101','name':'Case in Pubblicità 24/7 - Avigliana'},{'id':'999','name':'Unrelated'}]}
+        with patch.object(c,'checked_read',return_value=items):
+            result=c.census_owned_case247('system',{'case247_candidates':[{'facebook_id':c.FB}]})
+        self.assertTrue(result['complete'])
+        self.assertEqual(result['owned_count'],3)
+        self.assertEqual(result['unassigned_case247'],['101'])
+        self.assertNotIn('999',json.dumps(result))
+    def test_portfolio_permission_failure_is_not_empty_inventory(self):
+        with patch.object(c,'checked_read',side_effect=c.Rejected('HTTP_400_META_200_0')):
+            result=c.census_owned_case247('system',{})
+        self.assertFalse(result['complete'])
+        self.assertEqual(result['status'],'UNVERIFIED')
+    def test_portfolio_rate_limit_stops(self):
+        with patch.object(c,'checked_read',side_effect=c.Limit('HTTP_429')) as read:
+            result=c.census_owned_case247('system',{})
+        self.assertEqual(result['status'],'RATE_LIMIT')
+        self.assertFalse(result['complete'])
+        self.assertEqual(read.call_count,1)
 if __name__=='__main__':unittest.main()

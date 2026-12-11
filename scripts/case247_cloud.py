@@ -330,6 +330,49 @@ def census_assigned(system_token):
     result['missing_to_50']=max(0,50-len(verified))
     return result
 
+def census_owned_case247(system_token,assigned):
+    """Read-only portfolio ownership lookup. Store only CASE247 IDs and counts."""
+    if not system_token:
+        return {'status':'SYSTEM_TOKEN_MISSING','complete':False}
+    result={'status':'OK','complete':False,'owned_count':0,
+            'case247_owned':[],'unassigned_case247':[]}
+    base='29413947171568227/owned_pages?'+urlencode({'fields':'id,name','limit':100})
+    after=None
+    cursors=set()
+    pages={}
+    try:
+        for _ in range(100):
+            obj=checked_read(system_token,base+('&'+urlencode({'after':after}) if after else ''),'PORTFOLIO_OWNED_PAGES')
+            items=obj.get('data')
+            need(isinstance(items,list),'PORTFOLIO_RESPONSE_INVALID')
+            for item in items:
+                pid=item.get('id')
+                if number(pid):
+                    pages[pid]=item.get('name')
+            paging=obj.get('paging') or {}
+            if not paging.get('next'):
+                result['complete']=True
+                break
+            after=(paging.get('cursors') or {}).get('after')
+            need(isinstance(after,str) and bool(after) and after not in cursors,'PORTFOLIO_PAGINATION_INCOMPLETE')
+            cursors.add(after)
+        need(result['complete'],'PORTFOLIO_PAGINATION_INCOMPLETE')
+    except Limit as exc:
+        result.update(status='RATE_LIMIT',error=str(exc),complete=False)
+    except Block as exc:
+        result.update(status='UNVERIFIED',error=str(exc),complete=False)
+    result['owned_count']=len(pages)
+    # Unrelated names/IDs are not retained; match alone never authorizes publishing.
+    assigned_ids={row['facebook_id'] for row in assigned.get('case247_candidates',[])}
+    for pid,name in sorted(pages.items()):
+        normalized=re.sub(r'[^a-z0-9]','',name.casefold()) if isinstance(name,str) else ''
+        if pid!=FB and not normalized.startswith('caseinpubblicit'):
+            continue
+        result['case247_owned'].append(pid)
+        if pid not in assigned_ids:
+            result['unassigned_case247'].append(pid)
+    return result
+
 def run(s):
     s.update(dry_run=True,fase=1,stato='COLLAUDO',prossimo='Verifica token e piano',errore=None)
     save(s,'DRY_RUN')
@@ -348,6 +391,9 @@ def run(s):
     if len(config.get('destinations',[]))!=50:
         s['inventario_meta']=census_assigned(ENV.get('CASE247_META_SYSTEM_USER_TOKEN'))
         save(s,'META_INVENTORY')
+        if s['inventario_meta']['complete']:
+            s['inventario_portfolio']=census_owned_case247(ENV.get('CASE247_META_SYSTEM_USER_TOKEN'),s['inventario_meta'])
+            save(s,'PORTFOLIO_INVENTORY')
         need(s['inventario_meta']['complete'],'INVENTORY_RATE_LIMIT')
     ds=plan(s,config)
     tokens=json.loads(ENV.get('CASE247_PAGE_TOKENS') or '{}')
