@@ -4,7 +4,7 @@
   "fase": 1,
   "stato": "COLLAUDO",
   "dry_run_richiesto": true,
-  "ultimo_passaggio": "META_OK",
+  "ultimo_passaggio": "META_INVENTORY",
   "prossimo": "Verifica token e piano",
   "obiettivo": 50,
   "verificate": 0,
@@ -781,6 +781,12 @@
       "azione": "META_OK",
       "ordine": null,
       "run": "48881519888"
+    },
+    {
+      "utc": "2026-12-11T21:42:11.664951+00:00",
+      "azione": "META_INVENTORY",
+      "ordine": null,
+      "run": "48881519888"
     }
   ],
   "avvio_richiesto": "2026-12-11T21:00:00+01:00",
@@ -827,7 +833,7 @@
     "verified_read_only_count": 5,
     "required_destinations": 50,
     "complete": true,
-    "checked_at_utc": "2026-12-11T21:40:34.738653+00:00",
+    "checked_at_utc": "2026-12-11T21:42:06.266536+00:00",
     "missing_to_50": 45
   },
   "inventario_portfolio": {
