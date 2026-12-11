@@ -4,7 +4,7 @@
   "fase": 1,
   "stato": "COLLAUDO",
   "dry_run_richiesto": true,
-  "ultimo_passaggio": "META_INVENTORY",
+  "ultimo_passaggio": "PORTFOLIO_INVENTORY",
   "prossimo": "Verifica token e piano",
   "obiettivo": 50,
   "verificate": 0,
@@ -757,6 +757,12 @@
       "azione": "META_INVENTORY",
       "ordine": null,
       "run": "48881519888"
+    },
+    {
+      "utc": "2026-12-11T21:40:45.055952+00:00",
+      "azione": "PORTFOLIO_INVENTORY",
+      "ordine": null,
+      "run": "48881519888"
     }
   ],
   "avvio_richiesto": "2026-12-11T21:00:00+01:00",
@@ -809,9 +815,12 @@
   "inventario_portfolio": {
     "status": "OK",
     "complete": true,
-    "owned_count": 1,
+    "owned_count": 4,
     "case247_owned": [
-      "1402024242991896"
+      "1369886826218533",
+      "1382063551667161",
+      "1402024242991896",
+      "1501277173066343"
     ],
     "unassigned_case247": []
   }
