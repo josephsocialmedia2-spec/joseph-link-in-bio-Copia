@@ -19,7 +19,7 @@ on:
 permissions:
   contents: write
 concurrency:
-  group: case247-cloud-50
+  group: case247-b2b-meta-publisher
   cancel-in-progress: false
 jobs:
   cycle:

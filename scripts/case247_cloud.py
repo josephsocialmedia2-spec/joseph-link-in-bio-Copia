@@ -87,7 +87,7 @@ def identity(token,fb,ig=None):
 def number(x):return isinstance(x,str) and re.fullmatch('[1-9][0-9]{1,30}',x)
 def plan(s,c):
     ds=c['destinations']
-    need(c['cycle']==s['cycle'] and len(ds)==50,'NEED_50_DESTINATIONS')
+    need(c['cycle']==s['cycle'] and len(ds)==50 and len(s['pagine'])==50,'NEED_50_DESTINATIONS')
     seen=set()
     for i,(p,d) in enumerate(zip(s['pagine'],ds),1):
         need(p['ordine']==d['ordine']==i and d['network'] in ('facebook','instagram'),'ORDER_OR_NETWORK')
@@ -100,6 +100,40 @@ def plan(s,c):
         need(u.scheme=='https' and u.netloc=='josephsocialmedia2-spec.github.io' and u.path.startswith('/joseph-link-in-bio-Copia/') and '..' not in u.path and not u.query and not u.fragment,'MEDIA_ORIGIN')
         need(dt.datetime.fromisoformat(d['valid_until'])>dt.datetime.now(dt.timezone.utc) or p['stato']=='PUBBLICATO','APPROVAL_EXPIRED')
     return ds
+
+def remote_match(token,d):
+    """Inspect actual remote history; incomplete traversal fails closed.
+    Never follow provider next URLs, which may contain access tokens.
+    """
+    ig=d['network']=='instagram'
+    field='caption' if ig else 'message'
+    edge='media' if ig else 'published_posts'
+    base=d['id']+'/'+edge+'?'+urlencode({'fields':'id,'+field,'limit':100})
+    normalize=lambda s:' '.join((s or '').split())
+    expected=normalize(d['caption'])
+    after=None
+    seen=set()
+    for _ in range(100):
+        obj=graph(token,base+('&'+urlencode({'after':after}) if after else ''))
+        items=obj.get('data')
+        need(isinstance(items,list),'REMOTE_HISTORY_INVALID')
+        if any(normalize(item.get(field))==expected for item in items):
+            return True
+        paging=obj.get('paging') or {}
+        if not paging.get('next'):
+            return False
+        after=(paging.get('cursors') or {}).get('after')
+        need(isinstance(after,str) and bool(after) and after not in seen,'REMOTE_HISTORY_INCOMPLETE')
+        seen.add(after)
+    raise Block('REMOTE_HISTORY_INCOMPLETE')
+
+def retry_allowed(p,d):
+    # A provider rejection may be permanent. Only an explicit fresh retry approval
+    # after correction can re-arm a rejected write. Ambiguous writes never re-arm.
+    if p.get('stato')!='ERRORE':
+        return True
+    approval=d.get('retry_approval')
+    return isinstance(approval,str) and bool(approval.strip()) and approval!=p.get('last_retry_approval')
 
 def media(url):
     try:
@@ -123,8 +157,15 @@ def send(s,p,d,t):
     if p.get('post_id'):
         verify(p,d,t)
         return
-    need(p['stato'] not in ('INTENT','ESITO_INCERTO'),'RECONCILE_BEFORE_RETRY')
+    need(p['stato'] not in ('INTENT','ESITO_INCERTO','REMOTE_MATCH_REQUIRES_REVIEW'),'RECONCILE_BEFORE_RETRY')
     need(s['dry_run'] is False and s['fase']==2,'DRY_RUN_LOCK')
+    need(retry_allowed(p,d),'PERMANENT_REJECTION_REQUIRES_CORRECTION')
+    if remote_match(t,d):
+        p['stato']='REMOTE_MATCH_REQUIRES_REVIEW'
+        save(s,'REMOTE_MATCH',p)
+        raise Block('REMOTE_MATCH_REQUIRES_REVIEW')
+    if p.get('stato')=='ERRORE':
+        p['last_retry_approval']=d['retry_approval']
     need(dt.datetime.fromisoformat(d['valid_until'])>dt.datetime.now(dt.timezone.utc),'APPROVAL_EXPIRED')
     ig=d['network']=='instagram'
     if ig:
@@ -146,7 +187,7 @@ def send(s,p,d,t):
         else:raise Block('CONTAINER_PENDING')
         path,data='/media_publish',{'creation_id':p['container']}
     else:
-        path,data='/photos',{'message':d['caption'],'url':d['image_url'],'published':'true'}
+        path,data='/photos',{'caption':d['caption'],'url':d['image_url'],'published':'true'}
     p['stato']='INTENT'
     save(s,'INTENT',p)
     try:
@@ -180,6 +221,12 @@ def run(s):
             token=tokens.get(d['page_id'])
             identity(token,d['page_id'],d['id'] if d['network']=='instagram' else None)
             media(d['image_url'])
+            if not p.get('post_id'):
+                need(p['stato'] not in ('INTENT','ESITO_INCERTO','REMOTE_MATCH_REQUIRES_REVIEW'),'RECONCILE_BEFORE_RETRY')
+                need(retry_allowed(p,d),'PERMANENT_REJECTION_REQUIRES_CORRECTION')
+                if remote_match(token,d):
+                    p['stato']='REMOTE_MATCH_REQUIRES_REVIEW'
+                    raise Block('REMOTE_MATCH_REQUIRES_REVIEW')
             p.update(id=d['id'],contenuto=d['content_id'],errore=None)
             if p['stato']=='DA_IDENTIFICARE':p['stato']='PRONTO'
             save(s,'CHECK_OK',p)
@@ -196,7 +243,7 @@ def run(s):
     s.update(dry_run=False,fase=2,stato='IN_CORSO')
     for p,d in zip(s['pagine'],ds):
         if p['stato']=='PUBBLICATO':continue
-        if not p.get('post_id') and p['stato'] in ('INTENT','ESITO_INCERTO'):continue
+        if not p.get('post_id') and p['stato'] in ('INTENT','ESITO_INCERTO','REMOTE_MATCH_REQUIRES_REVIEW'):continue
         p['tentativi']+=1
         save(s,'ATTEMPT',p)
         try:

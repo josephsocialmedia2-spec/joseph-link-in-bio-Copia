@@ -24,22 +24,43 @@ class Tests(unittest.TestCase):
         with patch.object(c,'graph') as g, self.assertRaises(c.Block):c.send(self.s,self.p,self.ds[0],'')
         g.assert_not_called()
     def test_no_replay(self):
-        with patch.object(c,'save'),patch.object(c,'graph',side_effect=c.Block('unknown')) as g:
+        with patch.object(c,'save'),patch.object(c,'remote_match',return_value=False),patch.object(c,'graph',side_effect=c.Block('unknown')) as g:
             for i in range(2):
                 with self.assertRaises(c.Block):c.send(self.s,self.p,self.ds[0],'')
             self.assertEqual(g.call_count,1)
     def test_verify(self):
-        with patch.object(c,'save'),patch.object(c,'graph',side_effect=[{'post_id':'100_2'},{'id':'100_2','from':{'id':'100'},'permalink_url':'https://facebook.com/test'}]):
+        with patch.object(c,'save'),patch.object(c,'remote_match',return_value=False),patch.object(c,'graph',side_effect=[{'post_id':'100_2'},{'id':'100_2','from':{'id':'100'},'permalink_url':'https://facebook.com/test'}]):
             c.send(self.s,self.p,self.ds[0],'')
             self.assertEqual(self.p['stato'],'PUBBLICATO')
     def test_explicit_failure(self):
-        with patch.object(c,'save'),patch.object(c,'graph',side_effect=c.Rejected('denied')),self.assertRaises(c.Rejected):
+        with patch.object(c,'save'),patch.object(c,'remote_match',return_value=False),patch.object(c,'graph',side_effect=c.Rejected('denied')),self.assertRaises(c.Rejected):
             c.send(self.s,self.p,self.ds[0],'')
         self.assertEqual(self.p['stato'],'ERRORE')
     def test_token(self):
         with self.assertRaisesRegex(c.Block,'TOKEN_MISSING'):c.identity('',c.FB,c.IG)
     def test_no_push_publish(self):
-        with patch.object(c,'save'),patch.object(c,'identity'),patch.object(c,'media'),patch.object(c,'plan',return_value=self.ds),patch.object(c.time,'sleep'),patch.dict(c.ENV,{'GITHUB_EVENT_NAME':'push','REQUEST_LIVE':'true'}),patch.object(c,'send') as send:
+        with patch.object(c,'save'),patch.object(c,'identity'),patch.object(c,'media'),patch.object(c,'remote_match',return_value=False),patch.object(c,'plan',return_value=self.ds),patch.object(c.time,'sleep'),patch.dict(c.ENV,{'GITHUB_EVENT_NAME':'push','REQUEST_LIVE':'true'}),patch.object(c,'send') as send:
             c.run(self.s)
             send.assert_not_called()
+    def test_existing_remote_caption_blocks_before_post(self):
+        with patch.object(c,'save'),patch.object(c,'remote_match',return_value=True),patch.object(c,'graph') as g:
+            with self.assertRaisesRegex(c.Block,'REMOTE_MATCH'):
+                c.send(self.s,self.p,self.ds[0],'')
+            self.assertEqual(self.p['stato'],'REMOTE_MATCH_REQUIRES_REVIEW')
+            g.assert_not_called()
+    def test_remote_history_pagination_uses_only_cursor(self):
+        response=[{'data':[],'paging':{'next':'https://example.invalid/?access_token=secret','cursors':{'after':'opaque'}}},{'data':[{'message':' Test  '}]}]
+        with patch.object(c,'graph',side_effect=response) as g:
+            self.assertTrue(c.remote_match('test',self.ds[0]))
+            self.assertIn('after=opaque',g.call_args.args[1])
+            self.assertNotIn('secret',g.call_args.args[1])
+    def test_remote_history_incomplete_blocks(self):
+        with patch.object(c,'graph',return_value={'data':[],'paging':{'next':'any'}}):
+            with self.assertRaisesRegex(c.Block,'REMOTE_HISTORY_INCOMPLETE'):
+                c.remote_match('test',self.ds[0])
+    def test_permanent_rejection_requires_fresh_approval(self):
+        p={'stato':'ERRORE','last_retry_approval':'previous'}
+        self.assertFalse(c.retry_allowed(p,{}))
+        self.assertFalse(c.retry_allowed(p,{'retry_approval':'previous'}))
+        self.assertTrue(c.retry_allowed(p,{'retry_approval':'corrected'}))
 if __name__=='__main__':unittest.main()
