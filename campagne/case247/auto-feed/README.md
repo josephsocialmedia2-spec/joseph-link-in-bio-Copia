@@ -4,7 +4,7 @@ Stato: generatore di bozze e coda configurati; pubblicazione Meta NON ancora abi
 
 ## Programma Europe/Rome
 04:15 — GitHub Actions prepara un tema da Google News RSS (oppure tema educativo) e genera tre proposte A/B/C. Usa solo fotografie riutilizzabili con licenza identificabile oppure foto autorizzate nella cartella photo-bank. Nessuna immagine AI a pagamento.
-Prima delle 09:45 — scelta esplicita A/B/C tramite input del workflow (modalità queue), altrimenti fallback locale.
+Prima delle 09:45 — l'amministratore sceglie A/B/C nel pannello web autenticato via Supabase.
 09:45 — se la scelta manca, il motore sceglie in autonomia; impara dalle precedenti preferenze manuali e penalizza la ripetizione visiva; accoda un post oppure un carosello di cinque slide, alternati.
 10:00 — orario editoriale desiderato, NON esecuzione Meta già attivata.
 
@@ -17,10 +17,9 @@ Prima delle 09:45 — scelta esplicita A/B/C tramite input del workflow (modalit
 
 ## Componenti
 - GitHub Actions: case247-daily-feed.yml con runner standard in repository pubblico, senza API grafiche a pagamento.
-- Meta Business Suite è la centrale di pubblicazione assistita; il workflow produce un pacchetto con immagini, caption, orario, stato e istruzioni di verifica. Nessun invio automatico da questo percorso.
-- Supabase non è utilizzato dal generatore né per l'accodamento.
-- Il workflow B2B mantiene separata la modalità graph_api, vincolata al token valido, account corretti, approvazioni e registro anti-duplicati. Non dichiarare PUBLISHED senza riscontro verificabile in Meta.
-- Aprire https://business.facebook.com/latest/home?business_id=29413947171568227&asset_id=1402024242991896 e verificare il Planner prima di caricare la bozza. Non usare contenuti scaduti o duplicati.
+- Supabase: case247_feed_choices (decisione admin), case247_feed_queue (coda), case247-feed-choice e case247-queue-ingest (Edge Functions).
+- Il trasferimento da GitHub a Supabase usa GitHub OIDC JWT a breve durata e firma controllata.
+- Social Meta: non viene chiamato dal workflow: per pubblicare realmente serve ri-autorizzare il token Meta e collegare il publisher alla coda. Non dichiarare PUBLISHED finché non esiste un media ID verificato.
 
 ## Qualità e diritti
 I contenuti rappresentano il brand CASE IN PUBBLICITÀ 24/7 con fotografie realistiche, composizione architettonica premium, blu navy/cobalto e dettagli viola/arancio. Le fotografie provenienti da fonti esterne richiedono controllo del diritto di riutilizzo; i metadati non costituiscono garanzia legale. Niente immagini prelevate dalla Meta Ads Library senza autorizzazione.

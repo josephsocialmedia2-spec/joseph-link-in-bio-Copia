@@ -4,7 +4,6 @@ on:
     paths:
       - '.github/workflows/case247-daily-feed.yml'
       - 'campagne/case247/auto_feed.py'
-      - 'scripts/case247_business_suite_handoff.py'
   schedule:
     - cron: '15 4 * * *'
       timezone: "Europe/Rome"
@@ -36,6 +35,7 @@ on:
         type: string
 permissions:
   contents: write
+  id-token: write
 concurrency:
   group: case247-daily-feed
   cancel-in-progress: false
@@ -73,18 +73,9 @@ jobs:
           fi
           args=("$mode")
           if [[ -n "${INPUT_DATE:-}" ]]; then args+=(--date "$INPUT_DATE"); fi
-          if [[ "$mode" == "queue" ]]; then
-            day="${INPUT_DATE:-$(TZ=Europe/Rome date +%F)}"
-            if [[ ! -f "campagne/case247/auto-feed/days/$day/manifest.json" ]]; then
-              python campagne/case247/auto_feed.py generate --date "$day"
-            fi
-            args+=(--choice "${INPUT_CHOICE:-auto}")
-          fi
+          if [[ "$mode" == "queue" ]]; then args+=(--choice "${INPUT_CHOICE:-auto}"); fi
           if [[ "$mode" == "generate" && "$RUN_KIND" == "push" ]]; then args+=(--refresh); fi
           python campagne/case247/auto_feed.py "${args[@]}"
-          if [[ "$RUN_KIND" == "push" && "$mode" == "generate" && "$(TZ=Europe/Rome date +%H%M)" > "0944" ]]; then
-            python campagne/case247/auto_feed.py queue --choice auto
-          fi
       - name: Commit proposal graphics and queue (without live Meta publishing)
         shell: bash
         run: |
@@ -105,11 +96,9 @@ jobs:
             done
             [[ "$pushed" == "1" ]] || { echo "GitHub push non riuscito dopo 3 tentativi"; exit 1; }
           fi
-      - name: Prepare package for Meta Business Suite (no publication)
-        run: python scripts/case247_business_suite_handoff.py
-      - name: Upload package for assisted publishing
-        uses: actions/upload-artifact@v4
-        with:
-          name: case247-meta-business-suite
-          path: business-suite-handoff/
-          if-no-files-found: error
+      - name: Register selected queue in Supabase using GitHub OIDC
+        if: ${{ github.event.schedule == '45 9 * * *' || (github.event_name == 'workflow_dispatch' && inputs.mode == 'queue') }}
+        env:
+          INPUT_DATE: ${{ inputs.date }}
+        run: |
+          python campagne/case247/ingest_queue.py "${INPUT_DATE:-}"
