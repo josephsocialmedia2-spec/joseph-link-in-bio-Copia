@@ -9,6 +9,8 @@ from zoneinfo import ZoneInfo
 REPO='josephsocialmedia2-spec/joseph-link-in-bio-Copia'
 FB='1402024242991896'
 IG='17841415827906266'
+# Owner-supplied IDs for discovery only, not approval to publish.
+TERRITORIAL_CONFIRMED_IDS={'1382063551667161':'Case in Vendita Almese','1369886826218533':'Case in Vendita Avigliana','1501277173066343':'Case in Vendita Villar Dora'}
 STATE=Path('stato_avanzamento_case247.json')
 CONFIG=Path('config/case247-cloud.json')
 ROME=ZoneInfo('Europe/Rome')
@@ -296,7 +298,7 @@ def census_assigned(system_token):
         name=item.get('name') or ''
         # A brand match is a candidate, not an approval to publish.
         normalized=' '.join(name.casefold().split()) if isinstance(name,str) else ''
-        if pid!=FB and not normalized.startswith('case in pubblicit'):
+        if pid!=FB and pid not in TERRITORIAL_CONFIRMED_IDS and not normalized.startswith('case in pubblicit'):
             result['unrelated_or_unmatched_count']+=1
             continue
         token=item.get('access_token')
@@ -366,7 +368,7 @@ def census_owned_case247(system_token,assigned):
     assigned_ids={row['facebook_id'] for row in assigned.get('case247_candidates',[])}
     for pid,name in sorted(pages.items()):
         normalized=re.sub(r'[^a-z0-9]','',name.casefold()) if isinstance(name,str) else ''
-        if pid!=FB and not normalized.startswith('caseinpubblicit'):
+        if pid!=FB and pid not in TERRITORIAL_CONFIRMED_IDS and not normalized.startswith('caseinpubblicit'):
             continue
         result['case247_owned'].append(pid)
         if pid not in assigned_ids:

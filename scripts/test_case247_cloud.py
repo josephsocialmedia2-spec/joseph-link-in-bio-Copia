@@ -136,4 +136,16 @@ class Tests(unittest.TestCase):
         self.assertEqual(result['status'],'RATE_LIMIT')
         self.assertFalse(result['complete'])
         self.assertEqual(read.call_count,1)
+    def test_owner_reported_territorial_ids(self):
+        items={'data':[{'id':pid,'name':name,'access_token':'secret'} for pid,name in c.TERRITORIAL_CONFIRMED_IDS.items()]+[{'id':'999','name':'Case in Vendita Almese','access_token':'unrelated'}]}
+        with patch.object(c,'checked_read',side_effect=[items]+[{'id':pid} for pid in sorted(c.TERRITORIAL_CONFIRMED_IDS)]),patch.object(c,'identity'):
+            result=c.census_assigned('system')
+            self.assertEqual(result['verified_read_only_count'],3)
+            self.assertEqual(result['unrelated_or_unmatched_count'],1)
+            self.assertTrue(all(not row['publication_approved'] for row in result['case247_candidates']))
+            self.assertNotIn('secret',json.dumps(result))
+        with patch.object(c,'checked_read',return_value=items):
+            owned=c.census_owned_case247('system',result)
+            self.assertEqual(set(owned['case247_owned']),set(c.TERRITORIAL_CONFIRMED_IDS))
+            self.assertEqual(owned['unassigned_case247'],[])
 if __name__=='__main__':unittest.main()
