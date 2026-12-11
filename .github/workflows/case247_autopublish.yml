@@ -27,7 +27,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 110
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
         with:
           ref: main
       - name: Seleziona il cron delle 21 italiane
@@ -41,6 +41,14 @@ jobs:
         run: |
           python3 scripts/test_case247_cloud.py
           python3 scripts/test_case247_b2b_publish.py
+      - name: Verifica disponibilita credenziali (nessun valore esposto)
+        if: steps.clock.outputs.run == 'true'
+        env:
+          PAGE_SECRET_PRESENT: ${{ secrets.META_PAGE_ACCESS_TOKEN != '' }}
+          SYSTEM_SECRET_PRESENT: ${{ secrets.CASE247_META_SYSTEM_USER_TOKEN != '' }}
+        run: |
+          echo "PAGE_SECRET_PRESENT=$PAGE_SECRET_PRESENT"
+          echo "SYSTEM_SECRET_PRESENT=$SYSTEM_SECRET_PRESENT"
       - name: Diagnosi e ciclo verificato
         if: steps.clock.outputs.run == 'true'
         env:
