@@ -217,13 +217,7 @@ def main():
     output=HOME/"queue"/(date.isoformat()+".json")
     if output.exists():print("ALREADY_QUEUED",output);return
     selected=args.choice
-    if selected=="auto":
-        endpoint="https://qmeftxsdfeyqozwoivzo.supabase.co/functions/v1/case247-feed-choice?date="+date.isoformat()
-        try:
-            data=json.loads(req(endpoint,timeout=12))
-            choice=data.get("candidate")
-            if choice in ("A","B","C"):selected=choice
-        except Exception:pass
+    # No Supabase lookup: explicit A/B/C or local history fallback only.
     if selected=="auto":
         # Learns from the editor's prior real selections, while avoiding repetitive grids.
         history=[]

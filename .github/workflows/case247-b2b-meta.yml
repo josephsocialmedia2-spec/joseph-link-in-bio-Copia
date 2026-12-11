@@ -2,16 +2,24 @@ name: CASE247 Privati e Aziende Meta publisher
 on:
   schedule:
     - cron: "7,27,47 * * * *"
+    - cron: "55 9 * * *"
+      timezone: "Europe/Rome"
   push:
     branches: [main]
     paths:
       - scripts/case247_b2b_publish.py
       - scripts/test_case247_b2b_publish.py
+      - scripts/case247_business_suite_handoff.py
       - campagne/case247/editorial-queue/**/queue.json
       - campagne/case247/editorial-queue/manifest.json
       - .github/workflows/case247-b2b-meta.yml
   workflow_dispatch:
     inputs:
+      delivery:
+        description: 'business_suite = pacchetto assistito; graph_api = diagnosi/invio autorizzato'
+        type: choice
+        options: [business_suite, graph_api]
+        default: business_suite
       dry_run:
         description: 'Simulazione senza invio'
         type: boolean
@@ -31,8 +39,39 @@ concurrency:
   group: case247-b2b-meta-publisher
   cancel-in-progress: false
 jobs:
+  prepare-business-suite:
+    if: >
+      github.ref == 'refs/heads/main' &&
+      (github.event_name == 'push' ||
+      (github.event_name == 'schedule' && github.event.schedule == '55 9 * * *') ||
+      (github.event_name == 'workflow_dispatch' && inputs.delivery == 'business_suite'))
+    permissions:
+      contents: read
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Validate publisher and handoff without credentials
+        run: |
+          python -m py_compile scripts/case247_b2b_publish.py scripts/case247_business_suite_handoff.py
+          python scripts/test_case247_b2b_publish.py
+          python scripts/case247_business_suite_handoff.py --self-test
+      - name: Prepare today's Business Suite package (not published)
+        run: python scripts/case247_business_suite_handoff.py
+      - name: Download captions, media and diagnostic
+        uses: actions/upload-artifact@v4
+        with:
+          name: case247-meta-business-suite
+          path: business-suite-handoff/
+          if-no-files-found: error
   validate-and-publish:
-    if: github.ref == 'refs/heads/main' && (github.event_name != 'schedule' || vars.CASE247_B2B_SCHEDULE == 'true')
+    if: >
+      github.ref == 'refs/heads/main' &&
+      ((github.event_name == 'schedule' && github.event.schedule == '7,27,47 * * * *' && vars.CASE247_B2B_SCHEDULE == 'true') ||
+      (github.event_name == 'workflow_dispatch' && inputs.delivery == 'graph_api'))
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
