@@ -39,7 +39,7 @@ class Tests(unittest.TestCase):
     def test_token(self):
         with self.assertRaisesRegex(c.Block,'TOKEN_MISSING'):c.identity('',c.FB,c.IG)
     def test_no_push_publish(self):
-        with patch.object(c,'save'),patch.object(c,'identity'),patch.object(c,'media'),patch.object(c,'remote_match',return_value=False),patch.object(c,'plan',return_value=self.ds),patch.object(c.time,'sleep'),patch.dict(c.ENV,{'GITHUB_EVENT_NAME':'push','REQUEST_LIVE':'true','CASE247_PAGE_TOKENS':json.dumps({d['page_id']:'test' for d in self.ds})}),patch.object(c,'send') as send:
+        with patch.object(c,'save'),patch.object(c,'identity'),patch.object(c,'media'),patch.object(c,'remote_match',return_value=False),patch.object(c,'plan',return_value=self.ds),patch.object(c,'census_assigned',return_value={'complete':True}),patch.object(c.time,'sleep'),patch.dict(c.ENV,{'GITHUB_EVENT_NAME':'push','REQUEST_LIVE':'true','CASE247_PAGE_TOKENS':json.dumps({d['page_id']:'test' for d in self.ds})}),patch.object(c,'send') as send:
             c.run(self.s)
             send.assert_not_called()
     def test_existing_remote_caption_blocks_before_post(self):
@@ -92,4 +92,29 @@ class Tests(unittest.TestCase):
             with self.assertRaises(c.Limit):
                 c.page_scopes('page')
             self.assertEqual(g.call_count,1)
+    def test_census_only_case_candidates_no_secrets(self):
+        items={'data':[{'id':c.FB,'name':'CASE IN PUBBLICITÀ 24/7','access_token':'secret1'},
+                       {'id':'999','name':'Unrelated business','access_token':'secret2'}]}
+        with patch.object(c,'checked_read',side_effect=[items,{'id':c.FB,'instagram_business_account':{'id':c.IG}}]),patch.object(c,'identity') as ident:
+            result=c.census_assigned('system')
+            self.assertEqual(result['assigned_facebook_count'],2)
+            self.assertEqual(result['verified_read_only_count'],2)
+            self.assertEqual(result['unrelated_or_unmatched_count'],1)
+            self.assertEqual(result['missing_to_50'],48)
+            self.assertEqual(ident.call_count,2)
+            self.assertFalse(result['case247_candidates'][0]['publication_approved'])
+            self.assertNotIn('secret',json.dumps(result))
+            self.assertNotIn('Unrelated business',json.dumps(result))
+    def test_census_rate_limit_keeps_partial(self):
+        items={'data':[{'id':c.FB,'name':'CASE IN PUBBLICITÀ 24/7','access_token':'secret'}]}
+        with patch.object(c,'checked_read',side_effect=[items,c.Limit('HTTP_429')]):
+            result=c.census_assigned('system')
+            self.assertFalse(result['complete'])
+            self.assertEqual(result['verified_read_only_count'],0)
+    def test_census_pagination_does_not_follow_next_url(self):
+        responses=[{'data':[],'paging':{'next':'https://example.invalid/?access_token=hidden','cursors':{'after':'opaque'}}},{'data':[]}]
+        with patch.object(c,'checked_read',side_effect=responses) as g:
+            self.assertEqual(c.census_assigned('system')['assigned_facebook_count'],0)
+            self.assertIn('after=opaque',g.call_args.args[1])
+            self.assertNotIn('hidden',g.call_args.args[1])
 if __name__=='__main__':unittest.main()

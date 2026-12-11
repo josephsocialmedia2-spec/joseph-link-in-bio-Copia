@@ -265,6 +265,71 @@ def send(s,p,d,t):
     save(s,'POST_ID',p)
     verify(p,d,t)
 
+def census_assigned(system_token):
+    """Read-only CASE247 inventory; never persist access tokens or unrelated assets."""
+    need(bool(system_token),'SYSTEM_USER_TOKEN_MISSING')
+    base='me/accounts?'+urlencode({'fields':'id,name,access_token','limit':100})
+    after=None
+    cursors=set()
+    pages={}
+    for _ in range(100):
+        obj=checked_read(system_token,base+('&'+urlencode({'after':after}) if after else ''),'CENSUS_ASSIGNED_PAGES')
+        items=obj.get('data')
+        need(isinstance(items,list),'CENSUS_RESPONSE_INVALID')
+        for item in items:
+            pid=item.get('id')
+            if number(pid):
+                pages[pid]=item
+        paging=obj.get('paging') or {}
+        if not paging.get('next'):
+            break
+        after=(paging.get('cursors') or {}).get('after')
+        need(isinstance(after,str) and bool(after) and after not in cursors,'CENSUS_PAGINATION_INCOMPLETE')
+        cursors.add(after)
+    else:
+        raise Block('CENSUS_PAGINATION_INCOMPLETE')
+    result={'assigned_facebook_count':len(pages),'case247_candidates':[],
+            'unrelated_or_unmatched_count':0,'verified_read_only_count':0,
+            'required_destinations':50,'complete':True,
+            'checked_at_utc':dt.datetime.now(dt.timezone.utc).isoformat()}
+    for pid,item in sorted(pages.items(),key=lambda x:(x[0]!=FB,x[0])):
+        name=item.get('name') or ''
+        # A brand match is a candidate, not an approval to publish.
+        normalized=' '.join(name.casefold().split()) if isinstance(name,str) else ''
+        if pid!=FB and not normalized.startswith('case in pubblicit'):
+            result['unrelated_or_unmatched_count']+=1
+            continue
+        token=item.get('access_token')
+        entry={'facebook_id':pid,'facebook_name':name if isinstance(name,str) else '',
+               'instagram_id':None,'facebook_status':'UNVERIFIED','instagram_status':'NOT_DISCOVERED',
+               'publication_approved':False}
+        try:
+            me=checked_read(token,'me?fields=id,instagram_business_account','CENSUS_PAGE_LINK')
+            need(me.get('id')==pid,'CENSUS_PAGE_MISMATCH')
+            ig=(me.get('instagram_business_account') or {}).get('id')
+            if number(ig):
+                entry['instagram_id']=ig
+            identity(token,pid)
+            entry['facebook_status']='VERIFIED_READ_ONLY'
+            if entry['instagram_id']:
+                identity(token,pid,entry['instagram_id'])
+                entry['instagram_status']='VERIFIED_READ_ONLY'
+        except Limit:
+            result['complete']=False
+            entry['error']='RATE_LIMIT'
+            result['case247_candidates'].append(entry)
+            break
+        except Block as exc:
+            entry['error']=str(exc)
+        result['case247_candidates'].append(entry)
+    verified={(network,pid) for row in result['case247_candidates']
+              for network,pid,status in [('facebook',row['facebook_id'],row['facebook_status']),
+                                         ('instagram',row['instagram_id'],row['instagram_status'])]
+              if pid and status=='VERIFIED_READ_ONLY'}
+    result['verified_read_only_count']=len(verified)
+    result['missing_to_50']=max(0,50-len(verified))
+    return result
+
 def run(s):
     s.update(dry_run=True,fase=1,stato='COLLAUDO',prossimo='Verifica token e piano',errore=None)
     save(s,'DRY_RUN')
@@ -279,7 +344,12 @@ def run(s):
         t=system_page_tokens(system_token,{FB})[FB]
         identity(t,FB,IG)
     save(s,'META_OK')
-    ds=plan(s,json.loads(CONFIG.read_text()))
+    config=json.loads(CONFIG.read_text())
+    if len(config.get('destinations',[]))!=50:
+        s['inventario_meta']=census_assigned(ENV.get('CASE247_META_SYSTEM_USER_TOKEN'))
+        save(s,'META_INVENTORY')
+        need(s['inventario_meta']['complete'],'INVENTORY_RATE_LIMIT')
+    ds=plan(s,config)
     tokens=json.loads(ENV.get('CASE247_PAGE_TOKENS') or '{}')
     need(isinstance(tokens,dict),'PAGE_TOKEN_MAP_INVALID')
     tokens[FB]=t
