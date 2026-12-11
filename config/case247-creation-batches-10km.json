@@ -1,0 +1,1763 @@
+{
+  "schema_version": 1,
+  "project": "CASE247",
+  "created_date": "2026-12-11",
+  "purpose": "Read-only creation and territorial coverage planning; not an account creation or publication workflow.",
+  "radius_km": 10,
+  "method": "Haversine, municipal town hall coordinates (EPSG:4326), straight-line distance; Torino metropolitan province only.",
+  "scope": "Original 42 municipalities plus six missing Susa-area municipalities and every municipality within 10 km of Avigliana. Additional surrounding municipalities in other rings listed as expansion candidates only.",
+  "sources": {
+    "coordinates": "https://github.com/opendatasicilia/comuni-italiani/blob/main/dati/main.csv",
+    "municipalities": "https://www.cittametropolitana.torino.it/urp/comuni-e-unioni-di-comuni/unioni-montane",
+    "original_registry": "config/case247-territorial-social-setup.json",
+    "verified_inventory": "stato_avanzamento_case247.json"
+  },
+  "summary": {
+    "municipalities": 57,
+    "facebook_verified": 3,
+    "instagram_verified": 0,
+    "facebook_to_verify_or_create": 54,
+    "instagram_to_verify_or_create": 57,
+    "central_channels_excluded": 2
+  },
+  "groups": [
+    {
+      "batch": 1,
+      "hub": "Avigliana",
+      "center": {
+        "lat": 45.077944,
+        "lon": 7.39839
+      },
+      "radius_km": 10,
+      "creation_queue": [
+        {
+          "istat": "001013",
+          "municipality": "Avigliana",
+          "distance_km": 0,
+          "facebook": {
+            "name": "Case in Vendita Avigliana",
+            "id": "1369886826218533",
+            "status": "VERIFIED_READ_ONLY"
+          },
+          "instagram": {
+            "suggested_username": "case247_avigliana",
+            "id": null,
+            "status": "NOT_VERIFIED_CREATION_REQUIRED"
+          },
+          "publishing_enabled": false
+        },
+        {
+          "istat": "001045",
+          "municipality": "Buttigliera Alta",
+          "distance_km": 3.01,
+          "facebook": {
+            "name": "Case in Vendita Buttigliera Alta",
+            "id": null,
+            "status": "NOT_VERIFIED_CREATION_REQUIRED"
+          },
+          "instagram": {
+            "suggested_username": "case247_buttiglieraalta",
+            "id": null,
+            "status": "NOT_VERIFIED_CREATION_REQUIRED"
+          },
+          "publishing_enabled": false
+        },
+        {
+          "istat": "001255",
+          "municipality": "Sant'Ambrogio di Torino",
+          "distance_km": 3.71,
+          "facebook": {
+            "name": "Case in Vendita Sant'Ambrogio di Torino",
+            "id": null,
+            "status": "NOT_VERIFIED_CREATION_REQUIRED"
+          },
+          "instagram": {
+            "suggested_username": "case247_santambrogioditorino",
+            "id": null,
+            "status": "NOT_VERIFIED_CREATION_REQUIRED"
+          },
+          "publishing_enabled": false
+        },
+        {
+          "istat": "001211",
+          "municipality": "Reano",
+          "distance_km": 3.82,
+          "facebook": {
+            "name": "Case in Vendita Reano",
+            "id": null,
+            "status": "NOT_VERIFIED_CREATION_REQUIRED"
+          },
+          "instagram": {
+            "suggested_username": "case247_reano",
+            "id": null,
+            "status": "NOT_VERIFIED_CREATION_REQUIRED"
+          },
+          "publishing_enabled": false
+        },
+        {
+          "istat": "001303",
+          "municipality": "Villar Dora",
+          "distance_km": 4.24,
+          "facebook": {
+            "name": "Case in Vendita Villar Dora",
+            "id": "1501277173066343",
+            "status": "VERIFIED_READ_ONLY"
+          },
+          "instagram": {
+            "suggested_username": "case247_villardora",
+            "id": null,
+            "status": "NOT_VERIFIED_CREATION_REQUIRED"
+          },
+          "publishing_enabled": false
+        },
+        {
+          "istat": "001006",
+          "municipality": "Almese",
+          "distance_km": 4.34,
+          "facebook": {
+            "name": "Case in Vendita Almese",
+            "id": "1382063551667161",
+            "status": "VERIFIED_READ_ONLY"
+          },
+          "instagram": {
+            "suggested_username": "case247_almese",
+            "id": null,
+            "status": "NOT_VERIFIED_CREATION_REQUIRED"
+          },
+          "publishing_enabled": false
+        },
+        {
+          "istat": "001285",
+          "municipality": "Valgioie",
+          "distance_km": 4.53,
+          "facebook": {
+            "name": "Case in Vendita Valgioie",
+            "id": null,
+            "status": "NOT_VERIFIED_CREATION_REQUIRED"
+          },
+          "instagram": {
+            "suggested_username": "case247_valgioie",
+            "id": null,
+            "status": "NOT_VERIFIED_CREATION_REQUIRED"
+          },
+          "publishing_enabled": false
+        },
+        {
+          "istat": "001276",
+          "municipality": "Trana",
+          "distance_km": 4.7,
+          "facebook": {
+            "name": "Case in Vendita Trana",
+            "id": null,
+            "status": "NOT_VERIFIED_CREATION_REQUIRED"
+          },
+          "instagram": {
+            "suggested_username": "case247_trana",
+            "id": null,
+            "status": "NOT_VERIFIED_CREATION_REQUIRED"
+          },
+          "publishing_enabled": false
+        },
+        {
+          "istat": "001228",
+          "municipality": "Rosta",
+          "distance_km": 5.36,
+          "facebook": {
+            "name": "Case in Vendita Rosta",
+            "id": null,
+            "status": "NOT_VERIFIED_CREATION_REQUIRED"
+          },
+          "instagram": {
+            "suggested_username": "case247_rosta",
+            "id": null,
+            "status": "NOT_VERIFIED_CREATION_REQUIRED"
+          },
+          "publishing_enabled": false
+        },
+        {
+          "istat": "001115",
+          "municipality": "Giaveno",
+          "distance_km": 5.41,
+          "facebook": {
+            "name": "Case in Vendita Giaveno",
+            "id": null,
+            "status": "NOT_VERIFIED_CREATION_REQUIRED"
+          },
+          "instagram": {
+            "suggested_username": "case247_giaveno",
+            "id": null,
+            "status": "NOT_VERIFIED_CREATION_REQUIRED"
+          },
+          "publishing_enabled": false
+        },
+        {
+          "istat": "001081",
+          "municipality": "Chiusa di San Michele",
+          "distance_km": 6.31,
+          "facebook": {
+            "name": "Case in Vendita Chiusa di San Michele",
+            "id": null,
+            "status": "NOT_VERIFIED_CREATION_REQUIRED"
+          },
+          "instagram": {
+            "suggested_username": "case247_chiusadisanmichele",
+            "id": null,
+            "status": "NOT_VERIFIED_CREATION_REQUIRED"
+          },
+          "publishing_enabled": false
+        },
+        {
+          "istat": "001302",
+          "municipality": "Villarbasse",
+          "distance_km": 6.6,
+          "facebook": {
+            "name": "Case in Vendita Villarbasse",
+            "id": null,
+            "status": "NOT_VERIFIED_CREATION_REQUIRED"
+          },
+          "instagram": {
+            "suggested_username": "case247_villarbasse",
+            "id": null,
+            "status": "NOT_VERIFIED_CREATION_REQUIRED"
+          },
+          "publishing_enabled": false
+        },
+        {
+          "istat": "001229",
+          "municipality": "Rubiana",
+          "distance_km": 6.76,
+          "facebook": {
+            "name": "Case in Vendita Rubiana",
+            "id": null,
+            "status": "NOT_VERIFIED_CREATION_REQUIRED"
+          },
+          "instagram": {
+            "suggested_username": "case247_rubiana",
+            "id": null,
+            "status": "NOT_VERIFIED_CREATION_REQUIRED"
+          },
+          "publishing_enabled": false
+        },
+        {
+          "istat": "001055",
+          "municipality": "Caprie",
+          "distance_km": 6.92,
+          "facebook": {
+            "name": "Case in Vendita Caprie",
+            "id": null,
+            "status": "NOT_VERIFIED_CREATION_REQUIRED"
+          },
+          "instagram": {
+            "suggested_username": "case247_caprie",
+            "id": null,
+            "status": "NOT_VERIFIED_CREATION_REQUIRED"
+          },
+          "publishing_enabled": false
+        },
+        {
+          "istat": "001241",
+          "municipality": "Sangano",
+          "distance_km": 6.96,
+          "facebook": {
+            "name": "Case in Vendita Sangano",
+            "id": null,
+            "status": "NOT_VERIFIED_CREATION_REQUIRED"
+          },
+          "instagram": {
+            "suggested_username": "case247_sangano",
+            "id": null,
+            "status": "NOT_VERIFIED_CREATION_REQUIRED"
+          },
+          "publishing_enabled": false
+        },
+        {
+          "istat": "001062",
+          "municipality": "Caselette",
+          "distance_km": 7.12,
+          "facebook": {
+            "name": "Case in Vendita Caselette",
+            "id": null,
+            "status": "NOT_VERIFIED_CREATION_REQUIRED"
+          },
+          "instagram": {
+            "suggested_username": "case247_caselette",
+            "id": null,
+            "status": "NOT_VERIFIED_CREATION_REQUIRED"
+          },
+          "publishing_enabled": false
+        },
+        {
+          "istat": "001093",
+          "municipality": "Condove",
+          "distance_km": 8.25,
+          "facebook": {
+            "name": "Case in Vendita Condove",
+            "id": null,
+            "status": "NOT_VERIFIED_CREATION_REQUIRED"
+          },
+          "instagram": {
+            "suggested_username": "case247_condove",
+            "id": null,
+            "status": "NOT_VERIFIED_CREATION_REQUIRED"
+          },
+          "publishing_enabled": false
+        },
+        {
+          "istat": "001038",
+          "municipality": "Bruino",
+          "distance_km": 8.38,
+          "facebook": {
+            "name": "Case in Vendita Bruino",
+            "id": null,
+            "status": "NOT_VERIFIED_CREATION_REQUIRED"
+          },
+          "instagram": {
+            "suggested_username": "case247_bruino",
+            "id": null,
+            "status": "NOT_VERIFIED_CREATION_REQUIRED"
+          },
+          "publishing_enabled": false
+        },
+        {
+          "istat": "001089",
+          "municipality": "Coazze",
+          "distance_km": 8.4,
+          "facebook": {
+            "name": "Case in Vendita Coazze",
+            "id": null,
+            "status": "NOT_VERIFIED_CREATION_REQUIRED"
+          },
+          "instagram": {
+            "suggested_username": "case247_coazze",
+            "id": null,
+            "status": "NOT_VERIFIED_CREATION_REQUIRED"
+          },
+          "publishing_enabled": false
+        },
+        {
+          "istat": "001283",
+          "municipality": "Vaie",
+          "distance_km": 8.97,
+          "facebook": {
+            "name": "Case in Vendita Vaie",
+            "id": null,
+            "status": "NOT_VERIFIED_CREATION_REQUIRED"
+          },
+          "instagram": {
+            "suggested_username": "case247_vaie",
+            "id": null,
+            "status": "NOT_VERIFIED_CREATION_REQUIRED"
+          },
+          "publishing_enabled": false
+        },
+        {
+          "istat": "001284",
+          "municipality": "Val della Torre",
+          "distance_km": 9.33,
+          "facebook": {
+            "name": "Case in Vendita Val della Torre",
+            "id": null,
+            "status": "NOT_VERIFIED_CREATION_REQUIRED"
+          },
+          "instagram": {
+            "suggested_username": "case247_valdellatorre",
+            "id": null,
+            "status": "NOT_VERIFIED_CREATION_REQUIRED"
+          },
+          "publishing_enabled": false
+        },
+        {
+          "istat": "001219",
+          "municipality": "Rivoli",
+          "distance_km": 9.41,
+          "facebook": {
+            "name": "Case in Vendita Rivoli",
+            "id": null,
+            "status": "NOT_VERIFIED_CREATION_REQUIRED"
+          },
+          "instagram": {
+            "suggested_username": "case247_rivoli",
+            "id": null,
+            "status": "NOT_VERIFIED_CREATION_REQUIRED"
+          },
+          "publishing_enabled": false
+        }
+      ],
+      "all_municipalities_in_radius": [
+        {
+          "istat": "001013",
+          "municipality": "Avigliana",
+          "distance_km": 0,
+          "in_creation_scope": true
+        },
+        {
+          "istat": "001045",
+          "municipality": "Buttigliera Alta",
+          "distance_km": 3.01,
+          "in_creation_scope": true
+        },
+        {
+          "istat": "001255",
+          "municipality": "Sant'Ambrogio di Torino",
+          "distance_km": 3.71,
+          "in_creation_scope": true
+        },
+        {
+          "istat": "001211",
+          "municipality": "Reano",
+          "distance_km": 3.82,
+          "in_creation_scope": true
+        },
+        {
+          "istat": "001303",
+          "municipality": "Villar Dora",
+          "distance_km": 4.24,
+          "in_creation_scope": true
+        },
+        {
+          "istat": "001006",
+          "municipality": "Almese",
+          "distance_km": 4.34,
+          "in_creation_scope": true
+        },
+        {
+          "istat": "001285",
+          "municipality": "Valgioie",
+          "distance_km": 4.53,
+          "in_creation_scope": true
+        },
+        {
+          "istat": "001276",
+          "municipality": "Trana",
+          "distance_km": 4.7,
+          "in_creation_scope": true
+        },
+        {
+          "istat": "001228",
+          "municipality": "Rosta",
+          "distance_km": 5.36,
+          "in_creation_scope": true
+        },
+        {
+          "istat": "001115",
+          "municipality": "Giaveno",
+          "distance_km": 5.41,
+          "in_creation_scope": true
+        },
+        {
+          "istat": "001081",
+          "municipality": "Chiusa di San Michele",
+          "distance_km": 6.31,
+          "in_creation_scope": true
+        },
+        {
+          "istat": "001302",
+          "municipality": "Villarbasse",
+          "distance_km": 6.6,
+          "in_creation_scope": true
+        },
+        {
+          "istat": "001229",
+          "municipality": "Rubiana",
+          "distance_km": 6.76,
+          "in_creation_scope": true
+        },
+        {
+          "istat": "001055",
+          "municipality": "Caprie",
+          "distance_km": 6.92,
+          "in_creation_scope": true
+        },
+        {
+          "istat": "001241",
+          "municipality": "Sangano",
+          "distance_km": 6.96,
+          "in_creation_scope": true
+        },
+        {
+          "istat": "001062",
+          "municipality": "Caselette",
+          "distance_km": 7.12,
+          "in_creation_scope": true
+        },
+        {
+          "istat": "001093",
+          "municipality": "Condove",
+          "distance_km": 8.25,
+          "in_creation_scope": true
+        },
+        {
+          "istat": "001038",
+          "municipality": "Bruino",
+          "distance_km": 8.38,
+          "in_creation_scope": true
+        },
+        {
+          "istat": "001089",
+          "municipality": "Coazze",
+          "distance_km": 8.4,
+          "in_creation_scope": true
+        },
+        {
+          "istat": "001283",
+          "municipality": "Vaie",
+          "distance_km": 8.97,
+          "in_creation_scope": true
+        },
+        {
+          "istat": "001284",
+          "municipality": "Val della Torre",
+          "distance_km": 9.33,
+          "in_creation_scope": true
+        },
+        {
+          "istat": "001219",
+          "municipality": "Rivoli",
+          "distance_km": 9.41,
+          "in_creation_scope": true
+        }
+      ]
+    },
+    {
+      "batch": 2,
+      "hub": "Sant'Antonino di Susa",
+      "center": {
+        "lat": 45.107044,
+        "lon": 7.273613
+      },
+      "radius_km": 10,
+      "creation_queue": [
+        {
+          "istat": "001256",
+          "municipality": "Sant'Antonino di Susa",
+          "distance_km": 0,
+          "facebook": {
+            "name": "Case in Vendita Sant'Antonino di Susa",
+            "id": null,
+            "status": "NOT_VERIFIED_CREATION_REQUIRED"
+          },
+          "instagram": {
+            "suggested_username": "case247_santantoninodisusa",
+            "id": null,
+            "status": "NOT_VERIFIED_CREATION_REQUIRED"
+          },
+          "publishing_enabled": false
+        },
+        {
+          "istat": "001032",
+          "municipality": "Borgone Susa",
+          "distance_km": 3.19,
+          "facebook": {
+            "name": "Case in Vendita Borgone Susa",
+            "id": null,
+            "status": "NOT_VERIFIED_CREATION_REQUIRED"
+          },
+          "instagram": {
+            "suggested_username": "case247_borgonesusa",
+            "id": null,
+            "status": "NOT_VERIFIED_CREATION_REQUIRED"
+          },
+          "publishing_enabled": false
+        },
+        {
+          "istat": "001305",
+          "municipality": "Villar Focchiardo",
+          "distance_km": 3.87,
+          "facebook": {
+            "name": "Case in Vendita Villar Focchiardo",
+            "id": null,
+            "status": "NOT_VERIFIED_CREATION_REQUIRED"
+          },
+          "instagram": {
+            "suggested_username": "case247_villarfocchiardo",
+            "id": null,
+            "status": "NOT_VERIFIED_CREATION_REQUIRED"
+          },
+          "publishing_enabled": false
+        },
+        {
+          "istat": "001239",
+          "municipality": "San Didero",
+          "distance_km": 5.71,
+          "facebook": {
+            "name": "Case in Vendita San Didero",
+            "id": null,
+            "status": "NOT_VERIFIED_CREATION_REQUIRED"
+          },
+          "instagram": {
+            "suggested_username": "case247_sandidero",
+            "id": null,
+            "status": "NOT_VERIFIED_CREATION_REQUIRED"
+          },
+          "publishing_enabled": false
+        },
+        {
+          "istat": "001040",
+          "municipality": "Bruzolo",
+          "distance_km": 7.26,
+          "facebook": {
+            "name": "Case in Vendita Bruzolo",
+            "id": null,
+            "status": "NOT_VERIFIED_CREATION_REQUIRED"
+          },
+          "instagram": {
+            "suggested_username": "case247_bruzolo",
+            "id": null,
+            "status": "NOT_VERIFIED_CREATION_REQUIRED"
+          },
+          "publishing_enabled": false
+        },
+        {
+          "istat": "001245",
+          "municipality": "San Giorio di Susa",
+          "distance_km": 7.86,
+          "facebook": {
+            "name": "Case in Vendita San Giorio di Susa",
+            "id": null,
+            "status": "NOT_VERIFIED_CREATION_REQUIRED"
+          },
+          "instagram": {
+            "suggested_username": "case247_sangioriodisusa",
+            "id": null,
+            "status": "NOT_VERIFIED_CREATION_REQUIRED"
+          },
+          "publishing_enabled": false
+        },
+        {
+          "istat": "001076",
+          "municipality": "Chianocco",
+          "distance_km": 9.37,
+          "facebook": {
+            "name": "Case in Vendita Chianocco",
+            "id": null,
+            "status": "NOT_VERIFIED_CREATION_REQUIRED"
+          },
+          "instagram": {
+            "suggested_username": "case247_chianocco",
+            "id": null,
+            "status": "NOT_VERIFIED_CREATION_REQUIRED"
+          },
+          "publishing_enabled": false
+        }
+      ],
+      "all_municipalities_in_radius": [
+        {
+          "istat": "001256",
+          "municipality": "Sant'Antonino di Susa",
+          "distance_km": 0,
+          "in_creation_scope": true
+        },
+        {
+          "istat": "001283",
+          "municipality": "Vaie",
+          "distance_km": 1.35,
+          "in_creation_scope": true
+        },
+        {
+          "istat": "001093",
+          "municipality": "Condove",
+          "distance_km": 3.04,
+          "in_creation_scope": true
+        },
+        {
+          "istat": "001032",
+          "municipality": "Borgone Susa",
+          "distance_km": 3.19,
+          "in_creation_scope": true
+        },
+        {
+          "istat": "001305",
+          "municipality": "Villar Focchiardo",
+          "distance_km": 3.87,
+          "in_creation_scope": true
+        },
+        {
+          "istat": "001081",
+          "municipality": "Chiusa di San Michele",
+          "distance_km": 4.2,
+          "in_creation_scope": true
+        },
+        {
+          "istat": "001055",
+          "municipality": "Caprie",
+          "distance_km": 4.76,
+          "in_creation_scope": true
+        },
+        {
+          "istat": "001239",
+          "municipality": "San Didero",
+          "distance_km": 5.71,
+          "in_creation_scope": true
+        },
+        {
+          "istat": "001285",
+          "municipality": "Valgioie",
+          "distance_km": 6.29,
+          "in_creation_scope": true
+        },
+        {
+          "istat": "001089",
+          "municipality": "Coazze",
+          "distance_km": 6.39,
+          "in_creation_scope": true
+        },
+        {
+          "istat": "001255",
+          "municipality": "Sant'Ambrogio di Torino",
+          "distance_km": 7.01,
+          "in_creation_scope": true
+        },
+        {
+          "istat": "001040",
+          "municipality": "Bruzolo",
+          "distance_km": 7.26,
+          "in_creation_scope": true
+        },
+        {
+          "istat": "001245",
+          "municipality": "San Giorio di Susa",
+          "distance_km": 7.86,
+          "in_creation_scope": true
+        },
+        {
+          "istat": "001303",
+          "municipality": "Villar Dora",
+          "distance_km": 8.67,
+          "in_creation_scope": true
+        },
+        {
+          "istat": "001076",
+          "municipality": "Chianocco",
+          "distance_km": 9.37,
+          "in_creation_scope": true
+        },
+        {
+          "istat": "001229",
+          "municipality": "Rubiana",
+          "distance_km": 9.38,
+          "in_creation_scope": true
+        },
+        {
+          "istat": "001115",
+          "municipality": "Giaveno",
+          "distance_km": 9.5,
+          "in_creation_scope": true
+        },
+        {
+          "istat": "001006",
+          "municipality": "Almese",
+          "distance_km": 9.55,
+          "in_creation_scope": true
+        }
+      ]
+    },
+    {
+      "batch": 3,
+      "hub": "Susa",
+      "center": {
+        "lat": 45.137212,
+        "lon": 7.053979
+      },
+      "radius_km": 10,
+      "creation_queue": [
+        {
+          "istat": "001270",
+          "municipality": "Susa",
+          "distance_km": 0,
+          "facebook": {
+            "name": "Case in Vendita Susa",
+            "id": null,
+            "status": "NOT_VERIFIED_CREATION_REQUIRED"
+          },
+          "instagram": {
+            "suggested_username": "case247_susa",
+            "id": null,
+            "status": "NOT_VERIFIED_CREATION_REQUIRED"
+          },
+          "publishing_enabled": false
+        },
+        {
+          "istat": "001154",
+          "municipality": "Mompantero",
+          "distance_km": 0.99,
+          "facebook": {
+            "name": "Case in Vendita Mompantero",
+            "id": null,
+            "status": "NOT_VERIFIED_CREATION_REQUIRED"
+          },
+          "instagram": {
+            "suggested_username": "case247_mompantero",
+            "id": null,
+            "status": "NOT_VERIFIED_CREATION_REQUIRED"
+          },
+          "publishing_enabled": false
+        },
+        {
+          "istat": "001149",
+          "municipality": "Meana di Susa",
+          "distance_km": 1.89,
+          "facebook": {
+            "name": "Case in Vendita Meana di Susa",
+            "id": null,
+            "status": "NOT_VERIFIED_CREATION_REQUIRED"
+          },
+          "instagram": {
+            "suggested_username": "case247_meanadisusa",
+            "id": null,
+            "status": "NOT_VERIFIED_CREATION_REQUIRED"
+          },
+          "publishing_enabled": false
+        },
+        {
+          "istat": "001114",
+          "municipality": "Giaglione",
+          "distance_km": 3.09,
+          "facebook": {
+            "name": "Case in Vendita Giaglione",
+            "id": null,
+            "status": "NOT_VERIFIED_CREATION_REQUIRED"
+          },
+          "instagram": {
+            "suggested_username": "case247_giaglione",
+            "id": null,
+            "status": "NOT_VERIFIED_CREATION_REQUIRED"
+          },
+          "publishing_enabled": false
+        },
+        {
+          "istat": "001117",
+          "municipality": "Gravere",
+          "distance_km": 3.15,
+          "facebook": {
+            "name": "Case in Vendita Gravere",
+            "id": null,
+            "status": "NOT_VERIFIED_CREATION_REQUIRED"
+          },
+          "instagram": {
+            "suggested_username": "case247_gravere",
+            "id": null,
+            "status": "NOT_VERIFIED_CREATION_REQUIRED"
+          },
+          "publishing_enabled": false
+        },
+        {
+          "istat": "001291",
+          "municipality": "Venaus",
+          "distance_km": 3.8,
+          "facebook": {
+            "name": "Case in Vendita Venaus",
+            "id": null,
+            "status": "NOT_VERIFIED_CREATION_REQUIRED"
+          },
+          "instagram": {
+            "suggested_username": "case247_venaus",
+            "id": null,
+            "status": "NOT_VERIFIED_CREATION_REQUIRED"
+          },
+          "publishing_enabled": false
+        },
+        {
+          "istat": "001147",
+          "municipality": "Mattie",
+          "distance_km": 5.24,
+          "facebook": {
+            "name": "Case in Vendita Mattie",
+            "id": null,
+            "status": "NOT_VERIFIED_CREATION_REQUIRED"
+          },
+          "instagram": {
+            "suggested_username": "case247_mattie",
+            "id": null,
+            "status": "NOT_VERIFIED_CREATION_REQUIRED"
+          },
+          "publishing_enabled": false
+        },
+        {
+          "istat": "001080",
+          "municipality": "Chiomonte",
+          "distance_km": 5.73,
+          "facebook": {
+            "name": "Case in Vendita Chiomonte",
+            "id": null,
+            "status": "NOT_VERIFIED_CREATION_REQUIRED"
+          },
+          "instagram": {
+            "suggested_username": "case247_chiomonte",
+            "id": null,
+            "status": "NOT_VERIFIED_CREATION_REQUIRED"
+          },
+          "publishing_enabled": false
+        },
+        {
+          "istat": "001169",
+          "municipality": "Novalesa",
+          "distance_km": 6.56,
+          "facebook": {
+            "name": "Case in Vendita Novalesa",
+            "id": null,
+            "status": "NOT_VERIFIED_CREATION_REQUIRED"
+          },
+          "instagram": {
+            "suggested_username": "case247_novalesa",
+            "id": null,
+            "status": "NOT_VERIFIED_CREATION_REQUIRED"
+          },
+          "publishing_enabled": false
+        },
+        {
+          "istat": "001044",
+          "municipality": "Bussoleno",
+          "distance_km": 7.36,
+          "facebook": {
+            "name": "Case in Vendita Bussoleno",
+            "id": null,
+            "status": "NOT_VERIFIED_CREATION_REQUIRED"
+          },
+          "instagram": {
+            "suggested_username": "case247_bussoleno",
+            "id": null,
+            "status": "NOT_VERIFIED_CREATION_REQUIRED"
+          },
+          "publishing_enabled": false
+        },
+        {
+          "istat": "001157",
+          "municipality": "Moncenisio",
+          "distance_km": 9.42,
+          "facebook": {
+            "name": "Case in Vendita Moncenisio",
+            "id": null,
+            "status": "NOT_VERIFIED_CREATION_REQUIRED"
+          },
+          "instagram": {
+            "suggested_username": "case247_moncenisio",
+            "id": null,
+            "status": "NOT_VERIFIED_CREATION_REQUIRED"
+          },
+          "publishing_enabled": false
+        }
+      ],
+      "all_municipalities_in_radius": [
+        {
+          "istat": "001270",
+          "municipality": "Susa",
+          "distance_km": 0,
+          "in_creation_scope": true
+        },
+        {
+          "istat": "001154",
+          "municipality": "Mompantero",
+          "distance_km": 0.99,
+          "in_creation_scope": true
+        },
+        {
+          "istat": "001149",
+          "municipality": "Meana di Susa",
+          "distance_km": 1.89,
+          "in_creation_scope": true
+        },
+        {
+          "istat": "001114",
+          "municipality": "Giaglione",
+          "distance_km": 3.09,
+          "in_creation_scope": true
+        },
+        {
+          "istat": "001117",
+          "municipality": "Gravere",
+          "distance_km": 3.15,
+          "in_creation_scope": true
+        },
+        {
+          "istat": "001291",
+          "municipality": "Venaus",
+          "distance_km": 3.8,
+          "in_creation_scope": true
+        },
+        {
+          "istat": "001147",
+          "municipality": "Mattie",
+          "distance_km": 5.24,
+          "in_creation_scope": true
+        },
+        {
+          "istat": "001080",
+          "municipality": "Chiomonte",
+          "distance_km": 5.73,
+          "in_creation_scope": true
+        },
+        {
+          "istat": "001169",
+          "municipality": "Novalesa",
+          "distance_km": 6.56,
+          "in_creation_scope": true
+        },
+        {
+          "istat": "001044",
+          "municipality": "Bussoleno",
+          "distance_km": 7.36,
+          "in_creation_scope": true
+        },
+        {
+          "istat": "001076",
+          "municipality": "Chianocco",
+          "distance_km": 9.13,
+          "in_creation_scope": true
+        },
+        {
+          "istat": "001157",
+          "municipality": "Moncenisio",
+          "distance_km": 9.42,
+          "in_creation_scope": true
+        },
+        {
+          "istat": "001245",
+          "municipality": "San Giorio di Susa",
+          "distance_km": 9.78,
+          "in_creation_scope": true
+        }
+      ]
+    },
+    {
+      "batch": 4,
+      "hub": "Oulx",
+      "center": {
+        "lat": 45.033052,
+        "lon": 6.83251
+      },
+      "radius_km": 10,
+      "creation_queue": [
+        {
+          "istat": "001175",
+          "municipality": "Oulx",
+          "distance_km": 0,
+          "facebook": {
+            "name": "Case in Vendita Oulx",
+            "id": null,
+            "status": "NOT_VERIFIED_CREATION_REQUIRED"
+          },
+          "instagram": {
+            "suggested_username": "case247_oulx",
+            "id": null,
+            "status": "NOT_VERIFIED_CREATION_REQUIRED"
+          },
+          "publishing_enabled": false
+        },
+        {
+          "istat": "001259",
+          "municipality": "Sauze d'Oulx",
+          "distance_km": 2.14,
+          "facebook": {
+            "name": "Case in Vendita Sauze d'Oulx",
+            "id": null,
+            "status": "NOT_VERIFIED_CREATION_REQUIRED"
+          },
+          "instagram": {
+            "suggested_username": "case247_sauzedoulx",
+            "id": null,
+            "status": "NOT_VERIFIED_CREATION_REQUIRED"
+          },
+          "publishing_enabled": false
+        },
+        {
+          "istat": "001232",
+          "municipality": "Salbertrand",
+          "distance_km": 5.89,
+          "facebook": {
+            "name": "Case in Vendita Salbertrand",
+            "id": null,
+            "status": "NOT_VERIFIED_CREATION_REQUIRED"
+          },
+          "instagram": {
+            "suggested_username": "case247_salbertrand",
+            "id": null,
+            "status": "NOT_VERIFIED_CREATION_REQUIRED"
+          },
+          "publishing_enabled": false
+        },
+        {
+          "istat": "001263",
+          "municipality": "Sestriere",
+          "distance_km": 9.05,
+          "facebook": {
+            "name": "Case in Vendita Sestriere",
+            "id": null,
+            "status": "NOT_VERIFIED_CREATION_REQUIRED"
+          },
+          "instagram": {
+            "suggested_username": "case247_sestriere",
+            "id": null,
+            "status": "NOT_VERIFIED_CREATION_REQUIRED"
+          },
+          "publishing_enabled": false
+        },
+        {
+          "istat": "001074",
+          "municipality": "Cesana Torinese",
+          "distance_km": 9.57,
+          "facebook": {
+            "name": "Case in Vendita Cesana Torinese",
+            "id": null,
+            "status": "NOT_VERIFIED_CREATION_REQUIRED"
+          },
+          "instagram": {
+            "suggested_username": "case247_cesanatorinese",
+            "id": null,
+            "status": "NOT_VERIFIED_CREATION_REQUIRED"
+          },
+          "publishing_enabled": false
+        }
+      ],
+      "all_municipalities_in_radius": [
+        {
+          "istat": "001175",
+          "municipality": "Oulx",
+          "distance_km": 0,
+          "in_creation_scope": true
+        },
+        {
+          "istat": "001259",
+          "municipality": "Sauze d'Oulx",
+          "distance_km": 2.14,
+          "in_creation_scope": true
+        },
+        {
+          "istat": "001232",
+          "municipality": "Salbertrand",
+          "distance_km": 5.89,
+          "in_creation_scope": true
+        },
+        {
+          "istat": "001263",
+          "municipality": "Sestriere",
+          "distance_km": 9.05,
+          "in_creation_scope": true
+        },
+        {
+          "istat": "001074",
+          "municipality": "Cesana Torinese",
+          "distance_km": 9.57,
+          "in_creation_scope": true
+        }
+      ]
+    },
+    {
+      "batch": 5,
+      "hub": "Cesana Torinese",
+      "center": {
+        "lat": 44.952236,
+        "lon": 6.790805
+      },
+      "radius_km": 10,
+      "creation_queue": [
+        {
+          "istat": "001087",
+          "municipality": "Claviere",
+          "distance_km": 3.52,
+          "facebook": {
+            "name": "Case in Vendita Claviere",
+            "id": null,
+            "status": "NOT_VERIFIED_CREATION_REQUIRED"
+          },
+          "instagram": {
+            "suggested_username": "case247_claviere",
+            "id": null,
+            "status": "NOT_VERIFIED_CREATION_REQUIRED"
+          },
+          "publishing_enabled": false
+        },
+        {
+          "istat": "001258",
+          "municipality": "Sauze di Cesana",
+          "distance_km": 5.52,
+          "facebook": {
+            "name": "Case in Vendita Sauze di Cesana",
+            "id": null,
+            "status": "NOT_VERIFIED_CREATION_REQUIRED"
+          },
+          "instagram": {
+            "suggested_username": "case247_sauzedicesana",
+            "id": null,
+            "status": "NOT_VERIFIED_CREATION_REQUIRED"
+          },
+          "publishing_enabled": false
+        }
+      ],
+      "all_municipalities_in_radius": [
+        {
+          "istat": "001074",
+          "municipality": "Cesana Torinese",
+          "distance_km": 0,
+          "in_creation_scope": true
+        },
+        {
+          "istat": "001087",
+          "municipality": "Claviere",
+          "distance_km": 3.52,
+          "in_creation_scope": true
+        },
+        {
+          "istat": "001258",
+          "municipality": "Sauze di Cesana",
+          "distance_km": 5.52,
+          "in_creation_scope": true
+        },
+        {
+          "istat": "001263",
+          "municipality": "Sestriere",
+          "distance_km": 6.95,
+          "in_creation_scope": true
+        },
+        {
+          "istat": "001175",
+          "municipality": "Oulx",
+          "distance_km": 9.57,
+          "in_creation_scope": true
+        },
+        {
+          "istat": "001259",
+          "municipality": "Sauze d'Oulx",
+          "distance_km": 9.87,
+          "in_creation_scope": true
+        }
+      ]
+    },
+    {
+      "batch": 6,
+      "hub": "Bardonecchia",
+      "center": {
+        "lat": 45.078339,
+        "lon": 6.703205
+      },
+      "radius_km": 10,
+      "creation_queue": [
+        {
+          "istat": "001022",
+          "municipality": "Bardonecchia",
+          "distance_km": 0,
+          "facebook": {
+            "name": "Case in Vendita Bardonecchia",
+            "id": null,
+            "status": "NOT_VERIFIED_CREATION_REQUIRED"
+          },
+          "instagram": {
+            "suggested_username": "case247_bardonecchia",
+            "id": null,
+            "status": "NOT_VERIFIED_CREATION_REQUIRED"
+          },
+          "publishing_enabled": false
+        }
+      ],
+      "all_municipalities_in_radius": [
+        {
+          "istat": "001022",
+          "municipality": "Bardonecchia",
+          "distance_km": 0,
+          "in_creation_scope": true
+        }
+      ]
+    },
+    {
+      "batch": 7,
+      "hub": "Rivoli",
+      "center": {
+        "lat": 45.069715,
+        "lon": 7.517676
+      },
+      "radius_km": 10,
+      "creation_queue": [
+        {
+          "istat": "001090",
+          "municipality": "Collegno",
+          "distance_km": 4.39,
+          "facebook": {
+            "name": "Case in Vendita Collegno",
+            "id": null,
+            "status": "NOT_VERIFIED_CREATION_REQUIRED"
+          },
+          "instagram": {
+            "suggested_username": "case247_collegno",
+            "id": null,
+            "status": "NOT_VERIFIED_CREATION_REQUIRED"
+          },
+          "publishing_enabled": false
+        },
+        {
+          "istat": "001189",
+          "municipality": "Pianezza",
+          "distance_km": 4.5,
+          "facebook": {
+            "name": "Case in Vendita Pianezza",
+            "id": null,
+            "status": "NOT_VERIFIED_CREATION_REQUIRED"
+          },
+          "instagram": {
+            "suggested_username": "case247_pianezza",
+            "id": null,
+            "status": "NOT_VERIFIED_CREATION_REQUIRED"
+          },
+          "publishing_enabled": false
+        },
+        {
+          "istat": "001120",
+          "municipality": "Grugliasco",
+          "distance_km": 4.71,
+          "facebook": {
+            "name": "Case in Vendita Grugliasco",
+            "id": null,
+            "status": "NOT_VERIFIED_CREATION_REQUIRED"
+          },
+          "instagram": {
+            "suggested_username": "case247_grugliasco",
+            "id": null,
+            "status": "NOT_VERIFIED_CREATION_REQUIRED"
+          },
+          "publishing_enabled": false
+        },
+        {
+          "istat": "001024",
+          "municipality": "Beinasco",
+          "distance_km": 7.18,
+          "facebook": {
+            "name": "Case in Vendita Beinasco",
+            "id": null,
+            "status": "NOT_VERIFIED_CREATION_REQUIRED"
+          },
+          "instagram": {
+            "suggested_username": "case247_beinasco",
+            "id": null,
+            "status": "NOT_VERIFIED_CREATION_REQUIRED"
+          },
+          "publishing_enabled": false
+        }
+      ],
+      "all_municipalities_in_radius": [
+        {
+          "istat": "001219",
+          "municipality": "Rivoli",
+          "distance_km": 0,
+          "in_creation_scope": true
+        },
+        {
+          "istat": "001008",
+          "municipality": "Alpignano",
+          "distance_km": 2.96,
+          "in_creation_scope": false
+        },
+        {
+          "istat": "001214",
+          "municipality": "Rivalta di Torino",
+          "distance_km": 3.97,
+          "in_creation_scope": false
+        },
+        {
+          "istat": "001228",
+          "municipality": "Rosta",
+          "distance_km": 4.13,
+          "in_creation_scope": true
+        },
+        {
+          "istat": "001090",
+          "municipality": "Collegno",
+          "distance_km": 4.39,
+          "in_creation_scope": true
+        },
+        {
+          "istat": "001189",
+          "municipality": "Pianezza",
+          "distance_km": 4.5,
+          "in_creation_scope": true
+        },
+        {
+          "istat": "001120",
+          "municipality": "Grugliasco",
+          "distance_km": 4.71,
+          "in_creation_scope": true
+        },
+        {
+          "istat": "001302",
+          "municipality": "Villarbasse",
+          "distance_km": 4.74,
+          "in_creation_scope": true
+        },
+        {
+          "istat": "001062",
+          "municipality": "Caselette",
+          "distance_km": 4.85,
+          "in_creation_scope": true
+        },
+        {
+          "istat": "001045",
+          "municipality": "Buttigliera Alta",
+          "distance_km": 6.53,
+          "in_creation_scope": true
+        },
+        {
+          "istat": "001038",
+          "municipality": "Bruino",
+          "distance_km": 6.64,
+          "in_creation_scope": true
+        },
+        {
+          "istat": "001171",
+          "municipality": "Orbassano",
+          "distance_km": 7.11,
+          "in_creation_scope": false
+        },
+        {
+          "istat": "001211",
+          "municipality": "Reano",
+          "distance_km": 7.13,
+          "in_creation_scope": true
+        },
+        {
+          "istat": "001024",
+          "municipality": "Beinasco",
+          "distance_km": 7.18,
+          "in_creation_scope": true
+        },
+        {
+          "istat": "001241",
+          "municipality": "Sangano",
+          "distance_km": 7.3,
+          "in_creation_scope": true
+        },
+        {
+          "istat": "001243",
+          "municipality": "San Gillio",
+          "distance_km": 8.24,
+          "in_creation_scope": false
+        },
+        {
+          "istat": "001276",
+          "municipality": "Trana",
+          "distance_km": 8.27,
+          "in_creation_scope": true
+        },
+        {
+          "istat": "001099",
+          "municipality": "Druento",
+          "distance_km": 8.58,
+          "in_creation_scope": false
+        },
+        {
+          "istat": "001013",
+          "municipality": "Avigliana",
+          "distance_km": 9.41,
+          "in_creation_scope": true
+        },
+        {
+          "istat": "001194",
+          "municipality": "Piossasco",
+          "distance_km": 9.77,
+          "in_creation_scope": false
+        }
+      ]
+    },
+    {
+      "batch": 8,
+      "hub": "Torino",
+      "center": {
+        "lat": 45.067755,
+        "lon": 7.682489
+      },
+      "radius_km": 10,
+      "creation_queue": [
+        {
+          "istat": "001272",
+          "municipality": "Torino",
+          "distance_km": 0,
+          "facebook": {
+            "name": "Case in Vendita Torino",
+            "id": null,
+            "status": "NOT_VERIFIED_CREATION_REQUIRED"
+          },
+          "instagram": {
+            "suggested_username": "case247_torino",
+            "id": null,
+            "status": "NOT_VERIFIED_CREATION_REQUIRED"
+          },
+          "publishing_enabled": false
+        },
+        {
+          "istat": "001156",
+          "municipality": "Moncalieri",
+          "distance_km": 7.48,
+          "facebook": {
+            "name": "Case in Vendita Moncalieri",
+            "id": null,
+            "status": "NOT_VERIFIED_CREATION_REQUIRED"
+          },
+          "instagram": {
+            "suggested_username": "case247_moncalieri",
+            "id": null,
+            "status": "NOT_VERIFIED_CREATION_REQUIRED"
+          },
+          "publishing_enabled": false
+        },
+        {
+          "istat": "001028",
+          "municipality": "Borgaro Torinese",
+          "distance_km": 9.58,
+          "facebook": {
+            "name": "Case in Vendita Borgaro Torinese",
+            "id": null,
+            "status": "NOT_VERIFIED_CREATION_REQUIRED"
+          },
+          "instagram": {
+            "suggested_username": "case247_borgarotorinese",
+            "id": null,
+            "status": "NOT_VERIFIED_CREATION_REQUIRED"
+          },
+          "publishing_enabled": false
+        }
+      ],
+      "all_municipalities_in_radius": [
+        {
+          "istat": "001272",
+          "municipality": "Torino",
+          "distance_km": 0,
+          "in_creation_scope": true
+        },
+        {
+          "istat": "001249",
+          "municipality": "San Mauro Torinese",
+          "distance_km": 7.45,
+          "in_creation_scope": false
+        },
+        {
+          "istat": "001156",
+          "municipality": "Moncalieri",
+          "distance_km": 7.48,
+          "in_creation_scope": true
+        },
+        {
+          "istat": "001183",
+          "municipality": "Pecetto Torinese",
+          "distance_km": 7.75,
+          "in_creation_scope": false
+        },
+        {
+          "istat": "001192",
+          "municipality": "Pino Torinese",
+          "distance_km": 8.07,
+          "in_creation_scope": false
+        },
+        {
+          "istat": "001120",
+          "municipality": "Grugliasco",
+          "distance_km": 8.24,
+          "in_creation_scope": true
+        },
+        {
+          "istat": "001164",
+          "municipality": "Nichelino",
+          "distance_km": 8.51,
+          "in_creation_scope": false
+        },
+        {
+          "istat": "001292",
+          "municipality": "Venaria Reale",
+          "distance_km": 8.64,
+          "in_creation_scope": false
+        },
+        {
+          "istat": "001090",
+          "municipality": "Collegno",
+          "distance_km": 8.71,
+          "in_creation_scope": true
+        },
+        {
+          "istat": "001316",
+          "municipality": "Mappano",
+          "distance_km": 9.09,
+          "in_creation_scope": false
+        },
+        {
+          "istat": "001024",
+          "municipality": "Beinasco",
+          "distance_km": 9.56,
+          "in_creation_scope": true
+        },
+        {
+          "istat": "001028",
+          "municipality": "Borgaro Torinese",
+          "distance_km": 9.58,
+          "in_creation_scope": true
+        }
+      ]
+    },
+    {
+      "batch": 9,
+      "hub": "Venaus",
+      "center": {
+        "lat": 45.15491,
+        "lon": 7.01257
+      },
+      "radius_km": 10,
+      "creation_queue": [
+        {
+          "istat": "001100",
+          "municipality": "Exilles",
+          "distance_km": 9.16,
+          "facebook": {
+            "name": "Case in Vendita Exilles",
+            "id": null,
+            "status": "NOT_VERIFIED_CREATION_REQUIRED"
+          },
+          "instagram": {
+            "suggested_username": "case247_exilles",
+            "id": null,
+            "status": "NOT_VERIFIED_CREATION_REQUIRED"
+          },
+          "publishing_enabled": false
+        }
+      ],
+      "all_municipalities_in_radius": [
+        {
+          "istat": "001291",
+          "municipality": "Venaus",
+          "distance_km": 0,
+          "in_creation_scope": true
+        },
+        {
+          "istat": "001114",
+          "municipality": "Giaglione",
+          "distance_km": 1.64,
+          "in_creation_scope": true
+        },
+        {
+          "istat": "001117",
+          "municipality": "Gravere",
+          "distance_km": 3.31,
+          "in_creation_scope": true
+        },
+        {
+          "istat": "001270",
+          "municipality": "Susa",
+          "distance_km": 3.8,
+          "in_creation_scope": true
+        },
+        {
+          "istat": "001169",
+          "municipality": "Novalesa",
+          "distance_km": 3.87,
+          "in_creation_scope": true
+        },
+        {
+          "istat": "001154",
+          "municipality": "Mompantero",
+          "distance_km": 4.32,
+          "in_creation_scope": true
+        },
+        {
+          "istat": "001080",
+          "municipality": "Chiomonte",
+          "distance_km": 4.48,
+          "in_creation_scope": true
+        },
+        {
+          "istat": "001149",
+          "municipality": "Meana di Susa",
+          "distance_km": 5.48,
+          "in_creation_scope": true
+        },
+        {
+          "istat": "001157",
+          "municipality": "Moncenisio",
+          "distance_km": 6.08,
+          "in_creation_scope": true
+        },
+        {
+          "istat": "001147",
+          "municipality": "Mattie",
+          "distance_km": 9.02,
+          "in_creation_scope": true
+        },
+        {
+          "istat": "001100",
+          "municipality": "Exilles",
+          "distance_km": 9.16,
+          "in_creation_scope": true
+        }
+      ]
+    },
+    {
+      "batch": 10,
+      "hub": "Sauze d'Oulx",
+      "center": {
+        "lat": 45.027027,
+        "lon": 6.858346
+      },
+      "radius_km": 10,
+      "creation_queue": [
+        {
+          "istat": "001201",
+          "municipality": "Pragelato",
+          "distance_km": 8.12,
+          "facebook": {
+            "name": "Case in Vendita Pragelato",
+            "id": null,
+            "status": "NOT_VERIFIED_CREATION_REQUIRED"
+          },
+          "instagram": {
+            "suggested_username": "case247_pragelato",
+            "id": null,
+            "status": "NOT_VERIFIED_CREATION_REQUIRED"
+          },
+          "publishing_enabled": false
+        }
+      ],
+      "all_municipalities_in_radius": [
+        {
+          "istat": "001259",
+          "municipality": "Sauze d'Oulx",
+          "distance_km": 0,
+          "in_creation_scope": true
+        },
+        {
+          "istat": "001175",
+          "municipality": "Oulx",
+          "distance_km": 2.14,
+          "in_creation_scope": true
+        },
+        {
+          "istat": "001232",
+          "municipality": "Salbertrand",
+          "distance_km": 5.37,
+          "in_creation_scope": true
+        },
+        {
+          "istat": "001263",
+          "municipality": "Sestriere",
+          "distance_km": 7.79,
+          "in_creation_scope": true
+        },
+        {
+          "istat": "001201",
+          "municipality": "Pragelato",
+          "distance_km": 8.12,
+          "in_creation_scope": true
+        },
+        {
+          "istat": "001100",
+          "municipality": "Exilles",
+          "distance_km": 9.59,
+          "in_creation_scope": true
+        },
+        {
+          "istat": "001258",
+          "municipality": "Sauze di Cesana",
+          "distance_km": 9.6,
+          "in_creation_scope": true
+        },
+        {
+          "istat": "001074",
+          "municipality": "Cesana Torinese",
+          "distance_km": 9.87,
+          "in_creation_scope": true
+        }
+      ]
+    }
+  ]
+}
