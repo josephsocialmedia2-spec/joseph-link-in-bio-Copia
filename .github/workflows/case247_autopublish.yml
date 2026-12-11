@@ -1,3 +1,4 @@
+# CASE247: fresh dry-run after local credential update, 2026-12-11.
 name: CASE247 cloud 50
 on:
   workflow_dispatch:
