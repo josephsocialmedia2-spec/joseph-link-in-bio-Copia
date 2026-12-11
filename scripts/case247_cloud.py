@@ -71,6 +71,38 @@ def graph(token,path,data=None):
         raise Block(msg) from None
     except (OSError,ValueError):raise Block('NETWORK_OR_UNKNOWN_RESPONSE') from None
 
+def system_page_tokens(system_token,wanted):
+    """Derive tokens only for the explicit destination page IDs, in RAM.
+    Meta /me/accounts returns assigned pages; never trust or follow next URLs.
+    """
+    wanted=set(wanted)
+    if not wanted:
+        return {}
+    need(bool(system_token),'SYSTEM_USER_TOKEN_MISSING')
+    need(all(number(pid) for pid in wanted),'INVALID_PAGE_ID')
+    base='me/accounts?'+urlencode({'fields':'id,access_token','limit':100})
+    found={}
+    after=None
+    seen=set()
+    for _ in range(100):
+        obj=graph(system_token,base+('&'+urlencode({'after':after}) if after else ''))
+        items=obj.get('data')
+        need(isinstance(items,list),'SYSTEM_USER_ACCOUNT_LIST_INVALID')
+        for item in items:
+            pid=item.get('id')
+            token=item.get('access_token')
+            if pid in wanted and isinstance(token,str) and token:
+                found[pid]=token
+        if wanted<=found.keys():
+            return found
+        paging=obj.get('paging') or {}
+        if not paging.get('next'):
+            break
+        after=(paging.get('cursors') or {}).get('after')
+        need(isinstance(after,str) and bool(after) and after not in seen,'SYSTEM_USER_ACCOUNT_LIST_INCOMPLETE')
+        seen.add(after)
+    raise Block('SYSTEM_USER_PAGE_ASSIGNMENT_OR_TOKEN_MISSING')
+
 def identity(token,fb,ig=None):
     me=graph(token,'me?fields=id,instagram_business_account')
     need(me.get('id')==fb,'PAGE_MISMATCH')
@@ -98,6 +130,7 @@ def plan(s,c):
         need(p['id'] in (None,d['id']) and p['contenuto'] in (None,d['content_id']),'TARGET_CHANGED')
         u=urlsplit(d['image_url'])
         need(u.scheme=='https' and u.netloc=='josephsocialmedia2-spec.github.io' and u.path.startswith('/joseph-link-in-bio-Copia/') and '..' not in u.path and not u.query and not u.fragment,'MEDIA_ORIGIN')
+        need('/editorial-queue/' not in u.path,'LEGACY_EDITORIAL_QUEUE_BLOCKED')
         need(dt.datetime.fromisoformat(d['valid_until'])>dt.datetime.now(dt.timezone.utc) or p['stato']=='PUBBLICATO','APPROVAL_EXPIRED')
     return ds
 
@@ -212,8 +245,13 @@ def run(s):
     save(s,'META_OK')
     ds=plan(s,json.loads(CONFIG.read_text()))
     tokens=json.loads(ENV.get('CASE247_PAGE_TOKENS') or '{}')
+    need(isinstance(tokens,dict),'PAGE_TOKEN_MAP_INVALID')
     tokens[FB]=t
     need(not any(ENV.get(k,'').lower()=='true' for k in ('OTHER_B2B','OTHER_TERRITORY')),'OTHER_PUBLISHER_ACTIVE')
+    missing={d['page_id'] for p,d in zip(s['pagine'],ds) if p['stato']!='PUBBLICATO' and not tokens.get(d['page_id'])}
+    if missing and ENV.get('CASE247_META_SYSTEM_USER_TOKEN'):
+        tokens.update(system_page_tokens(ENV['CASE247_META_SYSTEM_USER_TOKEN'],missing))
+    need(all(tokens.get(pid) for pid in missing),'PAGE_TOKENS_MISSING')
     bad=False
     for p,d in zip(s['pagine'],ds):
         if p['stato']=='PUBBLICATO':continue

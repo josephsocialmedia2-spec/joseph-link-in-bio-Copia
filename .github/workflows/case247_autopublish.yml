@@ -46,6 +46,7 @@ jobs:
         env:
           META_PAGE_ACCESS_TOKEN: ${{ secrets.META_PAGE_ACCESS_TOKEN }}
           CASE247_PAGE_TOKENS: ${{ secrets.CASE247_PAGE_TOKENS }}
+          CASE247_META_SYSTEM_USER_TOKEN: ${{ secrets.CASE247_META_SYSTEM_USER_TOKEN }}
           REQUEST_LIVE: ${{ github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.dry_run == false) }}
           OTHER_B2B: ${{ vars.CASE247_B2B_SCHEDULE }}
           OTHER_TERRITORY: ${{ vars.CASE247_TERRITORIAL_LIVE }}

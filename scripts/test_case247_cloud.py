@@ -39,7 +39,7 @@ class Tests(unittest.TestCase):
     def test_token(self):
         with self.assertRaisesRegex(c.Block,'TOKEN_MISSING'):c.identity('',c.FB,c.IG)
     def test_no_push_publish(self):
-        with patch.object(c,'save'),patch.object(c,'identity'),patch.object(c,'media'),patch.object(c,'remote_match',return_value=False),patch.object(c,'plan',return_value=self.ds),patch.object(c.time,'sleep'),patch.dict(c.ENV,{'GITHUB_EVENT_NAME':'push','REQUEST_LIVE':'true'}),patch.object(c,'send') as send:
+        with patch.object(c,'save'),patch.object(c,'identity'),patch.object(c,'media'),patch.object(c,'remote_match',return_value=False),patch.object(c,'plan',return_value=self.ds),patch.object(c.time,'sleep'),patch.dict(c.ENV,{'GITHUB_EVENT_NAME':'push','REQUEST_LIVE':'true','CASE247_PAGE_TOKENS':json.dumps({d['page_id']:'test' for d in self.ds})}),patch.object(c,'send') as send:
             c.run(self.s)
             send.assert_not_called()
     def test_existing_remote_caption_blocks_before_post(self):
@@ -63,4 +63,18 @@ class Tests(unittest.TestCase):
         self.assertFalse(c.retry_allowed(p,{}))
         self.assertFalse(c.retry_allowed(p,{'retry_approval':'previous'}))
         self.assertTrue(c.retry_allowed(p,{'retry_approval':'corrected'}))
+    def test_system_user_only_requested_pages_and_cursor(self):
+        responses=[{'data':[{'id':'100','access_token':'a'},{'id':'999','access_token':'unrelated'}],'paging':{'next':'https://example.invalid/?access_token=hidden','cursors':{'after':'opaque'}}},{'data':[{'id':'101','access_token':'b'}]}]
+        with patch.object(c,'graph',side_effect=responses) as g:
+            self.assertEqual(c.system_page_tokens('system',{'100','101'}),{'100':'a','101':'b'})
+            self.assertIn('after=opaque',g.call_args.args[1])
+            self.assertNotIn('hidden',g.call_args.args[1])
+    def test_system_user_missing_assignment(self):
+        with patch.object(c,'graph',return_value={'data':[{'id':'999','access_token':'unrelated'}]}):
+            with self.assertRaisesRegex(c.Block,'SYSTEM_USER_PAGE_ASSIGNMENT'):
+                c.system_page_tokens('system',{'100'})
+    def test_legacy_media_blocked(self):
+        self.ds[0]['image_url']='https://josephsocialmedia2-spec.github.io/joseph-link-in-bio-Copia/campagne/case247/editorial-queue/2026-11-01_2026-11-04/a.jpg'
+        with self.assertRaisesRegex(c.Block,'LEGACY_EDITORIAL_QUEUE'):
+            c.plan(self.s,{'cycle':self.s['cycle'],'destinations':self.ds})
 if __name__=='__main__':unittest.main()
