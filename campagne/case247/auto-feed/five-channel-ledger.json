@@ -81,9 +81,11 @@
         "1369886826218533": {
           "id": "1369886826218533",
           "network": "facebook",
-          "stato": "DA_VERIFICARE",
+          "stato": "PUBBLICATO",
           "post_id": "1369886826218533_122109280383566690",
-          "preflight": "VERIFIED"
+          "preflight": "VERIFIED",
+          "permalink": "https://www.facebook.com/122109280455566690/posts/122109280383566690",
+          "errore": null
         },
         "1382063551667161": {
           "id": "1382063551667161",
@@ -104,6 +106,6 @@
   },
   "status": "PREFLIGHT_OK",
   "dry_run": false,
-  "checked_at_utc": "2026-12-12T05:27:01.909088+00:00",
+  "checked_at_utc": "2026-12-12T05:27:04.182276+00:00",
   "run_id": "48936132006"
 }
