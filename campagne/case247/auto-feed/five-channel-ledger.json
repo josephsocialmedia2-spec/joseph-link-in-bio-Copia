@@ -73,7 +73,8 @@
           "network": "instagram",
           "stato": "INTENT",
           "post_id": null,
-          "preflight": "VERIFIED"
+          "preflight": "VERIFIED",
+          "container": "18159862171527597"
         },
         "1369886826218533": {
           "id": "1369886826218533",
@@ -101,6 +102,6 @@
   },
   "status": "PREFLIGHT_OK",
   "dry_run": false,
-  "checked_at_utc": "2026-12-12T05:26:37.621913+00:00",
+  "checked_at_utc": "2026-12-12T05:26:43.036350+00:00",
   "run_id": "48936132006"
 }
