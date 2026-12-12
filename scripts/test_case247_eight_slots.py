@@ -103,5 +103,11 @@ class Safety(unittest.TestCase):
     def test_no_external_source(self):
         with self.assertRaises(e.c.Block):
             e.design.photo_info(8,dt.date.today(),[])
+    def test_gallery_snapshot_date_limited(self):
+        day=dt.date(2026,12,12)
+        items=e.design.gallery_snapshot(day)
+        self.assertEqual(len(items),8)
+        self.assertTrue(all(x['position']==1 for x in items))
+        with self.assertRaises(e.c.Block):e.design.gallery_snapshot(day+dt.timedelta(days=1))
 if __name__=='__main__':unittest.main()
 

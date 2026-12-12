@@ -10,6 +10,7 @@ REV='LA_SACRA_PREMIUM_V5'
 LOGO=Path('gestione/volantini-premium/branding-logo.js')
 SOURCE='https://lasacraimmobiliare.it'
 BANK='campagne/case247/auto-feed/sacra-first-photo-bank/'
+GALLERY_SNAPSHOT=Path('config/case247-first-gallery-snapshot.json')
 HOURS=(8,10,12,14,16,18,20,21)
 STORE_PATH='/s/files/1/0940/8662/7655/'
 NAVY='#102740'; BLUE='#006ba8'; RED='#d71920'; INK='#182d41'
@@ -18,7 +19,7 @@ REG='/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf'
 
 def allowed_image(url):
     u=urlsplit(url)
-    return u.scheme=='https' and u.hostname=='cdn.shopify.com' and u.path.startswith(STORE_PATH) and not u.username and not u.password and u.port is None
+    return u.scheme=='https' and ((u.hostname=='cdn.shopify.com' and u.path.startswith(STORE_PATH)) or (u.hostname=='lasacraimmobiliare.it' and u.path.startswith('/cdn/shop/files/'))) and not u.username and not u.password and u.port is None
 
 def first_photo(product):
     images=product.get('images') or []
@@ -61,14 +62,33 @@ def live_inventory():
     else:raise c.Block('OFFICIAL_CATALOG_PAGINATION_LIMIT')
     return products
 
+def gallery_snapshot(day):
+    try:data=json.loads(GALLERY_SNAPSHOT.read_text())
+    except (OSError,ValueError):raise c.Block('OFFICIAL_CATALOG_UNAVAILABLE')
+    c.need(data.get('date')==day.isoformat(),'OFFICIAL_CATALOG_UNAVAILABLE')
+    result=[]
+    for item in data.get('items',[]):
+        c.need(item.get('position')==1 and allowed_image(item['url']) and allowed_image(item['cdn_url']) and item['origin'].startswith(SOURCE+'/products/'),'OFFICIAL_GALLERY_INVALID')
+        # Both routes must identify the same filename and version.
+        from urllib.parse import parse_qs
+        a,b=urlsplit(item['url']),urlsplit(item['cdn_url'])
+        c.need(a.path.rsplit('/',1)[-1]==b.path.rsplit('/',1)[-1] and parse_qs(a.query).get('v')==parse_qs(b.query).get('v'),'OFFICIAL_GALLERY_MISMATCH')
+        result.append(dict(item,key=item['product_id']+'-'+hashlib.sha256(item['url'].encode()).hexdigest()[:20],credit='Immobiliare La Sacra',verification='PUBLIC_GALLERY_SNAPSHOT'))
+    return result
+
 def photo_info(hour,day,products=None):
-    if products is None:products=live_inventory()
+    if products is None:
+        try:products=live_inventory()
+        except c.Block:
+            candidates=sorted(gallery_snapshot(day),key=lambda p:p['product_id'])
+            c.need(len(candidates)>=8,'OFFICIAL_FIRST_PHOTOS_INSUFFICIENT')
+            return candidates[(day.toordinal()*8+HOURS.index(hour))%len(candidates)]
     candidates=sorted([p for product in products if (p:=first_photo(product))],key=lambda p:p['product_id'])
     c.need(len(candidates)>=8,'OFFICIAL_FIRST_PHOTOS_INSUFFICIENT')
     return candidates[(day.toordinal()*8+HOURS.index(hour))%len(candidates)]
 
 def photo_caption(info):
-    return 'Foto di un immobile del catalogo Immobiliare La Sacra, utilizzata per illustrare il tema del post. Prima foto della scheda ufficiale: '+info['origin']+'. Disponibilità e condizioni da confermare con l’agenzia.'
+    return 'Immagine dal catalogo Immobiliare La Sacra, utilizzata per illustrare il tema del post. Prima foto della scheda ufficiale: '+info['origin']+'. Disponibilità e condizioni da confermare con l’agenzia.'
 @functools.lru_cache(maxsize=1)
 def logo():
     encoded=re.search(r'data:image/png;base64,([A-Za-z0-9+/=]+)',LOGO.read_text(encoding='utf-8'))
@@ -87,9 +107,18 @@ def get_photo(info):
     except RuntimeError as e:
         if str(e)!='GitHub API HTTP 404':raise
         c.need(allowed_image(info['url']),'PHOTO_HOST')
-        with http.build_opener(c.NoRedirect).open(http.Request(info['url'],headers={'User-Agent':'CASE247 editorial graphics'}),timeout=30) as resp:
-            c.need(resp.headers.get_content_type() in ('image/jpeg','image/png','image/webp'),'PHOTO_TYPE')
-            raw=resp.read(8_000_001)
+        # A second URL is allowed only for the same official image/version, never another image.
+        raw=None
+        for url in (info['url'],info.get('cdn_url')):
+            if not url:continue
+            c.need(allowed_image(url),'PHOTO_HOST')
+            try:
+                with http.build_opener(c.NoRedirect).open(http.Request(url,headers={'User-Agent':'CASE247 editorial graphics'}),timeout=30) as resp:
+                    c.need(resp.headers.get_content_type() in ('image/jpeg','image/png','image/webp'),'PHOTO_TYPE')
+                    raw=resp.read(8_000_001)
+                break
+            except OSError:continue
+        c.need(raw is not None,'OFFICIAL_FIRST_PHOTO_UNAVAILABLE')
         c.need(len(raw)<=8_000_000,'PHOTO_SIZE')
         source=ImageOps.exif_transpose(Image.open(io.BytesIO(raw))).convert('RGB')
         c.need(min(source.size)>=240,'PHOTO_TOO_SMALL')
@@ -134,7 +163,7 @@ def render(title,body,angle,label,cta,photo,logo_image=None):
     end=block(d,title,(44,300,992,206),72,47,True,NAVY)
     d.rounded_rectangle((45,end+9,min(320,1040),end+16),radius=3,fill=BLUE)
     # Photo remains prominent; a white text column never overlays busy imagery.
-    pic=ImageOps.fit(photo,(482,498),method=Image.Resampling.LANCZOS,centering=(.5,.5))
+    pic=ImageOps.pad(photo,(482,498),method=Image.Resampling.LANCZOS,color='white',centering=(.5,.5))
     mask=Image.new('L',pic.size,0);ImageDraw.Draw(mask).rounded_rectangle((0,0,481,497),radius=28,fill=255)
     im.paste(pic,(558,525),mask)
     d.rectangle((44,529,50,1006),fill=BLUE)
