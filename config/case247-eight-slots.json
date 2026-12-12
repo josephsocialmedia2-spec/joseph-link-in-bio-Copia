@@ -341,5 +341,11 @@
     "18": "Richiedi informazioni",
     "20": "Richiedi una valutazione",
     "21": "Trova la tua prossima casa"
+  },
+  "recovery": {
+    "date": "2026-12-12",
+    "slot": 8,
+    "expires_local": "2026-12-12T12:00:00+01:00",
+    "reason": "Owner reported missed automatic publication; recover only today's 08 slot on five authorized channels."
   }
 }

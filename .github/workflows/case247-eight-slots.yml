@@ -10,7 +10,8 @@ on:
       - 'scripts/test_case247_eight_slots.py'
       - 'config/case247-eight-slots.json'
   schedule:
-    - cron: '7,37 6-20 * * *'
+    - cron: '7,22,37,52 6-20 * * *'
+    # Additional retries remain limited by the slot-hour and durable post ledger.
   workflow_dispatch:
 permissions:
   contents: write

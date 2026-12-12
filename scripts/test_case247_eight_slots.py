@@ -151,5 +151,14 @@ class Safety(unittest.TestCase):
             e.render('Titolo editoriale','Testo breve','Priorità','Interno','Scrivici',Image.new('RGB',(650,650),'white'),self.product)
         self.assertTrue(any(y>=1010 and text=='Casa 1' for (x,y),text in seen))
         self.assertTrue(any(y>=1106 and text=='€ 85.000,00' for (x,y),text in seen))
+    def test_explicit_recovery_only_today(self):
+        now=dt.datetime.fromisoformat('2026-12-12T11:03:00+01:00')
+        self.assertEqual(e.recovery_slot(self.cfg,now,'push')['hour'],8)
+        self.assertIsNone(e.recovery_slot(self.cfg,now,'workflow_dispatch'))
+        self.assertIsNone(e.recovery_slot(self.cfg,now+dt.timedelta(days=1),'push'))
+        self.assertIsNone(e.recovery_slot(self.cfg,now.replace(hour=12),'push'))
+        self.assertIsNone(e.recovery_slot(self.cfg,now.replace(hour=7),'push'))
+        cfg=dict(self.cfg);cfg.pop('recovery')
+        self.assertIsNone(e.recovery_slot(cfg,now,'push'))
 if __name__=='__main__':unittest.main()
 
