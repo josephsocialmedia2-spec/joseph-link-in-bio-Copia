@@ -1,0 +1,88 @@
+{
+  "campaigns": {
+    "2026-12-12-08": {
+      "plan": [
+        {
+          "id": "1402024242991896",
+          "page_id": "1402024242991896",
+          "network": "facebook",
+          "locality": "Valle di Susa",
+          "content_id": "CASE247-SLOT-2026-12-12-08-1402024242991896",
+          "caption": "Valle di Susa | Cerchi casa? Parti dalle priorità\n\nPrima di consultare gli annunci, definisci budget, Comune, spazi indispensabili e disponibilità di parcheggio.\n\nConsulta il catalogo ufficiale; disponibilità e condizioni sono da confermare con l’agenzia: https://josephsocialmedia2-spec.github.io/joseph-link-in-bio-Copia/immobili/\n\nQual è la tua priorità? Scrivici: https://wa.me/393713708294\nhttps://www.josephdigitalstrategist.com/\n\nCASE IN PUBBLICITÀ 24/7 · Marketing e comunicazione immobiliare. Mediazione riservata ai professionisti abilitati."
+        },
+        {
+          "id": "17841415827906266",
+          "page_id": "1402024242991896",
+          "network": "instagram",
+          "locality": "Valle di Susa",
+          "content_id": "CASE247-SLOT-2026-12-12-08-17841415827906266",
+          "caption": "Valle di Susa | Cerchi casa? Parti dalle priorità\n\nPrima di consultare gli annunci, definisci budget, Comune, spazi indispensabili e disponibilità di parcheggio.\n\nConsulta il catalogo ufficiale; disponibilità e condizioni sono da confermare con l’agenzia: https://josephsocialmedia2-spec.github.io/joseph-link-in-bio-Copia/immobili/\n\nQual è la tua priorità? Scrivici: https://wa.me/393713708294\nhttps://www.josephdigitalstrategist.com/\n\nCASE IN PUBBLICITÀ 24/7 · Marketing e comunicazione immobiliare. Mediazione riservata ai professionisti abilitati."
+        },
+        {
+          "id": "1369886826218533",
+          "page_id": "1369886826218533",
+          "network": "facebook",
+          "locality": "Avigliana",
+          "content_id": "CASE247-SLOT-2026-12-12-08-1369886826218533",
+          "caption": "Avigliana | Cerchi casa? Parti dalle priorità\n\nPrima di consultare gli annunci, definisci budget, Comune, spazi indispensabili e disponibilità di parcheggio.\n\nConsulta il catalogo ufficiale; disponibilità e condizioni sono da confermare con l’agenzia: https://josephsocialmedia2-spec.github.io/joseph-link-in-bio-Copia/immobili/\n\nQual è la tua priorità? Scrivici: https://wa.me/393713708294\nhttps://www.josephdigitalstrategist.com/\n\nCASE IN PUBBLICITÀ 24/7 · Marketing e comunicazione immobiliare. Mediazione riservata ai professionisti abilitati."
+        },
+        {
+          "id": "1382063551667161",
+          "page_id": "1382063551667161",
+          "network": "facebook",
+          "locality": "Almese",
+          "content_id": "CASE247-SLOT-2026-12-12-08-1382063551667161",
+          "caption": "Almese | Cerchi casa? Parti dalle priorità\n\nPrima di consultare gli annunci, definisci budget, Comune, spazi indispensabili e disponibilità di parcheggio.\n\nConsulta il catalogo ufficiale; disponibilità e condizioni sono da confermare con l’agenzia: https://josephsocialmedia2-spec.github.io/joseph-link-in-bio-Copia/immobili/\n\nQual è la tua priorità? Scrivici: https://wa.me/393713708294\nhttps://www.josephdigitalstrategist.com/\n\nCASE IN PUBBLICITÀ 24/7 · Marketing e comunicazione immobiliare. Mediazione riservata ai professionisti abilitati."
+        },
+        {
+          "id": "1501277173066343",
+          "page_id": "1501277173066343",
+          "network": "facebook",
+          "locality": "Villar Dora",
+          "content_id": "CASE247-SLOT-2026-12-12-08-1501277173066343",
+          "caption": "Villar Dora | Cerchi casa? Parti dalle priorità\n\nPrima di consultare gli annunci, definisci budget, Comune, spazi indispensabili e disponibilità di parcheggio.\n\nConsulta il catalogo ufficiale; disponibilità e condizioni sono da confermare con l’agenzia: https://josephsocialmedia2-spec.github.io/joseph-link-in-bio-Copia/immobili/\n\nQual è la tua priorità? Scrivici: https://wa.me/393713708294\nhttps://www.josephdigitalstrategist.com/\n\nCASE IN PUBBLICITÀ 24/7 · Marketing e comunicazione immobiliare. Mediazione riservata ai professionisti abilitati."
+        }
+      ],
+      "image_url": "https://josephsocialmedia2-spec.github.io/joseph-link-in-bio-Copia/campagne/case247/auto-feed/eight-assets/2026-12-12-08-547ea70fdd139d178f6e.jpg",
+      "status": "PREPARED",
+      "rows": {
+        "1402024242991896": {
+          "id": "1402024242991896",
+          "network": "facebook",
+          "stato": "PRONTO",
+          "post_id": null
+        },
+        "17841415827906266": {
+          "id": "17841415827906266",
+          "network": "instagram",
+          "stato": "PRONTO",
+          "post_id": null
+        },
+        "1369886826218533": {
+          "id": "1369886826218533",
+          "network": "facebook",
+          "stato": "PRONTO",
+          "post_id": null
+        },
+        "1382063551667161": {
+          "id": "1382063551667161",
+          "network": "facebook",
+          "stato": "PRONTO",
+          "post_id": null
+        },
+        "1501277173066343": {
+          "id": "1501277173066343",
+          "network": "facebook",
+          "stato": "PRONTO",
+          "post_id": null
+        }
+      }
+    }
+  },
+  "status": "PREFLIGHT_OK",
+  "catalog_status": "CATALOG_NOT_CURRENT",
+  "verified_channels": 5,
+  "live": false,
+  "checked_at_utc": "2026-12-12T05:33:52.078179+00:00",
+  "run_id": "48936830840"
+}
