@@ -505,13 +505,15 @@
       "source_product_id": "10552683856199",
       "source_product_title": "CASA IN VENDITA A SANT’AMBROGIO CON DOPPIA ESPOSIZIONE E RISCALDAMENTO AUTONOMO",
       "source_product_price": "59000.00",
-      "superseded_image_url": "https://josephsocialmedia2-spec.github.io/joseph-link-in-bio-Copia/campagne/case247/auto-feed/eight-assets/2026-12-12-18-d700f20da932deddadb6.jpg",
+      "superseded_image_url": "https://josephsocialmedia2-spec.github.io/joseph-link-in-bio-Copia/campagne/case247/auto-feed/eight-assets/2026-12-12-18-b1f17f8d95df0f0a9f90.jpg",
       "rows": {
         "1402024242991896": {
           "id": "1402024242991896",
           "network": "facebook",
-          "stato": "PRONTO",
-          "post_id": null
+          "stato": "INTENT",
+          "post_id": null,
+          "intent_at": "2026-12-12T18:29:15.378452+00:00",
+          "intent_run_id": "49010113054"
         },
         "17841415827906266": {
           "id": "17841415827906266",
@@ -539,7 +541,7 @@
         }
       },
       "media_verified": true,
-      "delivery_url": "https://raw.githubusercontent.com/josephsocialmedia2-spec/joseph-link-in-bio-Copia/main/campagne/case247/auto-feed/eight-assets/2026-12-12-18-b1f17f8d95df0f0a9f90.jpg"
+      "delivery_url": "https://josephsocialmedia2-spec.github.io/joseph-link-in-bio-Copia/campagne/case247/auto-feed/eight-assets/2026-12-12-18-b1f17f8d95df0f0a9f90.jpg"
     },
     "2026-12-12-20": {
       "plan": [
@@ -720,19 +722,19 @@
       "delivery_url": "https://raw.githubusercontent.com/josephsocialmedia2-spec/joseph-link-in-bio-Copia/main/campagne/case247/auto-feed/eight-assets/2026-12-12-21-ceb30c962245039ddaf8.jpg"
     }
   },
-  "status": "LIVE_CYCLE_DONE",
+  "status": "PREFLIGHT_OK",
   "catalog_status": "CATALOG_NOT_CURRENT",
   "verified_channels": 5,
   "live": true,
-  "checked_at_utc": "2026-12-12T16:12:23.271069+00:00",
-  "run_id": "48995451753",
+  "checked_at_utc": "2026-12-12T18:29:15.378479+00:00",
+  "run_id": "49010113054",
   "verified_today": 25,
   "graphics_revision": "LA_SACRA_PREMIUM_V6",
   "trigger": "push",
   "recovery_slot": null,
-  "external_slots": [
-    12,
-    14,
-    16
+  "external_slots": [],
+  "state_driven": true,
+  "selected_slots": [
+    18
   ]
 }
