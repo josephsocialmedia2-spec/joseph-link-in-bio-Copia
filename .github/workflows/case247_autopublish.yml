@@ -7,9 +7,7 @@ on:
         description: Solo verifica, nessun invio a Meta
         type: boolean
         default: true
-  schedule:
-    - cron: '0 19 * * *'
-    - cron: '0 20 * * *'
+  # Historical 50-destination cycle retained as manual read-only audit.
   push:
     branches: [main]
     paths:
@@ -56,7 +54,7 @@ jobs:
           META_PAGE_ACCESS_TOKEN: ${{ secrets.META_PAGE_ACCESS_TOKEN }}
           CASE247_PAGE_TOKENS: ${{ secrets.CASE247_PAGE_TOKENS }}
           CASE247_META_SYSTEM_USER_TOKEN: ${{ secrets.CASE247_META_SYSTEM_USER_TOKEN }}
-          REQUEST_LIVE: ${{ github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.dry_run == false) }}
+          REQUEST_LIVE: 'false'
           OTHER_B2B: ${{ vars.CASE247_B2B_SCHEDULE }}
           OTHER_TERRITORY: ${{ vars.CASE247_TERRITORIAL_LIVE }}
         run: python3 scripts/case247_cloud.py

@@ -1,0 +1,45 @@
+name: CASE247 five verified channels
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/case247-five-channels.yml'
+      - 'scripts/case247_five_live.py'
+      - 'scripts/test_case247_five_live.py'
+      - 'config/case247-five-channels.json'
+  schedule:
+    - cron: '17,47 8-11 * * *'
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        type: boolean
+        default: true
+        description: Solo verifica, senza invio
+permissions:
+  contents: write
+concurrency:
+  group: case247-b2b-meta-publisher
+  cancel-in-progress: false
+jobs:
+  publish:
+    if: github.repository == 'josephsocialmedia2-spec/joseph-link-in-bio-Copia' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: main
+      - name: Test offline
+        run: |
+          python3 scripts/test_case247_cloud.py
+          python3 scripts/test_case247_b2b_publish.py
+          python3 scripts/test_case247_five_live.py
+      - name: Publish only five explicitly authorized targets
+        env:
+          GH_TOKEN: ${{ github.token }}
+          CASE247_META_SYSTEM_USER_TOKEN: ${{ secrets.CASE247_META_SYSTEM_USER_TOKEN }}
+          OTHER_B2B: ${{ vars.CASE247_B2B_SCHEDULE }}
+          OTHER_TERRITORY: ${{ vars.CASE247_TERRITORIAL_LIVE }}
+          INITIAL_LIVE: ${{ github.event_name == 'push' }}
+          MANUAL_LIVE: ${{ github.event_name == 'workflow_dispatch' && inputs.dry_run == false }}
+        run: python3 scripts/case247_five_live.py

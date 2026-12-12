@@ -33,6 +33,7 @@ concurrency:
 env:
   GH_TOKEN: ${{ github.token }}
   META_PAGE_ACCESS_TOKEN: ${{ secrets.META_PAGE_ACCESS_TOKEN }}
+  CASE247_META_SYSTEM_USER_TOKEN: ${{ secrets.CASE247_META_SYSTEM_USER_TOKEN }}
   META_FACEBOOK_PAGE_ID: ${{ vars.META_FACEBOOK_PAGE_ID || '1402024242991896' }}
   META_INSTAGRAM_USER_ID: ${{ vars.META_INSTAGRAM_USER_ID || '17841415827906266' }}
   META_GRAPH_VERSION: ${{ vars.META_GRAPH_VERSION || 'v26.0' }}
@@ -48,7 +49,7 @@ jobs:
     outputs:
       ready: ${{ steps.preflight.outputs.ready }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
@@ -70,10 +71,12 @@ jobs:
           name: case247-b2b-diagnostic
           path: b2b-diagnostic.json
           if-no-files-found: warn
+  # Legacy writer retired in favor of CASE247 five-channel publisher; diagnostics retained.
   publish:
     needs: diagnose
     if: >-
       github.ref == 'refs/heads/main' &&
+      false &&
       needs.diagnose.outputs.ready == 'true' &&
       vars.CASE247_B2B_SCHEDULE == 'true' &&
       vars.CASE247_B2B_DRY_RUN == 'false' &&
@@ -82,7 +85,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
         with:
           ref: main
       - uses: actions/setup-python@v5

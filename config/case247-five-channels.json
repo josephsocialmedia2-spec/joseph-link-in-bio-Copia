@@ -1,0 +1,47 @@
+{
+  "enabled": true,
+  "approval": "Owner instruction: activate and verify automatic publishing on the five already verified CASE247 channels, 2026-12-12.",
+  "launch_date": "2026-12-12",
+  "schedule_rome": "10:17–11:47, one unique post per channel per day",
+  "channels": [
+    {
+      "id": "1402024242991896",
+      "page_id": "1402024242991896",
+      "network": "facebook",
+      "locality": "Valle di Susa"
+    },
+    {
+      "id": "17841415827906266",
+      "page_id": "1402024242991896",
+      "network": "instagram",
+      "locality": "Valle di Susa"
+    },
+    {
+      "id": "1369886826218533",
+      "page_id": "1369886826218533",
+      "network": "facebook",
+      "locality": "Avigliana"
+    },
+    {
+      "id": "1382063551667161",
+      "page_id": "1382063551667161",
+      "network": "facebook",
+      "locality": "Almese"
+    },
+    {
+      "id": "1501277173066343",
+      "page_id": "1501277173066343",
+      "network": "facebook",
+      "locality": "Villar Dora"
+    }
+  ],
+  "launch": {
+    "image": "campagne/case247/auto-feed/ready/2026-12-11/post.jpg",
+    "caption": "Vendere casa richiede metodo.\n\nPrima di promuovere un immobile, organizza le informazioni, raccogli la documentazione disponibile e prepara fotografie chiare. Una comunicazione accurata aiuta chi cerca casa a comprendere meglio la proposta.\n\nCASE IN PUBBLICITÀ 24/7: marketing e comunicazione immobiliare. L'intermediazione è riservata ai professionisti abilitati.\n\nScrivici indicando il tuo Comune: https://wa.me/393713708294\nhttps://www.josephdigitalstrategist.com/",
+    "photo": {
+      "credit": "Vitaly Gariev / Unsplash",
+      "license": "Unsplash License (commercial reuse)",
+      "origin": "https://unsplash.com/photos/couple-happily-moving-into-a-new-home-x8l4lN6-xd0"
+    }
+  }
+}

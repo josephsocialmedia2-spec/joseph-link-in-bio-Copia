@@ -62,6 +62,20 @@ def error_state(exc):
  return "PERMISSIONS_UNVERIFIED"
 
 def authenticate():
+ # Shared System User is authoritative when configured; never log derived tokens.
+ system=os.getenv("CASE247_META_SYSTEM_USER_TOKEN")
+ if system:
+  import case247_cloud as cloud
+  page=os.getenv("META_FACEBOOK_PAGE_ID")
+  ig=os.getenv("META_INSTAGRAM_USER_ID")
+  if not page or not ig:return "ACCOUNT_MISMATCH","Target IDs missing"
+  try:
+   derived=cloud.system_page_tokens(system,{page})[page]
+   cloud.identity(derived,page,ig)
+   os.environ["META_PAGE_ACCESS_TOKEN"]=derived
+   return "READY_TO_PUBLISH","System User derived token; read-only identity and scopes verified"
+  except cloud.Block as exc:
+   return ("TOKEN_EXPIRED" if str(exc).startswith("TOKEN_EXPIRED_OR_INVALID") else "PERMISSIONS_UNVERIFIED"),str(exc)
  token=os.getenv("META_PAGE_ACCESS_TOKEN")
  page_id=os.getenv("META_FACEBOOK_PAGE_ID")
  ig_id=os.getenv("META_INSTAGRAM_USER_ID")
@@ -215,8 +229,8 @@ def main():
  if mode not in ("due","next"):raise RuntimeError("Legacy recovery disabled")
  jobs=eligible(q,records,now,mode,os.getenv("CONTENT_ID",""))
  all_b2b=q.get("jobs",[])
- missing=[k for k in ("META_PAGE_ACCESS_TOKEN","META_FACEBOOK_PAGE_ID","META_INSTAGRAM_USER_ID") if not os.getenv(k)]
  auth,detail=authenticate()
+ missing=[k for k in ("META_PAGE_ACCESS_TOKEN","META_FACEBOOK_PAGE_ID","META_INSTAGRAM_USER_ID") if not os.getenv(k)]
  report={"checked_at_utc":now.isoformat(),"approved_jobs":len(all_b2b),"eligible_jobs":len(jobs),
          "missing_configuration":missing,"mode":mode,"dry_run":not live_authorized(),
          "queue_enabled":q.get("meta_enabled") is True and q.get("no_automatic_meta_publish") is False,
