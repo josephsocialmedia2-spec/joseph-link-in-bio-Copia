@@ -71,7 +71,7 @@
         "17841415827906266": {
           "id": "17841415827906266",
           "network": "instagram",
-          "stato": "PRONTO",
+          "stato": "INTENT",
           "post_id": null,
           "preflight": "VERIFIED"
         },
@@ -101,6 +101,6 @@
   },
   "status": "PREFLIGHT_OK",
   "dry_run": false,
-  "checked_at_utc": "2026-12-12T05:26:30.214329+00:00",
+  "checked_at_utc": "2026-12-12T05:26:37.621913+00:00",
   "run_id": "48936132006"
 }
