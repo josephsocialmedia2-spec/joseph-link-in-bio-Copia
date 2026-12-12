@@ -25,6 +25,14 @@ class Safety(unittest.TestCase):
         self.row['stato']='INTENT'
         with patch.object(f.c,'graph') as graph:f.publish(self.d,self.row,'test',['url'],Mock())
         graph.assert_not_called()
+    def test_old_intent_never_replayed(self):
+        self.row.update(stato='INTENT',intent_at='2020-01-01T00:00:00+00:00')
+        with patch.object(f.c,'graph') as graph:f.publish(self.d,self.row,'test',['url'],Mock())
+        graph.assert_not_called()
+    def test_failed_intent_commit_prevents_meta_write(self):
+        with patch.object(f.c,'remote_match',return_value=False),patch.object(f.c,'graph') as graph:
+            with self.assertRaises(RuntimeError):f.publish(self.d,self.row,'test',['url'],Mock(side_effect=RuntimeError('conflict')))
+        graph.assert_not_called()
     def test_remote_duplicate(self):
         with patch.object(f.c,'remote_match',return_value=True),patch.object(f.c,'graph') as graph:
             f.publish(self.d,self.row,'test',['url'],Mock())
@@ -34,6 +42,7 @@ class Safety(unittest.TestCase):
         def save():states.append(self.row['stato'])
         def graph(*args):
             self.assertEqual(states[-1],'INTENT')
+            self.assertIsNotNone(dt.datetime.fromisoformat(self.row['intent_at']).tzinfo)
             return {'post_id':'123_456'}
         with patch.object(f.c,'remote_match',return_value=False),patch.object(f.c,'graph',side_effect=graph),patch.object(f.c,'verify'):
             f.publish(self.d,self.row,'test',['url'],save)

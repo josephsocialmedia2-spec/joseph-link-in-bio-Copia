@@ -176,5 +176,22 @@ class Safety(unittest.TestCase):
         self.assertEqual(e.marker_slots(self.cfg,now,'push',dict(m,slots=[8,10,12])),[])
         self.assertEqual(e.marker_slots(self.cfg,now.replace(hour=18),'push',m),[])
         self.assertEqual(e.marker_slots(self.cfg,now+dt.timedelta(days=1),'push',m),[])
+    def test_due_slots_delayed_after_hour(self):
+        now=dt.datetime.fromisoformat('2026-12-12T19:27:00+01:00')
+        self.assertEqual([s['hour'] for s in e.due_slots(self.cfg,now,{})],[8,10,12,14,16,18])
+        self.assertEqual(e.due_slots(self.cfg,now.replace(hour=8,minute=6),{}),[])
+    def test_due_slots_skip_complete(self):
+        rows={str(i):{'stato':'PUBBLICATO','post_id':str(i),'permalink':'https://example.com/p'} for i in range(5)}
+        campaigns={'2026-12-12-08':{'rows':rows},'2026-12-11-10':{'rows':rows}}
+        now=dt.datetime.fromisoformat('2026-12-12T10:27:00+01:00')
+        self.assertEqual([s['hour'] for s in e.due_slots(self.cfg,now,campaigns)],[10])
+        self.assertEqual([s['hour'] for s in e.due_slots(self.cfg,now+dt.timedelta(days=1),campaigns)],[8,10])
+    def test_catchup_marker_fresh_only(self):
+        now=dt.datetime.fromisoformat('2026-12-12T19:27:00+01:00')
+        m={'kind':'catchup','date':'2026-12-12','issued_at':'2026-12-12T19:25:00+01:00','expires_local':'2026-12-12T20:10:00+01:00'}
+        self.assertTrue(e.catchup_marker(now,'push',m))
+        self.assertFalse(e.catchup_marker(now+dt.timedelta(hours=1),'push',m))
+        self.assertFalse(e.catchup_marker(now,'schedule',m))
+        self.assertFalse(e.catchup_marker(now,'push',dict(m,expires_local='2026-12-12T21:00:00+01:00')))
 if __name__=='__main__':unittest.main()
 

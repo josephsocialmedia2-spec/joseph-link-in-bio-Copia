@@ -5,15 +5,22 @@ on:
     paths:
       - '.github/workflows/case247-eight-slots.yml'
       - 'scripts/case247_eight_slots.py'
+      - 'scripts/case247_five_live.py'
+      - 'scripts/test_case247_five_live.py'
       - 'scripts/case247_sacra_graphics.py'
       - 'gestione/volantini-premium/branding-logo.js'
       - 'scripts/test_case247_eight_slots.py'
       - 'config/case247-eight-slots.json'
       - 'config/case247-trigger.json'
   schedule:
-    - cron: '7,22,37,52 6-20 * * *'
-    # Additional retries remain limited by the slot-hour and durable post ledger.
+    - cron: '7,27,47 6-21 * * *'
+    # Backup: state-driven catch-up of today's due slots, not exact-hour gating.
   workflow_dispatch:
+    inputs:
+      live:
+        description: 'Publish missing due slots (false = previews only)'
+        type: boolean
+        default: true
 permissions:
   contents: write
 concurrency:
@@ -38,6 +45,7 @@ jobs:
           python3 scripts/test_case247_eight_slots.py
       - name: Prepare or publish authorized slot(s)
         env:
+          CASE247_DISPATCH_LIVE: ${{ inputs.live }}
           GH_TOKEN: ${{ github.token }}
           CASE247_META_SYSTEM_USER_TOKEN: ${{ secrets.CASE247_META_SYSTEM_USER_TOKEN }}
           OTHER_B2B: ${{ vars.CASE247_B2B_SCHEDULE }}

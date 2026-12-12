@@ -82,7 +82,7 @@ def publish(d,row,token,urls,save):
         return
     if c.remote_match(token,d):
         row['stato']='REMOTE_MATCH_REQUIRES_REVIEW';save();return
-    row['stato']='INTENT';save()  # before every provider mutation
+    row.update(stato='INTENT',intent_at=dt.datetime.now(dt.timezone.utc).isoformat(),intent_run_id=os.getenv('GITHUB_RUN_ID'));save()  # durable before any provider mutation; never expire ambiguous intent
     try:
         if d['network']=='facebook':
             if len(urls)==1:
