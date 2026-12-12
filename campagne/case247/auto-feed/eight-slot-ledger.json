@@ -405,12 +405,12 @@
       "source_product_id": "10552459985223",
       "source_product_title": "BILOCALE IN VENDITA A SANT’AMBROGIO",
       "source_product_price": "52000.00",
-      "superseded_image_url": "https://josephsocialmedia2-spec.github.io/joseph-link-in-bio-Copia/campagne/case247/auto-feed/eight-assets/2026-12-12-16-2a57c7dc20828dc2b6dc.jpg",
+      "superseded_image_url": "https://josephsocialmedia2-spec.github.io/joseph-link-in-bio-Copia/campagne/case247/auto-feed/eight-assets/2026-12-12-16-a76aaafb5de7e51fad96.jpg",
       "rows": {
         "1402024242991896": {
           "id": "1402024242991896",
           "network": "facebook",
-          "stato": "PRONTO",
+          "stato": "INTENT",
           "post_id": null
         },
         "17841415827906266": {
@@ -439,7 +439,7 @@
         }
       },
       "media_verified": true,
-      "delivery_url": "https://raw.githubusercontent.com/josephsocialmedia2-spec/joseph-link-in-bio-Copia/main/campagne/case247/auto-feed/eight-assets/2026-12-12-16-a76aaafb5de7e51fad96.jpg"
+      "delivery_url": "https://josephsocialmedia2-spec.github.io/joseph-link-in-bio-Copia/campagne/case247/auto-feed/eight-assets/2026-12-12-16-a76aaafb5de7e51fad96.jpg"
     },
     "2026-12-12-18": {
       "plan": [
@@ -713,7 +713,7 @@
   "catalog_status": "CATALOG_NOT_CURRENT",
   "verified_channels": 5,
   "live": true,
-  "checked_at_utc": "2026-12-12T16:10:17.826807+00:00",
+  "checked_at_utc": "2026-12-12T16:11:05.889805+00:00",
   "run_id": "48995451753",
   "verified_today": 10,
   "graphics_revision": "LA_SACRA_PREMIUM_V6",
