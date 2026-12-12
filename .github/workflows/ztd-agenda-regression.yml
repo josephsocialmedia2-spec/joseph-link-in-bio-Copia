@@ -1,0 +1,21 @@
+name: ZTD agenda regression
+on:
+  pull_request:
+    paths:
+      - 'gestione/ztd/field-operator/core/**'
+      - '.github/workflows/ztd-agenda-regression.yml'
+  push:
+    branches:
+      - ztd-field-operator-engine-v1
+permissions:
+  contents: read
+jobs:
+  agenda:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - run: node --version
+      - run: node gestione/ztd/field-operator/core/agenda.test.mjs
