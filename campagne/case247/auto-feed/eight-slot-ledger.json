@@ -49,8 +49,9 @@
       "photo_source": "https://lasacraimmobiliare.it/products/villa-a-schiera-a-rivoli",
       "source_image_url": "https://cdn.shopify.com/s/files/1/0940/8662/7655/files/Facciatainmattoniconroserosa.png?v=1795086091",
       "source_image_position": 1,
+      "source_verification": "LIVE_OFFICIAL_CATALOG",
       "source_product_id": "11567350939975",
-      "superseded_image_url": "https://josephsocialmedia2-spec.github.io/joseph-link-in-bio-Copia/campagne/case247/auto-feed/eight-assets/2026-12-12-08-c00b29c9ff20d4a51cea.jpg",
+      "superseded_image_url": "https://josephsocialmedia2-spec.github.io/joseph-link-in-bio-Copia/campagne/case247/auto-feed/eight-assets/2026-12-12-08-f76007db88e430f62b4a.jpg",
       "rows": {
         "1402024242991896": {
           "id": "1402024242991896",
@@ -84,7 +85,7 @@
         }
       },
       "media_verified": true,
-      "delivery_url": "https://raw.githubusercontent.com/josephsocialmedia2-spec/joseph-link-in-bio-Copia/main/campagne/case247/auto-feed/eight-assets/2026-12-12-08-f76007db88e430f62b4a.jpg"
+      "delivery_url": "https://josephsocialmedia2-spec.github.io/joseph-link-in-bio-Copia/campagne/case247/auto-feed/eight-assets/2026-12-12-08-f76007db88e430f62b4a.jpg"
     },
     "2026-12-12-10": {
       "status": "PRIOR_PILOT_VERIFIED",
@@ -647,8 +648,8 @@
   "catalog_status": "CATALOG_NOT_CURRENT",
   "verified_channels": 5,
   "live": false,
-  "checked_at_utc": "2026-12-12T06:20:34.426549+00:00",
-  "run_id": "48940943775",
+  "checked_at_utc": "2026-12-12T06:22:20.072351+00:00",
+  "run_id": "48941121054",
   "verified_today": 5,
   "graphics_revision": "LA_SACRA_PREMIUM_V5"
 }
