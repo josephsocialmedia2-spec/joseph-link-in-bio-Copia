@@ -53,12 +53,12 @@
       "source_product_id": "11567350939975",
       "source_product_title": "VILLA A SCHIERA A RIVOLI",
       "source_product_price": "315000.00",
-      "superseded_image_url": "https://josephsocialmedia2-spec.github.io/joseph-link-in-bio-Copia/campagne/case247/auto-feed/eight-assets/2026-12-12-08-f76007db88e430f62b4a.jpg",
+      "superseded_image_url": "https://josephsocialmedia2-spec.github.io/joseph-link-in-bio-Copia/campagne/case247/auto-feed/eight-assets/2026-12-12-08-a93a3f7f953f3f844e13.jpg",
       "rows": {
         "1402024242991896": {
           "id": "1402024242991896",
           "network": "facebook",
-          "stato": "PRONTO",
+          "stato": "INTENT",
           "post_id": null
         },
         "17841415827906266": {
@@ -87,7 +87,7 @@
         }
       },
       "media_verified": true,
-      "delivery_url": "https://raw.githubusercontent.com/josephsocialmedia2-spec/joseph-link-in-bio-Copia/main/campagne/case247/auto-feed/eight-assets/2026-12-12-08-a93a3f7f953f3f844e13.jpg"
+      "delivery_url": "https://josephsocialmedia2-spec.github.io/joseph-link-in-bio-Copia/campagne/case247/auto-feed/eight-assets/2026-12-12-08-a93a3f7f953f3f844e13.jpg"
     },
     "2026-12-12-10": {
       "status": "PRIOR_PILOT_VERIFIED",
@@ -676,12 +676,14 @@
       "delivery_url": "https://raw.githubusercontent.com/josephsocialmedia2-spec/joseph-link-in-bio-Copia/main/campagne/case247/auto-feed/eight-assets/2026-12-12-21-ceb30c962245039ddaf8.jpg"
     }
   },
-  "status": "PREVIEWS_PREPARED",
+  "status": "PREFLIGHT_OK",
   "catalog_status": "CATALOG_NOT_CURRENT",
   "verified_channels": 5,
-  "live": false,
-  "checked_at_utc": "2026-12-12T07:05:04.799482+00:00",
-  "run_id": "48944945770",
+  "live": true,
+  "checked_at_utc": "2026-12-12T10:06:19.325878+00:00",
+  "run_id": "48961243732",
   "verified_today": 5,
-  "graphics_revision": "LA_SACRA_PREMIUM_V6"
+  "graphics_revision": "LA_SACRA_PREMIUM_V6",
+  "trigger": "push",
+  "recovery_slot": 8
 }
