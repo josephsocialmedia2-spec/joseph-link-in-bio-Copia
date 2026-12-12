@@ -7,6 +7,7 @@ from PIL import Image,ImageDraw,ImageFont
 import case247_five_live as f
 import case247_cloud as c
 import case247_b2b_publish as old
+import case247_sacra_graphics as design
 
 CFG=Path('config/case247-eight-slots.json')
 LEDGER='campagne/case247/auto-feed/eight-slot-ledger.json'
@@ -17,6 +18,8 @@ ROME=ZoneInfo('Europe/Rome')
 HOURS=(8,10,12,14,16,18,20,21)
 def validate(cfg):
     f.validate(cfg)
+    c.need(cfg.get('graphics_standard')==design.REV,'MANDATORY_GRAPHICS_STANDARD')
+    c.need(set(cfg.get('graphics_cta',{}))==set(map(str,HOURS)),'GRAPHICS_CTA_MISSING')
     c.need(tuple(x['hour'] for x in cfg['slots'])==HOURS,'SLOT_ALLOWLIST')
     c.need(all(len(x['topics'])==7 for x in cfg['slots']) and len(cfg['weekly_angles'])==4,'EDITORIAL_LIBRARY')
 def index(cfg,day):
@@ -45,41 +48,18 @@ def build(cfg,slot,day):
         extra='\n\nConsulta il catalogo ufficiale; disponibilità e condizioni sono da confermare con l’agenzia: '+cfg['catalog_url']
     elif slot['kind']=='mercato':
         extra='\n\nFonti e approfondimenti: '+cfg['market_url']
-    footer='\n\n'+angle+' Scrivici: '+cfg['contact']+'\n'+cfg['site']+'\n\nCASE IN PUBBLICITÀ 24/7 · Marketing e comunicazione immobiliare. Mediazione riservata ai professionisti abilitati.'
+    credit=design.photo_caption(design.photo_info(slot['hour'],day))
+    footer='\n\n'+cfg['graphics_cta'][str(slot['hour'])]+'. '+angle+' Scrivici: '+cfg['contact']+'\n'+cfg['site']+'\n\nCASE IN PUBBLICITÀ 24/7 · Marketing e comunicazione immobiliare. Mediazione riservata ai professionisti abilitati.\n\n'+credit
     plan=[dict(d,content_id='CASE247-SLOT-'+key+'-'+d['id'],caption=d['locality']+' | '+title+'\n\n'+body+extra+footer) for d in cfg['channels']]
     return key,title,body,angle,plan
-def wrap(draw,text,font,width):
-    result=[];line=''
-    for word in text.split():
-        trial=(line+' '+word).strip()
-        if draw.textlength(trial,font=font)>width and line:
-            result.append(line);line=word
-        else:line=trial
-    if line:result.append(line)
-    return result
-def render(title,body,angle,label):
-    im=Image.new('RGB',(1080,1350),'#11253d');draw=ImageDraw.Draw(im)
-    bold='/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf'
-    reg='/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf'
-    small=ImageFont.truetype(bold,28);head=ImageFont.truetype(bold,68);text=ImageFont.truetype(reg,43);cta=ImageFont.truetype(bold,36)
-    draw.rectangle((0,0,1080,20),fill='#0074c1')
-    draw.text((72,75),'CASE IN PUBBLICITÀ 24/7',font=small,fill='white')
-    draw.rounded_rectangle((72,155,1008,1250),radius=34,fill='#ffffff')
-    draw.text((122,210),label.upper(),font=small,fill='#0074c1')
-    y=300
-    for line in wrap(draw,title,head,830):
-        draw.text((122,y),line,font=head,fill='#11253d');y+=85
-    y+=35
-    for line in wrap(draw,body,text,830):
-        draw.text((122,y),line,font=text,fill='#25374a');y+=61
-    c.need(y<1020,'GRAPHIC_OVERFLOW')
-    draw.line((122,1045,958,1045),fill='#d1dce6',width=3)
-    y=1080
-    for line in wrap(draw,angle,cta,830):
-        draw.text((122,y),line,font=cta,fill='#0074c1');y+=45
-    draw.text((72,1285),'VALLE DI SUSA  ·  WHATSAPP 371 370 8294',font=small,fill='white')
-    out=io.BytesIO();im.save(out,format='JPEG',quality=90,optimize=True)
-    return out.getvalue()
+def render(title,body,angle,label,cta,photo):
+    return design.render(title,body,angle,label,cta,photo)
+
+def replaceable(campaign):
+    # Only untouched queue entries may be superseded, never uncertain writes.
+    rows=campaign.get('rows',{})
+    return len(rows)==5 and all(x.get('stato')=='PRONTO' and not any(x.get(k) for k in ('post_id','permalink','container','attached_media','children','errore')) for x in rows.values())
+
 def asset_url(key,graphic):
     # Content-addressed asset: never replace an image associated with a prior post.
     digest=hashlib.sha256(graphic).hexdigest()[:20]
@@ -131,7 +111,7 @@ def main():
         ledger['status']=str(e);save();print('BLOCKED',str(e));return
     tokens=c.system_page_tokens(os.getenv('CASE247_META_SYSTEM_USER_TOKEN'),{d['page_id'] for d in cfg['channels']})
     for d in cfg['channels']:c.identity(tokens[d['page_id']],d['page_id'],d['id'] if d['network']=='instagram' else None)
-    ledger.update(status='PREFLIGHT_OK',catalog_status=catalog_state(day),verified_channels=5,live=live)
+    ledger.update(status='PREFLIGHT_OK',graphics_revision=design.REV,catalog_status=catalog_state(day),verified_channels=5,live=live)
     for slot in selected:
         key,title,body,angle,plan=build(cfg,slot,day)
         # Today's already verified pilot is the educational slot, not a ninth daily post.
@@ -141,14 +121,21 @@ def main():
             if count(prior)==5:
                 campaigns[key]={'status':'PRIOR_PILOT_VERIFIED','rows':prior,'source_ledger':f.LEDGER}
                 save();continue
-        graphic=render(title,body,angle,slot['label'])
+        existing=campaigns.get(key)
+        if existing and count(existing.get('rows',{}))==5:continue
+        if existing and existing.get('graphics_revision')!=design.REV and not replaceable(existing):
+            existing['status']='LEGACY_ATTEMPT_REVIEW_REQUIRED';save();continue
+        photo_info=design.photo_info(slot['hour'],day)
+        photo=design.get_photo(photo_info)
+        graphic=render(title,body,angle,slot['label'],cfg['graphics_cta'][str(slot['hour'])],photo)
         url=asset_url(key,graphic)
         existing=campaigns.get(key)
-        if existing:
+        if existing and existing.get('graphics_revision')==design.REV:
             c.need(existing.get('plan')==plan and existing.get('image_url')==url,'FROZEN_PLAN_CHANGED')
             campaign=existing
         else:
-            campaign=campaigns[key]={'plan':plan,'image_url':url,'status':'PREPARED','rows':{d['id']:{'id':d['id'],'network':d['network'],'stato':'PRONTO','post_id':None} for d in plan}}
+            c.need(not existing or replaceable(existing),'CANNOT_REPLACE_ATTEMPTED_QUEUE')
+            campaign=campaigns[key]={'plan':plan,'image_url':url,'status':'PREPARED','graphics_revision':design.REV,'photo_source':photo_info['origin'],'superseded_image_url':existing.get('image_url') if existing else None,'rows':{d['id']:{'id':d['id'],'network':d['network'],'stato':'PRONTO','post_id':None} for d in plan}}
         rows=campaign['rows']
         delivered=delivery_url(url,graphic)
         campaign['media_verified']=bool(delivered)

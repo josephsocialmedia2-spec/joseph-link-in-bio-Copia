@@ -1,5 +1,7 @@
 import os,datetime as dt,json,unittest
 from unittest.mock import patch
+from PIL import Image
+import io
 os.environ.setdefault('GITHUB_REPOSITORY','test/repo')
 os.environ.setdefault('GH_TOKEN','test-only')
 import case247_eight_slots as e
@@ -19,7 +21,8 @@ class Safety(unittest.TestCase):
                 for d in plan:
                     k=(d['id'],d['caption'])
                     self.assertNotIn(k,all_captions);all_captions.add(k)
-                self.assertTrue(e.render(title,body,angle,slot['label']).startswith(b'\xff\xd8'))
+                graphic=e.render(title,body,angle,slot['label'],self.cfg['graphics_cta'][str(slot['hour'])],Image.new('RGB',(650,650),'#93bacd'))
+                self.assertEqual(Image.open(io.BytesIO(graphic)).size,(1080,1350))
         with self.assertRaises(e.c.Block):e.index(self.cfg,start+dt.timedelta(days=28))
     def test_catalogue_no_invented_listing(self):
         slot=self.cfg['slots'][0]
@@ -37,4 +40,21 @@ class Safety(unittest.TestCase):
         with patch.object(e,'public_ready',return_value=False):
             self.assertIsNone(e.delivery_url(url,b'jpeg'))
         with self.assertRaises(e.c.Block):e.delivery_url('https://unrelated.invalid/demo.jpg',b'jpeg')
+    def test_only_untouched_can_replace(self):
+        rows={str(i):{'stato':'PRONTO','post_id':None} for i in range(5)}
+        self.assertTrue(e.replaceable({'rows':rows}))
+        rows['0']['stato']='INTENT'
+        self.assertFalse(e.replaceable({'rows':rows}))
+        rows['0']['stato']='PRONTO';rows['0']['container']='123'
+        self.assertFalse(e.replaceable({'rows':rows}))
+    def test_brand_required(self):
+        self.cfg['graphics_standard']='OLD'
+        with self.assertRaises(e.c.Block):e.validate(self.cfg)
+    def test_photo_credit_and_logo(self):
+        day=dt.date.fromisoformat(self.cfg['start_date'])
+        for slot in self.cfg['slots']:
+            *_,plan=e.build(self.cfg,slot,day)
+            self.assertTrue(all('Immagine illustrativa' in d['caption'] and 'Unsplash' in d['caption'] for d in plan))
+        self.assertGreater(e.design.logo().width,200)
 if __name__=='__main__':unittest.main()
+

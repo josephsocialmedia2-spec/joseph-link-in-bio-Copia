@@ -328,5 +328,18 @@
       "locality": "Villar Dora"
     }
   ],
-  "policy": "Max 8 slots daily per verified channel; each slot only in its Rome hour; no stale backfill; generic catalog navigation if listing availability or APE unverified; no invented statistics; no reuse after 28 days until editorial library refreshed."
+  "policy": "Max 8 slots daily per verified channel; each slot only in its Rome hour; no stale backfill; generic catalog navigation if listing availability or APE unverified; no invented statistics; no reuse after 28 days until editorial library refreshed.",
+  "graphics_standard": "LA_SACRA_PREMIUM_V2",
+  "graphics_policy": "Mandatory original La Sacra logo from approved repository asset; red double rule, white canvas, original licensed illustrative photographs, clear editorial title, topic-specific WhatsApp CTA, 1080x1350. No text-only fallback. Prepared and untouched queues may be migrated; published and attempted entries are immutable.",
+  "graphics_approval": "User approved 3 regenerated examples on 2026-12-12 and requested automated rollout. Recurring free deterministic layout uses verified photos, not paid image generation.",
+  "graphics_cta": {
+    "8": "Scopri le proposte",
+    "10": "Parliamo della tua casa",
+    "12": "Scrivici per vendere",
+    "14": "Organizza un confronto",
+    "16": "Consulta il catalogo",
+    "18": "Richiedi informazioni",
+    "20": "Richiedi una valutazione",
+    "21": "Trova la tua prossima casa"
+  }
 }

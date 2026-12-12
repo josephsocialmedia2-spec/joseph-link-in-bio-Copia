@@ -5,6 +5,8 @@ on:
     paths:
       - '.github/workflows/case247-eight-slots.yml'
       - 'scripts/case247_eight_slots.py'
+      - 'scripts/case247_sacra_graphics.py'
+      - 'gestione/volantini-premium/branding-logo.js'
       - 'scripts/test_case247_eight_slots.py'
       - 'config/case247-eight-slots.json'
   schedule:
