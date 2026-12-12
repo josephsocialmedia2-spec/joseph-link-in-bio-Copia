@@ -4,7 +4,7 @@
   "fase": 1,
   "stato": "COLLAUDO",
   "dry_run_richiesto": true,
-  "ultimo_passaggio": "DRY_RUN",
+  "ultimo_passaggio": "META_OK",
   "prossimo": "Verifica token e piano",
   "obiettivo": 50,
   "verificate": 0,
@@ -803,6 +803,12 @@
     {
       "utc": "2026-12-12T05:25:42.755705+00:00",
       "azione": "DRY_RUN",
+      "ordine": null,
+      "run": "48936131832"
+    },
+    {
+      "utc": "2026-12-12T05:25:49.757002+00:00",
+      "azione": "META_OK",
       "ordine": null,
       "run": "48936131832"
     }
