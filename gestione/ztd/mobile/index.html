@@ -1,0 +1,68 @@
+<!doctype html><html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>ZTD Field Operator – DEMO</title><style>
+*{box-sizing:border-box}body{margin:0;background:#091522;color:#edf6fb;font:16px/1.5 system-ui,sans-serif}main{max-width:560px;margin:auto;padding:16px}header{padding:10px 0}h1{font-size:25px;margin:6px 0}h2{font-size:20px;margin:6px 0}p{margin:8px 0}.card{padding:16px;background:#15273a;border:1px solid #49677e;border-radius:12px;margin:12px 0}.muted{color:#c5d0dd}.accent{color:#8cf0d4}button{font:inherit;color:#edf6fb;background:#243e55;border:1px solid #6a8da6;border-radius:8px;min-height:48px;padding:10px;cursor:pointer}button:disabled{opacity:.5;cursor:default}.primary{background:#17664d;width:100%;margin:8px 0}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}li{padding:10px 0;border-bottom:1px solid #49677e}a{color:#b5eaff}progress{width:100%;accent-color:#8cf0d4}button:focus-visible,a:focus-visible{outline:3px solid #ffe1a1;outline-offset:3px}small{display:block;color:#c5d0dd}ul{padding-left:22px}
+</style></head><body><main><header><p class="accent">ZTD FIELD OPERATOR · DEMO ISOLATA</p><h1>Joseph · Ordine di servizio</h1><p><a href="../">Apri la Regia ZTD esistente</a></p><p>Avigliana · giornata simulata</p><p class="muted">Dati sintetici. Nessun login reale, nessun numero telefonico, nessuna trasmissione al CRM. Gli esiti vengono conservati soltanto in memoria fino alla chiusura della pagina.</p></header><section class="card"><h2>Compito corrente</h2><p id="current"></p><progress id="progress" max="6" value="0"></progress><p id="count" role="status"></p><div id="actions"></div></section><section class="card"><h2>Agenda</h2><div class="grid"><button id="delay15">Slitta 15 min</button><button id="delay30">Slitta 30 min</button></div><p id="scheduleStatus" role="status"></p><ul id="tasks"></ul><div id="deferred"></div></section><section class="card"><h2>Registro esiti demo</h2><ul id="outcomes"></ul><button id="reset">Ripristina simulazione</button></section></main>
+<script>
+// ZTD Field Operator – pure scheduling engine, minutes since local midnight.
+// One local calendar day. Preview only: caller confirms before persistence.
+// Fixed and active blocks remain unchanged; no implicit compression or rollover.
+function reschedule(tasks,{from,delay=0,now=480,close=1140}={}){
+ const int=Number.isInteger;
+ if(!Array.isArray(tasks)||!int(delay)||delay<0||delay>1440||!int(now)||!int(close)||now<0||close>1440||now>close)throw Error("Parametri non validi");
+ const ids=new Set();
+ const all=tasks.map(t=>{
+  if(!t||typeof t.id!=="string"||!t.id||ids.has(t.id)||!int(t.start)||!int(t.end)||t.start<0||t.end>1440||t.start>=t.end||!["fixed","flex"].includes(t.kind)||!["pending","done","active"].includes(t.status))throw Error("Attività non valida");
+  ids.add(t.id);
+  if((t.earliest!==undefined&&(!int(t.earliest)||t.earliest<0||t.earliest>1440))||(t.latest!==undefined&&(!int(t.latest)||t.latest<0||t.latest>1440))||(t.earliest??0)>(t.latest??1440))throw Error("Finestra non valida");
+  return {...t};
+ }).sort((a,b)=>a.start-b.start||a.end-b.end||a.id.localeCompare(b.id));
+ const idx=all.findIndex(t=>t.id===from);
+ if(idx<0||all[idx].kind!=="flex"||all[idx].status!=="pending")throw Error("Seleziona un compito flessibile non iniziato");
+ const moving=all.slice(idx).filter(t=>t.kind==="flex"&&t.status==="pending");
+ const movable=new Set(moving.map(t=>t.id)), kept=all.filter(t=>!movable.has(t.id)),deferred=[];
+ const protectedBlocks=kept.filter(t=>t.kind==="fixed"||t.status==="active");
+ for(let i=1;i<protectedBlocks.length;i++)if(protectedBlocks[i].start<protectedBlocks[i-1].end)throw Error("Vincoli fissi sovrapposti: revisione manuale");
+ let cursor=Math.max(now,all[idx].start)+delay;
+ for(const t of moving){
+  const duration=t.end-t.start,limit=Math.min(close,t.latest??close);
+  let start=Math.max(cursor,t.start,t.earliest??0,now);
+  const blocks=[...kept].sort((a,b)=>a.start-b.start||a.end-b.end);
+  for(const b of blocks){if(b.end<=start)continue;if(start+duration<=b.start)break;start=Math.max(start,b.end)}
+  if(start+duration>limit){deferred.push({...t,reason:"Nessuna finestra disponibile; riprogrammazione da confermare"});continue}
+  kept.push({...t,start,end:start+duration});cursor=start+duration;
+ }
+ return {scheduled:kept.sort((a,b)=>a.start-b.start||a.end-b.end),deferred};
+}
+
+const seed=()=>[
+{id:'call1',title:'Telefonata TEST-001',start:480,end:510,kind:'flex',status:'pending'},
+{id:'call2',title:'Telefonata TEST-002',start:510,end:540,kind:'flex',status:'pending'},
+{id:'field',title:'Presidio territoriale',start:600,end:660,kind:'flex',status:'pending'},
+{id:'lunch',title:'Pausa pranzo',start:720,end:840,kind:'fixed',status:'pending'},
+{id:'follow',title:'Follow-up',start:840,end:900,kind:'flex',status:'pending'},
+{id:'meeting',title:'Appuntamento fissato',start:900,end:960,kind:'fixed',status:'pending'},
+{id:'report',title:'Report giornaliero',start:1080,end:1140,kind:'flex',status:'pending'}];
+let tasks=seed(),deferred=[],outcomes=[],simNow=480;
+const $=id=>document.getElementById(id);
+const fmt=m=>String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0');
+function el(tag,txt){let x=document.createElement(tag);x.textContent=txt;return x}
+const next=()=>tasks.find(t=>t.kind==='flex'&&t.status==='pending');
+function finish(task,outcome){if(next()?.id!==task.id)return;task.status='done';simNow=Math.max(simNow,task.end);outcomes.push({id:task.id,title:task.title,outcome});render()}
+function render(){
+ const t=next();$('current').textContent=t?fmt(t.start)+' – '+fmt(t.end)+' · '+t.title:'Nessun compito flessibile residuo';
+ const total=seed().filter(x=>x.kind==='flex').length,done=tasks.filter(x=>x.kind==='flex'&&x.status==='done').length;
+ $('progress').max=total;$('progress').value=done;$('count').textContent=done+'/'+total+' compiti flessibili completati · '+deferred.length+' da riprogrammare';
+ $('actions').replaceChildren();$('delay15').disabled=$('delay30').disabled=!t;
+ if(t){
+ if(t.id.startsWith('call')){
+ const script=el('p','Buongiorno, sono Joseph. La contatto in merito alla richiesta che ci ha inoltrato. È un momento adatto per parlarne?');$('actions').append(script);
+ $('actions').append(el('small','Telefonata simulata: il dialer non viene aperto.'));
+ const grid=el('div','');grid.className='grid';for(const label of ['Non risponde','Da richiamare','Non interessato','Interessato','Appuntamento richiesto','Opposizione / blocco']){const b=el('button',label);b.onclick=()=>finish(t,label);grid.append(b)}$('actions').append(grid);
+ }else{const b=el('button','Completa compito demo');b.className='primary';b.onclick=()=>finish(t,'Completato');$('actions').append(b)}
+ }
+ $('tasks').replaceChildren(...tasks.map(t=>el('li',fmt(t.start)+'–'+fmt(t.end)+' · '+t.title+' · '+(t.kind==='fixed'?'VINCOLO FISSO':t.status==='done'?'COMPLETATO':'DA FARE'))));
+ $('deferred').replaceChildren(el('p',deferred.length?'Da riprogrammare: '+deferred.map(t=>t.title).join(', '):'Nessun rinvio'));
+ $('outcomes').replaceChildren(...outcomes.map(o=>el('li',o.title+' · '+o.outcome)));
+}
+function delay(minutes){const t=next();if(!t)return;try{const r=reschedule(tasks,{from:t.id,delay:minutes,now:simNow,close:1140});tasks=r.scheduled;deferred.push(...r.deferred);$('scheduleStatus').textContent='Agenda ricalcolata. Vincoli fissi invariati.';render()}catch(e){$('scheduleStatus').textContent=e.message}}
+$('delay15').onclick=()=>delay(15);$('delay30').onclick=()=>delay(30);$('reset').onclick=()=>{tasks=seed();deferred=[];outcomes=[];simNow=480;$('scheduleStatus').textContent='';render()};render();
+</script></body></html>
