@@ -103,19 +103,19 @@ INSERT INTO public.case247_suppressions(organization_id,contact_id,purpose,ztd_p
 SET ROLE authenticated;
 SELECT set_config('request.jwt.claims','{}',false);
 SELECT set_config('request.jwt.claim.sub','20000000-0000-0000-0000-000000000001',false);
-DO $ BEGIN
+DO $$ BEGIN
  IF EXISTS(SELECT 1 FROM public.case247_crm_contacts WHERE right(id::text,1)='8') THEN RAISE EXCEPTION 'Duplicate leaked'; END IF;
  IF EXISTS(SELECT 1 FROM public.v_ztd_callable_contacts WHERE right(id::text,1)='1') THEN RAISE EXCEPTION 'Cross-assignment opposition bypass'; END IF;
-END $;
+END $$;
 RESET ROLE;
 DELETE FROM public.case247_suppressions WHERE right(contact_id::text,1)='8';
 DELETE FROM public.case247_crm_contacts WHERE right(id::text,1)='8';
 -- A second test verifies that unknown historical number snapshots block the org.
 UPDATE public.case247_suppressions SET ztd_phone_e164=NULL WHERE right(contact_id::text,1)='4';
 SET ROLE authenticated;
-DO $ BEGIN
+DO $$ BEGIN
  IF EXISTS(SELECT 1 FROM public.v_ztd_callable_contacts) THEN RAISE EXCEPTION 'Unknown suppression snapshot did not fail closed'; END IF;
-END $;
+END $$;
 RESET ROLE;
 UPDATE public.case247_suppressions SET ztd_phone_e164='+12025550104' WHERE right(contact_id::text,1)='4';
 INSERT INTO public.ztd_field_tasks(id,organization_id,user_id,agenda_id,contact_id,title,starts_min,ends_min,kind,status)
@@ -123,7 +123,7 @@ INSERT INTO public.ztd_field_tasks(id,organization_id,user_id,agenda_id,contact_
  ('30000000-0000-0000-0000-00000000000'||right(a.user_id::text,1))::uuid,'TEST call',480,540,'flex','pending'
  FROM public.ztd_field_agenda a WHERE right(a.user_id::text,1) IN ('1','2');
 SET ROLE authenticated;
-DO $ DECLARE n integer; BEGIN
+DO $$ DECLARE n integer; BEGIN
  INSERT INTO public.ztd_field_outcomes(id,organization_id,user_id,task_id,outcome)
  VALUES ('50000000-0000-0000-0000-000000000001','10000000-0000-0000-0000-000000000001','20000000-0000-0000-0000-000000000001','40000000-0000-0000-0000-000000000001','no_answer');
  BEGIN
@@ -143,7 +143,7 @@ DO $ DECLARE n integer; BEGIN
  DELETE FROM public.ztd_field_outcomes WHERE right(id::text,1)='1';
  RAISE EXCEPTION 'Outcome deletion accepted';
  EXCEPTION WHEN insufficient_privilege THEN NULL; END;
-END $;
+END $$;
 RESET ROLE;
 
 SELECT 'Synthetic isolation and controlled-write tests passed' AS result;
