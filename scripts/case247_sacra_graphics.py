@@ -76,16 +76,36 @@ def gallery_snapshot(day):
         result.append(dict(item,key=item['product_id']+'-'+hashlib.sha256(item['url'].encode()).hexdigest()[:20],credit='Immobiliare La Sacra',verification='PUBLIC_GALLERY_SNAPSHOT'))
     return result
 
-def photo_info(hour,day,products=None):
+def photo_candidates(hour,day,products=None,allow_snapshot=True):
     if products is None:
         try:products=live_inventory()
         except c.Block:
+            if not allow_snapshot:raise
             candidates=sorted(gallery_snapshot(day),key=lambda p:p['product_id'])
-            c.need(len(candidates)>=8,'OFFICIAL_FIRST_PHOTOS_INSUFFICIENT')
-            return candidates[(day.toordinal()*8+HOURS.index(hour))%len(candidates)]
-    candidates=sorted([p for product in products if (p:=first_photo(product))],key=lambda p:p['product_id'])
+        else:
+            candidates=sorted([p for product in products if (p:=first_photo(product))],key=lambda p:p['product_id'])
+    else:
+        candidates=sorted([p for product in products if (p:=first_photo(product))],key=lambda p:p['product_id'])
     c.need(len(candidates)>=8,'OFFICIAL_FIRST_PHOTOS_INSUFFICIENT')
-    return candidates[(day.toordinal()*8+HOURS.index(hour))%len(candidates)]
+    start=(day.toordinal()*8+HOURS.index(hour))%len(candidates)
+    return candidates[start:]+candidates[:start]
+
+def photo_info(hour,day,products=None):
+    return photo_candidates(hour,day,products)[0]
+
+def choose_available_photo(hour,day,exclude=(),preferred=None,live=False):
+    candidates=photo_candidates(hour,day,allow_snapshot=not live)
+    if preferred:
+        candidates.sort(key=lambda p:0 if (p['product_id'],p['url'])==preferred else 1)
+    for info in candidates:
+        if info['product_id'] in exclude:continue
+        try:
+            return info,get_photo(info)
+        except c.Block as e:
+            if str(e) not in ('OFFICIAL_FIRST_PHOTO_UNAVAILABLE','PHOTO_TOO_SMALL','PHOTO_SIZE','PHOTO_TYPE'):raise
+        except (OSError,ValueError):
+            continue
+    raise c.Block('NO_ACCESSIBLE_OFFICIAL_FIRST_PHOTO')
 
 def photo_caption(info):
     return 'Immagine dal catalogo Immobiliare La Sacra, utilizzata per illustrare il tema del post. Prima foto della scheda ufficiale: '+info['origin']+'. Disponibilità e condizioni da confermare con l’agenzia.'

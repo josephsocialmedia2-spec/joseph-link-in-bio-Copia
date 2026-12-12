@@ -109,5 +109,21 @@ class Safety(unittest.TestCase):
         self.assertEqual(len(items),8)
         self.assertTrue(all(x['position']==1 for x in items))
         with self.assertRaises(e.c.Block):e.design.gallery_snapshot(day+dt.timedelta(days=1))
+    def test_inaccessible_first_selects_another_property(self):
+        day=dt.date(2026,12,12)
+        first=e.design.photo_info(8,day)
+        calls=[]
+        def fetch(info):
+            calls.append(info)
+            if info['product_id']==first['product_id']:raise e.c.Block('OFFICIAL_FIRST_PHOTO_UNAVAILABLE')
+            return Image.new('RGB',(650,650),'white')
+        with patch.object(e.design,'get_photo',side_effect=fetch):
+            result,_=e.design.choose_available_photo(8,day)
+        self.assertNotEqual(first['product_id'],result['product_id'])
+        self.assertTrue(all(x['position']==1 for x in calls))
+    def test_live_never_uses_snapshot(self):
+        with patch.object(e.design,'live_inventory',side_effect=e.c.Block('OFFICIAL_CATALOG_UNAVAILABLE')):
+            with self.assertRaises(e.c.Block):
+                e.design.photo_candidates(8,dt.date(2026,12,12),allow_snapshot=False)
 if __name__=='__main__':unittest.main()
 

@@ -125,9 +125,17 @@ def main():
         if existing and count(existing.get('rows',{}))==5:continue
         if existing and existing.get('graphics_revision')!=design.REV and not replaceable(existing):
             existing['status']='LEGACY_ATTEMPT_REVIEW_REQUIRED';save();continue
-        photo_info=design.photo_info(slot['hour'],day)
+        exclude={v.get('source_product_id') for k,v in campaigns.items() if k.startswith(day.isoformat()+'-') and k!=key and v.get('graphics_revision')==design.REV}
+        preferred=(existing.get('source_product_id'),existing.get('source_image_url')) if existing and existing.get('graphics_revision')==design.REV else None
+        try:
+            photo_info,photo=design.choose_available_photo(slot['hour'],day,exclude,preferred,live)
+        except c.Block as e:
+            if str(e) not in ('OFFICIAL_CATALOG_UNAVAILABLE','OFFICIAL_FIRST_PHOTOS_INSUFFICIENT','NO_ACCESSIBLE_OFFICIAL_FIRST_PHOTO'):raise
+            ledger['status']='OFFICIAL_SOURCE_BLOCKED'
+            ledger.setdefault('blocked_slots',{})[key]=str(e);save()
+            print('BLOCKED',key,str(e));continue
+        ledger.get('blocked_slots',{}).pop(key,None)
         key,title,body,angle,plan=build(cfg,slot,day,photo_info)
-        photo=design.get_photo(photo_info)
         graphic=render(title,body,angle,slot['label'],cfg['graphics_cta'][str(slot['hour'])],photo)
         url=asset_url(key,graphic)
         existing=campaigns.get(key)
@@ -136,7 +144,7 @@ def main():
             campaign=existing
         else:
             c.need(not existing or replaceable(existing),'CANNOT_REPLACE_ATTEMPTED_QUEUE')
-            campaign=campaigns[key]={'plan':plan,'image_url':url,'status':'PREPARED','graphics_revision':design.REV,'photo_source':photo_info['origin'],'source_image_url':photo_info['url'],'source_image_position':1,'source_product_id':photo_info['product_id'],'superseded_image_url':existing.get('image_url') if existing else None,'rows':{d['id']:{'id':d['id'],'network':d['network'],'stato':'PRONTO','post_id':None} for d in plan}}
+            campaign=campaigns[key]={'plan':plan,'image_url':url,'status':'PREPARED','graphics_revision':design.REV,'photo_source':photo_info['origin'],'source_image_url':photo_info['url'],'source_image_position':1,'source_verification':photo_info.get('verification','LIVE_OFFICIAL_CATALOG'),'source_product_id':photo_info['product_id'],'superseded_image_url':existing.get('image_url') if existing else None,'rows':{d['id']:{'id':d['id'],'network':d['network'],'stato':'PRONTO','post_id':None} for d in plan}}
         rows=campaign['rows']
         delivered=delivery_url(url,graphic)
         campaign['media_verified']=bool(delivered)
@@ -158,7 +166,7 @@ def main():
         campaign['status']='COMPLETATO' if count(rows)==5 else 'PARZIALE'
         save()
     ledger['verified_today']=sum(count(v.get('rows',{})) for k,v in campaigns.items() if k.startswith(day.isoformat()+'-'))
-    ledger['status']='LIVE_CYCLE_DONE' if live else 'PREVIEWS_PREPARED'
+    ledger['status']='OFFICIAL_SOURCE_BLOCKED' if any(k.startswith(day.isoformat()+'-') for k in ledger.get('blocked_slots',{})) else ('LIVE_CYCLE_DONE' if live else 'PREVIEWS_PREPARED')
     save();print('VERIFIED_TODAY',ledger['verified_today'])
 if __name__=='__main__':
     try:main()
