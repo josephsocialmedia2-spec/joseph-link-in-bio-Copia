@@ -6,6 +6,7 @@ on:
       - 'scripts/ztd_social_growth.py'
       - 'scripts/test_ztd_social_growth.py'
       - 'config/ztd-social-growth.json'
+      - 'gestione/ztd-social-growth/**'
       - '.github/workflows/ztd-social-growth.yml'
   schedule:
     - cron: '45 21 * * *'
@@ -24,6 +25,8 @@ jobs:
       - uses: actions/checkout@v5
         with:
           ref: main
+      - name: Check dashboard JavaScript
+        run: node --check gestione/ztd-social-growth/app.js
       - name: Test read-only metrics
         run: python3 scripts/test_ztd_social_growth.py
       - name: Measure owned channels - no Meta writes
