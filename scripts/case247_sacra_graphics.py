@@ -6,7 +6,7 @@ from PIL import Image, ImageDraw, ImageFont, ImageOps
 import case247_cloud as c
 import case247_b2b_publish as old
 
-REV='LA_SACRA_PREMIUM_V3'
+REV='LA_SACRA_PREMIUM_V4'
 LOGO=Path('gestione/volantini-premium/branding-logo.js')
 BANK='campagne/case247/auto-feed/sacra-photo-bank/'
 PHOTOS=[["casa","1766603636700-e9d80473f40f","Alef Morais","https://unsplash.com/photos/modern-house-with-large-windows-and-a-green-lawn-d2hYqpR0YS0"],["interni","1767257919396-ede513c060af","MChe Lee","https://unsplash.com/photos/sunlight-streams-across-a-modern-living-room-with-couch-Q0aniuqk4zU"],["chiavi","1758523671285-9ff3f4e0ff38","Vitaly Gariev","https://unsplash.com/photos/couple-happily-moving-into-a-new-home-x8l4lN6-xd0"],["mutuo","1724304406928-c43b01912fa1","Jakub Żerdzicki","https://unsplash.com/photos/house-key-and-calculator-for-real-estate-RVk8EwpRwNs"],["documenti","1759429255330-51145b170dad","Jakub Żerdzicki","https://unsplash.com/photos/folder-with-house-drawings-and-keys-miniature-houses-sCV3336RlIw"],["analisi","1772588627327-1eeddcf73c11","Kelly Sikkema","https://unsplash.com/photos/person-reviewing-documents-with-calculator-and-laptop-0oZpRxG5Hkk"]]
@@ -97,8 +97,7 @@ def render(title,body,angle,label,cta,photo,logo_image=None):
     block(d,cta,(194,1091,816,65),45,32,True,'white')
     d.text((194,1167),'WhatsApp  +39 371 370 8294',font=font(31,True),fill='white',anchor='lt')
     d.line((40,1247,1040,1247),fill=BLUE,width=2)
-    d.text((43,1267),'Joseph Digital Strategist',font=font(28,True),fill=NAVY,anchor='lt')
-    d.text((43,1310),'www.josephdigitalstrategist.com',font=font(23),fill=NAVY,anchor='lt')
-    d.text((1037,1272),'IMMOBILIARE LA SACRA',font=font(24,True),fill=BLUE,anchor='ra')
+    # Agency-only graphic: no personal signature, personal website or address.
+    d.text((540,1293),'IMMOBILIARE LA SACRA',font=font(30,True),fill=BLUE,anchor='mm')
     out=io.BytesIO();im.save(out,format='JPEG',quality=93,optimize=True,subsampling=0)
     return out.getvalue()

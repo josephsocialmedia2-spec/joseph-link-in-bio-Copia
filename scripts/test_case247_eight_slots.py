@@ -62,5 +62,21 @@ class Safety(unittest.TestCase):
         a=e.render(*args,'Acquisizione proprietari','Scrivici per vendere',photo)
         b=e.render(*args,'Mutui, notai e documenti','Scrivici per vendere',photo)
         self.assertEqual(a,b)
+    def test_graphic_has_no_personal_brand_or_website(self):
+        from unittest.mock import patch
+        original=e.design.ImageDraw.ImageDraw.text
+        seen=[]
+        def record(draw,xy,text,*args,**kwargs):
+            seen.append(str(text).lower())
+            return original(draw,xy,text,*args,**kwargs)
+        with patch.object(e.design.ImageDraw.ImageDraw,'text',record):
+            e.render('Stai pensando di vendere?','Raccontaci il tuo progetto.','Priorità','Interno','Scrivici per vendere',Image.new('RGB',(650,650),'#93bacd'))
+        joined=' '.join(seen)
+        self.assertNotIn('joseph',joined)
+        self.assertNotIn('digital strategist',joined)
+        self.assertNotIn('www.',joined)
+        self.assertNotIn('http',joined)
+        self.assertIn('immobiliare la sacra',joined)
+        self.assertIn('371 370 8294',joined)
 if __name__=='__main__':unittest.main()
 
