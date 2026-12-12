@@ -75,7 +75,7 @@
         "1369886826218533": {
           "id": "1369886826218533",
           "network": "facebook",
-          "stato": "PRONTO",
+          "stato": "INTENT",
           "post_id": null
         },
         "1382063551667161": {
@@ -685,7 +685,7 @@
   "catalog_status": "CATALOG_NOT_CURRENT",
   "verified_channels": 5,
   "live": true,
-  "checked_at_utc": "2026-12-12T10:06:48.841261+00:00",
+  "checked_at_utc": "2026-12-12T10:06:55.293290+00:00",
   "run_id": "48961243732",
   "verified_today": 5,
   "graphics_revision": "LA_SACRA_PREMIUM_V6",
