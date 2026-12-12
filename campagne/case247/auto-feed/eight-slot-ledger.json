@@ -599,10 +599,11 @@
       }
     }
   },
-  "status": "PREFLIGHT_OK",
+  "status": "PREVIEWS_PREPARED",
   "catalog_status": "CATALOG_NOT_CURRENT",
   "verified_channels": 5,
   "live": false,
-  "checked_at_utc": "2026-12-12T05:34:13.045370+00:00",
-  "run_id": "48936830840"
+  "checked_at_utc": "2026-12-12T05:34:14.208725+00:00",
+  "run_id": "48936830840",
+  "verified_today": 5
 }
