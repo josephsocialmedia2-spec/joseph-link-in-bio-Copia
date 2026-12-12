@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>ZTD Command Center · Controllo</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#091522;color:#eef5fb;font:16px/1.5 system-ui,sans-serif}main,header>div{max-width:1100px;margin:auto;padding:20px}header{background:#102235;border-bottom:1px solid #49677e}h1{font-size:clamp(24px,4vw,36px);margin:8px 0}h2{font-size:19px;margin:0 0 8px}p{margin:6px 0 12px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:12px}.card{background:#15273a;border:1px solid #49677e;border-radius:12px;padding:18px}.muted{color:#c5d0dd}.state{font-weight:bold;color:#8cf0d4}.state.warn{color:#ffe1a1}.state.error{color:#ffb5b5}a{color:#b5eaff}button{background:#243e55;border:1px solid #6a8da6;color:#eef5fb;border-radius:8px;padding:10px;font:inherit;cursor:pointer}a:focus-visible,button:focus-visible{outline:3px solid #ffe1a1;outline-offset:3px}section{margin-bottom:20px}small{display:block;color:#c5d0dd}
+</style></head><body><header><div><a href="../">← Regia ZTD</a><h1>ZTD Command Center</h1><p>Diagnostica locale e metriche social · v1</p></div></header>
+<main><section><p>Controllo in sola lettura. Non esegue pubblicazioni, non cambia archivi, non invia dati locali e non accede a token. La presenza di un archivio non dimostra che un'automazione sia attiva.</p><button id="refresh" type="button">Aggiorna controllo</button><p id="clock" role="status" class="muted"></p></section>
+<section><h2>Archivi di questo browser</h2><div id="archives" class="grid"></div></section>
+<section><h2>Metriche social da ultimo file disponibile</h2><div class="card" id="metrics" role="status">Non ancora controllate.</div><small>La fonte è il file metrics.json già presente in Social Growth, non una chiamata live a Meta. Soglia di obsolescenza: 24 ore.</small></section>
+<section><h2>Servizi esterni</h2><div class="grid"><div class="card"><h2>Radar privati</h2><p class="state warn">Non verificato</p><p>Esito dell'automazione non disponibile in questa pagina.</p></div><div class="card"><h2>CASE247</h2><p class="state warn">Non verificato</p><p>Motore separato. Stato delle pubblicazioni e token non controllati.</p></div><div class="card"><h2>Sincronizzazione privata</h2><p class="state warn">Non verificata</p><p>Questo pannello non effettua chiamate Supabase.</p></div></div></section>
+<section><h2>Accessi operativi</h2><div class="grid"><div class="card"><a href="../#ztd-networking">Regia e networking</a></div><div class="card"><a href="../social-growth/">Social Growth</a></div><div class="card"><a href="../social-growth/gruppi/">Gruppi territoriali</a></div></div></section></main>
+<script>
+"use strict";
+function inspect(raw,kind){
+ if(raw===null)return {state:"assente",detail:"Nessun archivio in questo browser"};
+ let data;try{data=JSON.parse(raw)}catch{return {state:"errore",detail:"JSON non leggibile"}}
+ if(!data||typeof data!=="object"||Array.isArray(data))return {state:"errore",detail:"Formato non valido"};
+ if(kind==="groups"){
+   if(!Array.isArray(data.groups)||!Array.isArray(data.requests))return {state:"errore",detail:"Struttura gruppi non valida"};
+   return {state:"presente",detail:data.groups.length+" gruppi registrati · "+data.requests.length+" richieste nel registro (non confermate da Meta)"};
+ }
+ return {state:"presente",detail:"JSON leggibile; validazione completa nel modulo originale"};
+}
+function metrics(data,now){
+ if(!data||!Array.isArray(data.rows)||!data.checked_at||!Number.isFinite(Date.parse(data.checked_at)))throw Error("Formato metriche non valido");
+ const ts=Date.parse(data.checked_at);if(ts>now+300000)throw Error("Timestamp futuro");
+ const seen=new Set();let verified=0,zeros=0,unknown=0;
+ for(const r of data.rows){
+ if(!r||typeof r.id!=="string"||!r.id||seen.has(r.id))throw Error("Identificativo assente o duplicato");
+ seen.add(r.id);
+ if(r.status==="VERIFIED"&&Number.isInteger(r.followers)&&r.followers>=0){verified++;if(r.followers===0)zeros++}else unknown++;
+ }
+ return {verified,zeros,unknown,stale:now-ts>86400000,date:new Date(ts).toLocaleString("it-IT",{timeZone:"Europe/Rome"})};
+}
+const defs=[["Regia operativa","case247-ztd-unificata-v1-live","other"],["Regia di prova","case247-ztd-unificata-v1-demo","other"],["Ordine di servizio","ztd-coach-ordine-servizio-v1-live","other"],["Gruppi territoriali","ztd-groups-v1","groups"]];
+function el(tag,txt,cls){const node=document.createElement(tag);node.textContent=txt;if(cls)node.className=cls;return node}
+let sequence=0;
+async function refresh(){
+ const seq=++sequence,box=document.getElementById("archives"),metricBox=document.getElementById("metrics");
+ box.replaceChildren();
+ for(const [name,key,kind] of defs){
+ let status;try{status=inspect(localStorage.getItem(key),kind)}catch{status={state:"errore",detail:"Archiviazione browser non accessibile"}}
+ const card=el("article","","card");card.append(el("h2",name),el("p",status.state,"state "+(status.state==="errore"?"error":status.state==="assente"?"warn":"")),el("p",status.detail,"muted"));box.append(card);
+ }
+ document.getElementById("clock").textContent="Controllo locale: "+new Date().toLocaleString("it-IT",{timeZone:"Europe/Rome"});
+ metricBox.textContent="Lettura file metriche…";
+ try{
+  const response=await fetch("../social-growth/metrics.json",{cache:"no-store"});
+  if(!response.ok)throw Error("HTTP "+response.status);
+  const m=metrics(await response.json(),Date.now());if(seq!==sequence)return;
+  metricBox.replaceChildren(el("p",m.stale?"Dati obsoleti":"File aggiornato entro 24 ore","state "+(m.stale?"warn":"")),el("p","Ultimo controllo: "+m.date),el("p","Account verificati: "+m.verified+" · con zero follower: "+m.zeros+" · non verificati: "+m.unknown));
+ }catch(e){if(seq===sequence)metricBox.replaceChildren(el("p","Metriche non disponibili","state warn"),el("p",e.message,"muted"))}
+}
+document.getElementById("refresh").addEventListener("click",refresh);
+window.addEventListener("storage",refresh);
+refresh();
+</script></body></html>
