@@ -46,7 +46,7 @@ INSERT INTO public.case247_consent_events(organization_id,contact_id,purpose,sta
  FROM public.case247_crm_contacts WHERE right(id::text,1) IN ('1','2','3','4','7');
 INSERT INTO public.case247_consent_events(organization_id,contact_id,purpose,state,event_at,phone_e164)
  SELECT organization_id,id,'phone_outbound','REVOKED',now()-interval '1 day',phone FROM public.case247_crm_contacts WHERE right(id::text,1)='3';
-INSERT INTO public.case247_suppressions SELECT organization_id,id,'phone_outbound' FROM public.case247_crm_contacts WHERE right(id::text,1)='4';
+INSERT INTO public.case247_suppressions(organization_id,contact_id,purpose,ztd_phone_e164) SELECT organization_id,id,'phone_outbound',phone FROM public.case247_crm_contacts WHERE right(id::text,1)='4';
 INSERT INTO public.case247_consent_events(organization_id,contact_id,purpose,state,event_at)
  SELECT organization_id,id,'email_marketing','GRANTED',now() FROM public.case247_crm_contacts WHERE right(id::text,1)='5';
 INSERT INTO public.case247_consent_events(organization_id,contact_id,purpose,state,event_at,phone_e164)
@@ -62,7 +62,7 @@ DO $$ BEGIN
  IF (SELECT count(*) FROM public.case247_crm_contacts)<>5 THEN RAISE EXCEPTION 'Agent A raw isolation'; END IF;
  IF (SELECT count(*) FROM public.case247_crm_leads)<>5 OR (SELECT count(*) FROM public.case247_crm_appointments)<>5 THEN RAISE EXCEPTION 'Related record isolation'; END IF;
  IF (SELECT count(*) FROM public.ztd_field_agenda)<>1 THEN RAISE EXCEPTION 'Agent A agenda isolation'; END IF;
- IF has_table_privilege('authenticated','public.ztd_field_outcomes','INSERT') THEN RAISE EXCEPTION 'Unexpected write grant'; END IF;
+ IF NOT has_column_privilege('authenticated','public.ztd_field_outcomes','outcome','INSERT') OR has_table_privilege('authenticated','public.ztd_field_outcomes','DELETE') THEN RAISE EXCEPTION 'Outcome grants'; END IF;
 END $$;
 SELECT set_config('request.jwt.claim.sub','20000000-0000-0000-0000-000000000002',false);
 DO $$ BEGIN
@@ -92,4 +92,58 @@ RESET ROLE;
 DO $$ BEGIN
  IF has_table_privilege('anon','public.v_ztd_callable_contacts','SELECT') THEN RAISE EXCEPTION 'Anon grant'; END IF;
 END $$;
-SELECT 'Synthetic isolation tests passed' AS result;
+
+-- Separate cross-assignment duplicate: agent A cannot see the suppressed row
+-- belonging to B, yet the callable view must block A's duplicate.
+RESET ROLE;
+INSERT INTO public.case247_crm_contacts VALUES
+ ('10000000-0000-0000-0000-000000000001','30000000-0000-0000-0000-000000000008','TEST','8','00 1 (202) 555-0101','NEW','20000000-0000-0000-0000-000000000002');
+INSERT INTO public.case247_suppressions(organization_id,contact_id,purpose,ztd_phone_e164)
+ VALUES ('10000000-0000-0000-0000-000000000001','30000000-0000-0000-0000-000000000008','phone_outbound','+12025550101');
+SET ROLE authenticated;
+SELECT set_config('request.jwt.claims','{}',false);
+SELECT set_config('request.jwt.claim.sub','20000000-0000-0000-0000-000000000001',false);
+DO $ BEGIN
+ IF EXISTS(SELECT 1 FROM public.case247_crm_contacts WHERE right(id::text,1)='8') THEN RAISE EXCEPTION 'Duplicate leaked'; END IF;
+ IF EXISTS(SELECT 1 FROM public.v_ztd_callable_contacts WHERE right(id::text,1)='1') THEN RAISE EXCEPTION 'Cross-assignment opposition bypass'; END IF;
+END $;
+RESET ROLE;
+DELETE FROM public.case247_suppressions WHERE right(contact_id::text,1)='8';
+DELETE FROM public.case247_crm_contacts WHERE right(id::text,1)='8';
+-- A second test verifies that unknown historical number snapshots block the org.
+UPDATE public.case247_suppressions SET ztd_phone_e164=NULL WHERE right(contact_id::text,1)='4';
+SET ROLE authenticated;
+DO $ BEGIN
+ IF EXISTS(SELECT 1 FROM public.v_ztd_callable_contacts) THEN RAISE EXCEPTION 'Unknown suppression snapshot did not fail closed'; END IF;
+END $;
+RESET ROLE;
+UPDATE public.case247_suppressions SET ztd_phone_e164='+12025550104' WHERE right(contact_id::text,1)='4';
+INSERT INTO public.ztd_field_tasks(id,organization_id,user_id,agenda_id,contact_id,title,starts_min,ends_min,kind,status)
+ SELECT ('40000000-0000-0000-0000-00000000000'||right(a.user_id::text,1))::uuid,a.organization_id,a.user_id,a.id,
+ ('30000000-0000-0000-0000-00000000000'||right(a.user_id::text,1))::uuid,'TEST call',480,540,'flex','pending'
+ FROM public.ztd_field_agenda a WHERE right(a.user_id::text,1) IN ('1','2');
+SET ROLE authenticated;
+DO $ DECLARE n integer; BEGIN
+ INSERT INTO public.ztd_field_outcomes(id,organization_id,user_id,task_id,outcome)
+ VALUES ('50000000-0000-0000-0000-000000000001','10000000-0000-0000-0000-000000000001','20000000-0000-0000-0000-000000000001','40000000-0000-0000-0000-000000000001','no_answer');
+ BEGIN
+ INSERT INTO public.ztd_field_outcomes(id,organization_id,user_id,task_id,outcome)
+ VALUES ('50000000-0000-0000-0000-000000000002','10000000-0000-0000-0000-000000000001','20000000-0000-0000-0000-000000000002','40000000-0000-0000-0000-000000000002','no_answer');
+ RAISE EXCEPTION 'Other agent outcome accepted';
+ EXCEPTION WHEN insufficient_privilege THEN NULL; END;
+ UPDATE public.ztd_field_tasks SET status='done' WHERE right(id::text,1)='2';
+ GET DIAGNOSTICS n=ROW_COUNT; IF n<>0 THEN RAISE EXCEPTION 'Cross-agent update'; END IF;
+ UPDATE public.ztd_field_tasks SET status='done' WHERE right(id::text,1)='1';
+ GET DIAGNOSTICS n=ROW_COUNT; IF n<>1 THEN RAISE EXCEPTION 'Own completion failed'; END IF;
+ BEGIN
+ UPDATE public.ztd_field_tasks SET starts_min=490 WHERE right(id::text,1)='1';
+ RAISE EXCEPTION 'Direct retime accepted';
+ EXCEPTION WHEN insufficient_privilege THEN NULL; END;
+ BEGIN
+ DELETE FROM public.ztd_field_outcomes WHERE right(id::text,1)='1';
+ RAISE EXCEPTION 'Outcome deletion accepted';
+ EXCEPTION WHEN insufficient_privilege THEN NULL; END;
+END $;
+RESET ROLE;
+
+SELECT 'Synthetic isolation and controlled-write tests passed' AS result;
