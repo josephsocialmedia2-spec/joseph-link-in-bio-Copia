@@ -7,8 +7,7 @@ on:
       - 'scripts/case247_five_live.py'
       - 'scripts/test_case247_five_live.py'
       - 'config/case247-five-channels.json'
-  schedule:
-    - cron: '17,47 8-11 * * *'
+  # Daily scheduling superseded by eight-slot publisher; manual diagnosis retained.
   workflow_dispatch:
     inputs:
       dry_run:
@@ -40,6 +39,6 @@ jobs:
           CASE247_META_SYSTEM_USER_TOKEN: ${{ secrets.CASE247_META_SYSTEM_USER_TOKEN }}
           OTHER_B2B: ${{ vars.CASE247_B2B_SCHEDULE }}
           OTHER_TERRITORY: ${{ vars.CASE247_TERRITORIAL_LIVE }}
-          INITIAL_LIVE: ${{ github.event_name == 'push' }}
-          MANUAL_LIVE: ${{ github.event_name == 'workflow_dispatch' && inputs.dry_run == false }}
+          INITIAL_LIVE: 'false'
+          MANUAL_LIVE: 'false'
         run: python3 scripts/case247_five_live.py

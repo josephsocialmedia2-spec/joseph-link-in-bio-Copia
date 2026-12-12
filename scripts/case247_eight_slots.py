@@ -1,0 +1,163 @@
+"""Eight authorized editorial slots for CASE247. Separate ledger; no old-post replay."""
+import base64, datetime as dt, hashlib, io, json, os, re, time, urllib.request as http
+from pathlib import Path
+from zoneinfo import ZoneInfo
+from urllib.parse import quote,urlsplit
+from PIL import Image,ImageDraw,ImageFont
+import case247_five_live as f
+import case247_cloud as c
+import case247_b2b_publish as old
+
+CFG=Path('config/case247-eight-slots.json')
+LEDGER='campagne/case247/auto-feed/eight-slot-ledger.json'
+ASSETS='campagne/case247/auto-feed/eight-assets/'
+CAT=Path('immobili/catalogo.json')
+VERIFIED=Path('catalogo-premium/immobili-verificati.json')
+ROME=ZoneInfo('Europe/Rome')
+HOURS=(8,10,12,14,16,18,20,21)
+def validate(cfg):
+    f.validate(cfg)
+    c.need(tuple(x['hour'] for x in cfg['slots'])==HOURS,'SLOT_ALLOWLIST')
+    c.need(all(len(x['topics'])==7 for x in cfg['slots']) and len(cfg['weekly_angles'])==4,'EDITORIAL_LIBRARY')
+def index(cfg,day):
+    n=(day-dt.date.fromisoformat(cfg['start_date'])).days
+    c.need(0<=n<28,'EDITORIAL_REFRESH_REQUIRED')
+    return n%7,n//7
+def slot_for(cfg,now):
+    return next((s for s in cfg['slots'] if s['hour']==now.hour),None)
+def choose(cfg,slot,day):
+    i,w=index(cfg,day)
+    title,body=slot['topics'][i]
+    return title,body,cfg['weekly_angles'][w]
+def catalog_state(day):
+    try:
+        cat=json.loads(CAT.read_text());verified=json.loads(VERIFIED.read_text())
+        stamp=dt.datetime.fromisoformat(cat['last_success_at']).astimezone(ROME).date()
+        if stamp!=day:return 'CATALOG_NOT_CURRENT'
+        if not verified.get('items'):return 'NO_VERIFIED_LISTINGS'
+        return 'VERIFIED_REGISTER_REQUIRES_INDIVIDUAL_VALIDATION'
+    except (OSError,ValueError,KeyError,TypeError):return 'CATALOG_UNAVAILABLE'
+def build(cfg,slot,day):
+    title,body,angle=choose(cfg,slot,day)
+    key=day.isoformat()+'-'+str(slot['hour']).zfill(2)
+    extra=''
+    if slot['kind']=='catalogo':
+        extra='\n\nConsulta il catalogo ufficiale; disponibilità e condizioni sono da confermare con l’agenzia: '+cfg['catalog_url']
+    elif slot['kind']=='mercato':
+        extra='\n\nFonti e approfondimenti: '+cfg['market_url']
+    footer='\n\n'+angle+' Scrivici: '+cfg['contact']+'\n'+cfg['site']+'\n\nCASE IN PUBBLICITÀ 24/7 · Marketing e comunicazione immobiliare. Mediazione riservata ai professionisti abilitati.'
+    plan=[dict(d,content_id='CASE247-SLOT-'+key+'-'+d['id'],caption=d['locality']+' | '+title+'\n\n'+body+extra+footer) for d in cfg['channels']]
+    return key,title,body,angle,plan
+def wrap(draw,text,font,width):
+    result=[];line=''
+    for word in text.split():
+        trial=(line+' '+word).strip()
+        if draw.textlength(trial,font=font)>width and line:
+            result.append(line);line=word
+        else:line=trial
+    if line:result.append(line)
+    return result
+def render(title,body,angle,label):
+    im=Image.new('RGB',(1080,1350),'#11253d');draw=ImageDraw.Draw(im)
+    bold='/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf'
+    reg='/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf'
+    small=ImageFont.truetype(bold,28);head=ImageFont.truetype(bold,68);text=ImageFont.truetype(reg,43);cta=ImageFont.truetype(bold,36)
+    draw.rectangle((0,0,1080,20),fill='#0074c1')
+    draw.text((72,75),'CASE IN PUBBLICITÀ 24/7',font=small,fill='white')
+    draw.rounded_rectangle((72,155,1008,1250),radius=34,fill='#ffffff')
+    draw.text((122,210),label.upper(),font=small,fill='#0074c1')
+    y=300
+    for line in wrap(draw,title,head,830):
+        draw.text((122,y),line,font=head,fill='#11253d');y+=85
+    y+=35
+    for line in wrap(draw,body,text,830):
+        draw.text((122,y),line,font=text,fill='#25374a');y+=61
+    c.need(y<1020,'GRAPHIC_OVERFLOW')
+    draw.line((122,1045,958,1045),fill='#d1dce6',width=3)
+    y=1080
+    for line in wrap(draw,angle,cta,830):
+        draw.text((122,y),line,font=cta,fill='#0074c1');y+=45
+    draw.text((72,1285),'VALLE DI SUSA  ·  WHATSAPP 371 370 8294',font=small,fill='white')
+    out=io.BytesIO();im.save(out,format='JPEG',quality=90,optimize=True)
+    return out.getvalue()
+def asset_url(key,graphic):
+    # Content-addressed asset: never replace an image associated with a prior post.
+    digest=hashlib.sha256(graphic).hexdigest()[:20]
+    path=ASSETS+key+'-'+digest+'.jpg'
+    url=old.MEDIA+quote(path,safe='/')
+    try:
+        info=old.call(old.API+quote(path,safe='/'),token=old.GH,gh=True)
+        existing=base64.b64decode(info['content'])
+        c.need(existing==graphic,'ASSET_MISMATCH')
+    except RuntimeError as e:
+        if str(e)!='GitHub API HTTP 404':raise
+        old.call(old.API+quote(path,safe='/'),'PUT',{'message':'CASE247: original editorial graphic '+key,'content':base64.b64encode(graphic).decode(),'branch':'main'},old.GH,True)
+    return url
+def public_ready(url,graphic):
+    try:
+        with http.build_opener(c.NoRedirect).open(http.Request(url),timeout=20) as res:
+            return res.headers.get_content_type()=='image/jpeg' and res.read(len(graphic)+1)==graphic
+    except (OSError,ValueError):return False
+def count(rows):
+    return sum(x.get('stato')=='PUBBLICATO' and bool(x.get('post_id')) and bool(x.get('permalink')) for x in rows.values())
+def main():
+    c.need(os.getenv('GITHUB_ACTIONS')=='true' and os.getenv('GITHUB_REPOSITORY')==c.REPO and os.getenv('GITHUB_REF')=='refs/heads/main','CLOUD_ONLY')
+    cfg=json.loads(CFG.read_text());validate(cfg)
+    now=dt.datetime.now(ROME);day=now.date();event=os.getenv('GITHUB_EVENT_NAME')
+    c.need(not any(os.getenv(k,'').lower()=='true' for k in ('OTHER_B2B','OTHER_TERRITORY')),'OTHER_PUBLISHER_ACTIVE')
+    if event=='schedule':
+        if not slot_for(cfg,now):return
+        selected=[slot_for(cfg,now)]
+    else:
+        selected=cfg['slots']
+    # Push/manual dry run only prepares previews and validates accounts, never publishes.
+    live=event=='schedule'
+    ledger,sha=old.read(LEDGER);campaigns=ledger.setdefault('campaigns',{})
+    def save():
+        nonlocal sha
+        ledger.update(checked_at_utc=dt.datetime.now(dt.timezone.utc).isoformat(),run_id=os.getenv('GITHUB_RUN_ID'))
+        sha=old.write(LEDGER,ledger,sha)
+    try:index(cfg,day)
+    except c.Block as e:
+        ledger['status']=str(e);save();print('BLOCKED',str(e));return
+    tokens=c.system_page_tokens(os.getenv('CASE247_META_SYSTEM_USER_TOKEN'),{d['page_id'] for d in cfg['channels']})
+    for d in cfg['channels']:c.identity(tokens[d['page_id']],d['page_id'],d['id'] if d['network']=='instagram' else None)
+    ledger.update(status='PREFLIGHT_OK',catalog_status=catalog_state(day),verified_channels=5,live=live)
+    for slot in selected:
+        key,title,body,angle,plan=build(cfg,slot,day)
+        # Today's already verified pilot is the educational slot, not a ninth daily post.
+        if day.isoformat()=='2026-12-12' and slot['hour']==10:
+            previous,_=old.read(f.LEDGER)
+            prior=previous.get('campaigns',{}).get(day.isoformat(),{}).get('rows',{})
+            if count(prior)==5:
+                campaigns[key]={'status':'PRIOR_PILOT_VERIFIED','rows':prior,'source_ledger':f.LEDGER}
+                save();continue
+        graphic=render(title,body,angle,slot['label'])
+        url=asset_url(key,graphic)
+        existing=campaigns.get(key)
+        if existing:
+            c.need(existing.get('plan')==plan and existing.get('image_url')==url,'FROZEN_PLAN_CHANGED')
+            campaign=existing
+        else:
+            campaign=campaigns[key]={'plan':plan,'image_url':url,'status':'PREPARED','rows':{d['id']:{'id':d['id'],'network':d['network'],'stato':'PRONTO','post_id':None} for d in plan}}
+        rows=campaign['rows']
+        if not live:save();continue
+        if not public_ready(url,graphic):
+            campaign['status']='WAITING_PUBLIC_MEDIA';save();continue
+        for d in plan:
+            if rows[d['id']]['stato']=='PUBBLICATO':continue
+            local=dt.datetime.now(ROME)
+            c.need(local.date()==day and local.hour==slot['hour'],'SLOT_EXPIRED')
+            try:f.publish(d,rows[d['id']],tokens[d['page_id']],[url],save)
+            except c.Limit:raise
+            except c.Block as e:
+                rows[d['id']]['errore']=str(e);save()
+            time.sleep(5)
+        campaign['status']='COMPLETATO' if count(rows)==5 else 'PARZIALE'
+        save()
+    ledger['verified_today']=sum(count(v.get('rows',{})) for k,v in campaigns.items() if k.startswith(day.isoformat()+'-'))
+    ledger['status']='LIVE_CYCLE_DONE' if live else 'PREVIEWS_PREPARED'
+    save();print('VERIFIED_TODAY',ledger['verified_today'])
+if __name__=='__main__':
+    try:main()
+    except c.Block as exc:print('::error::'+str(exc));raise SystemExit(1)

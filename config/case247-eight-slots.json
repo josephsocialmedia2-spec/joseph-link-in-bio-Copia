@@ -1,0 +1,332 @@
+{
+  "schema_version": 1,
+  "enabled": true,
+  "start_date": "2026-12-12",
+  "approval": "Owner approved eight editorial slots on five already verified CASE247 channels.",
+  "timezone": "Europe/Rome",
+  "slots": [
+    {
+      "hour": 8,
+      "label": "Catalogo del mattino",
+      "kind": "catalogo",
+      "topics": [
+        [
+          "Cerchi casa? Parti dalle priorità",
+          "Prima di consultare gli annunci, definisci budget, Comune, spazi indispensabili e disponibilità di parcheggio."
+        ],
+        [
+          "Casa e collegamenti",
+          "Verifica il tragitto quotidiano verso lavoro, scuola e servizi prima di scegliere una zona."
+        ],
+        [
+          "Appartamento o casa indipendente?",
+          "Confronta spese ricorrenti, manutenzione, spazi esterni e autonomia."
+        ],
+        [
+          "Spazi che funzionano",
+          "Valuta la distribuzione degli ambienti, non soltanto la superficie dichiarata."
+        ],
+        [
+          "Balcone, terrazzo o giardino",
+          "Definisci quanto spazio esterno ti serve davvero e come lo useresti."
+        ],
+        [
+          "La prima visita",
+          "Prepara una lista di domande e verifica la corrispondenza tra descrizione e immobile."
+        ],
+        [
+          "Budget di acquisto",
+          "Considera anche imposte, costi tecnici, finanziamento ed eventuali interventi."
+        ]
+      ]
+    },
+    {
+      "hour": 10,
+      "label": "Educazione immobiliare",
+      "kind": "educazione",
+      "topics": [
+        [
+          "Preparare la vendita",
+          "Raccogli i documenti e organizza le informazioni dell'immobile prima di iniziare la promozione."
+        ],
+        [
+          "Fotografie efficaci",
+          "Ordina gli ambienti e valorizza la luce naturale. Le immagini devono rappresentare fedelmente la casa."
+        ],
+        [
+          "Prezzo richiesto e valore",
+          "Il prezzo pubblicato non coincide necessariamente con il valore di mercato."
+        ],
+        [
+          "Planimetria e stato dei luoghi",
+          "Confronta la documentazione con gli ambienti reali, rivolgendoti a un tecnico per eventuali difformità."
+        ],
+        [
+          "Tempi di vendita",
+          "Una strategia promozionale dovrebbe prevedere verifiche periodiche dell'interesse raccolto."
+        ],
+        [
+          "Una descrizione utile",
+          "Indica caratteristiche verificabili e separa le informazioni certe dalle ipotesi."
+        ],
+        [
+          "Organizzare le visite",
+          "Raccogli le esigenze dei visitatori e definisci un calendario sostenibile."
+        ]
+      ]
+    },
+    {
+      "hour": 12,
+      "label": "Acquisizione proprietari",
+      "kind": "acquisizione",
+      "topics": [
+        [
+          "Stai pensando di vendere?",
+          "Raccontaci in quale Comune si trova l'immobile e quale obiettivo vuoi raggiungere."
+        ],
+        [
+          "Una casa da valorizzare",
+          "Se hai un immobile che non utilizzi, considera le diverse opzioni con professionisti abilitati."
+        ],
+        [
+          "Un progetto di vendita",
+          "Prima di decidere, chiarisci tempi, esigenze familiari e priorità economiche."
+        ],
+        [
+          "Presentare meglio la tua casa",
+          "Una comunicazione ordinata può aiutare gli interessati a capire cosa stai proponendo."
+        ],
+        [
+          "Valutare le alternative",
+          "Se stai pensando a un cambio casa, confronta le possibilità prima di scegliere una strategia."
+        ],
+        [
+          "Vendere con organizzazione",
+          "Definisci i passaggi da affrontare: documenti, presentazione, promozione e confronto con l'agenzia."
+        ],
+        [
+          "Il territorio conta",
+          "Conoscere servizi, collegamenti e caratteristiche della zona aiuta a presentare meglio un immobile."
+        ]
+      ]
+    },
+    {
+      "hour": 14,
+      "label": "Mutui, notai e documenti",
+      "kind": "documenti",
+      "topics": [
+        [
+          "Preparare un incontro sul mutuo",
+          "Organizza le informazioni su redditi, risparmi e spese. Le condizioni del finanziamento vanno verificate con un consulente abilitato."
+        ],
+        [
+          "Documenti prima dell'acquisto",
+          "Chiedi al professionista incaricato quali documenti servono per verificare l'immobile e preparare l'atto."
+        ],
+        [
+          "Il notaio nell'acquisto",
+          "Confrontati con il notaio sulle verifiche e sui costi dell'atto prima di assumere impegni."
+        ],
+        [
+          "Attestazione energetica",
+          "Chiedi al tecnico competente quali informazioni energetiche sono disponibili e quali verifiche occorrono."
+        ],
+        [
+          "Una proposta consapevole",
+          "Prima della firma, chiarisci condizioni, scadenze e importi con il professionista che ti assiste."
+        ],
+        [
+          "Spese oltre il prezzo",
+          "Predisponi un prospetto dei costi accessori da verificare con banca, notaio e agenzia."
+        ],
+        [
+          "Acquistare e ristrutturare",
+          "Valuta separatamente il costo dell'immobile e il budget dei lavori con tecnici qualificati."
+        ]
+      ]
+    },
+    {
+      "hour": 16,
+      "label": "Proposte dal catalogo",
+      "kind": "catalogo",
+      "topics": [
+        [
+          "Confronta le proposte",
+          "Apri le schede del catalogo e confronta posizione, caratteristiche e condizioni direttamente con l'agenzia."
+        ],
+        [
+          "La zona giusta per te",
+          "Confronta più comuni vicini prima di restringere la ricerca."
+        ],
+        [
+          "Cerca una casa da personalizzare",
+          "Verifica gli interventi necessari con un tecnico prima di stimare il budget."
+        ],
+        [
+          "Famiglia e spazi",
+          "Metti a confronto le esigenze di oggi e quelle dei prossimi anni."
+        ],
+        [
+          "Cercare una soluzione più piccola",
+          "Valuta accessibilità, costi di gestione e vicinanza ai servizi."
+        ],
+        [
+          "Casa e lavoro",
+          "Pensa a collegamenti, connettività e spazi dedicati alle attività quotidiane."
+        ],
+        [
+          "La ricerca su misura",
+          "Indica tipologia, zona e budget per orientare la ricerca nel catalogo."
+        ]
+      ]
+    },
+    {
+      "hour": 18,
+      "label": "Mercato immobiliare locale",
+      "kind": "mercato",
+      "topics": [
+        [
+          "Leggere il mercato locale",
+          "Confronta fonti, periodo di riferimento e tipologie immobiliari. Un singolo prezzo non rappresenta un intero Comune."
+        ],
+        [
+          "Quotazioni e prezzi richiesti",
+          "Le quotazioni di zona e i prezzi degli annunci hanno significati diversi. Usali come strumenti di orientamento."
+        ],
+        [
+          "Il confronto tra immobili",
+          "Confronta immobili simili per posizione, condizioni e caratteristiche, evitando conclusioni da campioni troppo piccoli."
+        ],
+        [
+          "Domanda e offerta",
+          "Il numero di annunci disponibili non indica da solo quante compravendite siano concluse."
+        ],
+        [
+          "Il valore della posizione",
+          "Servizi, accessibilità e caratteristiche del contesto possono incidere sull'interesse per un'abitazione."
+        ],
+        [
+          "Mercato e credito",
+          "L'accessibilità del finanziamento è una delle variabili da considerare, senza presumere condizioni valide per tutti."
+        ],
+        [
+          "Un report da leggere con metodo",
+          "Controlla la data dei dati e distingui le statistiche dalle informazioni del singolo immobile."
+        ]
+      ]
+    },
+    {
+      "hour": 20,
+      "label": "Valutazione immobiliare",
+      "kind": "valutazione",
+      "topics": [
+        [
+          "Quanto può valere la tua casa?",
+          "Una valutazione richiede informazioni attendibili e un confronto con il mercato. Richiedi un confronto con l'agenzia."
+        ],
+        [
+          "Il primo passo della valutazione",
+          "Indica Comune, tipologia e caratteristiche generali; un professionista potrà approfondire."
+        ],
+        [
+          "Ristrutturazione e valore",
+          "Lo stato di manutenzione va valutato insieme alle caratteristiche dell'immobile e al contesto."
+        ],
+        [
+          "Prezzo e strategia",
+          "Una valutazione professionale aiuta a ragionare sulla strategia di presentazione e promozione."
+        ],
+        [
+          "Confrontare prima di decidere",
+          "Non basarti su un singolo annuncio per stimare il valore della tua abitazione."
+        ],
+        [
+          "Un immobile ereditato",
+          "Se devi decidere cosa fare di una casa, valuta le opzioni e chiedi supporto ai professionisti competenti."
+        ],
+        [
+          "Rivedere un prezzo",
+          "Se una casa riceve poco interesse, confronta presentazione, posizionamento e dati disponibili con l'agenzia."
+        ]
+      ]
+    },
+    {
+      "hour": 21,
+      "label": "Vetrina immobiliare serale",
+      "kind": "catalogo",
+      "topics": [
+        [
+          "La tua prossima casa",
+          "Consulta le proposte ufficiali e segnala all'agenzia quelle che rispondono alle tue esigenze."
+        ],
+        [
+          "Vivere in Valle di Susa",
+          "Ragiona sulle caratteristiche del luogo in cui desideri vivere, oltre a quelle della casa."
+        ],
+        [
+          "Una visita ben preparata",
+          "Seleziona le proposte che ti interessano e annota le verifiche da fare durante la visita."
+        ],
+        [
+          "La casa per il tuo progetto",
+          "Definisci le caratteristiche irrinunciabili e quelle su cui puoi essere flessibile."
+        ],
+        [
+          "Scopri le opportunità",
+          "Consulta il catalogo e chiedi conferma di disponibilità e condizioni prima di programmare una visita."
+        ],
+        [
+          "La scelta del Comune",
+          "Confronta servizi, trasporti e distanze rispetto alle tue necessità."
+        ],
+        [
+          "Riparti dalla ricerca",
+          "Aggiorna le tue preferenze e comunica all'agenzia cosa stai cercando."
+        ]
+      ]
+    }
+  ],
+  "weekly_angles": [
+    "Qual è la tua priorità?",
+    "Quale aspetto vuoi approfondire?",
+    "Quale informazione ti manca per decidere?",
+    "Quale criterio useresti per confrontare le alternative?"
+  ],
+  "catalog_url": "https://josephsocialmedia2-spec.github.io/joseph-link-in-bio-Copia/immobili/",
+  "market_url": "https://josephsocialmedia2-spec.github.io/joseph-link-in-bio-Copia/osservatorio/2026-12/",
+  "contact": "https://wa.me/393713708294",
+  "site": "https://www.josephdigitalstrategist.com/",
+  "channels": [
+    {
+      "id": "1402024242991896",
+      "page_id": "1402024242991896",
+      "network": "facebook",
+      "locality": "Valle di Susa"
+    },
+    {
+      "id": "17841415827906266",
+      "page_id": "1402024242991896",
+      "network": "instagram",
+      "locality": "Valle di Susa"
+    },
+    {
+      "id": "1369886826218533",
+      "page_id": "1369886826218533",
+      "network": "facebook",
+      "locality": "Avigliana"
+    },
+    {
+      "id": "1382063551667161",
+      "page_id": "1382063551667161",
+      "network": "facebook",
+      "locality": "Almese"
+    },
+    {
+      "id": "1501277173066343",
+      "page_id": "1501277173066343",
+      "network": "facebook",
+      "locality": "Villar Dora"
+    }
+  ],
+  "policy": "Max 8 slots daily per verified channel; each slot only in its Rome hour; no stale backfill; generic catalog navigation if listing availability or APE unverified; no invented statistics; no reuse after 28 days until editorial library refreshed."
+}

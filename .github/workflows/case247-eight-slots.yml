@@ -1,0 +1,41 @@
+name: CASE247 eight editorial slots
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/case247-eight-slots.yml'
+      - 'scripts/case247_eight_slots.py'
+      - 'scripts/test_case247_eight_slots.py'
+      - 'config/case247-eight-slots.json'
+  schedule:
+    - cron: '7,37 6-20 * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: case247-b2b-meta-publisher
+  cancel-in-progress: false
+jobs:
+  publish:
+    if: github.repository == 'josephsocialmedia2-spec/joseph-link-in-bio-Copia' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: main
+      - name: Install free graphics library
+        run: python3 -m pip install --disable-pip-version-check Pillow==11.3.0
+      - name: Test offline
+        run: |
+          python3 scripts/test_case247_cloud.py
+          python3 scripts/test_case247_b2b_publish.py
+          python3 scripts/test_case247_five_live.py
+          python3 scripts/test_case247_eight_slots.py
+      - name: Prepare or publish current slot only
+        env:
+          GH_TOKEN: ${{ github.token }}
+          CASE247_META_SYSTEM_USER_TOKEN: ${{ secrets.CASE247_META_SYSTEM_USER_TOKEN }}
+          OTHER_B2B: ${{ vars.CASE247_B2B_SCHEDULE }}
+          OTHER_TERRITORY: ${{ vars.CASE247_TERRITORIAL_LIVE }}
+        run: python3 scripts/case247_eight_slots.py
