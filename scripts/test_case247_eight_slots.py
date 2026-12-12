@@ -75,7 +75,7 @@ class Safety(unittest.TestCase):
             seen.append(str(text).lower())
             return original(draw,xy,text,*args,**kwargs)
         with patch.object(e.design.ImageDraw.ImageDraw,'text',record):
-            e.render('Stai pensando di vendere?','Raccontaci il tuo progetto.','Priorità','Interno','Scrivici per vendere',Image.new('RGB',(650,650),'#93bacd'))
+            e.render('Stai pensando di vendere?','Raccontaci il tuo progetto.','Priorità','Interno','Scrivici per vendere',Image.new('RGB',(650,650),'#93bacd'),self.product)
         joined=' '.join(seen)
         self.assertNotIn('joseph',joined)
         self.assertNotIn('digital strategist',joined)
