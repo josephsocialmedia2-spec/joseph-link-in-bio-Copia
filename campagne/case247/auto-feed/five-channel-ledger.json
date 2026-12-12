@@ -99,15 +99,17 @@
         "1501277173066343": {
           "id": "1501277173066343",
           "network": "facebook",
-          "stato": "DA_VERIFICARE",
+          "stato": "PUBBLICATO",
           "post_id": "1501277173066343_122109265257567896",
-          "preflight": "VERIFIED"
+          "preflight": "VERIFIED",
+          "permalink": "https://www.facebook.com/122109265275567896/posts/122109265257567896",
+          "errore": null
         }
       }
     }
   },
   "status": "PREFLIGHT_OK",
   "dry_run": false,
-  "checked_at_utc": "2026-12-12T05:27:33.707846+00:00",
+  "checked_at_utc": "2026-12-12T05:27:35.317650+00:00",
   "run_id": "48936132006"
 }
