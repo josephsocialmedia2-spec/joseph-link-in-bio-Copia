@@ -40,7 +40,7 @@ def catalog_state(day):
         if not verified.get('items'):return 'NO_VERIFIED_LISTINGS'
         return 'VERIFIED_REGISTER_REQUIRES_INDIVIDUAL_VALIDATION'
     except (OSError,ValueError,KeyError,TypeError):return 'CATALOG_UNAVAILABLE'
-def build(cfg,slot,day):
+def build(cfg,slot,day,photo_info=None):
     title,body,angle=choose(cfg,slot,day)
     key=day.isoformat()+'-'+str(slot['hour']).zfill(2)
     extra=''
@@ -48,7 +48,7 @@ def build(cfg,slot,day):
         extra='\n\nConsulta il catalogo ufficiale; disponibilità e condizioni sono da confermare con l’agenzia: '+cfg['catalog_url']
     elif slot['kind']=='mercato':
         extra='\n\nFonti e approfondimenti: '+cfg['market_url']
-    credit=design.photo_caption(design.photo_info(slot['hour'],day))
+    credit=design.photo_caption(photo_info if photo_info is not None else design.photo_info(slot['hour'],day))
     footer='\n\n'+cfg['graphics_cta'][str(slot['hour'])]+'. '+angle+' Scrivici: '+cfg['contact']+'\n'+cfg['site']+'\n\nCASE IN PUBBLICITÀ 24/7 · Marketing e comunicazione immobiliare. Mediazione riservata ai professionisti abilitati.\n\n'+credit
     plan=[dict(d,content_id='CASE247-SLOT-'+key+'-'+d['id'],caption=d['locality']+' | '+title+'\n\n'+body+extra+footer) for d in cfg['channels']]
     return key,title,body,angle,plan
@@ -113,7 +113,7 @@ def main():
     for d in cfg['channels']:c.identity(tokens[d['page_id']],d['page_id'],d['id'] if d['network']=='instagram' else None)
     ledger.update(status='PREFLIGHT_OK',graphics_revision=design.REV,catalog_status=catalog_state(day),verified_channels=5,live=live)
     for slot in selected:
-        key,title,body,angle,plan=build(cfg,slot,day)
+        key=day.isoformat()+'-'+str(slot['hour']).zfill(2)
         # Today's already verified pilot is the educational slot, not a ninth daily post.
         if day.isoformat()=='2026-12-12' and slot['hour']==10:
             previous,_=old.read(f.LEDGER)
@@ -126,16 +126,17 @@ def main():
         if existing and existing.get('graphics_revision')!=design.REV and not replaceable(existing):
             existing['status']='LEGACY_ATTEMPT_REVIEW_REQUIRED';save();continue
         photo_info=design.photo_info(slot['hour'],day)
+        key,title,body,angle,plan=build(cfg,slot,day,photo_info)
         photo=design.get_photo(photo_info)
         graphic=render(title,body,angle,slot['label'],cfg['graphics_cta'][str(slot['hour'])],photo)
         url=asset_url(key,graphic)
         existing=campaigns.get(key)
-        if existing and existing.get('graphics_revision')==design.REV:
+        if existing and existing.get('graphics_revision')==design.REV and not replaceable(existing):
             c.need(existing.get('plan')==plan and existing.get('image_url')==url,'FROZEN_PLAN_CHANGED')
             campaign=existing
         else:
             c.need(not existing or replaceable(existing),'CANNOT_REPLACE_ATTEMPTED_QUEUE')
-            campaign=campaigns[key]={'plan':plan,'image_url':url,'status':'PREPARED','graphics_revision':design.REV,'photo_source':photo_info['origin'],'superseded_image_url':existing.get('image_url') if existing else None,'rows':{d['id']:{'id':d['id'],'network':d['network'],'stato':'PRONTO','post_id':None} for d in plan}}
+            campaign=campaigns[key]={'plan':plan,'image_url':url,'status':'PREPARED','graphics_revision':design.REV,'photo_source':photo_info['origin'],'source_image_url':photo_info['url'],'source_image_position':1,'source_product_id':photo_info['product_id'],'superseded_image_url':existing.get('image_url') if existing else None,'rows':{d['id']:{'id':d['id'],'network':d['network'],'stato':'PRONTO','post_id':None} for d in plan}}
         rows=campaign['rows']
         delivered=delivery_url(url,graphic)
         campaign['media_verified']=bool(delivered)

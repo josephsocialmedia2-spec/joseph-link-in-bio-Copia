@@ -6,7 +6,11 @@ os.environ.setdefault('GITHUB_REPOSITORY','test/repo')
 os.environ.setdefault('GH_TOKEN','test-only')
 import case247_eight_slots as e
 class Safety(unittest.TestCase):
-    def setUp(self):self.cfg=json.loads(e.CFG.read_text())
+    def setUp(self):
+        self.cfg=json.loads(e.CFG.read_text())
+        self.products=[{'id':i,'handle':'casa-'+str(i),'title':'Casa '+str(i),'variants':[{'available':True}],'images':[{'position':2,'src':'https://cdn.shopify.com/s/files/1/0940/8662/7655/files/second.jpg'},{'position':1,'src':'https://cdn.shopify.com/s/files/1/0940/8662/7655/files/first-'+str(i)+'.jpg'}]} for i in range(1,13)]
+        mock=patch.object(e.design,'live_inventory',return_value=self.products)
+        mock.start();self.addCleanup(mock.stop)
     def test_schedule(self):
         e.validate(self.cfg)
         self.assertEqual(e.slot_for(self.cfg,dt.datetime(2026,12,13,8))['hour'],8)
@@ -54,7 +58,7 @@ class Safety(unittest.TestCase):
         day=dt.date.fromisoformat(self.cfg['start_date'])
         for slot in self.cfg['slots']:
             *_,plan=e.build(self.cfg,slot,day)
-            self.assertTrue(all('Immagine illustrativa' in d['caption'] and 'Unsplash' in d['caption'] for d in plan))
+            self.assertTrue(all('Prima foto della scheda ufficiale' in d['caption'] and 'https://lasacraimmobiliare.it/products/' in d['caption'] for d in plan))
         self.assertGreater(e.design.logo().width,200)
     def test_internal_label_does_not_change_graphic(self):
         photo=Image.new('RGB',(650,650),'#93bacd')
@@ -78,5 +82,26 @@ class Safety(unittest.TestCase):
         self.assertNotIn('http',joined)
         self.assertIn('immobiliare la sacra',joined)
         self.assertIn('371 370 8294',joined)
+    def test_exact_first_position_and_no_fallback(self):
+        product=self.products[0]
+        self.assertTrue(e.design.first_photo(product)['url'].endswith('first-1.jpg'))
+        product['images'][1]['src']='https://images.unsplash.com/invalid.jpg'
+        self.assertIsNone(e.design.first_photo(product))
+    def test_missing_first_position(self):
+        product=self.products[0]
+        product['images'].pop()
+        self.assertIsNone(e.design.first_photo(product))
+    def test_not_available_or_sold(self):
+        product=self.products[0]
+        product['title']='Casa venduta'
+        self.assertIsNone(e.design.first_photo(product))
+    def test_eight_distinct_first_photos(self):
+        day=dt.date.fromisoformat(self.cfg['start_date'])
+        photos=[e.design.photo_info(h,day) for h in e.HOURS]
+        self.assertEqual(len({p['product_id'] for p in photos}),8)
+        self.assertTrue(all(p['position']==1 for p in photos))
+    def test_no_external_source(self):
+        with self.assertRaises(e.c.Block):
+            e.design.photo_info(8,dt.date.today(),[])
 if __name__=='__main__':unittest.main()
 

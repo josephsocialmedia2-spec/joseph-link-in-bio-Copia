@@ -1,26 +1,74 @@
 """La Sacra premium layout — deterministic and free; no synthetic listing photos."""
-import base64, io, re, functools, urllib.request as http
+import base64, io, re, functools, json, hashlib, urllib.request as http
 from pathlib import Path
 from urllib.parse import quote,urlsplit
 from PIL import Image, ImageDraw, ImageFont, ImageOps
 import case247_cloud as c
 import case247_b2b_publish as old
 
-REV='LA_SACRA_PREMIUM_V4'
+REV='LA_SACRA_PREMIUM_V5'
 LOGO=Path('gestione/volantini-premium/branding-logo.js')
-BANK='campagne/case247/auto-feed/sacra-photo-bank/'
-PHOTOS=[["casa","1766603636700-e9d80473f40f","Alef Morais","https://unsplash.com/photos/modern-house-with-large-windows-and-a-green-lawn-d2hYqpR0YS0"],["interni","1767257919396-ede513c060af","MChe Lee","https://unsplash.com/photos/sunlight-streams-across-a-modern-living-room-with-couch-Q0aniuqk4zU"],["chiavi","1758523671285-9ff3f4e0ff38","Vitaly Gariev","https://unsplash.com/photos/couple-happily-moving-into-a-new-home-x8l4lN6-xd0"],["mutuo","1724304406928-c43b01912fa1","Jakub Żerdzicki","https://unsplash.com/photos/house-key-and-calculator-for-real-estate-RVk8EwpRwNs"],["documenti","1759429255330-51145b170dad","Jakub Żerdzicki","https://unsplash.com/photos/folder-with-house-drawings-and-keys-miniature-houses-sCV3336RlIw"],["analisi","1772588627327-1eeddcf73c11","Kelly Sikkema","https://unsplash.com/photos/person-reviewing-documents-with-calculator-and-laptop-0oZpRxG5Hkk"]]
-BY_HOUR={8:[0,1,2],10:[4,0,1],12:[0,2,4],14:[3,4,5],16:[1,0,2],18:[5,4,3],20:[4,3,0],21:[2,1,0]}
+SOURCE='https://lasacraimmobiliare.it'
+BANK='campagne/case247/auto-feed/sacra-first-photo-bank/'
+HOURS=(8,10,12,14,16,18,20,21)
+STORE_PATH='/s/files/1/0940/8662/7655/'
 NAVY='#102740'; BLUE='#006ba8'; RED='#d71920'; INK='#182d41'
 BOLD='/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf'
 REG='/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf'
 
-def photo_info(hour, day):
-    indices=BY_HOUR[hour]
-    p=PHOTOS[indices[(day.toordinal()+hour)%len(indices)]]
-    return dict(key=p[0],url='https://images.unsplash.com/photo-'+p[1]+'?auto=format&fit=crop&fm=jpg&q=85&w=1600',credit=p[2]+' / Unsplash',origin=p[3],license='Unsplash License (commercial reuse)')
+def allowed_image(url):
+    u=urlsplit(url)
+    return u.scheme=='https' and u.hostname=='cdn.shopify.com' and u.path.startswith(STORE_PATH) and not u.username and not u.password and u.port is None
+
+def first_photo(product):
+    images=product.get('images') or []
+    if not images:return None
+    # Explicit Shopify position controls order; no search for a second usable photo.
+    if all(isinstance(im.get('position'),int) for im in images):
+        images=sorted(images,key=lambda im:im['position'])
+        if images[0]['position']!=1:return None
+    first=images[0]
+    url=first.get('src') or ''
+    if not allowed_image(url):return None
+    handle=product.get('handle','')
+    if not re.fullmatch(r'[a-z0-9][a-z0-9-]*',handle):return None
+    title=product.get('title','')
+    tags=product.get('tags') or []
+    status=(title+' '+(' '.join(tags) if isinstance(tags,list) else str(tags))).casefold()
+    if any(w in status for w in ('venduto','in trattativa','riservato','non disponibile','affitto','locazione','terreno','capannone','negozio','magazzino','ufficio','commerciale','attività')):return None
+    if not any(v.get('available') is True for v in product.get('variants',[])):return None
+    pid=str(product.get('id',''))
+    if not pid.isdigit():return None
+    return dict(key=pid+'-'+hashlib.sha256(url.encode()).hexdigest()[:20],url=url,origin=SOURCE+'/products/'+handle,product_id=pid,title=title,position=1,credit='Immobiliare La Sacra')
+
+@functools.lru_cache(maxsize=1)
+def live_inventory():
+    products=[]
+    seen=set()
+    for page in range(1,11):
+        url=SOURCE+'/products.json?limit=250&page='+str(page)
+        req=http.Request(url,headers={'User-Agent':'Case247-Partner-Catalog/1.0','Accept':'application/json'})
+        try:
+            with http.build_opener(c.NoRedirect).open(req,timeout=45) as response:
+                batch=json.load(response).get('products')
+        except (OSError,ValueError,AttributeError):raise c.Block('OFFICIAL_CATALOG_UNAVAILABLE')
+        c.need(isinstance(batch,list),'OFFICIAL_CATALOG_INVALID')
+        if not batch:break
+        ids=tuple(str(x.get('id')) for x in batch)
+        c.need(ids not in seen,'OFFICIAL_CATALOG_REPEATED_PAGE');seen.add(ids)
+        products.extend(batch)
+        if len(batch)<250:break
+    else:raise c.Block('OFFICIAL_CATALOG_PAGINATION_LIMIT')
+    return products
+
+def photo_info(hour,day,products=None):
+    if products is None:products=live_inventory()
+    candidates=sorted([p for product in products if (p:=first_photo(product))],key=lambda p:p['product_id'])
+    c.need(len(candidates)>=8,'OFFICIAL_FIRST_PHOTOS_INSUFFICIENT')
+    return candidates[(day.toordinal()*8+HOURS.index(hour))%len(candidates)]
+
 def photo_caption(info):
-    return 'Immagine illustrativa, non riferita a un immobile in vendita. Foto: '+info['credit']+'; licenza Unsplash License; fonte '+info['origin']
+    return 'Foto di un immobile del catalogo Immobiliare La Sacra, utilizzata per illustrare il tema del post. Prima foto della scheda ufficiale: '+info['origin']+'. Disponibilità e condizioni da confermare con l’agenzia.'
 @functools.lru_cache(maxsize=1)
 def logo():
     encoded=re.search(r'data:image/png;base64,([A-Za-z0-9+/=]+)',LOGO.read_text(encoding='utf-8'))
@@ -30,6 +78,7 @@ def logo():
     return im
 
 def get_photo(info):
+    c.need(info.get('position')==1 and allowed_image(info['url']) and info['origin'].startswith(SOURCE+'/products/'),'OFFICIAL_FIRST_PHOTO_REQUIRED')
     path=BANK+info['key']+'.jpg'
     endpoint=old.API+quote(path,safe='/')
     try:
@@ -37,18 +86,18 @@ def get_photo(info):
         raw=base64.b64decode(stored['content'])
     except RuntimeError as e:
         if str(e)!='GitHub API HTTP 404':raise
-        c.need(urlsplit(info['url']).hostname=='images.unsplash.com','PHOTO_HOST')
+        c.need(allowed_image(info['url']),'PHOTO_HOST')
         with http.build_opener(c.NoRedirect).open(http.Request(info['url'],headers={'User-Agent':'CASE247 editorial graphics'}),timeout=30) as resp:
-            c.need(resp.headers.get_content_type()=='image/jpeg','PHOTO_TYPE')
+            c.need(resp.headers.get_content_type() in ('image/jpeg','image/png','image/webp'),'PHOTO_TYPE')
             raw=resp.read(8_000_001)
         c.need(len(raw)<=8_000_000,'PHOTO_SIZE')
         source=ImageOps.exif_transpose(Image.open(io.BytesIO(raw))).convert('RGB')
-        c.need(min(source.size)>=500,'PHOTO_TOO_SMALL')
+        c.need(min(source.size)>=240,'PHOTO_TOO_SMALL')
         source.thumbnail((1600,1600))
         out=io.BytesIO();source.save(out,format='JPEG',quality=90,optimize=True);raw=out.getvalue()
         old.call(endpoint,'PUT',{'message':'CASE247: licensed editorial photo '+info['key'],'content':base64.b64encode(raw).decode(),'branch':'main'},old.GH,True)
     im=Image.open(io.BytesIO(raw)).convert('RGB')
-    c.need(min(im.size)>=500,'PHOTO_TOO_SMALL')
+    c.need(min(im.size)>=240,'PHOTO_TOO_SMALL')
     return im
 
 @functools.lru_cache(maxsize=128)
@@ -90,7 +139,7 @@ def render(title,body,angle,label,cta,photo,logo_image=None):
     im.paste(pic,(558,525),mask)
     d.rectangle((44,529,50,1006),fill=BLUE)
     block(d,body,(70,540,459,453),40,30,False,INK)
-    d.text((1038,1032),'Immagine illustrativa',font=font(18),fill='#54677a',anchor='ra')
+    d.text((1038,1032),'Foto dal catalogo La Sacra',font=font(18),fill='#54677a',anchor='ra')
     d.rounded_rectangle((40,1070,1040,1218),radius=29,fill=BLUE)
     d.ellipse((64,1092,168,1196),fill='#17864d',outline='white',width=4)
     d.text((116,1144),'WA',font=font(31,True),fill='white',anchor='mm')
