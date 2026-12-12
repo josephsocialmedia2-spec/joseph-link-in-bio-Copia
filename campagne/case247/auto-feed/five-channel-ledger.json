@@ -62,8 +62,8 @@
         "1402024242991896": {
           "id": "1402024242991896",
           "network": "facebook",
-          "stato": "INTENT",
-          "post_id": null,
+          "stato": "DA_VERIFICARE",
+          "post_id": "1402024242991896_122118888123539346",
           "preflight": "VERIFIED"
         },
         "17841415827906266": {
@@ -99,6 +99,6 @@
   },
   "status": "PREFLIGHT_OK",
   "dry_run": false,
-  "checked_at_utc": "2026-12-12T05:26:23.303411+00:00",
+  "checked_at_utc": "2026-12-12T05:26:28.956388+00:00",
   "run_id": "48936132006"
 }
