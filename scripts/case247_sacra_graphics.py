@@ -35,7 +35,7 @@ def first_photo(product):
     title=product.get('title','')
     tags=product.get('tags') or []
     status=(title+' '+(' '.join(tags) if isinstance(tags,list) else str(tags))).casefold()
-    if any(w in status for w in ('venduto','in trattativa','riservato','non disponibile','affitto','locazione','terreno','capannone','negozio','magazzino','ufficio','commerciale','attività')):return None
+    if any(w in status for w in ('venduto','venduta','venduti','vendute','in trattativa','riservato','riservata','non disponibile','affitto','locazione','terreno','capannone','negozio','magazzino','ufficio','commerciale','attività')):return None
     if not any(v.get('available') is True for v in product.get('variants',[])):return None
     pid=str(product.get('id',''))
     if not pid.isdigit():return None
