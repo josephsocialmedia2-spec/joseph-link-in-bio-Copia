@@ -6,7 +6,7 @@ from PIL import Image, ImageDraw, ImageFont, ImageOps
 import case247_cloud as c
 import case247_b2b_publish as old
 
-REV='LA_SACRA_PREMIUM_V2'
+REV='LA_SACRA_PREMIUM_V3'
 LOGO=Path('gestione/volantini-premium/branding-logo.js')
 BANK='campagne/case247/auto-feed/sacra-photo-bank/'
 PHOTOS=[["casa","1766603636700-e9d80473f40f","Alef Morais","https://unsplash.com/photos/modern-house-with-large-windows-and-a-green-lawn-d2hYqpR0YS0"],["interni","1767257919396-ede513c060af","MChe Lee","https://unsplash.com/photos/sunlight-streams-across-a-modern-living-room-with-couch-Q0aniuqk4zU"],["chiavi","1758523671285-9ff3f4e0ff38","Vitaly Gariev","https://unsplash.com/photos/couple-happily-moving-into-a-new-home-x8l4lN6-xd0"],["mutuo","1724304406928-c43b01912fa1","Jakub Żerdzicki","https://unsplash.com/photos/house-key-and-calculator-for-real-estate-RVk8EwpRwNs"],["documenti","1759429255330-51145b170dad","Jakub Żerdzicki","https://unsplash.com/photos/folder-with-house-drawings-and-keys-miniature-houses-sCV3336RlIw"],["analisi","1772588627327-1eeddcf73c11","Kelly Sikkema","https://unsplash.com/photos/person-reviewing-documents-with-calculator-and-laptop-0oZpRxG5Hkk"]]
@@ -81,17 +81,15 @@ def render(title,body,angle,label,cta,photo,logo_image=None):
     mark=mark.resize((round(mark.width*factor),round(mark.height*factor)),Image.Resampling.LANCZOS)
     im.paste(mark,((1080-mark.width)//2,36+(208-mark.height)//2),mark)
     d.rectangle((36,253,1044,258),fill=RED)
-    d.rounded_rectangle((40,288,1040,350),radius=18,fill='#e3f1fa')
-    d.rectangle((40,288,50,350),fill=BLUE)
-    block(d,label.upper(),(72,305,940,42),30,22,True,BLUE)
-    end=block(d,title,(44,388,992,206),72,47,True,NAVY)
+    # Rubric labels are internal metadata, never customer-facing text.
+    end=block(d,title,(44,300,992,206),72,47,True,NAVY)
     d.rounded_rectangle((45,end+9,min(320,1040),end+16),radius=3,fill=BLUE)
     # Photo remains prominent; a white text column never overlays busy imagery.
-    pic=ImageOps.fit(photo,(482,410),method=Image.Resampling.LANCZOS,centering=(.5,.5))
-    mask=Image.new('L',pic.size,0);ImageDraw.Draw(mask).rounded_rectangle((0,0,481,409),radius=28,fill=255)
-    im.paste(pic,(558,613),mask)
-    d.rectangle((44,617,50,1006),fill=BLUE)
-    block(d,body,(70,628,459,365),40,30,False,INK)
+    pic=ImageOps.fit(photo,(482,498),method=Image.Resampling.LANCZOS,centering=(.5,.5))
+    mask=Image.new('L',pic.size,0);ImageDraw.Draw(mask).rounded_rectangle((0,0,481,497),radius=28,fill=255)
+    im.paste(pic,(558,525),mask)
+    d.rectangle((44,529,50,1006),fill=BLUE)
+    block(d,body,(70,540,459,453),40,30,False,INK)
     d.text((1038,1032),'Immagine illustrativa',font=font(18),fill='#54677a',anchor='ra')
     d.rounded_rectangle((40,1070,1040,1218),radius=29,fill=BLUE)
     d.ellipse((64,1092,168,1196),fill='#17864d',outline='white',width=4)

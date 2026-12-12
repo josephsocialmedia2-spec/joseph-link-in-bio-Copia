@@ -56,5 +56,11 @@ class Safety(unittest.TestCase):
             *_,plan=e.build(self.cfg,slot,day)
             self.assertTrue(all('Immagine illustrativa' in d['caption'] and 'Unsplash' in d['caption'] for d in plan))
         self.assertGreater(e.design.logo().width,200)
+    def test_internal_label_does_not_change_graphic(self):
+        photo=Image.new('RGB',(650,650),'#93bacd')
+        args=('Stai pensando di vendere?','Raccontaci il tuo progetto.','Qual è la tua priorità?')
+        a=e.render(*args,'Acquisizione proprietari','Scrivici per vendere',photo)
+        b=e.render(*args,'Mutui, notai e documenti','Scrivici per vendere',photo)
+        self.assertEqual(a,b)
 if __name__=='__main__':unittest.main()
 
