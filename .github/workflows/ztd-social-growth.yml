@@ -1,4 +1,4 @@
-name: ZTD Social Growth - read-only metrics
+name: ZTD Social Growth read-only
 on:
   push:
     branches: [main]
@@ -6,31 +6,24 @@ on:
       - 'scripts/ztd_social_growth.py'
       - 'scripts/test_ztd_social_growth.py'
       - 'config/ztd-social-growth.json'
-      - 'gestione/ztd-social-growth/**'
       - '.github/workflows/ztd-social-growth.yml'
   schedule:
-    - cron: '45 21 * * *'
+    - cron: '43 6 * * *'
   workflow_dispatch:
 permissions:
   contents: write
 concurrency:
-  group: ztd-social-growth-metrics
+  group: ztd-social-growth-readonly
   cancel-in-progress: false
 jobs:
-  measure:
-    if: github.repository == 'josephsocialmedia2-spec/joseph-link-in-bio-Copia' && github.ref == 'refs/heads/main'
+  metrics:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v5
         with:
           ref: main
-      - name: Check dashboard JavaScript
-        run: node --check gestione/ztd-social-growth/app.js
-      - name: Test read-only metrics
-        run: python3 scripts/test_ztd_social_growth.py
-      - name: Measure owned channels - no Meta writes
+      - run: python3 scripts/test_ztd_social_growth.py
+      - run: python3 scripts/ztd_social_growth.py
         env:
           GH_TOKEN: ${{ github.token }}
           CASE247_META_SYSTEM_USER_TOKEN: ${{ secrets.CASE247_META_SYSTEM_USER_TOKEN }}
-        run: python3 scripts/ztd_social_growth.py

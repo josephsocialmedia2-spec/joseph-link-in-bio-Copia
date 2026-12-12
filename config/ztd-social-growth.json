@@ -1,31 +1,25 @@
 {
-  "schema": 1,
-  "start_date": "2026-12-12",
-  "goal_days": 30,
-  "target_followers": 500,
-  "budget_eur": 0,
   "channels": [
     {
       "id": "1402024242991896",
       "page_id": "1402024242991896",
       "network": "facebook",
-      "name": "Caseinpubblicita",
       "locality": "Valle di Susa",
-      "url": "https://www.facebook.com/JosephPromoCase"
+      "url": "https://www.facebook.com/JosephPromoCase/",
+      "target": null
     },
     {
       "id": "17841415827906266",
       "page_id": "1402024242991896",
       "network": "instagram",
-      "name": "Caseinpubblicita",
       "locality": "Valle di Susa",
-      "url": "https://www.instagram.com/caseinpubblicita/"
+      "url": "https://www.instagram.com/caseinpubblicita/",
+      "target": null
     },
     {
       "id": "1369886826218533",
       "page_id": "1369886826218533",
       "network": "facebook",
-      "name": "Case in Vendita Avigliana",
       "locality": "Avigliana",
       "url": "https://www.facebook.com/profile.php?id=61597000709278",
       "target": 500
@@ -34,7 +28,6 @@
       "id": "1382063551667161",
       "page_id": "1382063551667161",
       "network": "facebook",
-      "name": "Case in Vendita Almese",
       "locality": "Almese",
       "url": "https://www.facebook.com/profile.php?id=61597100575007",
       "target": 500
@@ -43,16 +36,37 @@
       "id": "1501277173066343",
       "page_id": "1501277173066343",
       "network": "facebook",
-      "name": "Case in Vendita Villar Dora",
       "locality": "Villar Dora",
       "url": "https://www.facebook.com/profile.php?id=61597036888260",
       "target": 500
     }
   ],
-  "daily": {
-    "share_total_max": 3,
-    "group_check_per_town": 1,
-    "relevant_conversations_per_town": 1
-  },
-  "policy": "Read-only follower counts and confirmed own post ledger. No automatic invitations, follows, messages, group membership, comments or shares. Reach and non-public engagement metrics stay in local browser or Meta Business Suite. Null means unavailable, never zero."
+  "goal_days": 30,
+  "activities": [
+    [
+      "09:00",
+      "Controlla follower e copertura"
+    ],
+    [
+      "10:30",
+      "Condividi dalla pagina centrale un contenuto pertinente"
+    ],
+    [
+      "12:30",
+      "Verifica i gruppi locali e le loro regole"
+    ],
+    [
+      "15:00",
+      "Invita contatti reali interessati tramite strumenti Meta"
+    ],
+    [
+      "17:00",
+      "Rispondi alle interazioni e ai messaggi"
+    ],
+    [
+      "19:00",
+      "Registra risultati e attività"
+    ]
+  ],
+  "policy": "Only human-initiated invitations, group participation, comments and shares. No automated engagement, scraping personal profiles, unsolicited mass messaging or purchased followers."
 }
