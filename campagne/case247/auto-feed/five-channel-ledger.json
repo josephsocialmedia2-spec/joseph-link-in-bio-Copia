@@ -108,9 +108,9 @@
       }
     }
   },
-  "status": "PREFLIGHT",
+  "status": "PREFLIGHT_OK",
   "dry_run": true,
-  "checked_at_utc": "2026-12-12T18:28:24.343195+00:00",
+  "checked_at_utc": "2026-12-12T18:28:40.198883+00:00",
   "run_id": "49010113024",
   "verified_count": 5
 }
