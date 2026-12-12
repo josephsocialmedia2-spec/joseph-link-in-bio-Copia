@@ -4,7 +4,7 @@
   "fase": 1,
   "stato": "COLLAUDO",
   "dry_run_richiesto": true,
-  "ultimo_passaggio": "META_INVENTORY",
+  "ultimo_passaggio": "PORTFOLIO_INVENTORY",
   "prossimo": "Verifica token e piano",
   "obiettivo": 50,
   "verificate": 0,
@@ -815,6 +815,12 @@
     {
       "utc": "2026-12-12T05:26:00.766742+00:00",
       "azione": "META_INVENTORY",
+      "ordine": null,
+      "run": "48936131832"
+    },
+    {
+      "utc": "2026-12-12T05:26:02.883964+00:00",
+      "azione": "PORTFOLIO_INVENTORY",
       "ordine": null,
       "run": "48936131832"
     }
