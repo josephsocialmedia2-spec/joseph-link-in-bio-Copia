@@ -2,10 +2,10 @@
   "repository": "josephsocialmedia2-spec/joseph-link-in-bio-Copia",
   "fuso": "Europe/Rome",
   "fase": 1,
-  "stato": "BLOCCATO",
+  "stato": "COLLAUDO",
   "dry_run_richiesto": true,
-  "ultimo_passaggio": "BLOCCATO",
-  "prossimo": "Riconciliare e riprovare solo le voci non verificate",
+  "ultimo_passaggio": "DRY_RUN",
+  "prossimo": "Verifica token e piano",
   "obiettivo": 50,
   "verificate": 0,
   "ultimo_reset": null,
@@ -799,12 +799,18 @@
       "azione": "BLOCCATO",
       "ordine": null,
       "run": "48881519888"
+    },
+    {
+      "utc": "2026-12-12T05:25:42.755705+00:00",
+      "azione": "DRY_RUN",
+      "ordine": null,
+      "run": "48936131832"
     }
   ],
   "avvio_richiesto": "2026-12-11T21:00:00+01:00",
   "cycle": "CASE247-50-001",
   "dry_run": true,
-  "errore": "NEED_50_DESTINATIONS",
+  "errore": null,
   "inventario_meta": {
     "assigned_facebook_count": 4,
     "case247_candidates": [
