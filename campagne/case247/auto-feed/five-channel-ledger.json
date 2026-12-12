@@ -90,7 +90,7 @@
         "1382063551667161": {
           "id": "1382063551667161",
           "network": "facebook",
-          "stato": "PRONTO",
+          "stato": "INTENT",
           "post_id": null,
           "preflight": "VERIFIED"
         },
@@ -106,6 +106,6 @@
   },
   "status": "PREFLIGHT_OK",
   "dry_run": false,
-  "checked_at_utc": "2026-12-12T05:27:04.182276+00:00",
+  "checked_at_utc": "2026-12-12T05:27:11.364243+00:00",
   "run_id": "48936132006"
 }
