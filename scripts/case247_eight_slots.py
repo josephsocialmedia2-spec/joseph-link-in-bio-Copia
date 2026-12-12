@@ -98,6 +98,15 @@ def public_ready(url,graphic):
         with http.build_opener(c.NoRedirect).open(http.Request(url),timeout=20) as res:
             return res.headers.get_content_type()=='image/jpeg' and res.read(len(graphic)+1)==graphic
     except (OSError,ValueError):return False
+def delivery_url(url,graphic):
+    # Pages deployments may lag after GITHUB_TOKEN writes. GitHub raw is a
+    # second public HTTPS delivery route, still checked byte-for-byte.
+    c.need(url.startswith(old.MEDIA+ASSETS),'UNEXPECTED_ASSET_URL')
+    if public_ready(url,graphic):return url
+    raw='https://raw.githubusercontent.com/'+c.REPO+'/main/'+url[len(old.MEDIA):]
+    if public_ready(raw,graphic):return raw
+    return None
+
 def count(rows):
     return sum(x.get('stato')=='PUBBLICATO' and bool(x.get('post_id')) and bool(x.get('permalink')) for x in rows.values())
 def main():
@@ -141,14 +150,19 @@ def main():
         else:
             campaign=campaigns[key]={'plan':plan,'image_url':url,'status':'PREPARED','rows':{d['id']:{'id':d['id'],'network':d['network'],'stato':'PRONTO','post_id':None} for d in plan}}
         rows=campaign['rows']
-        if not live:save();continue
-        if not public_ready(url,graphic):
+        delivered=delivery_url(url,graphic)
+        campaign['media_verified']=bool(delivered)
+        if delivered:campaign['delivery_url']=delivered
+        if not live:
+            campaign['status']='PREPARED' if delivered else 'WAITING_PUBLIC_MEDIA'
+            save();continue
+        if not delivered:
             campaign['status']='WAITING_PUBLIC_MEDIA';save();continue
         for d in plan:
             if rows[d['id']]['stato']=='PUBBLICATO':continue
             local=dt.datetime.now(ROME)
             c.need(local.date()==day and local.hour==slot['hour'],'SLOT_EXPIRED')
-            try:f.publish(d,rows[d['id']],tokens[d['page_id']],[url],save)
+            try:f.publish(d,rows[d['id']],tokens[d['page_id']],[delivered],save)
             except c.Limit:raise
             except c.Block as e:
                 rows[d['id']]['errore']=str(e);save()

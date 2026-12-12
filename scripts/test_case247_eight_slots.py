@@ -30,4 +30,11 @@ class Safety(unittest.TestCase):
         with self.assertRaises(e.c.Block):e.validate(self.cfg)
     def test_count_requires_proof(self):
         self.assertEqual(e.count({'a':{'stato':'PUBBLICATO','post_id':'123'},'b':{'stato':'PUBBLICATO','post_id':'124','permalink':'https://facebook.com/p'}}),1)
+    def test_delivery_public_fallback(self):
+        url=e.old.MEDIA+e.ASSETS+'demo.jpg'
+        with patch.object(e,'public_ready',side_effect=[False,True]):
+            self.assertEqual(e.delivery_url(url,b'jpeg'),'https://raw.githubusercontent.com/'+e.c.REPO+'/main/'+e.ASSETS+'demo.jpg')
+        with patch.object(e,'public_ready',return_value=False):
+            self.assertIsNone(e.delivery_url(url,b'jpeg'))
+        with self.assertRaises(e.c.Block):e.delivery_url('https://unrelated.invalid/demo.jpg',b'jpeg')
 if __name__=='__main__':unittest.main()
