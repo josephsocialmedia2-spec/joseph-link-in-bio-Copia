@@ -63,37 +63,42 @@
           "id": "1402024242991896",
           "network": "facebook",
           "stato": "PRONTO",
-          "post_id": null
+          "post_id": null,
+          "preflight": "VERIFIED"
         },
         "17841415827906266": {
           "id": "17841415827906266",
           "network": "instagram",
           "stato": "PRONTO",
-          "post_id": null
+          "post_id": null,
+          "preflight": "VERIFIED"
         },
         "1369886826218533": {
           "id": "1369886826218533",
           "network": "facebook",
           "stato": "PRONTO",
-          "post_id": null
+          "post_id": null,
+          "preflight": "VERIFIED"
         },
         "1382063551667161": {
           "id": "1382063551667161",
           "network": "facebook",
           "stato": "PRONTO",
-          "post_id": null
+          "post_id": null,
+          "preflight": "VERIFIED"
         },
         "1501277173066343": {
           "id": "1501277173066343",
           "network": "facebook",
           "stato": "PRONTO",
-          "post_id": null
+          "post_id": null,
+          "preflight": "VERIFIED"
         }
       }
     }
   },
-  "status": "PREFLIGHT",
+  "status": "PREFLIGHT_OK",
   "dry_run": false,
-  "checked_at_utc": "2026-12-12T05:26:15.327798+00:00",
+  "checked_at_utc": "2026-12-12T05:26:21.476190+00:00",
   "run_id": "48936132006"
 }
