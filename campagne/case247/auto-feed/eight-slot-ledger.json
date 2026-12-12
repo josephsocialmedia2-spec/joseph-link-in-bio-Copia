@@ -77,12 +77,64 @@
           "post_id": null
         }
       }
+    },
+    "2026-12-12-10": {
+      "status": "PRIOR_PILOT_VERIFIED",
+      "rows": {
+        "1402024242991896": {
+          "id": "1402024242991896",
+          "network": "facebook",
+          "stato": "PUBBLICATO",
+          "post_id": "1402024242991896_122118888123539346",
+          "preflight": "VERIFIED",
+          "permalink": "https://www.facebook.com/122095104621539346/posts/122118888123539346",
+          "errore": null
+        },
+        "17841415827906266": {
+          "id": "17841415827906266",
+          "network": "instagram",
+          "stato": "PUBBLICATO",
+          "post_id": "18183024487381841",
+          "preflight": "VERIFIED",
+          "container": "18159862171527597",
+          "permalink": "https://www.instagram.com/p/Dg1jM8vjZZP/",
+          "errore": null
+        },
+        "1369886826218533": {
+          "id": "1369886826218533",
+          "network": "facebook",
+          "stato": "PUBBLICATO",
+          "post_id": "1369886826218533_122109280383566690",
+          "preflight": "VERIFIED",
+          "permalink": "https://www.facebook.com/122109280455566690/posts/122109280383566690",
+          "errore": null
+        },
+        "1382063551667161": {
+          "id": "1382063551667161",
+          "network": "facebook",
+          "stato": "PUBBLICATO",
+          "post_id": "1382063551667161_122107689549570019",
+          "preflight": "VERIFIED",
+          "permalink": "https://www.facebook.com/122107689675570019/posts/122107689549570019",
+          "errore": null
+        },
+        "1501277173066343": {
+          "id": "1501277173066343",
+          "network": "facebook",
+          "stato": "PUBBLICATO",
+          "post_id": "1501277173066343_122109265257567896",
+          "preflight": "VERIFIED",
+          "permalink": "https://www.facebook.com/122109265275567896/posts/122109265257567896",
+          "errore": null
+        }
+      },
+      "source_ledger": "campagne/case247/auto-feed/five-channel-ledger.json"
     }
   },
   "status": "PREFLIGHT_OK",
   "catalog_status": "CATALOG_NOT_CURRENT",
   "verified_channels": 5,
   "live": false,
-  "checked_at_utc": "2026-12-12T05:33:52.078179+00:00",
+  "checked_at_utc": "2026-12-12T05:33:53.634593+00:00",
   "run_id": "48936830840"
 }
