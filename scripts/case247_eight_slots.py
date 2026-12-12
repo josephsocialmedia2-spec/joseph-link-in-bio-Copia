@@ -37,6 +37,30 @@ def recovery_slot(cfg,now,event):
     if expires.tzinfo is None or now>=expires or now.hour<rec['slot']:return None
     return next(s for s in cfg['slots'] if s['hour']==rec['slot'])
 
+TRIGGER=Path('config/case247-trigger.json')
+def marker_slots(cfg,now,event,marker):
+    # A fresh external marker can trigger ONLY a current, already-authorized slot.
+    # A one-time recovery may cover the three missed slots of 12 December only.
+    if event!='push' or not isinstance(marker,dict) or marker.get('date')!=now.date().isoformat():return []
+    try:
+        issued=dt.datetime.fromisoformat(marker['issued_at'])
+        expires=dt.datetime.fromisoformat(marker['expires_local'])
+    except (ValueError,TypeError,KeyError):return []
+    if issued.tzinfo is None or expires.tzinfo is None or not issued<=now<expires:return []
+    if expires-issued>dt.timedelta(hours=1):return []
+    if marker.get('kind')=='scheduled':
+        if marker.get('slot')!=now.hour or now.hour not in HOURS or now.minute<7:return []
+        if issued.astimezone(ROME).hour!=now.hour or expires.astimezone(ROME).date()!=now.date():return []
+        return [s for s in cfg['slots'] if s['hour']==now.hour]
+    if marker.get('kind')=='recovery' and now.date().isoformat()=='2026-12-12':
+        if marker.get('slots')!=[12,14,16] or now.hour!=17 or expires>dt.datetime(2026,12,12,18,tzinfo=ROME):return []
+        return [s for s in cfg['slots'] if s['hour'] in (12,14,16)]
+    return []
+
+def read_marker():
+    try:return json.loads(TRIGGER.read_text())
+    except (OSError,ValueError):return {}
+
 def choose(cfg,slot,day):
     i,w=index(cfg,day)
     title,body=slot['topics'][i]
@@ -103,16 +127,19 @@ def main():
     cfg=json.loads(CFG.read_text());validate(cfg)
     now=dt.datetime.now(ROME);day=now.date();event=os.getenv('GITHUB_EVENT_NAME')
     c.need(not any(os.getenv(k,'').lower()=='true' for k in ('OTHER_B2B','OTHER_TERRITORY')),'OTHER_PUBLISHER_ACTIVE')
+    marker=read_marker()
+    external=marker_slots(cfg,now,event,marker)
     recovery=recovery_slot(cfg,now,event)
-    if recovery:
+    if external:
+        selected=external
+    elif recovery:
         selected=[recovery]
     elif event=='schedule':
         if not slot_for(cfg,now):return
         selected=[slot_for(cfg,now)]
     else:
         selected=cfg['slots']
-    # Only the dated recovery exception can publish on a push.
-    live=event=='schedule' or recovery is not None
+    live=event=='schedule' or bool(external) or recovery is not None
     ledger,sha=old.read(LEDGER);campaigns=ledger.setdefault('campaigns',{})
     def save():
         nonlocal sha
@@ -123,7 +150,7 @@ def main():
         ledger['status']=str(e);save();print('BLOCKED',str(e));return
     tokens=c.system_page_tokens(os.getenv('CASE247_META_SYSTEM_USER_TOKEN'),{d['page_id'] for d in cfg['channels']})
     for d in cfg['channels']:c.identity(tokens[d['page_id']],d['page_id'],d['id'] if d['network']=='instagram' else None)
-    ledger.update(status='PREFLIGHT_OK',graphics_revision=design.REV,catalog_status=catalog_state(day),verified_channels=5,live=live,trigger=event,recovery_slot=recovery['hour'] if recovery else None)
+    ledger.update(status='PREFLIGHT_OK',graphics_revision=design.REV,catalog_status=catalog_state(day),verified_channels=5,live=live,trigger=event,recovery_slot=recovery['hour'] if recovery else None,external_slots=[s['hour'] for s in external])
     for slot in selected:
         key=day.isoformat()+'-'+str(slot['hour']).zfill(2)
         # Today's already verified pilot is the educational slot, not a ninth daily post.
@@ -169,7 +196,7 @@ def main():
         for d in plan:
             if rows[d['id']]['stato']=='PUBBLICATO':continue
             local=dt.datetime.now(ROME)
-            c.need(local.date()==day and (local.hour==slot['hour'] or (recovery is not None and recovery_slot(cfg,local,event)==slot)),'SLOT_EXPIRED')
+            c.need(local.date()==day and (local.hour==slot['hour'] or (recovery is not None and recovery_slot(cfg,local,event)==slot) or slot in marker_slots(cfg,local,event,marker)),'SLOT_EXPIRED')
             try:f.publish(d,rows[d['id']],tokens[d['page_id']],[delivered],save)
             except c.Limit:raise
             except c.Block as e:
@@ -177,6 +204,8 @@ def main():
             time.sleep(5)
         campaign['status']='COMPLETATO' if count(rows)==5 else 'PARZIALE'
         save()
+        if external and marker.get('kind')=='recovery' and slot!=selected[-1]:
+            time.sleep(45)
     ledger['verified_today']=sum(count(v.get('rows',{})) for k,v in campaigns.items() if k.startswith(day.isoformat()+'-'))
     ledger['status']='OFFICIAL_SOURCE_BLOCKED' if any(k.startswith(day.isoformat()+'-') for k in ledger.get('blocked_slots',{})) else ('LIVE_CYCLE_DONE' if live else 'PREVIEWS_PREPARED')
     save();print('VERIFIED_TODAY',ledger['verified_today'])

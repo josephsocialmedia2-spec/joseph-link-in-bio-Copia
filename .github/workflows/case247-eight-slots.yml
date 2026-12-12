@@ -9,6 +9,7 @@ on:
       - 'gestione/volantini-premium/branding-logo.js'
       - 'scripts/test_case247_eight_slots.py'
       - 'config/case247-eight-slots.json'
+      - 'config/case247-trigger.json'
   schedule:
     - cron: '7,22,37,52 6-20 * * *'
     # Additional retries remain limited by the slot-hour and durable post ledger.
@@ -35,7 +36,7 @@ jobs:
           python3 scripts/test_case247_b2b_publish.py
           python3 scripts/test_case247_five_live.py
           python3 scripts/test_case247_eight_slots.py
-      - name: Prepare or publish current slot only
+      - name: Prepare or publish authorized slot(s)
         env:
           GH_TOKEN: ${{ github.token }}
           CASE247_META_SYSTEM_USER_TOKEN: ${{ secrets.CASE247_META_SYSTEM_USER_TOKEN }}

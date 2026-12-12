@@ -160,5 +160,21 @@ class Safety(unittest.TestCase):
         self.assertIsNone(e.recovery_slot(self.cfg,now.replace(hour=7),'push'))
         cfg=dict(self.cfg);cfg.pop('recovery')
         self.assertIsNone(e.recovery_slot(cfg,now,'push'))
+    def test_external_marker_only_current_slot(self):
+        now=dt.datetime.fromisoformat('2026-12-12T18:22:00+01:00')
+        m={'kind':'scheduled','date':'2026-12-12','slot':18,'issued_at':'2026-12-12T18:20:00+01:00','expires_local':'2026-12-12T19:00:00+01:00'}
+        self.assertEqual([x['hour'] for x in e.marker_slots(self.cfg,now,'push',m)],[18])
+        self.assertEqual(e.marker_slots(self.cfg,now,'workflow_dispatch',m),[])
+        self.assertEqual(e.marker_slots(self.cfg,now+dt.timedelta(days=1),'push',m),[])
+        self.assertEqual(e.marker_slots(self.cfg,now.replace(hour=19),'push',m),[])
+        self.assertEqual(e.marker_slots(self.cfg,now, 'push',dict(m,slot=20)),[])
+        self.assertEqual(e.marker_slots(self.cfg,now, 'push',dict(m,issued_at='2026-12-12T16:00:00+01:00')),[])
+    def test_recovery_marker_only_three_missed_slots(self):
+        now=dt.datetime.fromisoformat('2026-12-12T17:20:00+01:00')
+        m={'kind':'recovery','date':'2026-12-12','slots':[12,14,16],'issued_at':'2026-12-12T17:04:00+01:00','expires_local':'2026-12-12T18:00:00+01:00'}
+        self.assertEqual([x['hour'] for x in e.marker_slots(self.cfg,now,'push',m)],[12,14,16])
+        self.assertEqual(e.marker_slots(self.cfg,now,'push',dict(m,slots=[8,10,12])),[])
+        self.assertEqual(e.marker_slots(self.cfg,now.replace(hour=18),'push',m),[])
+        self.assertEqual(e.marker_slots(self.cfg,now+dt.timedelta(days=1),'push',m),[])
 if __name__=='__main__':unittest.main()
 
