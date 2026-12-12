@@ -8,7 +8,8 @@ import case247_eight_slots as e
 class Safety(unittest.TestCase):
     def setUp(self):
         self.cfg=json.loads(e.CFG.read_text())
-        self.products=[{'id':i,'handle':'casa-'+str(i),'title':'Casa '+str(i),'variants':[{'available':True}],'images':[{'position':2,'src':'https://cdn.shopify.com/s/files/1/0940/8662/7655/files/second.jpg'},{'position':1,'src':'https://cdn.shopify.com/s/files/1/0940/8662/7655/files/first-'+str(i)+'.jpg'}]} for i in range(1,13)]
+        self.products=[{'id':i,'handle':'casa-'+str(i),'title':'Casa '+str(i),'variants':[{'available':True,'price':'85000.00'}],'images':[{'position':2,'src':'https://cdn.shopify.com/s/files/1/0940/8662/7655/files/second.jpg'},{'position':1,'src':'https://cdn.shopify.com/s/files/1/0940/8662/7655/files/first-'+str(i)+'.jpg'}]} for i in range(1,13)]
+        self.product=e.design.first_photo(self.products[0])
         mock=patch.object(e.design,'live_inventory',return_value=self.products)
         mock.start();self.addCleanup(mock.stop)
     def test_schedule(self):
@@ -25,7 +26,7 @@ class Safety(unittest.TestCase):
                 for d in plan:
                     k=(d['id'],d['caption'])
                     self.assertNotIn(k,all_captions);all_captions.add(k)
-                graphic=e.render(title,body,angle,slot['label'],self.cfg['graphics_cta'][str(slot['hour'])],Image.new('RGB',(650,650),'#93bacd'))
+                graphic=e.render(title,body,angle,slot['label'],self.cfg['graphics_cta'][str(slot['hour'])],Image.new('RGB',(650,650),'#93bacd'),self.product)
                 self.assertEqual(Image.open(io.BytesIO(graphic)).size,(1080,1350))
         with self.assertRaises(e.c.Block):e.index(self.cfg,start+dt.timedelta(days=28))
     def test_catalogue_no_invented_listing(self):
@@ -63,8 +64,8 @@ class Safety(unittest.TestCase):
     def test_internal_label_does_not_change_graphic(self):
         photo=Image.new('RGB',(650,650),'#93bacd')
         args=('Stai pensando di vendere?','Raccontaci il tuo progetto.','Qual è la tua priorità?')
-        a=e.render(*args,'Acquisizione proprietari','Scrivici per vendere',photo)
-        b=e.render(*args,'Mutui, notai e documenti','Scrivici per vendere',photo)
+        a=e.render(*args,'Acquisizione proprietari','Scrivici per vendere',photo,self.product)
+        b=e.render(*args,'Mutui, notai e documenti','Scrivici per vendere',photo,self.product)
         self.assertEqual(a,b)
     def test_graphic_has_no_personal_brand_or_website(self):
         from unittest.mock import patch
@@ -80,7 +81,8 @@ class Safety(unittest.TestCase):
         self.assertNotIn('digital strategist',joined)
         self.assertNotIn('www.',joined)
         self.assertNotIn('http',joined)
-        self.assertIn('immobiliare la sacra',joined)
+        self.assertIn('casa 1',joined)
+        self.assertIn('85.000,00',joined)
         self.assertIn('371 370 8294',joined)
     def test_exact_first_position_and_no_fallback(self):
         product=self.products[0]
@@ -125,5 +127,29 @@ class Safety(unittest.TestCase):
         with patch.object(e.design,'live_inventory',side_effect=e.c.Block('OFFICIAL_CATALOG_UNAVAILABLE')):
             with self.assertRaises(e.c.Block):
                 e.design.photo_candidates(8,dt.date(2026,12,12),allow_snapshot=False)
+    def test_exact_price_from_same_product(self):
+        item=self.products[0]
+        item['variants'][0]['price']='19500.50'
+        selected=e.design.first_photo(item)
+        self.assertEqual(selected['title'],item['title'])
+        self.assertEqual(e.design.display_price(selected['price']),'€ 19.500,50')
+        item['variants'].append({'available':True,'price':'20000.00'})
+        self.assertIsNone(e.design.first_photo(item))
+        for invalid in (None,'NaN','0','-1','abc'):
+            item['variants']=[{'available':True,'price':invalid}]
+            self.assertIsNone(e.design.first_photo(item))
+    def test_missing_title(self):
+        item=self.products[0];item['title']='  '
+        self.assertIsNone(e.design.first_photo(item))
+    def test_price_below_photo(self):
+        original=e.design.ImageDraw.ImageDraw.text
+        seen=[]
+        def record(draw,xy,text,*args,**kwargs):
+            seen.append((xy,str(text)))
+            return original(draw,xy,text,*args,**kwargs)
+        with patch.object(e.design.ImageDraw.ImageDraw,'text',record):
+            e.render('Titolo editoriale','Testo breve','Priorità','Interno','Scrivici',Image.new('RGB',(650,650),'white'),self.product)
+        self.assertTrue(any(y>=1010 and text=='Casa 1' for (x,y),text in seen))
+        self.assertTrue(any(y>=1106 and text=='€ 85.000,00' for (x,y),text in seen))
 if __name__=='__main__':unittest.main()
 

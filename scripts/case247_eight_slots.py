@@ -52,8 +52,8 @@ def build(cfg,slot,day,photo_info=None):
     footer='\n\n'+cfg['graphics_cta'][str(slot['hour'])]+'. '+angle+' Scrivici: '+cfg['contact']+'\n'+cfg['site']+'\n\nCASE IN PUBBLICITÀ 24/7 · Marketing e comunicazione immobiliare. Mediazione riservata ai professionisti abilitati.\n\n'+credit
     plan=[dict(d,content_id='CASE247-SLOT-'+key+'-'+d['id'],caption=d['locality']+' | '+title+'\n\n'+body+extra+footer) for d in cfg['channels']]
     return key,title,body,angle,plan
-def render(title,body,angle,label,cta,photo):
-    return design.render(title,body,angle,label,cta,photo)
+def render(title,body,angle,label,cta,photo,product):
+    return design.render(title,body,angle,label,cta,photo,product)
 
 def replaceable(campaign):
     # Only untouched queue entries may be superseded, never uncertain writes.
@@ -126,7 +126,7 @@ def main():
         if existing and existing.get('graphics_revision')!=design.REV and not replaceable(existing):
             existing['status']='LEGACY_ATTEMPT_REVIEW_REQUIRED';save();continue
         exclude={v.get('source_product_id') for k,v in campaigns.items() if k.startswith(day.isoformat()+'-') and k!=key and v.get('graphics_revision')==design.REV}
-        preferred=(existing.get('source_product_id'),existing.get('source_image_url')) if existing and existing.get('graphics_revision')==design.REV else None
+        preferred=(existing.get('source_product_id'),existing.get('source_image_url')) if existing else None
         try:
             photo_info,photo=design.choose_available_photo(slot['hour'],day,exclude,preferred,live)
         except c.Block as e:
@@ -136,7 +136,7 @@ def main():
             print('BLOCKED',key,str(e));continue
         ledger.get('blocked_slots',{}).pop(key,None)
         key,title,body,angle,plan=build(cfg,slot,day,photo_info)
-        graphic=render(title,body,angle,slot['label'],cfg['graphics_cta'][str(slot['hour'])],photo)
+        graphic=render(title,body,angle,slot['label'],cfg['graphics_cta'][str(slot['hour'])],photo,photo_info)
         url=asset_url(key,graphic)
         existing=campaigns.get(key)
         if existing and existing.get('graphics_revision')==design.REV and not replaceable(existing):
@@ -144,7 +144,7 @@ def main():
             campaign=existing
         else:
             c.need(not existing or replaceable(existing),'CANNOT_REPLACE_ATTEMPTED_QUEUE')
-            campaign=campaigns[key]={'plan':plan,'image_url':url,'status':'PREPARED','graphics_revision':design.REV,'photo_source':photo_info['origin'],'source_image_url':photo_info['url'],'source_image_position':1,'source_verification':photo_info.get('verification','LIVE_OFFICIAL_CATALOG'),'source_product_id':photo_info['product_id'],'superseded_image_url':existing.get('image_url') if existing else None,'rows':{d['id']:{'id':d['id'],'network':d['network'],'stato':'PRONTO','post_id':None} for d in plan}}
+            campaign=campaigns[key]={'plan':plan,'image_url':url,'status':'PREPARED','graphics_revision':design.REV,'photo_source':photo_info['origin'],'source_image_url':photo_info['url'],'source_image_position':1,'source_verification':photo_info.get('verification','LIVE_OFFICIAL_CATALOG'),'source_product_id':photo_info['product_id'],'source_product_title':photo_info['title'],'source_product_price':photo_info['price'],'superseded_image_url':existing.get('image_url') if existing else None,'rows':{d['id']:{'id':d['id'],'network':d['network'],'stato':'PRONTO','post_id':None} for d in plan}}
         rows=campaign['rows']
         delivered=delivery_url(url,graphic)
         campaign['media_verified']=bool(delivered)

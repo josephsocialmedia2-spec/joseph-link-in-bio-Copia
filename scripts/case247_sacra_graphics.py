@@ -1,12 +1,13 @@
 """La Sacra premium layout — deterministic and free; no synthetic listing photos."""
 import base64, io, re, functools, json, hashlib, urllib.request as http
 from pathlib import Path
+from decimal import Decimal, InvalidOperation
 from urllib.parse import quote,urlsplit
 from PIL import Image, ImageDraw, ImageFont, ImageOps
 import case247_cloud as c
 import case247_b2b_publish as old
 
-REV='LA_SACRA_PREMIUM_V5'
+REV='LA_SACRA_PREMIUM_V6'
 LOGO=Path('gestione/volantini-premium/branding-logo.js')
 SOURCE='https://lasacraimmobiliare.it'
 BANK='campagne/case247/auto-feed/sacra-first-photo-bank/'
@@ -21,6 +22,23 @@ def allowed_image(url):
     u=urlsplit(url)
     return u.scheme=='https' and ((u.hostname=='cdn.shopify.com' and u.path.startswith(STORE_PATH)) or (u.hostname=='lasacraimmobiliare.it' and u.path.startswith('/cdn/shop/files/'))) and not u.username and not u.password and u.port is None
 
+def official_price(variants):
+    # A single unambiguous positive asking price is required. Never infer a price.
+    if not variants:return None
+    prices=set()
+    for v in variants:
+        try:
+            n=Decimal(str(v.get('price')))
+            if not n.is_finite() or n<=0 or n>Decimal('1000000000') or n!=n.quantize(Decimal('.01')):return None
+        except (InvalidOperation,ValueError,TypeError):return None
+        prices.add(n)
+    if len(prices)!=1:return None
+    return format(prices.pop(),'.2f')
+
+def display_price(price):
+    n=Decimal(price)
+    return '€ '+format(n,',.2f').replace(',','_').replace('.',',').replace('_','.')
+
 def first_photo(product):
     images=product.get('images') or []
     if not images:return None
@@ -34,13 +52,17 @@ def first_photo(product):
     handle=product.get('handle','')
     if not re.fullmatch(r'[a-z0-9][a-z0-9-]*',handle):return None
     title=product.get('title','')
+    if not isinstance(title,str) or not title.strip():return None
+    title=' '.join(title.split())
+    price=official_price(product.get('variants'))
+    if price is None:return None
     tags=product.get('tags') or []
     status=(title+' '+(' '.join(tags) if isinstance(tags,list) else str(tags))).casefold()
     if any(w in status for w in ('venduto','venduta','venduti','vendute','in trattativa','riservato','riservata','non disponibile','affitto','locazione','terreno','capannone','negozio','magazzino','ufficio','commerciale','attività')):return None
     if not any(v.get('available') is True for v in product.get('variants',[])):return None
     pid=str(product.get('id',''))
     if not pid.isdigit():return None
-    return dict(key=pid+'-'+hashlib.sha256(url.encode()).hexdigest()[:20],url=url,origin=SOURCE+'/products/'+handle,product_id=pid,title=title,position=1,credit='Immobiliare La Sacra')
+    return dict(key=pid+'-'+hashlib.sha256(url.encode()).hexdigest()[:20],url=url,origin=SOURCE+'/products/'+handle,product_id=pid,title=title,price=price,position=1,credit='Immobiliare La Sacra')
 
 @functools.lru_cache(maxsize=1)
 def live_inventory():
@@ -80,8 +102,8 @@ def photo_candidates(hour,day,products=None,allow_snapshot=True):
     if products is None:
         try:products=live_inventory()
         except c.Block:
-            if not allow_snapshot:raise
-            candidates=sorted(gallery_snapshot(day),key=lambda p:p['product_id'])
+            # Older gallery snapshots do not establish the current asking price.
+            raise
         else:
             candidates=sorted([p for product in products if (p:=first_photo(product))],key=lambda p:p['product_id'])
     else:
@@ -108,7 +130,7 @@ def choose_available_photo(hour,day,exclude=(),preferred=None,live=False):
     raise c.Block('NO_ACCESSIBLE_OFFICIAL_FIRST_PHOTO')
 
 def photo_caption(info):
-    return 'Immagine dal catalogo Immobiliare La Sacra, utilizzata per illustrare il tema del post. Prima foto della scheda ufficiale: '+info['origin']+'. Disponibilità e condizioni da confermare con l’agenzia.'
+    return info['title']+' — '+display_price(info['price'])+'. Prima foto della scheda ufficiale: '+info['origin']+'. Disponibilità e condizioni da confermare con l’agenzia.'
 @functools.lru_cache(maxsize=1)
 def logo():
     encoded=re.search(r'data:image/png;base64,([A-Za-z0-9+/=]+)',LOGO.read_text(encoding='utf-8'))
@@ -169,33 +191,38 @@ def block(draw,text,box,start,minimum,bold=False,color=INK):
     x,y,w,h=box;ft,lines,step=fit(draw,text,w,h,start,minimum,bold)
     for line in lines:draw.text((x,y),line,font=ft,fill=color,anchor='lt');y+=step
     return y
-def render(title,body,angle,label,cta,photo,logo_image=None):
+def centered(draw,text,y,width,height,start,minimum,bold=False,color=INK):
+    ft,lines,step=fit(draw,text,width,height,start,minimum,bold)
+    for line in lines:
+        draw.text((540,y),line,font=ft,fill=color,anchor='mt')
+        y+=step
+    return y
+
+def render(title,body,angle,label,cta,photo,product,logo_image=None):
+    c.need(product.get('position')==1 and bool(product.get('title')) and bool(product.get('price')),'PRODUCT_TITLE_PRICE_REQUIRED')
+    c.need(official_price([{'price':product['price']}]) is not None,'PRODUCT_PRICE_INVALID')
     im=Image.new('RGB',(1080,1350),'white');d=ImageDraw.Draw(im)
     d.rectangle((36,22,1044,27),fill=RED)
     mark=(logo_image if logo_image is not None else logo()).copy()
-    mark.thumbnail((970,208),Image.Resampling.LANCZOS)
-    # Upscale official mark proportionally; never redraw or stretch the logo.
-    factor=min(970/mark.width,208/mark.height)
+    factor=min(970/mark.width,190/mark.height)
     mark=mark.resize((round(mark.width*factor),round(mark.height*factor)),Image.Resampling.LANCZOS)
-    im.paste(mark,((1080-mark.width)//2,36+(208-mark.height)//2),mark)
-    d.rectangle((36,253,1044,258),fill=RED)
-    # Rubric labels are internal metadata, never customer-facing text.
-    end=block(d,title,(44,300,992,206),72,47,True,NAVY)
-    d.rounded_rectangle((45,end+9,min(320,1040),end+16),radius=3,fill=BLUE)
-    # Photo remains prominent; a white text column never overlays busy imagery.
-    pic=ImageOps.pad(photo,(482,498),method=Image.Resampling.LANCZOS,color='white',centering=(.5,.5))
-    mask=Image.new('L',pic.size,0);ImageDraw.Draw(mask).rounded_rectangle((0,0,481,497),radius=28,fill=255)
-    im.paste(pic,(558,525),mask)
-    d.rectangle((44,529,50,1006),fill=BLUE)
-    block(d,body,(70,540,459,453),40,30,False,INK)
-    d.text((1038,1032),'Foto dal catalogo La Sacra',font=font(18),fill='#54677a',anchor='ra')
-    d.rounded_rectangle((40,1070,1040,1218),radius=29,fill=BLUE)
-    d.ellipse((64,1092,168,1196),fill='#17864d',outline='white',width=4)
-    d.text((116,1144),'WA',font=font(31,True),fill='white',anchor='mm')
-    block(d,cta,(194,1091,816,65),45,32,True,'white')
-    d.text((194,1167),'WhatsApp  +39 371 370 8294',font=font(31,True),fill='white',anchor='lt')
-    d.line((40,1247,1040,1247),fill=BLUE,width=2)
-    # Agency-only graphic: no personal signature, personal website or address.
-    d.text((540,1293),'IMMOBILIARE LA SACRA',font=font(30,True),fill=BLUE,anchor='mm')
+    im.paste(mark,((1080-mark.width)//2,36+(190-mark.height)//2),mark)
+    d.rectangle((36,238,1044,243),fill=RED)
+    # Editorial headline and short body above the original, uncropped property image.
+    centered(d,title,266,1000,140,62,38,True,NAVY)
+    d.rectangle((44,418,50,510),fill=RED)
+    block(d,body,(70,413,940,140),32,24,False,INK)
+    pic=ImageOps.contain(photo,(1000,440),method=Image.Resampling.LANCZOS)
+    im.paste(pic,((1080-pic.width)//2,560+(440-pic.height)//2))
+    # Title and price are both from the same source object as the first photo.
+    centered(d,product['title'],1010,1000,94,38,24,True,NAVY)
+    d.line((40,1140,1040,1140),fill=BLUE,width=3)
+    d.rounded_rectangle((310,1106,770,1174),radius=30,fill=RED)
+    centered(d,display_price(product['price']),1115,430,54,46,29,True,'white')
+    d.rounded_rectangle((36,1190,1044,1326),radius=28,fill=BLUE)
+    d.ellipse((63,1210,156,1303),fill='#17864d',outline='white',width=4)
+    d.text((109,1256),'WA',font=font(29,True),fill='white',anchor='mm')
+    block(d,cta,(182,1206,830,54),40,27,True,'white')
+    d.text((182,1263),'WhatsApp  +39 371 370 8294',font=font(36,True),fill='white',anchor='lt')
     out=io.BytesIO();im.save(out,format='JPEG',quality=93,optimize=True,subsampling=0)
     return out.getvalue()
