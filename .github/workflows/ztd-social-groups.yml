@@ -1,0 +1,16 @@
+name: ZTD groups registry tests
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'gestione/ztd/social-growth/gruppi/**'
+      - 'tests/ztd-social-groups.test.cjs'
+      - '.github/workflows/ztd-social-groups.yml'
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - run: node tests/ztd-social-groups.test.cjs
