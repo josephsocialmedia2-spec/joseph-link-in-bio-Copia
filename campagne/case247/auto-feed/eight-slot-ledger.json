@@ -725,13 +725,15 @@
       "source_product_id": "10552768561479",
       "source_product_title": "APPARTAMENTO IN VENDITA A CAPRIE ULTIMO PIANO CON ASCENSORE",
       "source_product_price": "97000.00",
-      "superseded_image_url": "https://josephsocialmedia2-spec.github.io/joseph-link-in-bio-Copia/campagne/case247/auto-feed/eight-assets/2026-12-12-21-04e5b3131c843056f8a5.jpg",
+      "superseded_image_url": "https://josephsocialmedia2-spec.github.io/joseph-link-in-bio-Copia/campagne/case247/auto-feed/eight-assets/2026-12-12-21-ceb30c962245039ddaf8.jpg",
       "rows": {
         "1402024242991896": {
           "id": "1402024242991896",
           "network": "facebook",
-          "stato": "PRONTO",
-          "post_id": null
+          "stato": "INTENT",
+          "post_id": null,
+          "intent_at": "2026-12-12T20:18:07.005941+00:00",
+          "intent_run_id": "49021337548"
         },
         "17841415827906266": {
           "id": "17841415827906266",
@@ -759,15 +761,15 @@
         }
       },
       "media_verified": true,
-      "delivery_url": "https://raw.githubusercontent.com/josephsocialmedia2-spec/joseph-link-in-bio-Copia/main/campagne/case247/auto-feed/eight-assets/2026-12-12-21-ceb30c962245039ddaf8.jpg"
+      "delivery_url": "https://josephsocialmedia2-spec.github.io/joseph-link-in-bio-Copia/campagne/case247/auto-feed/eight-assets/2026-12-12-21-ceb30c962245039ddaf8.jpg"
     }
   },
-  "status": "LIVE_CYCLE_DONE",
+  "status": "PREFLIGHT_OK",
   "catalog_status": "CATALOG_NOT_CURRENT",
   "verified_channels": 5,
   "live": true,
-  "checked_at_utc": "2026-12-12T19:17:58.848133+00:00",
-  "run_id": "49015062103",
+  "checked_at_utc": "2026-12-12T20:18:07.005956+00:00",
+  "run_id": "49021337548",
   "verified_today": 35,
   "graphics_revision": "LA_SACRA_PREMIUM_V6",
   "trigger": "push",
@@ -775,7 +777,7 @@
   "external_slots": [],
   "state_driven": true,
   "selected_slots": [
-    20
+    21
   ],
   "pending_due_slots": []
 }
