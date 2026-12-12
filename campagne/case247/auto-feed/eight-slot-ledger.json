@@ -76,7 +76,9 @@
           "stato": "PRONTO",
           "post_id": null
         }
-      }
+      },
+      "media_verified": true,
+      "delivery_url": "https://josephsocialmedia2-spec.github.io/joseph-link-in-bio-Copia/campagne/case247/auto-feed/eight-assets/2026-12-12-08-547ea70fdd139d178f6e.jpg"
     },
     "2026-12-12-10": {
       "status": "PRIOR_PILOT_VERIFIED",
@@ -599,11 +601,11 @@
       }
     }
   },
-  "status": "PREVIEWS_PREPARED",
+  "status": "PREFLIGHT_OK",
   "catalog_status": "CATALOG_NOT_CURRENT",
   "verified_channels": 5,
   "live": false,
-  "checked_at_utc": "2026-12-12T05:34:14.208725+00:00",
-  "run_id": "48936830840",
+  "checked_at_utc": "2026-12-12T05:35:48.957923+00:00",
+  "run_id": "48937016198",
   "verified_today": 5
 }
