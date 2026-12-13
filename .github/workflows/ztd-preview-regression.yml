@@ -1,0 +1,39 @@
+name: ZTD synthetic preview regression
+on:
+  pull_request:
+    paths:
+      - 'gestione/ztd/command-center/**'
+      - 'tools/staging/export_static.cjs'
+      - '.github/workflows/ztd-preview-regression.yml'
+  push:
+    branches:
+      - ztd-command-center-v1-20261212
+permissions:
+  contents: read
+jobs:
+  preview:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - run: node --check tools/staging/export_static.cjs
+      - run: node tools/staging/export_static.cjs
+      - name: Assert isolated output
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          import json
+          p=Path('.staging-preview')
+          prefix='joseph-link-in-bio-Copia/gestione/ztd/'
+          expected={'index.html',prefix+'command-center/index.html',prefix+'social-growth/metrics.json'}
+          assert {str(x.relative_to(p)) for x in p.rglob('*') if x.is_file()}==expected
+          page=(p/(prefix+'command-center/index.html')).read_text()
+          assert 'ANTEPRIMA DI COLLAUDO' in page
+          assert 'localStorage.getItem(' not in page and 'localStorage.setItem(' not in page
+          assert 'Content-Security-Policy' in page
+          data=json.loads((p/(prefix+'social-growth/metrics.json')).read_text())
+          assert {r['id'] for r in data['rows']}=={'TEST-1','TEST-2','TEST-3'}
+          print('Synthetic preview: allowlist, isolation and fixtures verified')
+          PY
