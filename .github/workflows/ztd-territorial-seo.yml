@@ -1,0 +1,26 @@
+name: ZTD territorial SEO audit
+on:
+  pull_request:
+    paths:
+      - 'paesi/**'
+      - 'seo/**'
+      - 'config/case247-territorio.json'
+      - '.github/workflows/ztd-territorial-seo.yml'
+  workflow_dispatch:
+  schedule:
+    - cron: '15 5 * * *'
+permissions:
+  contents: read
+jobs:
+  source-audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 seo/audit_territories.py --report seo-audit-report.json
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ztd-seo-audit
+          path: seo-audit-report.json
+          retention-days: 7

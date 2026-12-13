@@ -1,0 +1,805 @@
+{
+  "date": "2026-12-13",
+  "scope": "Directory and configuration inventory; proposed keywords, not measured search volumes; live and GSC metrics unknown",
+  "target": 50,
+  "rows": [
+    {
+      "id": "avigliana",
+      "name": "Avigliana",
+      "url": "https://josephsocialmedia2-spec.github.io/joseph-link-in-bio-Copia/paesi/avigliana/",
+      "keywords_proposed": [
+        "cerco casa Avigliana",
+        "case in vendita Avigliana",
+        "vendere casa Avigliana",
+        "Joseph Malafronte Avigliana",
+        "marketing immobiliare Avigliana"
+      ],
+      "editorial_status": "pilot_source_backed",
+      "index_status": "unknown",
+      "http_status": null,
+      "position": null,
+      "impressions": null,
+      "clicks": null,
+      "ctr": null
+    },
+    {
+      "id": "almese",
+      "name": "Almese",
+      "url": "https://josephsocialmedia2-spec.github.io/joseph-link-in-bio-Copia/paesi/almese/",
+      "keywords_proposed": [
+        "cerco casa Almese",
+        "case in vendita Almese",
+        "vendere casa Almese",
+        "Joseph Malafronte Almese",
+        "marketing immobiliare Almese"
+      ],
+      "editorial_status": "pending_local_review",
+      "index_status": "unknown",
+      "http_status": null,
+      "position": null,
+      "impressions": null,
+      "clicks": null,
+      "ctr": null
+    },
+    {
+      "id": "rubiana",
+      "name": "Rubiana",
+      "url": "https://josephsocialmedia2-spec.github.io/joseph-link-in-bio-Copia/paesi/rubiana/",
+      "keywords_proposed": [
+        "cerco casa Rubiana",
+        "case in vendita Rubiana",
+        "vendere casa Rubiana",
+        "Joseph Malafronte Rubiana",
+        "marketing immobiliare Rubiana"
+      ],
+      "editorial_status": "pending_local_review",
+      "index_status": "unknown",
+      "http_status": null,
+      "position": null,
+      "impressions": null,
+      "clicks": null,
+      "ctr": null
+    },
+    {
+      "id": "villar-dora",
+      "name": "Villar Dora",
+      "url": "https://josephsocialmedia2-spec.github.io/joseph-link-in-bio-Copia/paesi/villar-dora/",
+      "keywords_proposed": [
+        "cerco casa Villar Dora",
+        "case in vendita Villar Dora",
+        "vendere casa Villar Dora",
+        "Joseph Malafronte Villar Dora",
+        "marketing immobiliare Villar Dora"
+      ],
+      "editorial_status": "pending_local_review",
+      "index_status": "unknown",
+      "http_status": null,
+      "position": null,
+      "impressions": null,
+      "clicks": null,
+      "ctr": null
+    },
+    {
+      "id": "caprie",
+      "name": "Caprie",
+      "url": "https://josephsocialmedia2-spec.github.io/joseph-link-in-bio-Copia/paesi/caprie/",
+      "keywords_proposed": [
+        "cerco casa Caprie",
+        "case in vendita Caprie",
+        "vendere casa Caprie",
+        "Joseph Malafronte Caprie",
+        "marketing immobiliare Caprie"
+      ],
+      "editorial_status": "pending_local_review",
+      "index_status": "unknown",
+      "http_status": null,
+      "position": null,
+      "impressions": null,
+      "clicks": null,
+      "ctr": null
+    },
+    {
+      "id": "condove",
+      "name": "Condove",
+      "url": "https://josephsocialmedia2-spec.github.io/joseph-link-in-bio-Copia/paesi/condove/",
+      "keywords_proposed": [
+        "cerco casa Condove",
+        "case in vendita Condove",
+        "vendere casa Condove",
+        "Joseph Malafronte Condove",
+        "marketing immobiliare Condove"
+      ],
+      "editorial_status": "pending_local_review",
+      "index_status": "unknown",
+      "http_status": null,
+      "position": null,
+      "impressions": null,
+      "clicks": null,
+      "ctr": null
+    },
+    {
+      "id": "sant-ambrogio-di-torino",
+      "name": "Sant’Ambrogio di Torino",
+      "url": "https://josephsocialmedia2-spec.github.io/joseph-link-in-bio-Copia/paesi/sant-ambrogio-di-torino/",
+      "keywords_proposed": [
+        "cerco casa Sant’Ambrogio di Torino",
+        "case in vendita Sant’Ambrogio di Torino",
+        "vendere casa Sant’Ambrogio di Torino",
+        "Joseph Malafronte Sant’Ambrogio di Torino",
+        "marketing immobiliare Sant’Ambrogio di Torino"
+      ],
+      "editorial_status": "pending_local_review",
+      "index_status": "unknown",
+      "http_status": null,
+      "position": null,
+      "impressions": null,
+      "clicks": null,
+      "ctr": null
+    },
+    {
+      "id": "chiusa-di-san-michele",
+      "name": "Chiusa di San Michele",
+      "url": "https://josephsocialmedia2-spec.github.io/joseph-link-in-bio-Copia/paesi/chiusa-di-san-michele/",
+      "keywords_proposed": [
+        "cerco casa Chiusa di San Michele",
+        "case in vendita Chiusa di San Michele",
+        "vendere casa Chiusa di San Michele",
+        "Joseph Malafronte Chiusa di San Michele",
+        "marketing immobiliare Chiusa di San Michele"
+      ],
+      "editorial_status": "pending_local_review",
+      "index_status": "unknown",
+      "http_status": null,
+      "position": null,
+      "impressions": null,
+      "clicks": null,
+      "ctr": null
+    },
+    {
+      "id": "vaie",
+      "name": "Vaie",
+      "url": "https://josephsocialmedia2-spec.github.io/joseph-link-in-bio-Copia/paesi/vaie/",
+      "keywords_proposed": [
+        "cerco casa Vaie",
+        "case in vendita Vaie",
+        "vendere casa Vaie",
+        "Joseph Malafronte Vaie",
+        "marketing immobiliare Vaie"
+      ],
+      "editorial_status": "pending_local_review",
+      "index_status": "unknown",
+      "http_status": null,
+      "position": null,
+      "impressions": null,
+      "clicks": null,
+      "ctr": null
+    },
+    {
+      "id": "san-didero",
+      "name": "San Didero",
+      "url": "https://josephsocialmedia2-spec.github.io/joseph-link-in-bio-Copia/paesi/san-didero/",
+      "keywords_proposed": [
+        "cerco casa San Didero",
+        "case in vendita San Didero",
+        "vendere casa San Didero",
+        "Joseph Malafronte San Didero",
+        "marketing immobiliare San Didero"
+      ],
+      "editorial_status": "pending_local_review",
+      "index_status": "unknown",
+      "http_status": null,
+      "position": null,
+      "impressions": null,
+      "clicks": null,
+      "ctr": null
+    },
+    {
+      "id": "borgone-susa",
+      "name": "Borgone Susa",
+      "url": "https://josephsocialmedia2-spec.github.io/joseph-link-in-bio-Copia/paesi/borgone-susa/",
+      "keywords_proposed": [
+        "cerco casa Borgone Susa",
+        "case in vendita Borgone Susa",
+        "vendere casa Borgone Susa",
+        "Joseph Malafronte Borgone Susa",
+        "marketing immobiliare Borgone Susa"
+      ],
+      "editorial_status": "pending_local_review",
+      "index_status": "unknown",
+      "http_status": null,
+      "position": null,
+      "impressions": null,
+      "clicks": null,
+      "ctr": null
+    },
+    {
+      "id": "bussoleno",
+      "name": "Bussoleno",
+      "url": "https://josephsocialmedia2-spec.github.io/joseph-link-in-bio-Copia/paesi/bussoleno/",
+      "keywords_proposed": [
+        "cerco casa Bussoleno",
+        "case in vendita Bussoleno",
+        "vendere casa Bussoleno",
+        "Joseph Malafronte Bussoleno",
+        "marketing immobiliare Bussoleno"
+      ],
+      "editorial_status": "pending_local_review",
+      "index_status": "unknown",
+      "http_status": null,
+      "position": null,
+      "impressions": null,
+      "clicks": null,
+      "ctr": null
+    },
+    {
+      "id": "chianocco",
+      "name": "Chianocco",
+      "url": "https://josephsocialmedia2-spec.github.io/joseph-link-in-bio-Copia/paesi/chianocco/",
+      "keywords_proposed": [
+        "cerco casa Chianocco",
+        "case in vendita Chianocco",
+        "vendere casa Chianocco",
+        "Joseph Malafronte Chianocco",
+        "marketing immobiliare Chianocco"
+      ],
+      "editorial_status": "pending_local_review",
+      "index_status": "unknown",
+      "http_status": null,
+      "position": null,
+      "impressions": null,
+      "clicks": null,
+      "ctr": null
+    },
+    {
+      "id": "susa",
+      "name": "Susa",
+      "url": "https://josephsocialmedia2-spec.github.io/joseph-link-in-bio-Copia/paesi/susa/",
+      "keywords_proposed": [
+        "cerco casa Susa",
+        "case in vendita Susa",
+        "vendere casa Susa",
+        "Joseph Malafronte Susa",
+        "marketing immobiliare Susa"
+      ],
+      "editorial_status": "pending_local_review",
+      "index_status": "unknown",
+      "http_status": null,
+      "position": null,
+      "impressions": null,
+      "clicks": null,
+      "ctr": null
+    },
+    {
+      "id": "mompantero",
+      "name": "Mompantero",
+      "url": "https://josephsocialmedia2-spec.github.io/joseph-link-in-bio-Copia/paesi/mompantero/",
+      "keywords_proposed": [
+        "cerco casa Mompantero",
+        "case in vendita Mompantero",
+        "vendere casa Mompantero",
+        "Joseph Malafronte Mompantero",
+        "marketing immobiliare Mompantero"
+      ],
+      "editorial_status": "pending_local_review",
+      "index_status": "unknown",
+      "http_status": null,
+      "position": null,
+      "impressions": null,
+      "clicks": null,
+      "ctr": null
+    },
+    {
+      "id": "san-giorio-di-susa",
+      "name": "San Giorio di Susa",
+      "url": "https://josephsocialmedia2-spec.github.io/joseph-link-in-bio-Copia/paesi/san-giorio-di-susa/",
+      "keywords_proposed": [
+        "cerco casa San Giorio di Susa",
+        "case in vendita San Giorio di Susa",
+        "vendere casa San Giorio di Susa",
+        "Joseph Malafronte San Giorio di Susa",
+        "marketing immobiliare San Giorio di Susa"
+      ],
+      "editorial_status": "pending_local_review",
+      "index_status": "unknown",
+      "http_status": null,
+      "position": null,
+      "impressions": null,
+      "clicks": null,
+      "ctr": null
+    },
+    {
+      "id": "villar-focchiardo",
+      "name": "Villar Focchiardo",
+      "url": "https://josephsocialmedia2-spec.github.io/joseph-link-in-bio-Copia/paesi/villar-focchiardo/",
+      "keywords_proposed": [
+        "cerco casa Villar Focchiardo",
+        "case in vendita Villar Focchiardo",
+        "vendere casa Villar Focchiardo",
+        "Joseph Malafronte Villar Focchiardo",
+        "marketing immobiliare Villar Focchiardo"
+      ],
+      "editorial_status": "pending_local_review",
+      "index_status": "unknown",
+      "http_status": null,
+      "position": null,
+      "impressions": null,
+      "clicks": null,
+      "ctr": null
+    },
+    {
+      "id": "venaus",
+      "name": "Venaus",
+      "url": "https://josephsocialmedia2-spec.github.io/joseph-link-in-bio-Copia/paesi/venaus/",
+      "keywords_proposed": [
+        "cerco casa Venaus",
+        "case in vendita Venaus",
+        "vendere casa Venaus",
+        "Joseph Malafronte Venaus",
+        "marketing immobiliare Venaus"
+      ],
+      "editorial_status": "pending_local_review",
+      "index_status": "unknown",
+      "http_status": null,
+      "position": null,
+      "impressions": null,
+      "clicks": null,
+      "ctr": null
+    },
+    {
+      "id": "giaglione",
+      "name": "Giaglione",
+      "url": "https://josephsocialmedia2-spec.github.io/joseph-link-in-bio-Copia/paesi/giaglione/",
+      "keywords_proposed": [
+        "cerco casa Giaglione",
+        "case in vendita Giaglione",
+        "vendere casa Giaglione",
+        "Joseph Malafronte Giaglione",
+        "marketing immobiliare Giaglione"
+      ],
+      "editorial_status": "pending_local_review",
+      "index_status": "unknown",
+      "http_status": null,
+      "position": null,
+      "impressions": null,
+      "clicks": null,
+      "ctr": null
+    },
+    {
+      "id": "gravere",
+      "name": "Gravere",
+      "url": "https://josephsocialmedia2-spec.github.io/joseph-link-in-bio-Copia/paesi/gravere/",
+      "keywords_proposed": [
+        "cerco casa Gravere",
+        "case in vendita Gravere",
+        "vendere casa Gravere",
+        "Joseph Malafronte Gravere",
+        "marketing immobiliare Gravere"
+      ],
+      "editorial_status": "pending_local_review",
+      "index_status": "unknown",
+      "http_status": null,
+      "position": null,
+      "impressions": null,
+      "clicks": null,
+      "ctr": null
+    },
+    {
+      "id": "exilles",
+      "name": "Exilles",
+      "url": "https://josephsocialmedia2-spec.github.io/joseph-link-in-bio-Copia/paesi/exilles/",
+      "keywords_proposed": [
+        "cerco casa Exilles",
+        "case in vendita Exilles",
+        "vendere casa Exilles",
+        "Joseph Malafronte Exilles",
+        "marketing immobiliare Exilles"
+      ],
+      "editorial_status": "pending_local_review",
+      "index_status": "unknown",
+      "http_status": null,
+      "position": null,
+      "impressions": null,
+      "clicks": null,
+      "ctr": null
+    },
+    {
+      "id": "salbertrand",
+      "name": "Salbertrand",
+      "url": "https://josephsocialmedia2-spec.github.io/joseph-link-in-bio-Copia/paesi/salbertrand/",
+      "keywords_proposed": [
+        "cerco casa Salbertrand",
+        "case in vendita Salbertrand",
+        "vendere casa Salbertrand",
+        "Joseph Malafronte Salbertrand",
+        "marketing immobiliare Salbertrand"
+      ],
+      "editorial_status": "pending_local_review",
+      "index_status": "unknown",
+      "http_status": null,
+      "position": null,
+      "impressions": null,
+      "clicks": null,
+      "ctr": null
+    },
+    {
+      "id": "oulx",
+      "name": "Oulx",
+      "url": "https://josephsocialmedia2-spec.github.io/joseph-link-in-bio-Copia/paesi/oulx/",
+      "keywords_proposed": [
+        "cerco casa Oulx",
+        "case in vendita Oulx",
+        "vendere casa Oulx",
+        "Joseph Malafronte Oulx",
+        "marketing immobiliare Oulx"
+      ],
+      "editorial_status": "pending_local_review",
+      "index_status": "unknown",
+      "http_status": null,
+      "position": null,
+      "impressions": null,
+      "clicks": null,
+      "ctr": null
+    },
+    {
+      "id": "sauze-d-oulx",
+      "name": "Sauze d’Oulx",
+      "url": "https://josephsocialmedia2-spec.github.io/joseph-link-in-bio-Copia/paesi/sauze-d-oulx/",
+      "keywords_proposed": [
+        "cerco casa Sauze d’Oulx",
+        "case in vendita Sauze d’Oulx",
+        "vendere casa Sauze d’Oulx",
+        "Joseph Malafronte Sauze d’Oulx",
+        "marketing immobiliare Sauze d’Oulx"
+      ],
+      "editorial_status": "pending_local_review",
+      "index_status": "unknown",
+      "http_status": null,
+      "position": null,
+      "impressions": null,
+      "clicks": null,
+      "ctr": null
+    },
+    {
+      "id": "cesana-torinese",
+      "name": "Cesana Torinese",
+      "url": "https://josephsocialmedia2-spec.github.io/joseph-link-in-bio-Copia/paesi/cesana-torinese/",
+      "keywords_proposed": [
+        "cerco casa Cesana Torinese",
+        "case in vendita Cesana Torinese",
+        "vendere casa Cesana Torinese",
+        "Joseph Malafronte Cesana Torinese",
+        "marketing immobiliare Cesana Torinese"
+      ],
+      "editorial_status": "pending_local_review",
+      "index_status": "unknown",
+      "http_status": null,
+      "position": null,
+      "impressions": null,
+      "clicks": null,
+      "ctr": null
+    },
+    {
+      "id": "claviere",
+      "name": "Claviere",
+      "url": "https://josephsocialmedia2-spec.github.io/joseph-link-in-bio-Copia/paesi/claviere/",
+      "keywords_proposed": [
+        "cerco casa Claviere",
+        "case in vendita Claviere",
+        "vendere casa Claviere",
+        "Joseph Malafronte Claviere",
+        "marketing immobiliare Claviere"
+      ],
+      "editorial_status": "pending_local_review",
+      "index_status": "unknown",
+      "http_status": null,
+      "position": null,
+      "impressions": null,
+      "clicks": null,
+      "ctr": null
+    },
+    {
+      "id": "novalesa",
+      "name": "Novalesa",
+      "url": "https://josephsocialmedia2-spec.github.io/joseph-link-in-bio-Copia/paesi/novalesa/",
+      "keywords_proposed": [
+        "cerco casa Novalesa",
+        "case in vendita Novalesa",
+        "vendere casa Novalesa",
+        "Joseph Malafronte Novalesa",
+        "marketing immobiliare Novalesa"
+      ],
+      "editorial_status": "pending_local_review",
+      "index_status": "unknown",
+      "http_status": null,
+      "position": null,
+      "impressions": null,
+      "clicks": null,
+      "ctr": null
+    },
+    {
+      "id": "moncenisio",
+      "name": "Moncenisio",
+      "url": "https://josephsocialmedia2-spec.github.io/joseph-link-in-bio-Copia/paesi/moncenisio/",
+      "keywords_proposed": [
+        "cerco casa Moncenisio",
+        "case in vendita Moncenisio",
+        "vendere casa Moncenisio",
+        "Joseph Malafronte Moncenisio",
+        "marketing immobiliare Moncenisio"
+      ],
+      "editorial_status": "pending_local_review",
+      "index_status": "unknown",
+      "http_status": null,
+      "position": null,
+      "impressions": null,
+      "clicks": null,
+      "ctr": null
+    },
+    {
+      "id": "pragelato",
+      "name": "Pragelato",
+      "url": "https://josephsocialmedia2-spec.github.io/joseph-link-in-bio-Copia/paesi/pragelato/",
+      "keywords_proposed": [
+        "cerco casa Pragelato",
+        "case in vendita Pragelato",
+        "vendere casa Pragelato",
+        "Joseph Malafronte Pragelato",
+        "marketing immobiliare Pragelato"
+      ],
+      "editorial_status": "pending_local_review",
+      "index_status": "unknown",
+      "http_status": null,
+      "position": null,
+      "impressions": null,
+      "clicks": null,
+      "ctr": null
+    },
+    {
+      "id": "bardonecchia",
+      "name": "Bardonecchia",
+      "url": "https://josephsocialmedia2-spec.github.io/joseph-link-in-bio-Copia/paesi/bardonecchia/",
+      "keywords_proposed": [
+        "cerco casa Bardonecchia",
+        "case in vendita Bardonecchia",
+        "vendere casa Bardonecchia",
+        "Joseph Malafronte Bardonecchia",
+        "marketing immobiliare Bardonecchia"
+      ],
+      "editorial_status": "pending_local_review",
+      "index_status": "unknown",
+      "http_status": null,
+      "position": null,
+      "impressions": null,
+      "clicks": null,
+      "ctr": null
+    },
+    {
+      "id": "chiomonte",
+      "name": "Chiomonte",
+      "url": "https://josephsocialmedia2-spec.github.io/joseph-link-in-bio-Copia/paesi/chiomonte/",
+      "keywords_proposed": [
+        "cerco casa Chiomonte",
+        "case in vendita Chiomonte",
+        "vendere casa Chiomonte",
+        "Joseph Malafronte Chiomonte",
+        "marketing immobiliare Chiomonte"
+      ],
+      "editorial_status": "pending_local_review",
+      "index_status": "unknown",
+      "http_status": null,
+      "position": null,
+      "impressions": null,
+      "clicks": null,
+      "ctr": null
+    },
+    {
+      "id": "sant-antonino-di-susa",
+      "name": "Sant’Antonino di Susa",
+      "url": "https://josephsocialmedia2-spec.github.io/joseph-link-in-bio-Copia/paesi/sant-antonino-di-susa/",
+      "keywords_proposed": [
+        "cerco casa Sant’Antonino di Susa",
+        "case in vendita Sant’Antonino di Susa",
+        "vendere casa Sant’Antonino di Susa",
+        "Joseph Malafronte Sant’Antonino di Susa",
+        "marketing immobiliare Sant’Antonino di Susa"
+      ],
+      "editorial_status": "pending_local_review",
+      "index_status": "unknown",
+      "http_status": null,
+      "position": null,
+      "impressions": null,
+      "clicks": null,
+      "ctr": null
+    },
+    {
+      "id": "rivoli",
+      "name": "Rivoli",
+      "url": "https://josephsocialmedia2-spec.github.io/joseph-link-in-bio-Copia/paesi/rivoli/",
+      "keywords_proposed": [
+        "cerco casa Rivoli",
+        "case in vendita Rivoli",
+        "vendere casa Rivoli",
+        "Joseph Malafronte Rivoli",
+        "marketing immobiliare Rivoli"
+      ],
+      "editorial_status": "pending_local_review",
+      "index_status": "unknown",
+      "http_status": null,
+      "position": null,
+      "impressions": null,
+      "clicks": null,
+      "ctr": null
+    },
+    {
+      "id": "giaveno",
+      "name": "Giaveno",
+      "url": "https://josephsocialmedia2-spec.github.io/joseph-link-in-bio-Copia/paesi/giaveno/",
+      "keywords_proposed": [
+        "cerco casa Giaveno",
+        "case in vendita Giaveno",
+        "vendere casa Giaveno",
+        "Joseph Malafronte Giaveno",
+        "marketing immobiliare Giaveno"
+      ],
+      "editorial_status": "pending_local_review",
+      "index_status": "unknown",
+      "http_status": null,
+      "position": null,
+      "impressions": null,
+      "clicks": null,
+      "ctr": null
+    },
+    {
+      "id": "grugliasco",
+      "name": "Grugliasco",
+      "url": "https://josephsocialmedia2-spec.github.io/joseph-link-in-bio-Copia/paesi/grugliasco/",
+      "keywords_proposed": [
+        "cerco casa Grugliasco",
+        "case in vendita Grugliasco",
+        "vendere casa Grugliasco",
+        "Joseph Malafronte Grugliasco",
+        "marketing immobiliare Grugliasco"
+      ],
+      "editorial_status": "pending_local_review",
+      "index_status": "unknown",
+      "http_status": null,
+      "position": null,
+      "impressions": null,
+      "clicks": null,
+      "ctr": null
+    },
+    {
+      "id": "torino",
+      "name": "Torino",
+      "url": "https://josephsocialmedia2-spec.github.io/joseph-link-in-bio-Copia/paesi/torino/",
+      "keywords_proposed": [
+        "cerco casa Torino",
+        "case in vendita Torino",
+        "vendere casa Torino",
+        "Joseph Malafronte Torino",
+        "marketing immobiliare Torino"
+      ],
+      "editorial_status": "pending_local_review",
+      "index_status": "unknown",
+      "http_status": null,
+      "position": null,
+      "impressions": null,
+      "clicks": null,
+      "ctr": null
+    },
+    {
+      "id": "moncalieri",
+      "name": "Moncalieri",
+      "url": "https://josephsocialmedia2-spec.github.io/joseph-link-in-bio-Copia/paesi/moncalieri/",
+      "keywords_proposed": [
+        "cerco casa Moncalieri",
+        "case in vendita Moncalieri",
+        "vendere casa Moncalieri",
+        "Joseph Malafronte Moncalieri",
+        "marketing immobiliare Moncalieri"
+      ],
+      "editorial_status": "pending_local_review",
+      "index_status": "unknown",
+      "http_status": null,
+      "position": null,
+      "impressions": null,
+      "clicks": null,
+      "ctr": null
+    },
+    {
+      "id": "collegno",
+      "name": "Collegno",
+      "url": "https://josephsocialmedia2-spec.github.io/joseph-link-in-bio-Copia/paesi/collegno/",
+      "keywords_proposed": [
+        "cerco casa Collegno",
+        "case in vendita Collegno",
+        "vendere casa Collegno",
+        "Joseph Malafronte Collegno",
+        "marketing immobiliare Collegno"
+      ],
+      "editorial_status": "pending_local_review",
+      "index_status": "unknown",
+      "http_status": null,
+      "position": null,
+      "impressions": null,
+      "clicks": null,
+      "ctr": null
+    },
+    {
+      "id": "pianezza",
+      "name": "Pianezza",
+      "url": "https://josephsocialmedia2-spec.github.io/joseph-link-in-bio-Copia/paesi/pianezza/",
+      "keywords_proposed": [
+        "cerco casa Pianezza",
+        "case in vendita Pianezza",
+        "vendere casa Pianezza",
+        "Joseph Malafronte Pianezza",
+        "marketing immobiliare Pianezza"
+      ],
+      "editorial_status": "pending_local_review",
+      "index_status": "unknown",
+      "http_status": null,
+      "position": null,
+      "impressions": null,
+      "clicks": null,
+      "ctr": null
+    },
+    {
+      "id": "borgaro-torinese",
+      "name": "Borgaro Torinese",
+      "url": "https://josephsocialmedia2-spec.github.io/joseph-link-in-bio-Copia/paesi/borgaro-torinese/",
+      "keywords_proposed": [
+        "cerco casa Borgaro Torinese",
+        "case in vendita Borgaro Torinese",
+        "vendere casa Borgaro Torinese",
+        "Joseph Malafronte Borgaro Torinese",
+        "marketing immobiliare Borgaro Torinese"
+      ],
+      "editorial_status": "pending_local_review",
+      "index_status": "unknown",
+      "http_status": null,
+      "position": null,
+      "impressions": null,
+      "clicks": null,
+      "ctr": null
+    },
+    {
+      "id": "valgioie",
+      "name": "Valgioie",
+      "url": "https://josephsocialmedia2-spec.github.io/joseph-link-in-bio-Copia/paesi/valgioie/",
+      "keywords_proposed": [
+        "cerco casa Valgioie",
+        "case in vendita Valgioie",
+        "vendere casa Valgioie",
+        "Joseph Malafronte Valgioie",
+        "marketing immobiliare Valgioie"
+      ],
+      "editorial_status": "pending_local_review",
+      "index_status": "unknown",
+      "http_status": null,
+      "position": null,
+      "impressions": null,
+      "clicks": null,
+      "ctr": null
+    },
+    {
+      "id": "beinasco",
+      "name": "Beinasco",
+      "url": "https://josephsocialmedia2-spec.github.io/joseph-link-in-bio-Copia/paesi/beinasco/",
+      "keywords_proposed": [
+        "cerco casa Beinasco",
+        "case in vendita Beinasco",
+        "vendere casa Beinasco",
+        "Joseph Malafronte Beinasco",
+        "marketing immobiliare Beinasco"
+      ],
+      "editorial_status": "pending_local_review",
+      "index_status": "unknown",
+      "http_status": null,
+      "position": null,
+      "impressions": null,
+      "clicks": null,
+      "ctr": null
+    }
+  ]
+}
