@@ -1620,8 +1620,8 @@
         "17841415827906266": {
           "id": "17841415827906266",
           "network": "instagram",
-          "stato": "INTENT",
-          "post_id": null,
+          "stato": "DA_VERIFICARE",
+          "post_id": "18057603011598743",
           "intent_at": "2026-12-13T20:23:11.233113+00:00",
           "intent_run_id": "49159143506",
           "container": "18160194052527597"
@@ -1653,7 +1653,7 @@
   "catalog_status": "CATALOG_NOT_CURRENT",
   "verified_channels": 5,
   "live": true,
-  "checked_at_utc": "2026-12-13T20:23:18.529638+00:00",
+  "checked_at_utc": "2026-12-13T20:23:22.567407+00:00",
   "run_id": "49159143506",
   "verified_today": 35,
   "graphics_revision": "LA_SACRA_PREMIUM_V6",
