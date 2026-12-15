@@ -2925,13 +2925,15 @@
       "source_product_id": "10671726395719",
       "source_product_title": "ALLOGGIO DI DUE LOCALI COLLEGNO",
       "source_product_price": "100000.00",
-      "superseded_image_url": null,
+      "superseded_image_url": "https://josephsocialmedia2-spec.github.io/joseph-link-in-bio-Copia/campagne/case247/auto-feed/eight-assets/2026-12-15-14-e44eb97c0af10d3fa0fa.jpg",
       "rows": {
         "1402024242991896": {
           "id": "1402024242991896",
           "network": "facebook",
-          "stato": "PRONTO",
-          "post_id": null
+          "stato": "INTENT",
+          "post_id": null,
+          "intent_at": "2026-12-15T13:25:50.801661+00:00",
+          "intent_run_id": "49550555623"
         },
         "17841415827906266": {
           "id": "17841415827906266",
@@ -2959,7 +2961,7 @@
         }
       },
       "media_verified": true,
-      "delivery_url": "https://raw.githubusercontent.com/josephsocialmedia2-spec/joseph-link-in-bio-Copia/main/campagne/case247/auto-feed/eight-assets/2026-12-15-14-e44eb97c0af10d3fa0fa.jpg"
+      "delivery_url": "https://josephsocialmedia2-spec.github.io/joseph-link-in-bio-Copia/campagne/case247/auto-feed/eight-assets/2026-12-15-14-e44eb97c0af10d3fa0fa.jpg"
     },
     "2026-12-15-16": {
       "plan": [
@@ -3318,12 +3320,12 @@
       "delivery_url": "https://raw.githubusercontent.com/josephsocialmedia2-spec/joseph-link-in-bio-Copia/main/campagne/case247/auto-feed/eight-assets/2026-12-15-21-4331e8c5e733ccef7991.jpg"
     }
   },
-  "status": "LIVE_CYCLE_DONE",
+  "status": "PREFLIGHT_OK",
   "catalog_status": "CATALOG_NOT_CURRENT",
   "verified_channels": 5,
   "live": true,
-  "checked_at_utc": "2026-12-15T11:26:02.269048+00:00",
-  "run_id": "49528810964",
+  "checked_at_utc": "2026-12-15T13:25:50.801692+00:00",
+  "run_id": "49550555623",
   "verified_today": 15,
   "graphics_revision": "LA_SACRA_PREMIUM_V6",
   "trigger": "push",
@@ -3331,7 +3333,7 @@
   "external_slots": [],
   "state_driven": true,
   "selected_slots": [
-    12
+    14
   ],
   "pending_due_slots": []
 }
