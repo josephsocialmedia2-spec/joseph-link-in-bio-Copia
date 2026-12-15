@@ -1,0 +1,27 @@
+{
+  "schema_version": 1,
+  "campaign": "acquisizione_proprietari",
+  "enabled": false,
+  "timezone": "Europe/Rome",
+  "channels_config": "config/case247-eight-slots.json",
+  "slots": [
+    {
+      "hour": 17,
+      "locality": "Avigliana",
+      "asset": null,
+      "caption": null
+    },
+    {
+      "hour": 19,
+      "locality": "Almese",
+      "asset": null,
+      "caption": null
+    },
+    {
+      "hour": 22,
+      "locality": "Villar Dora",
+      "asset": null,
+      "caption": null
+    }
+  ]
+}
