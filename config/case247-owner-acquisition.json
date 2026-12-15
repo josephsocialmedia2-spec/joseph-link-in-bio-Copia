@@ -40,7 +40,7 @@
         "delivery_path": "campagne/case247/auto-feed/acquisition-assets/acquisizione-15.jpg",
         "delivery_sha256": "9e0be660655f00f8b1c8c7ae578d88214b961e21ea4cbce0f1f612b13cfea148",
         "public_url": "https://raw.githubusercontent.com/josephsocialmedia2-spec/joseph-link-in-bio-Copia/main/campagne/case247/auto-feed/acquisition-assets/acquisizione-15.jpg",
-        "approved": true,
+        "approved": false,
         "approval_note": "Authorized for this campaign by owner's 15 December 2026 instruction to complete publication; recovered delivery creative visually reviewed. Prior approval history retained separately."
       },
       "caption": {
@@ -54,7 +54,9 @@
         "Avigliana": "La tua casa merita una strategia, non soltanto un annuncio.",
         "Almese": "Vendere casa significa anche valorizzare ciò che la rende unica.",
         "Villar Dora": "Meno dispersione, maggiore attenzione al tuo immobile."
-      }
+      },
+      "withdrawn": true,
+      "withdrawal_reason": "Owner explicitly rejected this published creative on 15 December 2026; never republish this asset until replaced by a separately authorized creative."
     },
     {
       "hour": 22,

@@ -71,6 +71,7 @@ def build(cfg, channels, day, remote=False):
     plans={}
     for slot in cfg['slots']:
         h=slot['hour']; a=slot.get('asset'); captions=slot.get('caption')
+        if slot.get('withdrawn') is True: continue
         need(isinstance(a,dict) and a.get('approved') is True, f'ASSET_MANCANTE_{h}')
         need(isinstance(captions,dict) and set(captions)=={d['id'] for d in channels} and all(isinstance(v,str) and v.strip() for v in captions.values()), f'CAPTION_MANCANTE_{h}')
         need(len(set(captions.values()))==5, f'CAPTION_NOT_DISTINCT_{h}')
@@ -111,7 +112,7 @@ def main():
     if not cfg['enabled']:
         if args.live: raise Block('CAMPAIGN_DISABLED: scheduled acquisition cannot publish')
         print('DISABLED: original assets and approved captions not yet integrated'); return
-    selected_hours=due(now)
+    selected_hours=[h for h in due(now) if not next(s for s in cfg['slots'] if s['hour']==h).get('withdrawn',False)]
     selected_ids={d['id'] for d in channels}
     if args.single_request:
         need(args.live and os.getenv('GITHUB_EVENT_NAME')=='push', 'SINGLE_EVENT_INVALID')
