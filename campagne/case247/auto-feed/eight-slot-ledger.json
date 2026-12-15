@@ -3145,13 +3145,15 @@
       "source_product_id": "10694928695623",
       "source_product_title": "APPARTAMENTO RISTRUTTURATO IN VENDITA A VOLPIANO CENTRO CON TERRAZZO",
       "source_product_price": "209000.00",
-      "superseded_image_url": null,
+      "superseded_image_url": "https://josephsocialmedia2-spec.github.io/joseph-link-in-bio-Copia/campagne/case247/auto-feed/eight-assets/2026-12-15-18-68cca804671c664e50d2.jpg",
       "rows": {
         "1402024242991896": {
           "id": "1402024242991896",
           "network": "facebook",
-          "stato": "PRONTO",
-          "post_id": null
+          "stato": "INTENT",
+          "post_id": null,
+          "intent_at": "2026-12-15T17:23:42.398975+00:00",
+          "intent_run_id": "49601627834"
         },
         "17841415827906266": {
           "id": "17841415827906266",
@@ -3179,7 +3181,7 @@
         }
       },
       "media_verified": true,
-      "delivery_url": "https://raw.githubusercontent.com/josephsocialmedia2-spec/joseph-link-in-bio-Copia/main/campagne/case247/auto-feed/eight-assets/2026-12-15-18-68cca804671c664e50d2.jpg"
+      "delivery_url": "https://josephsocialmedia2-spec.github.io/joseph-link-in-bio-Copia/campagne/case247/auto-feed/eight-assets/2026-12-15-18-68cca804671c664e50d2.jpg"
     },
     "2026-12-15-20": {
       "plan": [
@@ -3360,12 +3362,12 @@
       "delivery_url": "https://raw.githubusercontent.com/josephsocialmedia2-spec/joseph-link-in-bio-Copia/main/campagne/case247/auto-feed/eight-assets/2026-12-15-21-4331e8c5e733ccef7991.jpg"
     }
   },
-  "status": "LIVE_CYCLE_DONE",
+  "status": "PREFLIGHT_OK",
   "catalog_status": "CATALOG_NOT_CURRENT",
   "verified_channels": 5,
   "live": true,
-  "checked_at_utc": "2026-12-15T15:27:20.777751+00:00",
-  "run_id": "49575607451",
+  "checked_at_utc": "2026-12-15T17:23:42.399002+00:00",
+  "run_id": "49601627834",
   "verified_today": 25,
   "graphics_revision": "LA_SACRA_PREMIUM_V6",
   "trigger": "push",
@@ -3373,7 +3375,7 @@
   "external_slots": [],
   "state_driven": true,
   "selected_slots": [
-    16
+    18
   ],
   "pending_due_slots": []
 }
