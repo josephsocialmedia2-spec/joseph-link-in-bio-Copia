@@ -1,1 +1,61 @@
-{"schema_version":1,"campaigns":{}}
+{
+  "schema_version": 1,
+  "campaigns": {
+    "2026-12-15-15": {
+      "plan": [
+        {
+          "id": "1402024242991896",
+          "page_id": "1402024242991896",
+          "network": "facebook",
+          "locality": "Valle di Susa",
+          "content_id": "CASE247-ACQ-2026-12-15-15-1402024242991896",
+          "caption": "VALLE DI SUSA | Appartamenti, villette e case indipendenti: raccontaci il tuo immobile.\n\nUn percorso di comunicazione costruito sulle caratteristiche della proprietà, senza promesse sui tempi di vendita.\n\nPer una valutazione gratuita e senza impegno, richiedi un confronto con i professionisti abilitati di La Sacra Immobiliare. Scrivici in privato oppure su WhatsApp: https://wa.me/393713708294\n\nJoseph Malafronte – comunicazione e promozione immobiliare; valutazione e intermediazione a cura dell'agenzia abilitata.\n\nRif. CASE247 2026-12-15 15:00"
+        },
+        {
+          "id": "17841415827906266",
+          "page_id": "1402024242991896",
+          "network": "instagram",
+          "locality": "Valle di Susa",
+          "content_id": "CASE247-ACQ-2026-12-15-15-17841415827906266",
+          "caption": "Hai un immobile da vendere? Parti dalle informazioni che contano.\n\nMetti in evidenza ciò che distingue la tua casa: distribuzione, spazi esterni e posizione.\n\nPer una valutazione gratuita e senza impegno, richiedi un confronto con i professionisti abilitati di La Sacra Immobiliare. Scrivici in privato oppure su WhatsApp: https://wa.me/393713708294\n\nJoseph Malafronte – comunicazione e promozione immobiliare; valutazione e intermediazione a cura dell'agenzia abilitata.\n\nRif. CASE247 2026-12-15 15:00"
+        },
+        {
+          "id": "1369886826218533",
+          "page_id": "1369886826218533",
+          "network": "facebook",
+          "locality": "Avigliana",
+          "content_id": "CASE247-ACQ-2026-12-15-15-1369886826218533",
+          "caption": "AVIGLIANA | Hai un appartamento, una villetta o una casa indipendente?\n\nPresentazione mirata alle caratteristiche del tuo immobile e confronto sulle esigenze di vendita.\n\nPer una valutazione gratuita e senza impegno, richiedi un confronto con i professionisti abilitati di La Sacra Immobiliare. Scrivici in privato oppure su WhatsApp: https://wa.me/393713708294\n\nJoseph Malafronte – comunicazione e promozione immobiliare; valutazione e intermediazione a cura dell'agenzia abilitata.\n\nRif. CASE247 2026-12-15 15:00"
+        },
+        {
+          "id": "1382063551667161",
+          "page_id": "1382063551667161",
+          "network": "facebook",
+          "locality": "Almese",
+          "content_id": "CASE247-ACQ-2026-12-15-15-1382063551667161",
+          "caption": "ALMESE | Vendere casa significa anche valorizzare ciò che la rende unica.\n\nValorizzazione delle peculiarità della casa e promozione coerente con il suo contesto.\n\nPer una valutazione gratuita e senza impegno, richiedi un confronto con i professionisti abilitati di La Sacra Immobiliare. Scrivici in privato oppure su WhatsApp: https://wa.me/393713708294\n\nJoseph Malafronte – comunicazione e promozione immobiliare; valutazione e intermediazione a cura dell'agenzia abilitata.\n\nRif. CASE247 2026-12-15 15:00"
+        },
+        {
+          "id": "1501277173066343",
+          "page_id": "1501277173066343",
+          "network": "facebook",
+          "locality": "Villar Dora",
+          "content_id": "CASE247-ACQ-2026-12-15-15-1501277173066343",
+          "caption": "VILLAR DORA | Meno dispersione, maggiore attenzione al tuo immobile.\n\nUna comunicazione più precisa, con caratteristiche verificabili e informazioni utili.\n\nPer una valutazione gratuita e senza impegno, richiedi un confronto con i professionisti abilitati di La Sacra Immobiliare. Scrivici in privato oppure su WhatsApp: https://wa.me/393713708294\n\nJoseph Malafronte – comunicazione e promozione immobiliare; valutazione e intermediazione a cura dell'agenzia abilitata.\n\nRif. CASE247 2026-12-15 15:00"
+        }
+      ],
+      "image_url": "https://raw.githubusercontent.com/josephsocialmedia2-spec/joseph-link-in-bio-Copia/main/campagne/case247/auto-feed/acquisition-assets/acquisizione-15.jpg",
+      "original_sha256": "3d79c1c85fc4542092e6f204ff0f3ada722d81a4bab33863a4f0fc276500a004",
+      "rows": {
+        "1402024242991896": {
+          "stato": "INTENT",
+          "id": "1402024242991896",
+          "network": "facebook",
+          "intent_at": "2026-12-15T20:24:12.891647+00:00",
+          "intent_run_id": "49638899775"
+        }
+      }
+    }
+  },
+  "checked_at_utc": "2026-12-15T20:24:12.891685+00:00"
+}
