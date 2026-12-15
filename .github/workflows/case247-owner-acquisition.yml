@@ -1,0 +1,48 @@
+name: CASE247 Owner acquisition
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/case247-owner-acquisition.yml'
+      - 'scripts/case247_owner_acquisition.py'
+      - 'scripts/test_case247_owner_acquisition.py'
+      - 'scripts/case247_daily_report.py'
+      - 'config/case247-owner-acquisition.json'
+  schedule:
+    - cron: '0,20,40 8,9,13,14,20,21 * * *'
+  workflow_dispatch:
+    inputs:
+      live:
+        description: Publish due current-day acquisition slots
+        type: boolean
+        default: false
+permissions:
+  contents: write
+concurrency:
+  group: case247-b2b-meta-publisher
+  cancel-in-progress: false
+jobs:
+  acquisition:
+    if: github.repository == 'josephsocialmedia2-spec/joseph-link-in-bio-Copia' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v5
+      - name: Install free image validation library
+        run: python3 -m pip install --disable-pip-version-check Pillow==11.3.0
+      - name: Offline tests
+        run: |
+          python3 -m py_compile scripts/case247_owner_acquisition.py scripts/case247_daily_report.py
+          python3 -m json.tool config/case247-owner-acquisition.json >/dev/null
+          python3 scripts/test_case247_owner_acquisition.py
+      - name: Dry run on push or manual preview
+        if: github.event_name == 'push' || (github.event_name == 'workflow_dispatch' && inputs.live == false)
+        run: python3 scripts/case247_owner_acquisition.py
+      - name: Publish due slots only if configuration is enabled
+        if: github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.live == true)
+        env:
+          GH_TOKEN: ${{ github.token }}
+          CASE247_META_SYSTEM_USER_TOKEN: ${{ secrets.CASE247_META_SYSTEM_USER_TOKEN }}
+          OTHER_B2B: ${{ vars.CASE247_B2B_SCHEDULE }}
+          OTHER_TERRITORY: ${{ vars.CASE247_TERRITORIAL_LIVE }}
+        run: python3 scripts/case247_owner_acquisition.py --live
