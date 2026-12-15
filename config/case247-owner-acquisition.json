@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "campaign": "acquisizione_proprietari",
-  "enabled": false,
+  "enabled": true,
   "timezone": "Europe/Rome",
   "channels_config": "config/case247-eight-slots.json",
   "slots": [
@@ -17,10 +17,16 @@
         "delivery_path": "campagne/case247/auto-feed/acquisition-assets/acquisizione-10.jpg",
         "delivery_sha256": "17fdba2f27baae1d8dafe536f19362306a22302686773e8e0adad90a97c9b899",
         "public_url": "https://raw.githubusercontent.com/josephsocialmedia2-spec/joseph-link-in-bio-Copia/main/campagne/case247/auto-feed/acquisition-assets/acquisizione-10.jpg",
-        "approved": false,
-        "approval_note": "Original from 14 December; title matches earlier campaign reference; final slot approval not fully recovered."
+        "approved": true,
+        "approval_note": "Authorized for this campaign by owner's 15 December 2026 instruction to complete publication; recovered delivery creative visually reviewed. Prior approval history retained separately."
       },
-      "caption": null
+      "caption": {
+        "1402024242991896": "VALLE DI SUSA | Stai pensando di vendere una casa o un appartamento?\n\nPresentazione professionale, promozione organizzata e un confronto sulle priorità di vendita.\n\nPer una valutazione gratuita e senza impegno, richiedi un confronto con i professionisti abilitati di La Sacra Immobiliare. Scrivici in privato oppure su WhatsApp: https://wa.me/393713708294\n\nJoseph Malafronte – comunicazione e promozione immobiliare; valutazione e intermediazione a cura dell'agenzia abilitata.",
+        "17841415827906266": "La tua casa merita un progetto di valorizzazione.\n\nFotografie curate, informazioni chiare e comunicazione mirata al territorio.\n\nPer una valutazione gratuita e senza impegno, richiedi un confronto con i professionisti abilitati di La Sacra Immobiliare. Scrivici in privato oppure su WhatsApp: https://wa.me/393713708294\n\nJoseph Malafronte – comunicazione e promozione immobiliare; valutazione e intermediazione a cura dell'agenzia abilitata.",
+        "1369886826218533": "AVIGLIANA | La tua casa merita una strategia, non soltanto un annuncio.\n\nValorizzazione degli spazi e comunicazione locale per presentare meglio la proprietà.\n\nPer una valutazione gratuita e senza impegno, richiedi un confronto con i professionisti abilitati di La Sacra Immobiliare. Scrivici in privato oppure su WhatsApp: https://wa.me/393713708294\n\nJoseph Malafronte – comunicazione e promozione immobiliare; valutazione e intermediazione a cura dell'agenzia abilitata.",
+        "1382063551667161": "ALMESE | Vendere casa inizia da una presentazione curata.\n\nUna strategia che mette in evidenza i punti di forza dell'immobile e organizza la promozione.\n\nPer una valutazione gratuita e senza impegno, richiedi un confronto con i professionisti abilitati di La Sacra Immobiliare. Scrivici in privato oppure su WhatsApp: https://wa.me/393713708294\n\nJoseph Malafronte – comunicazione e promozione immobiliare; valutazione e intermediazione a cura dell'agenzia abilitata.",
+        "1501277173066343": "VILLAR DORA | Dai il giusto spazio alle caratteristiche della tua proprietà.\n\nInformazioni ordinate e visibilità mirata per aiutare gli interessati a comprendere l'immobile.\n\nPer una valutazione gratuita e senza impegno, richiedi un confronto con i professionisti abilitati di La Sacra Immobiliare. Scrivici in privato oppure su WhatsApp: https://wa.me/393713708294\n\nJoseph Malafronte – comunicazione e promozione immobiliare; valutazione e intermediazione a cura dell'agenzia abilitata."
+      }
     },
     {
       "hour": 15,
@@ -34,10 +40,16 @@
         "delivery_path": "campagne/case247/auto-feed/acquisition-assets/acquisizione-15.jpg",
         "delivery_sha256": "9e0be660655f00f8b1c8c7ae578d88214b961e21ea4cbce0f1f612b13cfea148",
         "public_url": "https://raw.githubusercontent.com/josephsocialmedia2-spec/joseph-link-in-bio-Copia/main/campagne/case247/auto-feed/acquisition-assets/acquisizione-15.jpg",
-        "approved": false,
-        "approval_note": "Original from 14 December; likely match to the prior a_polished_real_estate_social_media_promotional_gr filename; identity not definitively reconciled."
+        "approved": true,
+        "approval_note": "Authorized for this campaign by owner's 15 December 2026 instruction to complete publication; recovered delivery creative visually reviewed. Prior approval history retained separately."
       },
-      "caption": null,
+      "caption": {
+        "1402024242991896": "VALLE DI SUSA | Appartamenti, villette e case indipendenti: raccontaci il tuo immobile.\n\nUn percorso di comunicazione costruito sulle caratteristiche della proprietà, senza promesse sui tempi di vendita.\n\nPer una valutazione gratuita e senza impegno, richiedi un confronto con i professionisti abilitati di La Sacra Immobiliare. Scrivici in privato oppure su WhatsApp: https://wa.me/393713708294\n\nJoseph Malafronte – comunicazione e promozione immobiliare; valutazione e intermediazione a cura dell'agenzia abilitata.",
+        "17841415827906266": "Hai un immobile da vendere? Parti dalle informazioni che contano.\n\nMetti in evidenza ciò che distingue la tua casa: distribuzione, spazi esterni e posizione.\n\nPer una valutazione gratuita e senza impegno, richiedi un confronto con i professionisti abilitati di La Sacra Immobiliare. Scrivici in privato oppure su WhatsApp: https://wa.me/393713708294\n\nJoseph Malafronte – comunicazione e promozione immobiliare; valutazione e intermediazione a cura dell'agenzia abilitata.",
+        "1369886826218533": "AVIGLIANA | Hai un appartamento, una villetta o una casa indipendente?\n\nPresentazione mirata alle caratteristiche del tuo immobile e confronto sulle esigenze di vendita.\n\nPer una valutazione gratuita e senza impegno, richiedi un confronto con i professionisti abilitati di La Sacra Immobiliare. Scrivici in privato oppure su WhatsApp: https://wa.me/393713708294\n\nJoseph Malafronte – comunicazione e promozione immobiliare; valutazione e intermediazione a cura dell'agenzia abilitata.",
+        "1382063551667161": "ALMESE | Vendere casa significa anche valorizzare ciò che la rende unica.\n\nValorizzazione delle peculiarità della casa e promozione coerente con il suo contesto.\n\nPer una valutazione gratuita e senza impegno, richiedi un confronto con i professionisti abilitati di La Sacra Immobiliare. Scrivici in privato oppure su WhatsApp: https://wa.me/393713708294\n\nJoseph Malafronte – comunicazione e promozione immobiliare; valutazione e intermediazione a cura dell'agenzia abilitata.",
+        "1501277173066343": "VILLAR DORA | Meno dispersione, maggiore attenzione al tuo immobile.\n\nUna comunicazione più precisa, con caratteristiche verificabili e informazioni utili.\n\nPer una valutazione gratuita e senza impegno, richiedi un confronto con i professionisti abilitati di La Sacra Immobiliare. Scrivici in privato oppure su WhatsApp: https://wa.me/393713708294\n\nJoseph Malafronte – comunicazione e promozione immobiliare; valutazione e intermediazione a cura dell'agenzia abilitata."
+      },
       "recovered_caption_headlines": {
         "Avigliana": "La tua casa merita una strategia, non soltanto un annuncio.",
         "Almese": "Vendere casa significa anche valorizzare ciò che la rende unica.",
@@ -57,9 +69,15 @@
         "delivery_sha256": "fdd3943c498ff91ea30245dd1e54e67f5bea6d37bbeae19ec100e2607b899080",
         "public_url": "https://raw.githubusercontent.com/josephsocialmedia2-spec/joseph-link-in-bio-Copia/main/campagne/case247/auto-feed/acquisition-assets/acquisizione-22.jpg",
         "approved": true,
-        "approval_note": "Final approved third creative; original binary matched exactly."
+        "approval_note": "Authorized for this campaign by owner's 15 December 2026 instruction to complete publication; recovered delivery creative visually reviewed. Prior approval history retained separately. Previously recorded exact original match."
       },
-      "caption": null,
+      "caption": {
+        "1402024242991896": "VALLE DI SUSA | Hai un immobile libero e stai valutando la vendita?\n\nOrganizzazione della promozione e confronto con l'agenzia sulle richieste compatibili con le caratteristiche dell'immobile.\n\nPer una valutazione gratuita e senza impegno, richiedi un confronto con i professionisti abilitati di La Sacra Immobiliare. Scrivici in privato oppure su WhatsApp: https://wa.me/393713708294\n\nJoseph Malafronte – comunicazione e promozione immobiliare; valutazione e intermediazione a cura dell'agenzia abilitata.",
+        "17841415827906266": "Una casa libera, un progetto da costruire con metodo.\n\nSpazi, condizioni e disponibilità: presentali con chiarezza per favorire un primo confronto informato.\n\nPer una valutazione gratuita e senza impegno, richiedi un confronto con i professionisti abilitati di La Sacra Immobiliare. Scrivici in privato oppure su WhatsApp: https://wa.me/393713708294\n\nJoseph Malafronte – comunicazione e promozione immobiliare; valutazione e intermediazione a cura dell'agenzia abilitata.",
+        "1369886826218533": "VENDERE CASA AD AVIGLIANA: PARTIAMO DALLA VALORIZZAZIONE\n\nPresentazione professionale dell'immobile libero e comunicazione dedicata al territorio.\n\nPer una valutazione gratuita e senza impegno, richiedi un confronto con i professionisti abilitati di La Sacra Immobiliare. Scrivici in privato oppure su WhatsApp: https://wa.me/393713708294\n\nJoseph Malafronte – comunicazione e promozione immobiliare; valutazione e intermediazione a cura dell'agenzia abilitata.",
+        "1382063551667161": "HAI UNA PROPRIETÀ LIBERA AD ALMESE?\n\nUn confronto sulle caratteristiche della proprietà e sui passi necessari per promuoverla.\n\nPer una valutazione gratuita e senza impegno, richiedi un confronto con i professionisti abilitati di La Sacra Immobiliare. Scrivici in privato oppure su WhatsApp: https://wa.me/393713708294\n\nJoseph Malafronte – comunicazione e promozione immobiliare; valutazione e intermediazione a cura dell'agenzia abilitata.",
+        "1501277173066343": "VILLAR DORA | VENDERE CASA CON UNA STRATEGIA PRECISA\n\nOrganizzazione delle informazioni e promozione territoriale con obiettivi chiari.\n\nPer una valutazione gratuita e senza impegno, richiedi un confronto con i professionisti abilitati di La Sacra Immobiliare. Scrivici in privato oppure su WhatsApp: https://wa.me/393713708294\n\nJoseph Malafronte – comunicazione e promozione immobiliare; valutazione e intermediazione a cura dell'agenzia abilitata."
+      },
       "recovered_caption_headlines": {
         "Avigliana": "VENDERE CASA AD AVIGLIANA: PARTIAMO DALLA VALORIZZAZIONE",
         "Almese": "HAI UNA PROPRIETÀ AD ALMESE?",
@@ -67,5 +85,5 @@
       }
     }
   ],
-  "activation_block": "Original full captions unavailable; first two original-slot mappings require final reconciliation. No live publishing."
+  "activation_note": "15/12/2026: owner expressly instructed completion and publication without further stops; three recovered delivery images visually reviewed. Historical captions not fully recoverable: newly reconstructed, channel-specific marketing copy. Historic approval not asserted. Original files and hashes preserved."
 }
