@@ -109,6 +109,7 @@ def main():
     cfg=json.loads(CFG.read_text()); channels=json.loads(Path(cfg['channels_config']).read_text())['channels']; validate(cfg,channels)
     now=dt.datetime.now(ROME); day=now.date()
     if not cfg['enabled']:
+        if args.live: raise Block('CAMPAIGN_DISABLED: scheduled acquisition cannot publish')
         print('DISABLED: original assets and approved captions not yet integrated'); return
     plans=build(cfg,channels,day,remote=args.live)
     if not args.live:
@@ -142,5 +143,19 @@ def main():
             except (Block,c.Block,OSError,ValueError) as exc:
                 row['media_verified']=False; row['media_status']='MEDIA_NON_VERIFICATO'; row['errore']=str(exc) if isinstance(exc,(Block,c.Block)) else type(exc).__name__; save()
             time.sleep(5)
+    ledger,_=old.read(LEDGER)
+    campaigns=ledger.get('campaigns',{})
+    expected=len(due(now))*len(channels)
+    missing=[]
+    for h in due(now):
+        rows=campaigns.get(key(day,h),{}).get('rows',{})
+        for d in channels:
+            if not verified(rows.get(d['id'],{})):
+                row=rows.get(d['id'],{})
+                missing.append(f"{h:02d}/{d['id']}: {row.get('stato','MANCANTE')} {row.get('media_status','')}")
+    print(f'ACQUISITION VERIFIED {expected-len(missing)}/{expected} due publications')
+    if missing:
+        for item in missing: print('::error::ACQUISITION_INCOMPLETE '+item)
+        raise Block('ACQUISITION_INCOMPLETE: '+str(len(missing))+' due publications not confirmed')
 
 if __name__=='__main__': main()
