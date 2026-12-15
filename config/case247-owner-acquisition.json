@@ -6,13 +6,13 @@
   "channels_config": "config/case247-eight-slots.json",
   "slots": [
     {
-      "hour": 17,
+      "hour": 10,
       "locality": "Avigliana",
       "asset": null,
       "caption": null
     },
     {
-      "hour": 19,
+      "hour": 15,
       "locality": "Almese",
       "asset": null,
       "caption": null
