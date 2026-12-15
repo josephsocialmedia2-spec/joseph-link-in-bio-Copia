@@ -42,6 +42,8 @@
     },
     {
       "hour": 10,
+      "scheduled_hour": 11,
+      "scheduled_from": "2026-12-15",
       "label": "Educazione immobiliare",
       "kind": "educazione",
       "topics": [

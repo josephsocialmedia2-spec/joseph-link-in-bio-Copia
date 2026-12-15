@@ -186,6 +186,17 @@ class Safety(unittest.TestCase):
         now=dt.datetime.fromisoformat('2026-12-12T10:27:00+01:00')
         self.assertEqual([s['hour'] for s in e.due_slots(self.cfg,now,campaigns)],[10])
         self.assertEqual([s['hour'] for s in e.due_slots(self.cfg,now+dt.timedelta(days=1),campaigns)],[8,10])
+    def test_owner_campaign_releases_ten_oclock(self):
+        for date in (dt.date(2026,12,15),dt.date(2027,7,15)):
+            now=dt.datetime.combine(date,dt.time(10,59),e.ROME)
+            self.assertIsNone(e.slot_for(self.cfg,now))
+            self.assertEqual([s['hour'] for s in e.due_slots(self.cfg,now,{})],[8])
+            now=now.replace(hour=11,minute=7)
+            self.assertEqual(e.slot_for(self.cfg,now)['hour'],10)
+            self.assertEqual([s['hour'] for s in e.due_slots(self.cfg,now,{})],[8,10])
+            rows={str(i):{'stato':'PUBBLICATO','post_id':str(i),'permalink':'https://example.com/p'} for i in range(5)}
+            self.assertEqual([s['hour'] for s in e.due_slots(self.cfg,now,{date.isoformat()+'-10':{'rows':rows}})],[8])
+        self.assertEqual(e.slot_for(self.cfg,dt.datetime(2026,12,14,10,tzinfo=e.ROME))['hour'],10)
     def test_catchup_marker_fresh_only(self):
         now=dt.datetime.fromisoformat('2026-12-12T19:27:00+01:00')
         m={'kind':'catchup','date':'2026-12-12','issued_at':'2026-12-12T19:25:00+01:00','expires_local':'2026-12-12T20:10:00+01:00'}

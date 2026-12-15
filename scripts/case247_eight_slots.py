@@ -26,8 +26,11 @@ def index(cfg,day):
     n=(day-dt.date.fromisoformat(cfg['start_date'])).days
     c.need(0<=n<28,'EDITORIAL_REFRESH_REQUIRED')
     return n%7,n//7
+def effective_hour(slot,day):
+    start=slot.get('scheduled_from')
+    return slot.get('scheduled_hour',slot['hour']) if start and day>=dt.date.fromisoformat(start) else slot['hour']
 def slot_for(cfg,now):
-    return next((s for s in cfg['slots'] if s['hour']==now.hour),None)
+    return next((s for s in cfg['slots'] if effective_hour(s,now.date())==now.hour),None)
 def recovery_slot(cfg,now,event):
     # Explicit, dated recovery on push. Never allow a generic push to publish.
     rec=cfg.get('recovery',{})
@@ -49,9 +52,9 @@ def marker_slots(cfg,now,event,marker):
     if issued.tzinfo is None or expires.tzinfo is None or not issued<=now<expires:return []
     if expires-issued>dt.timedelta(hours=1):return []
     if marker.get('kind')=='scheduled':
-        if marker.get('slot')!=now.hour or now.hour not in HOURS or now.minute<7:return []
+        if marker.get('slot')!=now.hour or slot_for(cfg,now) is None or now.minute<7:return []
         if issued.astimezone(ROME).hour!=now.hour or expires.astimezone(ROME).date()!=now.date():return []
-        return [s for s in cfg['slots'] if s['hour']==now.hour]
+        return [slot_for(cfg,now)]
     if marker.get('kind')=='recovery' and now.date().isoformat()=='2026-12-12':
         if marker.get('slots')!=[12,14,16] or now.hour!=17 or expires>dt.datetime(2026,12,12,18,tzinfo=ROME):return []
         return [s for s in cfg['slots'] if s['hour'] in (12,14,16)]
@@ -67,7 +70,7 @@ def catchup_marker(now,event,marker):
 
 def due_slots(cfg,now,campaigns):
     # Local-day catch-up: never send tomorrow's slots or replay past days.
-    return [s for s in cfg['slots'] if (now.hour,now.minute)>=(s['hour'],7)
+    return [s for s in cfg['slots'] if (now.hour,now.minute)>=(effective_hour(s,now.date()),7)
             and count(campaigns.get(now.date().isoformat()+'-'+str(s['hour']).zfill(2),{}).get('rows',{}))<5]
 
 def read_marker():
@@ -211,7 +214,7 @@ def main():
         for d in plan:
             if rows[d['id']]['stato']=='PUBBLICATO':continue
             local=dt.datetime.now(ROME)
-            c.need(local.date()==day and ((state_live and (local.hour,local.minute)>=(slot['hour'],7)) or local.hour==slot['hour'] or (recovery is not None and recovery_slot(cfg,local,event)==slot) or slot in marker_slots(cfg,local,event,marker)),'SLOT_EXPIRED')
+            c.need(local.date()==day and ((state_live and (local.hour,local.minute)>=(effective_hour(slot,local.date()),7)) or local.hour==effective_hour(slot,local.date()) or (recovery is not None and recovery_slot(cfg,local,event)==slot) or slot in marker_slots(cfg,local,event,marker)),'SLOT_EXPIRED')
             try:f.publish(d,rows[d['id']],tokens[d['page_id']],[delivered],save)
             except c.Limit:raise
             except c.Block as e:
