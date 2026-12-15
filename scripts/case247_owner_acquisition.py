@@ -105,25 +105,38 @@ def verify_attachment(c,d,row,token,expected):
     need(isinstance(url,str) and similar(expected,fetch_image(url,('fbcdn.net','cdninstagram.com','fbsbx.com'))), 'MEDIA_NON_VERIFICATO')
 
 def main():
-    parser=argparse.ArgumentParser(); parser.add_argument('--live',action='store_true'); args=parser.parse_args()
+    parser=argparse.ArgumentParser(); parser.add_argument('--live',action='store_true'); parser.add_argument('--single-request',action='store_true'); args=parser.parse_args()
     cfg=json.loads(CFG.read_text()); channels=json.loads(Path(cfg['channels_config']).read_text())['channels']; validate(cfg,channels)
     now=dt.datetime.now(ROME); day=now.date()
     if not cfg['enabled']:
         if args.live: raise Block('CAMPAIGN_DISABLED: scheduled acquisition cannot publish')
         print('DISABLED: original assets and approved captions not yet integrated'); return
+    selected_hours=due(now)
+    selected_ids={d['id'] for d in channels}
+    if args.single_request:
+        need(args.live and os.getenv('GITHUB_EVENT_NAME')=='push', 'SINGLE_EVENT_INVALID')
+        request=json.loads(Path('config/case247-owner-single-request.json').read_text())
+        expires=dt.datetime.fromisoformat(request['expires_local'])
+        issued=dt.datetime.fromisoformat(request['issued_at'])
+        if request['date']!=day.isoformat() or not (issued<=now<=expires):
+            print('SINGLE_REQUEST_EXPIRED'); return
+        need(expires-issued<=dt.timedelta(minutes=45), 'SINGLE_WINDOW_INVALID')
+        need(request['hour'] in selected_hours and request['channel_id'] in selected_ids, 'SINGLE_TARGET_INVALID')
+        selected_hours=[request['hour']]; selected_ids={request['channel_id']}
     plans=build(cfg,channels,day,remote=args.live)
     if not args.live:
         print('DRY_RUN_VALIDATED',sum(len(p[0]) for p in plans.values())); return
-    need(os.getenv('GITHUB_ACTIONS')=='true' and os.getenv('GITHUB_REPOSITORY')==REPO and os.getenv('GITHUB_REF')=='refs/heads/main' and os.getenv('GITHUB_EVENT_NAME') in ('schedule','workflow_dispatch'), 'LIVE_NOT_AUTHORIZED')
+    need(os.getenv('GITHUB_ACTIONS')=='true' and os.getenv('GITHUB_REPOSITORY')==REPO and os.getenv('GITHUB_REF')=='refs/heads/main' and (os.getenv('GITHUB_EVENT_NAME') in ('schedule','workflow_dispatch') or (args.single_request and os.getenv('GITHUB_EVENT_NAME')=='push')), 'LIVE_NOT_AUTHORIZED')
     need(not any(os.getenv(k,'').lower()=='true' for k in ('OTHER_B2B','OTHER_TERRITORY')), 'OTHER_PUBLISHER_ACTIVE')
     import case247_cloud as c
     import case247_five_live as f
     import case247_b2b_publish as old
     tokens=c.system_page_tokens(os.getenv('CASE247_META_SYSTEM_USER_TOKEN'),{d['page_id'] for d in channels})
     for d in channels: c.identity(tokens[d['page_id']],d['page_id'],d['id'] if d['network']=='instagram' else None)
-    for h in due(now):
+    for h in selected_hours:
         jobs,url,data,original_hash=plans[h]
         for d in jobs:
+            if d['id'] not in selected_ids: continue
             need(dt.datetime.now(ROME).date()==day and h in due(dt.datetime.now(ROME)), 'SLOT_EXPIRED')
             ledger,rev=old.read(LEDGER); campaigns=ledger.setdefault('campaigns',{})
             entry=campaigns.setdefault(key(day,h),dict(plan=jobs,image_url=url,original_sha256=original_hash,rows={}))
@@ -145,11 +158,12 @@ def main():
             time.sleep(5)
     ledger,_=old.read(LEDGER)
     campaigns=ledger.get('campaigns',{})
-    expected=len(due(now))*len(channels)
+    expected=len(selected_hours)*len(selected_ids)
     missing=[]
-    for h in due(now):
+    for h in selected_hours:
         rows=campaigns.get(key(day,h),{}).get('rows',{})
         for d in channels:
+            if d['id'] not in selected_ids: continue
             if not verified(rows.get(d['id'],{})):
                 row=rows.get(d['id'],{})
                 missing.append(f"{h:02d}/{d['id']}: {row.get('stato','MANCANTE')} {row.get('media_status','')}")
