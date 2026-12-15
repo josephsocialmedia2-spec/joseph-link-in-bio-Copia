@@ -48,14 +48,15 @@
       "original_sha256": "3d79c1c85fc4542092e6f204ff0f3ada722d81a4bab33863a4f0fc276500a004",
       "rows": {
         "1402024242991896": {
-          "stato": "INTENT",
+          "stato": "DA_VERIFICARE",
           "id": "1402024242991896",
           "network": "facebook",
           "intent_at": "2026-12-15T20:24:12.891647+00:00",
-          "intent_run_id": "49638899775"
+          "intent_run_id": "49638899775",
+          "post_id": "1402024242991896_122119820589539346"
         }
       }
     }
   },
-  "checked_at_utc": "2026-12-15T20:24:12.891685+00:00"
+  "checked_at_utc": "2026-12-15T20:24:19.042596+00:00"
 }
