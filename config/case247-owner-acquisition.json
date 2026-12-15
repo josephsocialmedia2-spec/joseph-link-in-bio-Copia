@@ -8,20 +8,64 @@
     {
       "hour": 10,
       "locality": "Avigliana",
-      "asset": null,
+      "asset": {
+        "id": "ACQ-2026-12-14-10",
+        "original_name": "Ricerca esclusiva di immobili di prestigio.png",
+        "created_date": "2026-12-14",
+        "original_path": "campagne/case247/auto-feed/acquisition-assets/original-10.png",
+        "original_sha256": "e2077a444c68a0bac1dae7bafb1a14753a00eb1e4735e049d9053e19b4386e9f",
+        "delivery_path": "campagne/case247/auto-feed/acquisition-assets/acquisizione-10.jpg",
+        "delivery_sha256": "17fdba2f27baae1d8dafe536f19362306a22302686773e8e0adad90a97c9b899",
+        "public_url": "https://raw.githubusercontent.com/josephsocialmedia2-spec/joseph-link-in-bio-Copia/main/campagne/case247/auto-feed/acquisition-assets/acquisizione-10.jpg",
+        "approved": false,
+        "approval_note": "Original from 14 December; title matches earlier campaign reference; final slot approval not fully recovered."
+      },
       "caption": null
     },
     {
       "hour": 15,
       "locality": "Almese",
-      "asset": null,
-      "caption": null
+      "asset": {
+        "id": "ACQ-2026-12-14-15",
+        "original_name": "Grafica immobiliare: ricerca casa a Torino.png",
+        "created_date": "2026-12-14",
+        "original_path": "campagne/case247/auto-feed/acquisition-assets/original-15.png",
+        "original_sha256": "3d79c1c85fc4542092e6f204ff0f3ada722d81a4bab33863a4f0fc276500a004",
+        "delivery_path": "campagne/case247/auto-feed/acquisition-assets/acquisizione-15.jpg",
+        "delivery_sha256": "9e0be660655f00f8b1c8c7ae578d88214b961e21ea4cbce0f1f612b13cfea148",
+        "public_url": "https://raw.githubusercontent.com/josephsocialmedia2-spec/joseph-link-in-bio-Copia/main/campagne/case247/auto-feed/acquisition-assets/acquisizione-15.jpg",
+        "approved": false,
+        "approval_note": "Original from 14 December; likely match to the prior a_polished_real_estate_social_media_promotional_gr filename; identity not definitively reconciled."
+      },
+      "caption": null,
+      "recovered_caption_headlines": {
+        "Avigliana": "La tua casa merita una strategia, non soltanto un annuncio.",
+        "Almese": "Vendere casa significa anche valorizzare ciò che la rende unica.",
+        "Villar Dora": "Meno dispersione, maggiore attenzione al tuo immobile."
+      }
     },
     {
       "hour": 22,
       "locality": "Villar Dora",
-      "asset": null,
-      "caption": null
+      "asset": {
+        "id": "ACQ-2026-12-14-22",
+        "original_name": "Ricerca immobiliare per clienti selezionati.png",
+        "created_date": "2026-12-14",
+        "original_path": "campagne/case247/auto-feed/acquisition-assets/original-22.png",
+        "original_sha256": "e11d94934334d944d26a4a5410098b01b6eb9c385e92b7dc5b32379d38b47d85",
+        "delivery_path": "campagne/case247/auto-feed/acquisition-assets/acquisizione-22.jpg",
+        "delivery_sha256": "fdd3943c498ff91ea30245dd1e54e67f5bea6d37bbeae19ec100e2607b899080",
+        "public_url": "https://raw.githubusercontent.com/josephsocialmedia2-spec/joseph-link-in-bio-Copia/main/campagne/case247/auto-feed/acquisition-assets/acquisizione-22.jpg",
+        "approved": true,
+        "approval_note": "Final approved third creative; original binary matched exactly."
+      },
+      "caption": null,
+      "recovered_caption_headlines": {
+        "Avigliana": "VENDERE CASA AD AVIGLIANA: PARTIAMO DALLA VALORIZZAZIONE",
+        "Almese": "HAI UNA PROPRIETÀ AD ALMESE?",
+        "Villar Dora": "VENDERE CASA CON UNA STRATEGIA PRECISA"
+      }
     }
-  ]
+  ],
+  "activation_block": "Original full captions unavailable; first two original-slot mappings require final reconciliation. No live publishing."
 }
