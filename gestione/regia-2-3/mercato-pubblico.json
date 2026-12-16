@@ -1,9 +1,9 @@
 {
   "version": 1,
-  "updated": "2026-12-14T22:25:27.207493+00:00",
+  "updated": "2026-12-16T01:05:00.768401+00:00",
   "mortgages": {
     "status": "ok",
-    "fetched": "2026-12-14T22:25:27.207493+00:00",
+    "fetched": "2026-12-16T01:05:00.768401+00:00",
     "points": [
       {
         "month": "2025-11",
@@ -58,8 +58,22 @@
   "feeds": {
     "economia": {
       "status": "ok",
-      "fetched": "2026-12-14T22:25:27.207493+00:00",
+      "fetched": "2026-12-16T01:05:00.768401+00:00",
       "items": [
+        {
+          "title": "Imprese e ICT – Anno 2026",
+          "url": "https://www.istat.it/comunicato-stampa/imprese-e-ict-anno-2026/",
+          "date": "2026-12-15T13:32:22+00:00",
+          "category": "economia",
+          "source": "Istat"
+        },
+        {
+          "title": "Investimenti del PNRR e indicatori statistici di contesto",
+          "url": "https://www.istat.it/comunicato-stampa/investimenti-del-pnrr-e-indicatori-statistici-di-contesto/",
+          "date": "2026-12-15T10:00:39+00:00",
+          "category": "economia",
+          "source": "Istat"
+        },
         {
           "title": "Le vittime di omicidio – Anno 2025",
           "url": "https://www.istat.it/comunicato-stampa/le-vittime-di-omicidio-anno-2025/",
@@ -80,59 +94,45 @@
           "date": "2026-12-11T10:00:05+00:00",
           "category": "economia",
           "source": "Istat"
-        },
-        {
-          "title": "Produzione industriale – Ottobre 2026",
-          "url": "https://www.istat.it/comunicato-stampa/produzione-industriale-ottobre-2026/",
-          "date": "2026-12-11T09:00:24+00:00",
-          "category": "economia",
-          "source": "Istat"
-        },
-        {
-          "title": "Fragilità dei comuni italiani – Anni 2021-2023",
-          "url": "https://www.istat.it/comunicato-stampa/fragilita-dei-comuni-italiani-anni-2021-2023/",
-          "date": "2026-12-10T11:00:00+00:00",
-          "category": "economia",
-          "source": "Istat"
         }
       ]
     },
     "politica": {
       "status": "ok",
-      "fetched": "2026-12-14T22:25:27.207493+00:00",
+      "fetched": "2026-12-16T01:05:00.768401+00:00",
       "items": [
         {
-          "title": "European Council of 16 December 2026 - Invitation letter by President António Costa to the members of the European Council",
-          "url": "https://www.consilium.europa.eu/it/press/press-releases/2026/12/14/european-council-of-16-december-2026-invitation-letter-by-president-antonio-costa-to-the-members-of-the-european-council/",
-          "date": "2026-12-14T20:00:00+00:00",
+          "title": "G20 summit - Doral Declaration - Miami, United States, 14-15 December 2026",
+          "url": "https://www.consilium.europa.eu/it/press/press-releases/2026/12/15/g20-summit-doral-declaration-miami-united-states-14-15-december-2026/",
+          "date": "2026-12-15T21:22:00+00:00",
           "category": "politica",
           "source": "Consiglio UE"
         },
         {
-          "title": "Media advisory - General Affairs Council and accession conferences with Albania and Montenegro of 15 December 2026",
-          "url": "https://www.consilium.europa.eu/it/press/press-releases/2026/12/14/media-advisory-general-affairs-council-and-accession-conferences-with-albania-and-montenegro-of-15-december-2026/",
-          "date": "2026-12-14T17:15:00+00:00",
+          "title": "Remarks by President António Costa at G20 Session II: \"Energy Abundance\"",
+          "url": "https://www.consilium.europa.eu/it/press/press-releases/2026/12/15/remarks-by-president-antonio-costa-at-g20-session-ii-energy-abundance/",
+          "date": "2026-12-15T18:23:00+00:00",
           "category": "politica",
           "source": "Consiglio UE"
         },
         {
-          "title": "Cyber-attacks: Council lists three Iranian individuals and one entity over recent hacks against France and the EU",
-          "url": "https://www.consilium.europa.eu/it/press/press-releases/2026/12/14/cyber-attacks-council-lists-four-iranian-individuals-and-entity-over-recent-hacks-against-france-and-the-eu/",
-          "date": "2026-12-14T11:21:00+00:00",
+          "title": "Media advisory - EU-India Leaders' meeting and European Council meeting of 16 December 2026",
+          "url": "https://www.consilium.europa.eu/it/press/press-releases/2026/12/15/media-advisory-eu-india-leaders-meeting-and-european-council-meeting-of-16-december-2026/",
+          "date": "2026-12-15T17:40:00+00:00",
           "category": "politica",
           "source": "Consiglio UE"
         },
         {
-          "title": "Human rights and democracy: Council endorses EU Action Plan for 2028-2034",
-          "url": "https://www.consilium.europa.eu/it/press/press-releases/2026/12/14/human-rights-and-democracy-council-endorses-eu-action-plan-for-2028-2034/",
-          "date": "2026-12-14T11:15:00+00:00",
+          "title": "Council reaffirms importance of EU’s maritime security strategy",
+          "url": "https://www.consilium.europa.eu/it/press/press-releases/2026/12/15/council-reaffirms-importance-of-eu-s-maritime-security-strategy/",
+          "date": "2026-12-15T11:36:00+00:00",
           "category": "politica",
           "source": "Consiglio UE"
         },
         {
-          "title": "Statement by the High Representative on behalf of the EU on Russia’s intensifying hybrid activity against the EU and its member states",
-          "url": "https://www.consilium.europa.eu/it/press/press-releases/2026/12/14/statement-by-the-high-representative-on-behalf-of-the-eu-on-russia-s-intensifying-hybrid-activity-against-the-eu-and-its-member-states/",
-          "date": "2026-12-14T11:00:00+00:00",
+          "title": "Sahel: Council establishes a new EU security and defence initiative in Mauritania and Chad to support their security needs",
+          "url": "https://www.consilium.europa.eu/it/press/press-releases/2026/12/15/sahel-council-establishes-a-new-eu-security-and-defence-initiative-in-mauritania-and-chad-to-support-their-security-needs/",
+          "date": "2026-12-15T10:05:00+00:00",
           "category": "politica",
           "source": "Consiglio UE"
         }
@@ -143,40 +143,40 @@
     },
     "attualita": {
       "status": "ok",
-      "fetched": "2026-12-14T22:25:27.207493+00:00",
+      "fetched": "2026-12-16T01:05:00.768401+00:00",
       "items": [
+        {
+          "title": "Concorso pubblico a 46 posti di tecnologo di III livello professionale a tempo indeterminato (cod",
+          "url": "https://www.istat.it/concorso-o-selezione/concorso-pubblico-a-46-posti-di-tecnologo-di-iii-livello-professionale-a-tempo-indeterminato-cod-tec-iii-2025/",
+          "date": "2026-12-15T15:00:00+00:00",
+          "category": "attualita",
+          "source": "Istat"
+        },
+        {
+          "title": "Imprese e ICT – Anno 2026",
+          "url": "https://www.istat.it/comunicato-stampa/imprese-e-ict-anno-2026/",
+          "date": "2026-12-15T13:32:22+00:00",
+          "category": "attualita",
+          "source": "Istat"
+        },
+        {
+          "title": "Investimenti del PNRR e indicatori statistici di contesto",
+          "url": "https://www.istat.it/comunicato-stampa/investimenti-del-pnrr-e-indicatori-statistici-di-contesto/",
+          "date": "2026-12-15T10:00:39+00:00",
+          "category": "attualita",
+          "source": "Istat"
+        },
+        {
+          "title": "Incidenti stradali a livello regionale – Anno 2025",
+          "url": "https://www.istat.it/comunicato-territoriale/incidenti-stradali-a-livello-regionale-anno-2025/",
+          "date": "2026-12-15T09:00:00+00:00",
+          "category": "attualita",
+          "source": "Istat"
+        },
         {
           "title": "Dalla A alla W tutto quello che c’è da sapere",
           "url": "https://www.istat.it/news-dati-alla-mano/dalla-a-alla-w-tutto-quello-che-ce-da-sapere/",
           "date": "2026-12-14T14:37:44+00:00",
-          "category": "attualita",
-          "source": "Istat"
-        },
-        {
-          "title": "Concorso pubblico a 46 posti di tecnologo di III livello professionale a tempo indeterminato (cod",
-          "url": "https://www.istat.it/concorso-o-selezione/concorso-pubblico-a-46-posti-di-tecnologo-di-iii-livello-professionale-a-tempo-indeterminato-cod-tec-iii-2025/",
-          "date": "2026-12-14T13:31:57+00:00",
-          "category": "attualita",
-          "source": "Istat"
-        },
-        {
-          "title": "#IstatNewsletter",
-          "url": "https://www.istat.it/newsletter/online-istatnewsletter-la-newsletter-dellistat/",
-          "date": "2026-12-14T11:51:20+00:00",
-          "category": "attualita",
-          "source": "Istat"
-        },
-        {
-          "title": "Le vittime di omicidio – Anno 2025",
-          "url": "https://www.istat.it/comunicato-stampa/le-vittime-di-omicidio-anno-2025/",
-          "date": "2026-12-14T11:03:22+00:00",
-          "category": "attualita",
-          "source": "Istat"
-        },
-        {
-          "title": "Indicatori del parco veicolare – Anno 2025",
-          "url": "https://www.istat.it/sistema-informativo-6/indicatori-del-parco-veicolare-anno-2025/",
-          "date": "2026-12-14T10:00:00+00:00",
           "category": "attualita",
           "source": "Istat"
         }
