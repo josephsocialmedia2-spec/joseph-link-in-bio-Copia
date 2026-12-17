@@ -13,10 +13,33 @@ class TownPage(HTMLParser):
     def __init__(self):
         super().__init__()
         self.bodies=[]
+        self.canonicals=[]
+        self.links=[]
+        self.forms=[]
+        self.headings=[]
+        self.in_h1=False
 
     def handle_starttag(self,tag,attrs):
-        if tag.lower()=="body":
-            self.bodies.append(dict(attrs))
+        tag=tag.lower()
+        attrs=dict(attrs)
+        if tag=="body":
+            self.bodies.append(attrs)
+        elif tag=="link" and "canonical" in attrs.get("rel","").lower().split():
+            self.canonicals.append(attrs.get("href"))
+        elif tag=="a":
+            self.links.append(attrs.get("href",""))
+        elif tag=="form":
+            self.forms.append(attrs)
+        elif tag=="h1":
+            self.in_h1=True
+
+    def handle_endtag(self,tag):
+        if tag.lower()=="h1":
+            self.in_h1=False
+
+    def handle_data(self,data):
+        if self.in_h1:
+            self.headings.append(data)
 
 
 class TerritoryRoutingTests(unittest.TestCase):
@@ -68,9 +91,23 @@ class TerritoryRoutingTests(unittest.TestCase):
             page = (ROOT / 'paesi' / town['id'] / 'index.html').read_text()
             parsed=TownPage()
             parsed.feed(page)
-            self.assertEqual(len(parsed.bodies),1)
-            self.assertEqual(parsed.bodies[0].get('data-cp-page'),'town')
-            self.assertEqual(parsed.bodies[0].get('data-cp-town'),town['id'])
+            with self.subTest(town=town['id']):
+                self.assertEqual(len(parsed.bodies),1)
+                body=parsed.bodies[0]
+                # Legacy dynamic pages identify themselves by data attributes.
+                # Current static marketing landings use canonical URL and visible
+                # town-specific heading, without any contact opt-in form.
+                if 'data-cp-page' in body or 'data-cp-town' in body:
+                    self.assertEqual(body.get('data-cp-page'),'town')
+                    self.assertEqual(body.get('data-cp-town'),town['id'])
+                else:
+                    self.assertEqual(parsed.canonicals,[town['landing_url']])
+                    from build_territorial_drafts import folded
+                    self.assertIn(' '+folded(town['name'])+' ',
+                                  ' '+folded(' '.join(parsed.headings))+' ')
+                    self.assertTrue(any('/paesi/privacy/' in link for link in parsed.links))
+                    self.assertFalse(parsed.forms)
+                    self.assertIn('professionisti abilitati',page)
             self.assertNotIn('id="town-all"', page)
             self.assertNotIn('name="email_optin"', page)
             self.assertNotIn('name="whatsapp_optin"', page)
