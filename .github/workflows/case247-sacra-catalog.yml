@@ -8,6 +8,7 @@ on:
       - scripts/sync_sacra_catalog.py
       - scripts/verified_locations.py
       - scripts/build_territorial_drafts.py
+      - scripts/test_territorial_drafts.py
       - config/case247-location-verifications.json
       - .github/workflows/case247-sacra-catalog.yml
   pull_request:
