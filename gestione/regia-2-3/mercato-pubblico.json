@@ -1,9 +1,9 @@
 {
   "version": 1,
-  "updated": "2026-12-16T15:56:10.086398+00:00",
+  "updated": "2026-12-17T11:37:53.366842+00:00",
   "mortgages": {
     "status": "ok",
-    "fetched": "2026-12-16T15:56:10.086398+00:00",
+    "fetched": "2026-12-17T11:37:53.366842+00:00",
     "points": [
       {
         "month": "2025-11",
@@ -58,8 +58,29 @@
   "feeds": {
     "economia": {
       "status": "ok",
-      "fetched": "2026-12-16T15:56:10.086398+00:00",
+      "fetched": "2026-12-17T11:37:53.366842+00:00",
       "items": [
+        {
+          "title": "Matrimoni, unioni civili, separazioni e divorzi – Anno 2025",
+          "url": "https://www.istat.it/comunicato-stampa/matrimoni-unioni-civili-separazioni-e-divorzi-anno-2025/",
+          "date": "2026-12-17T11:00:00+00:00",
+          "category": "economia",
+          "source": "Istat"
+        },
+        {
+          "title": "Prezzi delle abitazioni (dati provvisori) – III trimestre 2026",
+          "url": "https://www.istat.it/comunicato-stampa/prezzi-delle-abitazioni-dati-provvisori-iii-trimestre-2026/",
+          "date": "2026-12-17T10:00:14+00:00",
+          "category": "economia",
+          "source": "Istat"
+        },
+        {
+          "title": "Popolazione residente e dinamica demografica – Anno 2025",
+          "url": "https://www.istat.it/comunicato-stampa/popolazione-residente-e-dinamica-demografica-anno-2025/",
+          "date": "2026-12-17T09:00:00+00:00",
+          "category": "economia",
+          "source": "Istat"
+        },
         {
           "title": "Commercio con l’estero e prezzi all’import – Ottobre 2026",
           "url": "https://www.istat.it/comunicato-stampa/commercio-con-lestero-e-prezzi-allimport-ottobre-2026/",
@@ -73,66 +94,45 @@
           "date": "2026-12-16T09:01:27+00:00",
           "category": "economia",
           "source": "Istat"
-        },
-        {
-          "title": "Imprese e ICT – Anno 2026",
-          "url": "https://www.istat.it/comunicato-stampa/imprese-e-ict-anno-2026/",
-          "date": "2026-12-15T13:32:22+00:00",
-          "category": "economia",
-          "source": "Istat"
-        },
-        {
-          "title": "Investimenti del PNRR e indicatori statistici di contesto",
-          "url": "https://www.istat.it/comunicato-stampa/investimenti-del-pnrr-e-indicatori-statistici-di-contesto/",
-          "date": "2026-12-15T10:00:39+00:00",
-          "category": "economia",
-          "source": "Istat"
-        },
-        {
-          "title": "Le vittime di omicidio – Anno 2025",
-          "url": "https://www.istat.it/comunicato-stampa/le-vittime-di-omicidio-anno-2025/",
-          "date": "2026-12-14T11:03:22+00:00",
-          "category": "economia",
-          "source": "Istat"
         }
       ]
     },
     "politica": {
       "status": "ok",
-      "fetched": "2026-12-16T15:56:10.086398+00:00",
+      "fetched": "2026-12-17T11:37:53.366842+00:00",
       "items": [
         {
-          "title": "Press remarks by President António Costa ahead of the EU-India Leaders’ meeting",
-          "url": "https://www.consilium.europa.eu/it/press/press-releases/2026/12/16/press-remarks-by-president-antonio-costa-ahead-of-the-eu-india-leaders-meeting/",
-          "date": "2026-12-16T15:35:00+00:00",
+          "title": "22nd package of sanctions: EU extends sanctions for three more years and cuts off Russia’s financial networks, revenue streams, and access to the EU",
+          "url": "https://www.consilium.europa.eu/it/press/press-releases/2026/12/17/22nd-package-of-sanctions-eu-extends-sanctions-for-three-more-years-and-cuts-off-russia-s-financial-networks-revenue-streams-and-access-to-the-eu/",
+          "date": "2026-12-17T10:20:00+00:00",
           "category": "politica",
           "source": "Consiglio UE"
         },
         {
-          "title": "EUSM Lebanon: Council appoints the Heads of civilian and military pillars of newly established EU support mission",
-          "url": "https://www.consilium.europa.eu/it/press/press-releases/2026/12/16/eusm-lebanon-council-appoints-the-heads-of-civilian-and-military-pillars-of-newly-established-eu-support-mission/",
-          "date": "2026-12-16T12:03:00+00:00",
+          "title": "Remarks by President António Costa at the press conference following the European Council meeting of 16 December 2026",
+          "url": "https://www.consilium.europa.eu/it/press/press-releases/2026/12/17/remarks-by-president-antonio-costa-at-the-press-conference-following-the-european-council-meeting-of-16-december-2026/",
+          "date": "2026-12-16T23:00:00+00:00",
           "category": "politica",
           "source": "Consiglio UE"
         },
         {
-          "title": "Council and Parliament agree on updated rules for weights and dimensions of heavy-duty vehicles",
-          "url": "https://www.consilium.europa.eu/it/press/press-releases/2026/12/16/council-and-parliament-agree-on-updated-rules-for-weights-and-dimensions-of-heavy-duty-vehicles/",
-          "date": "2026-12-16T11:25:00+00:00",
+          "title": "Conclusioni del Consiglio europeo, 16 dicembre 2026",
+          "url": "https://www.consilium.europa.eu/it/press/press-releases/2026/12/16/european-council-conclusions-16-december-2026/",
+          "date": "2026-12-16T22:22:00+00:00",
           "category": "politica",
           "source": "Consiglio UE"
         },
         {
-          "title": "Fair labour mobility: Council agrees position on strengthening the European Labour Authority",
-          "url": "https://www.consilium.europa.eu/it/press/press-releases/2026/12/16/fair-labour-mobility-council-agrees-position-on-strengthening-the-european-labour-authority/",
-          "date": "2026-12-16T11:02:00+00:00",
+          "title": "Pablo Hernández de Cos nominato presidente della Banca centrale europea",
+          "url": "https://www.consilium.europa.eu/it/press/press-releases/2026/12/16/pablo-hernandez-de-cos-appointed-president-of-the-european-central-bank/",
+          "date": "2026-12-16T21:45:00+00:00",
           "category": "politica",
           "source": "Consiglio UE"
         },
         {
-          "title": "Fishing opportunities for 2027 in EU and non-EU waters: Council reaches agreement",
-          "url": "https://www.consilium.europa.eu/it/press/press-releases/2026/12/16/fishing-opportunities-for-2027-in-eu-and-non-eu-waters-council-reaches-agreement/",
-          "date": "2026-12-16T02:07:00+00:00",
+          "title": "EU priorities for 2027: competitiveness, resilience and affordability",
+          "url": "https://www.consilium.europa.eu/it/press/press-releases/2026/12/16/eu-priorities-for-2027-competitiveness-resilience-and-affordability/",
+          "date": "2026-12-16T21:30:00+00:00",
           "category": "politica",
           "source": "Consiglio UE"
         }
@@ -143,40 +143,40 @@
     },
     "attualita": {
       "status": "ok",
-      "fetched": "2026-12-16T15:56:10.086398+00:00",
+      "fetched": "2026-12-17T11:37:53.366842+00:00",
       "items": [
+        {
+          "title": "Matrimoni, unioni civili, separazioni e divorzi – Anno 2025",
+          "url": "https://www.istat.it/comunicato-stampa/matrimoni-unioni-civili-separazioni-e-divorzi-anno-2025/",
+          "date": "2026-12-17T11:00:00+00:00",
+          "category": "attualita",
+          "source": "Istat"
+        },
+        {
+          "title": "Prezzi delle abitazioni (dati provvisori) – III trimestre 2026",
+          "url": "https://www.istat.it/comunicato-stampa/prezzi-delle-abitazioni-dati-provvisori-iii-trimestre-2026/",
+          "date": "2026-12-17T10:00:14+00:00",
+          "category": "attualita",
+          "source": "Istat"
+        },
         {
           "title": "Concorso pubblico a 46 posti di tecnologo di III livello professionale a tempo indeterminato (cod",
           "url": "https://www.istat.it/concorso-o-selezione/concorso-pubblico-a-46-posti-di-tecnologo-di-iii-livello-professionale-a-tempo-indeterminato-cod-tec-iii-2025/",
-          "date": "2026-12-16T14:00:00+00:00",
+          "date": "2026-12-17T10:00:00+00:00",
           "category": "attualita",
           "source": "Istat"
         },
         {
-          "title": "Commercio con l’estero e prezzi all’import – Ottobre 2026",
-          "url": "https://www.istat.it/comunicato-stampa/commercio-con-lestero-e-prezzi-allimport-ottobre-2026/",
-          "date": "2026-12-16T10:17:25+00:00",
+          "title": "Popolazione residente e dinamica demografica – Anno 2025",
+          "url": "https://www.istat.it/comunicato-stampa/popolazione-residente-e-dinamica-demografica-anno-2025/",
+          "date": "2026-12-17T09:00:00+00:00",
           "category": "attualita",
           "source": "Istat"
         },
         {
-          "title": "Prezzi al consumo – Novembre 2026",
-          "url": "https://www.istat.it/comunicato-stampa/prezzi-al-consumo-novembre-2026/",
-          "date": "2026-12-16T09:01:27+00:00",
-          "category": "attualita",
-          "source": "Istat"
-        },
-        {
-          "title": "Imprese e ICT – Anno 2026",
-          "url": "https://www.istat.it/comunicato-stampa/imprese-e-ict-anno-2026/",
-          "date": "2026-12-15T13:32:22+00:00",
-          "category": "attualita",
-          "source": "Istat"
-        },
-        {
-          "title": "Investimenti del PNRR e indicatori statistici di contesto",
-          "url": "https://www.istat.it/comunicato-stampa/investimenti-del-pnrr-e-indicatori-statistici-di-contesto/",
-          "date": "2026-12-15T10:00:39+00:00",
+          "title": "Concorso pubblico a 54 posti di ricercatore di III livello professionale a tempo indeterminato (cod",
+          "url": "https://www.istat.it/concorso-o-selezione/concorso-pubblico-a-54-posti-di-ricercatore-di-iii-livello-professionale-a-tempo-indeterminato-cod-ric-iii-2025/",
+          "date": "2026-12-17T08:31:30+00:00",
           "category": "attualita",
           "source": "Istat"
         }
