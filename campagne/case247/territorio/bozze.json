@@ -1,7 +1,7 @@
 {
-  "generated_at": "2026-11-21T12:48:47.926473+00:00",
-  "source_snapshot_at": "2026-11-21T12:48:47.857830+00:00",
-  "count": 42,
+  "generated_at": "2026-12-17T15:01:25.405721+00:00",
+  "source_snapshot_at": "2026-12-17T15:01:25.329341+00:00",
+  "count": 40,
   "auto_publish": false,
   "drafts": [
     {
@@ -17,7 +17,7 @@
       "publishing_status": "DESTINAZIONE_TERRITORIALE_DA_COLLEGARE",
       "approved": false,
       "auto_publish": false,
-      "source_snapshot_at": "2026-11-21T12:48:47.857830+00:00"
+      "source_snapshot_at": "2026-12-17T15:01:25.329341+00:00"
     },
     {
       "id": "avigliana:11025377689927",
@@ -32,7 +32,7 @@
       "publishing_status": "DESTINAZIONE_TERRITORIALE_DA_COLLEGARE",
       "approved": false,
       "auto_publish": false,
-      "source_snapshot_at": "2026-11-21T12:48:47.857830+00:00"
+      "source_snapshot_at": "2026-12-17T15:01:25.329341+00:00"
     },
     {
       "id": "avigliana:10886810075463",
@@ -40,14 +40,14 @@
       "town": "Avigliana",
       "listing_id": "10886810075463",
       "source_url": "https://lasacraimmobiliare.it/products/chalet-ad-avigliana",
-      "media_url": "https://cdn.shopify.com/s/files/1/0940/8662/7655/files/WhatsAppImage2026-07-02at13.29.45_13.jpg?v=1782999775",
-      "caption": "Avigliana · Dal catalogo La Sacra Immobiliare\n\nCHALET AD AVIGLIANA\n24.000 €\n\nComune dichiarato nella descrizione della fonte: Avigliana. Caratteristiche e disponibilità nella scheda originale.\nhttps://lasacraimmobiliare.it/products/chalet-ad-avigliana\nCatalogo locale: https://josephsocialmedia2-spec.github.io/joseph-link-in-bio-Copia/paesi/avigliana/\n\nCase in Pubblicità 24/7 · Comunicazione immobiliare. Intermediazione: La Sacra Immobiliare.\n\n#JosephMalafronte",
+      "media_url": "https://cdn.shopify.com/s/files/1/0940/8662/7655/files/Ribasso_sulla_baita_rustica.png?v=1797079421",
+      "caption": "Avigliana · Dal catalogo La Sacra Immobiliare\n\nCHALET AD AVIGLIANA\n20.000 €\n\nComune dichiarato nella descrizione della fonte: Avigliana. Caratteristiche e disponibilità nella scheda originale.\nhttps://lasacraimmobiliare.it/products/chalet-ad-avigliana\nCatalogo locale: https://josephsocialmedia2-spec.github.io/joseph-link-in-bio-Copia/paesi/avigliana/\n\nCase in Pubblicità 24/7 · Comunicazione immobiliare. Intermediazione: La Sacra Immobiliare.\n\n#JosephMalafronte",
       "landing_url": "https://josephsocialmedia2-spec.github.io/joseph-link-in-bio-Copia/paesi/avigliana/",
       "status": "BOZZA_DA_REVISIONARE",
       "publishing_status": "DESTINAZIONE_TERRITORIALE_DA_COLLEGARE",
       "approved": false,
       "auto_publish": false,
-      "source_snapshot_at": "2026-11-21T12:48:47.857830+00:00"
+      "source_snapshot_at": "2026-12-17T15:01:25.329341+00:00"
     },
     {
       "id": "rubiana:10770991481159",
@@ -62,7 +62,7 @@
       "publishing_status": "DESTINAZIONE_TERRITORIALE_DA_COLLEGARE",
       "approved": false,
       "auto_publish": false,
-      "source_snapshot_at": "2026-11-21T12:48:47.857830+00:00"
+      "source_snapshot_at": "2026-12-17T15:01:25.329341+00:00"
     },
     {
       "id": "rubiana:10759305756999",
@@ -77,7 +77,7 @@
       "publishing_status": "DESTINAZIONE_TERRITORIALE_DA_COLLEGARE",
       "approved": false,
       "auto_publish": false,
-      "source_snapshot_at": "2026-11-21T12:48:47.857830+00:00"
+      "source_snapshot_at": "2026-12-17T15:01:25.329341+00:00"
     },
     {
       "id": "villar-dora:10826816553287",
@@ -92,7 +92,7 @@
       "publishing_status": "DESTINAZIONE_TERRITORIALE_DA_COLLEGARE",
       "approved": false,
       "auto_publish": false,
-      "source_snapshot_at": "2026-11-21T12:48:47.857830+00:00"
+      "source_snapshot_at": "2026-12-17T15:01:25.329341+00:00"
     },
     {
       "id": "villar-dora:10781715595591",
@@ -107,7 +107,7 @@
       "publishing_status": "DESTINAZIONE_TERRITORIALE_DA_COLLEGARE",
       "approved": false,
       "auto_publish": false,
-      "source_snapshot_at": "2026-11-21T12:48:47.857830+00:00"
+      "source_snapshot_at": "2026-12-17T15:01:25.329341+00:00"
     },
     {
       "id": "villar-dora:10596910858567",
@@ -122,22 +122,7 @@
       "publishing_status": "DESTINAZIONE_TERRITORIALE_DA_COLLEGARE",
       "approved": false,
       "auto_publish": false,
-      "source_snapshot_at": "2026-11-21T12:48:47.857830+00:00"
-    },
-    {
-      "id": "caprie:10816074056007",
-      "town_id": "caprie",
-      "town": "Caprie",
-      "listing_id": "10816074056007",
-      "source_url": "https://lasacraimmobiliare.it/products/piano-terra-in-bifamigliare",
-      "media_url": "",
-      "caption": "Caprie · Dal catalogo La Sacra Immobiliare\n\nPIANO TERRA IN BIFAMILIARE\n155.000 €\n\nComune dichiarato nella descrizione della fonte: Caprie. Caratteristiche e disponibilità nella scheda originale.\nhttps://lasacraimmobiliare.it/products/piano-terra-in-bifamigliare\nCatalogo locale: https://josephsocialmedia2-spec.github.io/joseph-link-in-bio-Copia/paesi/caprie/\n\nCase in Pubblicità 24/7 · Comunicazione immobiliare. Intermediazione: La Sacra Immobiliare.\n\n#JosephMalafronte",
-      "landing_url": "https://josephsocialmedia2-spec.github.io/joseph-link-in-bio-Copia/paesi/caprie/",
-      "status": "BOZZA_DA_REVISIONARE",
-      "publishing_status": "DESTINAZIONE_TERRITORIALE_DA_COLLEGARE",
-      "approved": false,
-      "auto_publish": false,
-      "source_snapshot_at": "2026-11-21T12:48:47.857830+00:00"
+      "source_snapshot_at": "2026-12-17T15:01:25.329341+00:00"
     },
     {
       "id": "caprie:10777477611847",
@@ -152,7 +137,7 @@
       "publishing_status": "DESTINAZIONE_TERRITORIALE_DA_COLLEGARE",
       "approved": false,
       "auto_publish": false,
-      "source_snapshot_at": "2026-11-21T12:48:47.857830+00:00"
+      "source_snapshot_at": "2026-12-17T15:01:25.329341+00:00"
     },
     {
       "id": "caprie:10552816369991",
@@ -167,7 +152,7 @@
       "publishing_status": "DESTINAZIONE_TERRITORIALE_DA_COLLEGARE",
       "approved": false,
       "auto_publish": false,
-      "source_snapshot_at": "2026-11-21T12:48:47.857830+00:00"
+      "source_snapshot_at": "2026-12-17T15:01:25.329341+00:00"
     },
     {
       "id": "caprie:10552768561479",
@@ -182,7 +167,7 @@
       "publishing_status": "DESTINAZIONE_TERRITORIALE_DA_COLLEGARE",
       "approved": false,
       "auto_publish": false,
-      "source_snapshot_at": "2026-11-21T12:48:47.857830+00:00"
+      "source_snapshot_at": "2026-12-17T15:01:25.329341+00:00"
     },
     {
       "id": "sant-ambrogio-di-torino:11230406017351",
@@ -190,14 +175,14 @@
       "town": "Sant’Ambrogio di Torino",
       "listing_id": "11230406017351",
       "source_url": "https://lasacraimmobiliare.it/products/appartamento-sa-santambrogio",
-      "media_url": "https://cdn.shopify.com/s/files/1/0940/8662/7655/files/IMG-20250816-WA0022_-_Copia.jpg?v=1790535476",
-      "caption": "Sant’Ambrogio di Torino · Dal catalogo La Sacra Immobiliare\n\nAPPARTAMENTO SANT'AMBROGIO\n95.000 €\n\nComune dichiarato nella descrizione della fonte: Sant’Ambrogio di Torino. Caratteristiche e disponibilità nella scheda originale.\nhttps://lasacraimmobiliare.it/products/appartamento-sa-santambrogio\nCatalogo locale: https://josephsocialmedia2-spec.github.io/joseph-link-in-bio-Copia/paesi/sant-ambrogio-di-torino/\n\nCase in Pubblicità 24/7 · Comunicazione immobiliare. Intermediazione: La Sacra Immobiliare.\n\n#JosephMalafronte",
+      "media_url": "https://cdn.shopify.com/s/files/1/0940/8662/7655/files/Edificio_venduto_con_banner_rosso_1.png?v=1797079531",
+      "caption": "Sant’Ambrogio di Torino · Dal catalogo La Sacra Immobiliare\n\nAPPARTAMENTO SANT'AMBROGIO\n85.000 €\n\nComune dichiarato nella descrizione della fonte: Sant’Ambrogio di Torino. Caratteristiche e disponibilità nella scheda originale.\nhttps://lasacraimmobiliare.it/products/appartamento-sa-santambrogio\nCatalogo locale: https://josephsocialmedia2-spec.github.io/joseph-link-in-bio-Copia/paesi/sant-ambrogio-di-torino/\n\nCase in Pubblicità 24/7 · Comunicazione immobiliare. Intermediazione: La Sacra Immobiliare.\n\n#JosephMalafronte",
       "landing_url": "https://josephsocialmedia2-spec.github.io/joseph-link-in-bio-Copia/paesi/sant-ambrogio-di-torino/",
       "status": "BOZZA_DA_REVISIONARE",
       "publishing_status": "DESTINAZIONE_TERRITORIALE_DA_COLLEGARE",
       "approved": false,
       "auto_publish": false,
-      "source_snapshot_at": "2026-11-21T12:48:47.857830+00:00"
+      "source_snapshot_at": "2026-12-17T15:01:25.329341+00:00"
     },
     {
       "id": "sant-ambrogio-di-torino:10680937873735",
@@ -212,7 +197,7 @@
       "publishing_status": "DESTINAZIONE_TERRITORIALE_DA_COLLEGARE",
       "approved": false,
       "auto_publish": false,
-      "source_snapshot_at": "2026-11-21T12:48:47.857830+00:00"
+      "source_snapshot_at": "2026-12-17T15:01:25.329341+00:00"
     },
     {
       "id": "sant-ambrogio-di-torino:10673635721543",
@@ -227,7 +212,7 @@
       "publishing_status": "DESTINAZIONE_TERRITORIALE_DA_COLLEGARE",
       "approved": false,
       "auto_publish": false,
-      "source_snapshot_at": "2026-11-21T12:48:47.857830+00:00"
+      "source_snapshot_at": "2026-12-17T15:01:25.329341+00:00"
     },
     {
       "id": "sant-ambrogio-di-torino:10640300179783",
@@ -242,22 +227,7 @@
       "publishing_status": "DESTINAZIONE_TERRITORIALE_DA_COLLEGARE",
       "approved": false,
       "auto_publish": false,
-      "source_snapshot_at": "2026-11-21T12:48:47.857830+00:00"
-    },
-    {
-      "id": "sant-ambrogio-di-torino:10577002398023",
-      "town_id": "sant-ambrogio-di-torino",
-      "town": "Sant’Ambrogio di Torino",
-      "listing_id": "10577002398023",
-      "source_url": "https://lasacraimmobiliare.it/products/casa-indipendente-in-vendita-a-santambrogio-di-torino-con-terrazzo-e-giardino",
-      "media_url": "https://cdn.shopify.com/s/files/1/0940/8662/7655/files/WhatsApp_Image_2026-01-04_at_11.57.04_3.jpg?v=1767525666",
-      "caption": "Sant’Ambrogio di Torino · Dal catalogo La Sacra Immobiliare\n\nCASA INDIPENDENTE IN VENDITA A SANT'AMBROGIO DI TORINO CON TERRAZZO E GIARDINO\n135.000 €\n\nComune dichiarato nella descrizione della fonte: Sant’Ambrogio di Torino. Caratteristiche e disponibilità nella scheda originale.\nhttps://lasacraimmobiliare.it/products/casa-indipendente-in-vendita-a-santambrogio-di-torino-con-terrazzo-e-giardino\nCatalogo locale: https://josephsocialmedia2-spec.github.io/joseph-link-in-bio-Copia/paesi/sant-ambrogio-di-torino/\n\nCase in Pubblicità 24/7 · Comunicazione immobiliare. Intermediazione: La Sacra Immobiliare.\n\n#JosephMalafronte",
-      "landing_url": "https://josephsocialmedia2-spec.github.io/joseph-link-in-bio-Copia/paesi/sant-ambrogio-di-torino/",
-      "status": "BOZZA_DA_REVISIONARE",
-      "publishing_status": "DESTINAZIONE_TERRITORIALE_DA_COLLEGARE",
-      "approved": false,
-      "auto_publish": false,
-      "source_snapshot_at": "2026-11-21T12:48:47.857830+00:00"
+      "source_snapshot_at": "2026-12-17T15:01:25.329341+00:00"
     },
     {
       "id": "sant-ambrogio-di-torino:10574285603143",
@@ -272,7 +242,7 @@
       "publishing_status": "DESTINAZIONE_TERRITORIALE_DA_COLLEGARE",
       "approved": false,
       "auto_publish": false,
-      "source_snapshot_at": "2026-11-21T12:48:47.857830+00:00"
+      "source_snapshot_at": "2026-12-17T15:01:25.329341+00:00"
     },
     {
       "id": "sant-ambrogio-di-torino:10564873093447",
@@ -287,7 +257,7 @@
       "publishing_status": "DESTINAZIONE_TERRITORIALE_DA_COLLEGARE",
       "approved": false,
       "auto_publish": false,
-      "source_snapshot_at": "2026-11-21T12:48:47.857830+00:00"
+      "source_snapshot_at": "2026-12-17T15:01:25.329341+00:00"
     },
     {
       "id": "sant-ambrogio-di-torino:10564780753223",
@@ -302,7 +272,7 @@
       "publishing_status": "DESTINAZIONE_TERRITORIALE_DA_COLLEGARE",
       "approved": false,
       "auto_publish": false,
-      "source_snapshot_at": "2026-11-21T12:48:47.857830+00:00"
+      "source_snapshot_at": "2026-12-17T15:01:25.329341+00:00"
     },
     {
       "id": "sant-ambrogio-di-torino:10555969765703",
@@ -317,7 +287,7 @@
       "publishing_status": "DESTINAZIONE_TERRITORIALE_DA_COLLEGARE",
       "approved": false,
       "auto_publish": false,
-      "source_snapshot_at": "2026-11-21T12:48:47.857830+00:00"
+      "source_snapshot_at": "2026-12-17T15:01:25.329341+00:00"
     },
     {
       "id": "sant-ambrogio-di-torino:10555043021127",
@@ -332,7 +302,7 @@
       "publishing_status": "DESTINAZIONE_TERRITORIALE_DA_COLLEGARE",
       "approved": false,
       "auto_publish": false,
-      "source_snapshot_at": "2026-11-21T12:48:47.857830+00:00"
+      "source_snapshot_at": "2026-12-17T15:01:25.329341+00:00"
     },
     {
       "id": "sant-ambrogio-di-torino:10552805753159",
@@ -347,7 +317,7 @@
       "publishing_status": "DESTINAZIONE_TERRITORIALE_DA_COLLEGARE",
       "approved": false,
       "auto_publish": false,
-      "source_snapshot_at": "2026-11-21T12:48:47.857830+00:00"
+      "source_snapshot_at": "2026-12-17T15:01:25.329341+00:00"
     },
     {
       "id": "sant-ambrogio-di-torino:10552748212551",
@@ -362,7 +332,7 @@
       "publishing_status": "DESTINAZIONE_TERRITORIALE_DA_COLLEGARE",
       "approved": false,
       "auto_publish": false,
-      "source_snapshot_at": "2026-11-21T12:48:47.857830+00:00"
+      "source_snapshot_at": "2026-12-17T15:01:25.329341+00:00"
     },
     {
       "id": "sant-ambrogio-di-torino:10552683856199",
@@ -377,7 +347,7 @@
       "publishing_status": "DESTINAZIONE_TERRITORIALE_DA_COLLEGARE",
       "approved": false,
       "auto_publish": false,
-      "source_snapshot_at": "2026-11-21T12:48:47.857830+00:00"
+      "source_snapshot_at": "2026-12-17T15:01:25.329341+00:00"
     },
     {
       "id": "sant-ambrogio-di-torino:10552459985223",
@@ -392,7 +362,7 @@
       "publishing_status": "DESTINAZIONE_TERRITORIALE_DA_COLLEGARE",
       "approved": false,
       "auto_publish": false,
-      "source_snapshot_at": "2026-11-21T12:48:47.857830+00:00"
+      "source_snapshot_at": "2026-12-17T15:01:25.329341+00:00"
     },
     {
       "id": "sant-ambrogio-di-torino:10549582070087",
@@ -407,7 +377,7 @@
       "publishing_status": "DESTINAZIONE_TERRITORIALE_DA_COLLEGARE",
       "approved": false,
       "auto_publish": false,
-      "source_snapshot_at": "2026-11-21T12:48:47.857830+00:00"
+      "source_snapshot_at": "2026-12-17T15:01:25.329341+00:00"
     },
     {
       "id": "sant-ambrogio-di-torino:10549571617095",
@@ -422,7 +392,7 @@
       "publishing_status": "DESTINAZIONE_TERRITORIALE_DA_COLLEGARE",
       "approved": false,
       "auto_publish": false,
-      "source_snapshot_at": "2026-11-21T12:48:47.857830+00:00"
+      "source_snapshot_at": "2026-12-17T15:01:25.329341+00:00"
     },
     {
       "id": "sant-antonino-di-susa:11038271897927",
@@ -437,7 +407,7 @@
       "publishing_status": "DESTINAZIONE_TERRITORIALE_DA_COLLEGARE",
       "approved": false,
       "auto_publish": false,
-      "source_snapshot_at": "2026-11-21T12:48:47.857830+00:00"
+      "source_snapshot_at": "2026-12-17T15:01:25.329341+00:00"
     },
     {
       "id": "sant-antonino-di-susa:10577000005959",
@@ -452,7 +422,7 @@
       "publishing_status": "DESTINAZIONE_TERRITORIALE_DA_COLLEGARE",
       "approved": false,
       "auto_publish": false,
-      "source_snapshot_at": "2026-11-21T12:48:47.857830+00:00"
+      "source_snapshot_at": "2026-12-17T15:01:25.329341+00:00"
     },
     {
       "id": "rivoli:11190682255687",
@@ -467,7 +437,7 @@
       "publishing_status": "DESTINAZIONE_TERRITORIALE_DA_COLLEGARE",
       "approved": false,
       "auto_publish": false,
-      "source_snapshot_at": "2026-11-21T12:48:47.857830+00:00"
+      "source_snapshot_at": "2026-12-17T15:01:25.329341+00:00"
     },
     {
       "id": "rivoli:10808056250695",
@@ -482,7 +452,7 @@
       "publishing_status": "DESTINAZIONE_TERRITORIALE_DA_COLLEGARE",
       "approved": false,
       "auto_publish": false,
-      "source_snapshot_at": "2026-11-21T12:48:47.857830+00:00"
+      "source_snapshot_at": "2026-12-17T15:01:25.329341+00:00"
     },
     {
       "id": "rivoli:10790750257479",
@@ -497,7 +467,7 @@
       "publishing_status": "DESTINAZIONE_TERRITORIALE_DA_COLLEGARE",
       "approved": false,
       "auto_publish": false,
-      "source_snapshot_at": "2026-11-21T12:48:47.857830+00:00"
+      "source_snapshot_at": "2026-12-17T15:01:25.329341+00:00"
     },
     {
       "id": "grugliasco:11228888760647",
@@ -505,14 +475,14 @@
       "town": "Grugliasco",
       "listing_id": "11228888760647",
       "source_url": "https://lasacraimmobiliare.it/products/appartamento-a-grugliasco-2",
-      "media_url": "https://cdn.shopify.com/s/files/1/0940/8662/7655/files/Palazzo_residenziale_in_trattativa.png?v=1791358439",
+      "media_url": "https://cdn.shopify.com/s/files/1/0940/8662/7655/files/Edificio_con_banner_rosso_VENDUTO_-1.png?v=1797079421",
       "caption": "Grugliasco · Dal catalogo La Sacra Immobiliare\n\nAPPARTAMENTO A GRUGLIASCO\n105.000 €\n\nComune dichiarato nella descrizione della fonte: Grugliasco. Caratteristiche e disponibilità nella scheda originale.\nhttps://lasacraimmobiliare.it/products/appartamento-a-grugliasco-2\nCatalogo locale: https://josephsocialmedia2-spec.github.io/joseph-link-in-bio-Copia/paesi/grugliasco/\n\nCase in Pubblicità 24/7 · Comunicazione immobiliare. Intermediazione: La Sacra Immobiliare.\n\n#JosephMalafronte",
       "landing_url": "https://josephsocialmedia2-spec.github.io/joseph-link-in-bio-Copia/paesi/grugliasco/",
       "status": "BOZZA_DA_REVISIONARE",
       "publishing_status": "DESTINAZIONE_TERRITORIALE_DA_COLLEGARE",
       "approved": false,
       "auto_publish": false,
-      "source_snapshot_at": "2026-11-21T12:48:47.857830+00:00"
+      "source_snapshot_at": "2026-12-17T15:01:25.329341+00:00"
     },
     {
       "id": "grugliasco:10903112876359",
@@ -527,7 +497,7 @@
       "publishing_status": "DESTINAZIONE_TERRITORIALE_DA_COLLEGARE",
       "approved": false,
       "auto_publish": false,
-      "source_snapshot_at": "2026-11-21T12:48:47.857830+00:00"
+      "source_snapshot_at": "2026-12-17T15:01:25.329341+00:00"
     },
     {
       "id": "torino:10974704042311",
@@ -542,7 +512,7 @@
       "publishing_status": "DESTINAZIONE_TERRITORIALE_DA_COLLEGARE",
       "approved": false,
       "auto_publish": false,
-      "source_snapshot_at": "2026-11-21T12:48:47.857830+00:00"
+      "source_snapshot_at": "2026-12-17T15:01:25.329341+00:00"
     },
     {
       "id": "torino:10552842780999",
@@ -557,7 +527,7 @@
       "publishing_status": "DESTINAZIONE_TERRITORIALE_DA_COLLEGARE",
       "approved": false,
       "auto_publish": false,
-      "source_snapshot_at": "2026-11-21T12:48:47.857830+00:00"
+      "source_snapshot_at": "2026-12-17T15:01:25.329341+00:00"
     },
     {
       "id": "moncalieri:11101300195655",
@@ -572,7 +542,7 @@
       "publishing_status": "DESTINAZIONE_TERRITORIALE_DA_COLLEGARE",
       "approved": false,
       "auto_publish": false,
-      "source_snapshot_at": "2026-11-21T12:48:47.857830+00:00"
+      "source_snapshot_at": "2026-12-17T15:01:25.329341+00:00"
     },
     {
       "id": "collegno:10671726395719",
@@ -587,7 +557,7 @@
       "publishing_status": "DESTINAZIONE_TERRITORIALE_DA_COLLEGARE",
       "approved": false,
       "auto_publish": false,
-      "source_snapshot_at": "2026-11-21T12:48:47.857830+00:00"
+      "source_snapshot_at": "2026-12-17T15:01:25.329341+00:00"
     },
     {
       "id": "pianezza:10666264625479",
@@ -602,7 +572,7 @@
       "publishing_status": "DESTINAZIONE_TERRITORIALE_DA_COLLEGARE",
       "approved": false,
       "auto_publish": false,
-      "source_snapshot_at": "2026-11-21T12:48:47.857830+00:00"
+      "source_snapshot_at": "2026-12-17T15:01:25.329341+00:00"
     },
     {
       "id": "borgaro-torinese:11421589602631",
@@ -617,7 +587,7 @@
       "publishing_status": "DESTINAZIONE_TERRITORIALE_DA_COLLEGARE",
       "approved": false,
       "auto_publish": false,
-      "source_snapshot_at": "2026-11-21T12:48:47.857830+00:00"
+      "source_snapshot_at": "2026-12-17T15:01:25.329341+00:00"
     },
     {
       "id": "valgioie:11203075113287",
@@ -632,7 +602,7 @@
       "publishing_status": "DESTINAZIONE_TERRITORIALE_DA_COLLEGARE",
       "approved": false,
       "auto_publish": false,
-      "source_snapshot_at": "2026-11-21T12:48:47.857830+00:00"
+      "source_snapshot_at": "2026-12-17T15:01:25.329341+00:00"
     }
   ]
 }
