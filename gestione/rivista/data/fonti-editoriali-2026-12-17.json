@@ -1,0 +1,106 @@
+{
+  "updated": "2026-12-17",
+  "note": "Fonti di orientamento ricavate dagli screenshot: non sono articoli approvati. Le bozze sottostanti sono originali e da sottoporre a chiusura editoriale.",
+  "sources": [
+    {
+      "name": "Immobiliare.it News",
+      "url": "https://www.immobiliare.it/news/",
+      "category": "Mercato, guide e mutui"
+    },
+    {
+      "name": "Immobiliare.it Podcast",
+      "url": "https://www.immobiliare.it/news/podcast.html",
+      "category": "Podcast; percorso da verificare"
+    },
+    {
+      "name": "Casa.it",
+      "url": "https://www.casa.it/contatti/press-area/blog-casa-it",
+      "category": "Notizie e analisi; percorso da verificare"
+    },
+    {
+      "name": "Idealista Community",
+      "url": "https://www.idealista.it/community/",
+      "category": "Domande dei lettori; percorso da verificare"
+    },
+    {
+      "name": "idealista/news",
+      "url": "https://www.idealista.it/news/",
+      "category": "Notizie e mercato"
+    },
+    {
+      "name": "FIAIP",
+      "url": "https://www.fiaip.it/",
+      "category": "Professione e centro studi; community eventualmente riservata"
+    },
+    {
+      "name": "Gestim",
+      "url": "https://www.gestim.it/",
+      "category": "Software per agenzie"
+    },
+    {
+      "name": "CASAFARI",
+      "url": "https://it.casafari.com/stampa/",
+      "category": "Dati e proptech"
+    },
+    {
+      "name": "Bruno Vettore",
+      "url": "https://www.brunovettore.it/",
+      "category": "Formazione professionale"
+    },
+    {
+      "name": "Alfio Bardolla",
+      "url": "https://www.alfiobardolla.com/",
+      "category": "Educazione agli investimenti; fonte commerciale"
+    },
+    {
+      "name": "MAPIC Italy",
+      "url": "https://www.mapic-italy.it/it-it.html",
+      "category": "Immobiliare commerciale; eventi da verificare"
+    },
+    {
+      "name": "RE ITALY",
+      "url": "https://www.reitaly.it/",
+      "category": "Eventi e investimenti; date da verificare"
+    },
+    {
+      "name": "Spreaker",
+      "url": "https://www.spreaker.com/",
+      "category": "Ricerca podcast Vendere Casa Senza Stress; programma specifico da identificare"
+    }
+  ],
+  "items": [
+    {
+      "title": "Prezzi delle abitazioni: perché la media nazionale non basta per valutare casa",
+      "source": "idealista/news",
+      "date": "2026-12-03",
+      "url": "https://www.idealista.it/sala-stampa/comunicati-stampa/2026/12/03/397338-idealista-restano-stabili-i-prezzi-delle-case-a-novembre-0-2-in-un-mese-0-6",
+      "summary": "Il monitoraggio di idealista per novembre 2026 indica un prezzo richiesto medio nazionale di 2.017 €/m², in aumento dello 0,2% sul mese e dello 0,6% sull'anno. La provincia di Torino registra una variazione mensile del -0,2%. Per chi vende ad Avigliana o in Valle di Susa, la media italiana non sostituisce un confronto tra abitazioni simili per comune, metratura, condizioni e posizione. I prezzi degli annunci non coincidono con quelli dei rogiti. Prima di fissare il prezzo, confrontare l'offerta locale e i dati ufficiali disponibili.",
+      "category": "Mercato immobiliare",
+      "status": "pending",
+      "original_url_verified": true,
+      "discovery": "Redazione - fonti da screenshot e ricerca del 17/12/2026"
+    },
+    {
+      "title": "Acquistare casa nel 2027: preparare il mutuo prima di iniziare le visite",
+      "source": "Immobiliare.it",
+      "date": "2026-12-04",
+      "url": "https://www.immobiliare.it/news/mutui/requisiti-e-preventivi/come-comprare-casa-e-richiedere-il-mutuo-prima-di-natale-250365/",
+      "summary": "La guida di Immobiliare.it del 4 dicembre segnala l'utilità di valutare il finanziamento in anticipo, anche durante il periodo festivo. La pre-delibera, quando offerta dalla banca, può orientare la ricerca ma non garantisce l'erogazione definitiva. Per chi cerca in Valle di Susa, è utile definire il budget complessivo, predisporre i documenti reddituali e confrontare le condizioni di più istituti prima di assumere impegni vincolanti. Le offerte commerciali possono cambiare e vanno verificate con il finanziatore.",
+      "category": "Mutui",
+      "status": "pending",
+      "original_url_verified": true,
+      "discovery": "Redazione - fonti da screenshot e ricerca del 17/12/2026"
+    },
+    {
+      "title": "Con 300.000 euro quanta casa si può comprare? Il ruolo della posizione",
+      "source": "Immobiliare.it",
+      "date": "2026-12-03",
+      "url": "https://www.immobiliare.it/info/ufficio-stampa/2026/comprare-casa-con-300mila-euro-cosa-offre-il-mercato-in-italia-2899/",
+      "summary": "Lo studio Immobiliare.it Insights del 3 dicembre confronta il potere d'acquisto di un budget di 300.000 euro in diverse grandi città e rileva un peggioramento dell'accessibilità economica in gran parte dei centri esaminati. Il prezzo al metro quadro, il reddito e il costo del credito concorrono a definire la sostenibilità dell'acquisto. Per un lettore della Valle di Susa il confronto tra città e comuni limitrofi deve comprendere anche trasporti, spese di gestione e lavori necessari. Non si può ricavare una metratura locale certa dai soli dati nazionali.",
+      "category": "Acquisto e territorio",
+      "status": "pending",
+      "original_url_verified": true,
+      "discovery": "Redazione - fonti da screenshot e ricerca del 17/12/2026"
+    }
+  ]
+}
