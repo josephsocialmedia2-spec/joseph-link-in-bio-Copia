@@ -360,10 +360,12 @@
           "container": "18161041627527597",
           "post_id": "18128150899723991",
           "permalink": "https://www.instagram.com/p/DhF_IbOpBGK/",
-          "errore": null
+          "errore": null,
+          "media_verified": false,
+          "media_status": "MEDIA_NON_VERIFICATO"
         }
       }
     }
   },
-  "checked_at_utc": "2026-12-18T14:38:47.032266+00:00"
+  "checked_at_utc": "2026-12-18T14:38:48.271518+00:00"
 }
