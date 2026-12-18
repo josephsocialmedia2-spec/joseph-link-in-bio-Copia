@@ -1,9 +1,9 @@
 {
   "version": 1,
-  "updated": "2026-12-17T11:37:53.366842+00:00",
+  "updated": "2026-12-18T11:14:00.176578+00:00",
   "mortgages": {
     "status": "ok",
-    "fetched": "2026-12-17T11:37:53.366842+00:00",
+    "fetched": "2026-12-18T11:14:00.176578+00:00",
     "points": [
       {
         "month": "2025-11",
@@ -58,8 +58,29 @@
   "feeds": {
     "economia": {
       "status": "ok",
-      "fetched": "2026-12-17T11:37:53.366842+00:00",
+      "fetched": "2026-12-18T11:14:00.176578+00:00",
       "items": [
+        {
+          "title": "Dati meteoclimatici nelle città – Anni 1971-2024",
+          "url": "https://www.istat.it/comunicato-stampa/dati-meteoclimatici-nelle-citta-anni-1971-2024/",
+          "date": "2026-12-18T11:02:25+00:00",
+          "category": "economia",
+          "source": "Istat"
+        },
+        {
+          "title": "Produzione nelle costruzioni – Ottobre 2026",
+          "url": "https://www.istat.it/comunicato-stampa/produzione-nelle-costruzioni-ottobre-2026/",
+          "date": "2026-12-18T10:00:56+00:00",
+          "category": "economia",
+          "source": "Istat"
+        },
+        {
+          "title": "Fatturato dell’industria e dei servizi – Ottobre 2026",
+          "url": "https://www.istat.it/comunicato-stampa/fatturato-dellindustria-e-dei-servizi-ottobre-2026/",
+          "date": "2026-12-18T09:00:00+00:00",
+          "category": "economia",
+          "source": "Istat"
+        },
         {
           "title": "Matrimoni, unioni civili, separazioni e divorzi – Anno 2025",
           "url": "https://www.istat.it/comunicato-stampa/matrimoni-unioni-civili-separazioni-e-divorzi-anno-2025/",
@@ -73,34 +94,34 @@
           "date": "2026-12-17T10:00:14+00:00",
           "category": "economia",
           "source": "Istat"
-        },
-        {
-          "title": "Popolazione residente e dinamica demografica – Anno 2025",
-          "url": "https://www.istat.it/comunicato-stampa/popolazione-residente-e-dinamica-demografica-anno-2025/",
-          "date": "2026-12-17T09:00:00+00:00",
-          "category": "economia",
-          "source": "Istat"
-        },
-        {
-          "title": "Commercio con l’estero e prezzi all’import – Ottobre 2026",
-          "url": "https://www.istat.it/comunicato-stampa/commercio-con-lestero-e-prezzi-allimport-ottobre-2026/",
-          "date": "2026-12-16T10:17:25+00:00",
-          "category": "economia",
-          "source": "Istat"
-        },
-        {
-          "title": "Prezzi al consumo – Novembre 2026",
-          "url": "https://www.istat.it/comunicato-stampa/prezzi-al-consumo-novembre-2026/",
-          "date": "2026-12-16T09:01:27+00:00",
-          "category": "economia",
-          "source": "Istat"
         }
       ]
     },
     "politica": {
       "status": "ok",
-      "fetched": "2026-12-17T11:37:53.366842+00:00",
+      "fetched": "2026-12-18T11:14:00.176578+00:00",
       "items": [
+        {
+          "title": "Enlargement: EU opens accession negotiations with Ukraine on the remaining two clusters",
+          "url": "https://www.consilium.europa.eu/it/press/press-releases/2026/12/18/enlargement-eu-opens-accession-negotiations-with-ukraine-on-the-remaining-two-clusters/",
+          "date": "2026-12-18T09:30:00+00:00",
+          "category": "politica",
+          "source": "Consiglio UE"
+        },
+        {
+          "title": "Simplification: Council greenlights law to cut red tape for small packaging producers",
+          "url": "https://www.consilium.europa.eu/it/press/press-releases/2026/12/17/simplification-council-greenlights-law-to-cut-red-tape-for-small-packaging-producers/",
+          "date": "2026-12-17T16:43:00+00:00",
+          "category": "politica",
+          "source": "Consiglio UE"
+        },
+        {
+          "title": "Media advisory - Accession conferences with Ukraine, Republic of Moldova and Albania of 18 December 2026",
+          "url": "https://www.consilium.europa.eu/it/press/press-releases/2026/12/17/media-advisory-accession-conferences-with-ukraine-republic-of-moldova-and-albania-of-18-december-2026/",
+          "date": "2026-12-17T16:25:00+00:00",
+          "category": "politica",
+          "source": "Consiglio UE"
+        },
         {
           "title": "22nd package of sanctions: EU extends sanctions for three more years and cuts off Russia’s financial networks, revenue streams, and access to the EU",
           "url": "https://www.consilium.europa.eu/it/press/press-releases/2026/12/17/22nd-package-of-sanctions-eu-extends-sanctions-for-three-more-years-and-cuts-off-russia-s-financial-networks-revenue-streams-and-access-to-the-eu/",
@@ -109,30 +130,9 @@
           "source": "Consiglio UE"
         },
         {
-          "title": "Remarks by President António Costa at the press conference following the European Council meeting of 16 December 2026",
+          "title": "Osservazioni del presidente António Costa alla conferenza stampa al termine della riunione del Consiglio europeo del 16 dicembre 2026",
           "url": "https://www.consilium.europa.eu/it/press/press-releases/2026/12/17/remarks-by-president-antonio-costa-at-the-press-conference-following-the-european-council-meeting-of-16-december-2026/",
           "date": "2026-12-16T23:00:00+00:00",
-          "category": "politica",
-          "source": "Consiglio UE"
-        },
-        {
-          "title": "Conclusioni del Consiglio europeo, 16 dicembre 2026",
-          "url": "https://www.consilium.europa.eu/it/press/press-releases/2026/12/16/european-council-conclusions-16-december-2026/",
-          "date": "2026-12-16T22:22:00+00:00",
-          "category": "politica",
-          "source": "Consiglio UE"
-        },
-        {
-          "title": "Pablo Hernández de Cos nominato presidente della Banca centrale europea",
-          "url": "https://www.consilium.europa.eu/it/press/press-releases/2026/12/16/pablo-hernandez-de-cos-appointed-president-of-the-european-central-bank/",
-          "date": "2026-12-16T21:45:00+00:00",
-          "category": "politica",
-          "source": "Consiglio UE"
-        },
-        {
-          "title": "EU priorities for 2027: competitiveness, resilience and affordability",
-          "url": "https://www.consilium.europa.eu/it/press/press-releases/2026/12/16/eu-priorities-for-2027-competitiveness-resilience-and-affordability/",
-          "date": "2026-12-16T21:30:00+00:00",
           "category": "politica",
           "source": "Consiglio UE"
         }
@@ -143,40 +143,40 @@
     },
     "attualita": {
       "status": "ok",
-      "fetched": "2026-12-17T11:37:53.366842+00:00",
+      "fetched": "2026-12-18T11:14:00.176578+00:00",
       "items": [
         {
-          "title": "Matrimoni, unioni civili, separazioni e divorzi – Anno 2025",
-          "url": "https://www.istat.it/comunicato-stampa/matrimoni-unioni-civili-separazioni-e-divorzi-anno-2025/",
-          "date": "2026-12-17T11:00:00+00:00",
+          "title": "Dati meteoclimatici nelle città – Anni 1971-2024",
+          "url": "https://www.istat.it/comunicato-stampa/dati-meteoclimatici-nelle-citta-anni-1971-2024/",
+          "date": "2026-12-18T11:02:25+00:00",
           "category": "attualita",
           "source": "Istat"
         },
         {
-          "title": "Prezzi delle abitazioni (dati provvisori) – III trimestre 2026",
-          "url": "https://www.istat.it/comunicato-stampa/prezzi-delle-abitazioni-dati-provvisori-iii-trimestre-2026/",
-          "date": "2026-12-17T10:00:14+00:00",
+          "title": "Estrazioni di risorse minerali non energetiche e acque minerali naturali",
+          "url": "https://www.istat.it/sistema-informativo-6/estrazioni-di-risorse-minerali-non-energetiche-e-acque-minerali-naturali/",
+          "date": "2026-12-18T10:01:04+00:00",
+          "category": "attualita",
+          "source": "Istat"
+        },
+        {
+          "title": "Produzione nelle costruzioni – Ottobre 2026",
+          "url": "https://www.istat.it/comunicato-stampa/produzione-nelle-costruzioni-ottobre-2026/",
+          "date": "2026-12-18T10:00:56+00:00",
+          "category": "attualita",
+          "source": "Istat"
+        },
+        {
+          "title": "Fatturato dell’industria e dei servizi – Ottobre 2026",
+          "url": "https://www.istat.it/comunicato-stampa/fatturato-dellindustria-e-dei-servizi-ottobre-2026/",
+          "date": "2026-12-18T09:00:00+00:00",
           "category": "attualita",
           "source": "Istat"
         },
         {
           "title": "Concorso pubblico a 46 posti di tecnologo di III livello professionale a tempo indeterminato (cod",
           "url": "https://www.istat.it/concorso-o-selezione/concorso-pubblico-a-46-posti-di-tecnologo-di-iii-livello-professionale-a-tempo-indeterminato-cod-tec-iii-2025/",
-          "date": "2026-12-17T10:00:00+00:00",
-          "category": "attualita",
-          "source": "Istat"
-        },
-        {
-          "title": "Popolazione residente e dinamica demografica – Anno 2025",
-          "url": "https://www.istat.it/comunicato-stampa/popolazione-residente-e-dinamica-demografica-anno-2025/",
-          "date": "2026-12-17T09:00:00+00:00",
-          "category": "attualita",
-          "source": "Istat"
-        },
-        {
-          "title": "Concorso pubblico a 54 posti di ricercatore di III livello professionale a tempo indeterminato (cod",
-          "url": "https://www.istat.it/concorso-o-selezione/concorso-pubblico-a-54-posti-di-ricercatore-di-iii-livello-professionale-a-tempo-indeterminato-cod-ric-iii-2025/",
-          "date": "2026-12-17T08:31:30+00:00",
+          "date": "2026-12-18T08:50:00+00:00",
           "category": "attualita",
           "source": "Istat"
         }
