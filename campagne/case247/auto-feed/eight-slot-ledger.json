@@ -5511,14 +5511,105 @@
       },
       "media_verified": true,
       "delivery_url": "https://raw.githubusercontent.com/josephsocialmedia2-spec/joseph-link-in-bio-Copia/main/campagne/case247/auto-feed/eight-assets/2026-12-18-12-5d0e48e5b5221cb4630b.jpg"
+    },
+    "2026-12-18-14": {
+      "plan": [
+        {
+          "id": "1402024242991896",
+          "page_id": "1402024242991896",
+          "network": "facebook",
+          "locality": "Valle di Susa",
+          "content_id": "CASE247-SLOT-2026-12-18-14-1402024242991896",
+          "caption": "Valle di Susa | Acquistare e ristrutturare\n\nValuta separatamente il costo dell'immobile e il budget dei lavori con tecnici qualificati.\n\nOrganizza un confronto. Qual è la tua priorità? Scrivici: https://wa.me/393713708294\nhttps://www.josephdigitalstrategist.com/\n\nCASE IN PUBBLICITÀ 24/7 · Marketing e comunicazione immobiliare. Mediazione riservata ai professionisti abilitati.\n\nAPPARTAMENTO A GRUGLIASCO — € 175.000,00. Prima foto della scheda ufficiale: https://lasacraimmobiliare.it/products/appartamento-a-grugliasco-1. Disponibilità e condizioni da confermare con l’agenzia."
+        },
+        {
+          "id": "17841415827906266",
+          "page_id": "1402024242991896",
+          "network": "instagram",
+          "locality": "Valle di Susa",
+          "content_id": "CASE247-SLOT-2026-12-18-14-17841415827906266",
+          "caption": "Valle di Susa | Acquistare e ristrutturare\n\nValuta separatamente il costo dell'immobile e il budget dei lavori con tecnici qualificati.\n\nOrganizza un confronto. Qual è la tua priorità? Scrivici: https://wa.me/393713708294\nhttps://www.josephdigitalstrategist.com/\n\nCASE IN PUBBLICITÀ 24/7 · Marketing e comunicazione immobiliare. Mediazione riservata ai professionisti abilitati.\n\nAPPARTAMENTO A GRUGLIASCO — € 175.000,00. Prima foto della scheda ufficiale: https://lasacraimmobiliare.it/products/appartamento-a-grugliasco-1. Disponibilità e condizioni da confermare con l’agenzia."
+        },
+        {
+          "id": "1369886826218533",
+          "page_id": "1369886826218533",
+          "network": "facebook",
+          "locality": "Avigliana",
+          "content_id": "CASE247-SLOT-2026-12-18-14-1369886826218533",
+          "caption": "Avigliana | Acquistare e ristrutturare\n\nValuta separatamente il costo dell'immobile e il budget dei lavori con tecnici qualificati.\n\nOrganizza un confronto. Qual è la tua priorità? Scrivici: https://wa.me/393713708294\nhttps://www.josephdigitalstrategist.com/\n\nCASE IN PUBBLICITÀ 24/7 · Marketing e comunicazione immobiliare. Mediazione riservata ai professionisti abilitati.\n\nAPPARTAMENTO A GRUGLIASCO — € 175.000,00. Prima foto della scheda ufficiale: https://lasacraimmobiliare.it/products/appartamento-a-grugliasco-1. Disponibilità e condizioni da confermare con l’agenzia."
+        },
+        {
+          "id": "1382063551667161",
+          "page_id": "1382063551667161",
+          "network": "facebook",
+          "locality": "Almese",
+          "content_id": "CASE247-SLOT-2026-12-18-14-1382063551667161",
+          "caption": "Almese | Acquistare e ristrutturare\n\nValuta separatamente il costo dell'immobile e il budget dei lavori con tecnici qualificati.\n\nOrganizza un confronto. Qual è la tua priorità? Scrivici: https://wa.me/393713708294\nhttps://www.josephdigitalstrategist.com/\n\nCASE IN PUBBLICITÀ 24/7 · Marketing e comunicazione immobiliare. Mediazione riservata ai professionisti abilitati.\n\nAPPARTAMENTO A GRUGLIASCO — € 175.000,00. Prima foto della scheda ufficiale: https://lasacraimmobiliare.it/products/appartamento-a-grugliasco-1. Disponibilità e condizioni da confermare con l’agenzia."
+        },
+        {
+          "id": "1501277173066343",
+          "page_id": "1501277173066343",
+          "network": "facebook",
+          "locality": "Villar Dora",
+          "content_id": "CASE247-SLOT-2026-12-18-14-1501277173066343",
+          "caption": "Villar Dora | Acquistare e ristrutturare\n\nValuta separatamente il costo dell'immobile e il budget dei lavori con tecnici qualificati.\n\nOrganizza un confronto. Qual è la tua priorità? Scrivici: https://wa.me/393713708294\nhttps://www.josephdigitalstrategist.com/\n\nCASE IN PUBBLICITÀ 24/7 · Marketing e comunicazione immobiliare. Mediazione riservata ai professionisti abilitati.\n\nAPPARTAMENTO A GRUGLIASCO — € 175.000,00. Prima foto della scheda ufficiale: https://lasacraimmobiliare.it/products/appartamento-a-grugliasco-1. Disponibilità e condizioni da confermare con l’agenzia."
+        }
+      ],
+      "image_url": "https://josephsocialmedia2-spec.github.io/joseph-link-in-bio-Copia/campagne/case247/auto-feed/eight-assets/2026-12-18-14-be1ff8e4eb46d38e68a6.jpg",
+      "status": "PREPARED",
+      "graphics_revision": "LA_SACRA_PREMIUM_V6",
+      "photo_source": "https://lasacraimmobiliare.it/products/appartamento-a-grugliasco-1",
+      "source_image_url": "https://cdn.shopify.com/s/files/1/0940/8662/7655/files/ChatGPTImage10lug2026_18_38_34.png?v=1783927766",
+      "source_image_position": 1,
+      "source_verification": "LIVE_OFFICIAL_CATALOG",
+      "source_product_id": "10903112876359",
+      "source_product_title": "APPARTAMENTO A GRUGLIASCO",
+      "source_product_price": "175000.00",
+      "superseded_image_url": null,
+      "rows": {
+        "1402024242991896": {
+          "id": "1402024242991896",
+          "network": "facebook",
+          "stato": "INTENT",
+          "post_id": null,
+          "intent_at": "2026-12-18T17:54:37.886833+00:00",
+          "intent_run_id": "50354443818"
+        },
+        "17841415827906266": {
+          "id": "17841415827906266",
+          "network": "instagram",
+          "stato": "PRONTO",
+          "post_id": null
+        },
+        "1369886826218533": {
+          "id": "1369886826218533",
+          "network": "facebook",
+          "stato": "PRONTO",
+          "post_id": null
+        },
+        "1382063551667161": {
+          "id": "1382063551667161",
+          "network": "facebook",
+          "stato": "PRONTO",
+          "post_id": null
+        },
+        "1501277173066343": {
+          "id": "1501277173066343",
+          "network": "facebook",
+          "stato": "PRONTO",
+          "post_id": null
+        }
+      },
+      "media_verified": true,
+      "delivery_url": "https://raw.githubusercontent.com/josephsocialmedia2-spec/joseph-link-in-bio-Copia/main/campagne/case247/auto-feed/eight-assets/2026-12-18-14-be1ff8e4eb46d38e68a6.jpg"
     }
   },
-  "status": "LIVE_CYCLE_DONE",
+  "status": "PREFLIGHT_OK",
   "catalog_status": "NO_VERIFIED_LISTINGS",
   "verified_channels": 5,
   "live": true,
-  "checked_at_utc": "2026-12-18T12:30:42.792633+00:00",
-  "run_id": "50295340440",
+  "checked_at_utc": "2026-12-18T17:54:37.886884+00:00",
+  "run_id": "50354443818",
   "verified_today": 15,
   "graphics_revision": "LA_SACRA_PREMIUM_V6",
   "trigger": "schedule",
@@ -5526,7 +5617,9 @@
   "external_slots": [],
   "state_driven": true,
   "selected_slots": [
-    12
+    14,
+    16,
+    18
   ],
   "pending_due_slots": []
 }
