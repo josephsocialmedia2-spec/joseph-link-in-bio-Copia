@@ -364,9 +364,16 @@
           "media_verified": true,
           "media_status": "VERIFIED",
           "media_verified_at": "2026-12-18T14:38:50.133744+00:00"
+        },
+        "1369886826218533": {
+          "stato": "INTENT",
+          "id": "1369886826218533",
+          "network": "facebook",
+          "intent_at": "2026-12-18T14:38:57.320005+00:00",
+          "intent_run_id": "50317322963"
         }
       }
     }
   },
-  "checked_at_utc": "2026-12-18T14:38:50.133771+00:00"
+  "checked_at_utc": "2026-12-18T14:38:57.320032+00:00"
 }
