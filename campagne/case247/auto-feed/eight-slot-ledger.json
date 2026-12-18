@@ -5843,13 +5843,13 @@
       "delivery_url": "https://raw.githubusercontent.com/josephsocialmedia2-spec/joseph-link-in-bio-Copia/main/campagne/case247/auto-feed/eight-assets/2026-12-18-18-2c17b4211f39d38b27c0.jpg"
     }
   },
-  "status": "PREFLIGHT_OK",
+  "status": "LIVE_CYCLE_DONE",
   "catalog_status": "NO_VERIFIED_LISTINGS",
   "verified_channels": 5,
   "live": true,
-  "checked_at_utc": "2026-12-18T18:00:33.348202+00:00",
+  "checked_at_utc": "2026-12-18T18:00:35.398324+00:00",
   "run_id": "50354443818",
-  "verified_today": 15,
+  "verified_today": 30,
   "graphics_revision": "LA_SACRA_PREMIUM_V6",
   "trigger": "schedule",
   "recovery_slot": null,
