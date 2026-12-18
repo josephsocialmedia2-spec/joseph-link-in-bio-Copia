@@ -31,10 +31,424 @@ const css=`
 #ztd-coach-dialog button,#ztd-coach-dialog a.coach-link{min-height:42px;font-weight:700;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;text-align:center}#ztd-coach-dialog button:hover,#ztd-coach-dialog a.coach-link:hover{border-color:#93c5fd}#ztd-coach-dialog .coach-primary{background:#93c5fd!important;color:#111827!important;border-color:#93c5fd!important}
 #ztd-coach-dialog .coach-script{white-space:pre-wrap;overflow-wrap:anywhere;border-left:3px solid #93c5fd;padding:8px 12px;background:#111827;margin:8px 0}#ztd-coach-dialog .coach-grid,#ztd-coach-dialog .coach-zones{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}#ztd-coach-dialog .coach-zones{margin:8px 0}#ztd-coach-dialog .coach-zones button{font-size:12px;justify-content:flex-start;text-align:left}#ztd-coach-dialog .coach-zones button[aria-current=true]{border:2px solid #93c5fd;background:#1e3a5f}
 #ztd-coach-dialog .coach-status{min-height:20px;font-size:13px;color:#86efac;overflow-wrap:anywhere}#ztd-coach-dialog .coach-caption{padding:10px;border:1px solid #475569;border-radius:8px;background:#0b1220;text-align:center;font-size:16px;min-height:46px}
+#ztd-coach-dialog .coach-road{margin:10px 0;padding:10px;border:1px solid #475569;border-radius:10px;background:#111827}
+#ztd-coach-dialog .coach-road summary{font-size:16px;font-weight:750;color:#93c5fd;padding:8px;cursor:pointer}
+#ztd-coach-dialog .coach-road .coach-box{margin:8px 0}
+#ztd-coach-dialog select{display:block;width:100%;margin-top:5px;padding:10px;border:1px solid #64748b;border-radius:8px;background:#111827;color:#f8fafc;font:inherit}
+#ztd-coach-dialog [hidden]{display:none!important}
 @media(max-width:520px){#ztd-coach-dialog{padding:12px}#ztd-coach-dialog .coach-grid,#ztd-coach-dialog .coach-zones{grid-template-columns:1fr}#ztd-coach-dialog .coach-row>*{flex:1 1 130px}.ztd-coach-red{padding:13px 10px}}
 `;
 let memory={anchor:DEFAULT,days:{},contactResults:{}},dialog,contextEnv="",voiceToken=0,playing=false,utter;
-const CLOUD_URL="https://nqnmlsmeiynxbdojeyjt.supabase.co",PUBLISHABLE="sb_publishable_Clz5qPTkTtvwV0rqWTcfMQ_sCDSRgnu",PUBLIC_CONTACTS=[["canton-divino","Canton Divino","Via Umberto I, 27","0119369771","info.cantondivino@gmail.com","https://www.instagram.com/ristorantecantondivino/","https://www.comune.avigliana.to.it/it-it/vivere-il-comune/dove-mangiare/ristorante-canton-di-vino-39889-1-02673de1e0c148136782cb727e553f58"],["gran-caffe","Gran Caffè del Corso","Corso Laghi, 6","0119327700","","","https://www.comune.avigliana.to.it/it-it/vivere-il-comune/dove-mangiare/gran-caffe-del-corso-39415-1-a29d54488ea450ce350dd7ff10e4dc2d"],["piccolo-caffe","Piccolo Caffè","Corso Laghi, 67","0119320223","","","https://www.comune.avigliana.to.it/it-it/vivere-il-comune/dove-mangiare/piccolo-caffe-39425-1-098cc30060a15ad1a72504474933fd3c"],["martinica","Bar La Martinica","Corso Laghi, 1","0119320507","","","https://www.comune.avigliana.to.it/it-it/vivere-il-comune/dove-mangiare/bar-la-martinica-39393-1-ed9177dbef7e7370d04f59ef98040c91"],["torri","Bar le Torri","Corso Laghi, 84","0114149018","","","https://www.comune.avigliana.to.it/it-it/vivere-il-comune/dove-mangiare/bar-le-torri-39395-1-f91dcba078c1aca752544a496a20441d"],["caffe-stazione","Ristorante Caffè Stazione","Corso Laghi, 7","0119328386","","","https://www.comune.avigliana.to.it/it-it/vivere-il-comune/dove-mangiare/ristorante-caffe-stazione-39891-1-11862d0882be242e77bbd4dc405dfa22"],["avilius","Avilius Caffetteria Osteria","Corso Laghi, 147–149","3408402094","","","https://www.comune.avigliana.to.it/it-it/vivere-il-comune/dove-mangiare/avilius-caffetteria-osteria-53827-1-325911211c17830297215feb38cfb16a"],["nonnare","Trattoria Nonnarè","Corso Laghi, 72","01119660439","trattorianonnare@gmail.com","https://www.facebook.com/p/Trattoria-Nonnare-61557577108858/?locale=it_IT","https://turismoavigliana.it/portfolio-items/trattoria-nonnare/"]];
+const CLOUD_URL="https://nqnmlsmeiynxbdojeyjt.supabase.co",PUBLISHABLE="sb_publishable_Clz5qPTkTtvwV0rqWTcfMQ_sCDSRgnu",PUBLIC_CONTACTS=[
+  [
+    "canton-divino",
+    "Canton Divino",
+    "Via Umberto I, 27",
+    "0119369771",
+    "info.cantondivino@gmail.com",
+    "https://www.instagram.com/ristorantecantondivino/",
+    "https://www.comune.avigliana.to.it/it-it/vivere-il-comune/dove-mangiare/ristorante-canton-di-vino-39889-1-02673de1e0c148136782cb727e553f58",
+    "Mar–ven a cena dalle 19:30; sab–dom anche pranzo; verifica prima di andare.",
+    "",
+    "1"
+  ],
+  [
+    "gran-caffe",
+    "Gran Caffè del Corso",
+    "Corso Laghi, 6",
+    "0119327700",
+    "",
+    "",
+    "https://turismoavigliana.it/portfolio-items/gran-caffe-del-corso/",
+    "Servizio fino alle 19:30 (portale turistico); verifica prima di andare",
+    "Recapito del portale turistico; altra scheda online riporta un numero diverso.",
+    "1"
+  ],
+  [
+    "piccolo-caffe",
+    "Piccolo Caffè",
+    "Corso Laghi, 67",
+    "0119320223",
+    "",
+    "",
+    "https://www.comune.avigliana.to.it/it-it/vivere-il-comune/dove-mangiare/piccolo-caffe-39425-1-098cc30060a15ad1a72504474933fd3c",
+    "",
+    "Il portale turistico indica il civico 69; il Comune indica 67. Verifica sul posto.",
+    "1"
+  ],
+  [
+    "martinica",
+    "Bar La Martinica",
+    "Corso Laghi, 1",
+    "",
+    "",
+    "",
+    "https://www.comune.avigliana.to.it/it-it/vivere-il-comune/dove-mangiare/bar-la-martinica-39393-1-ed9177dbef7e7370d04f59ef98040c91",
+    "",
+    "Recapiti discordanti nelle schede online: confermare presso l'attività.",
+    "1"
+  ],
+  [
+    "torri",
+    "Bar le Torri",
+    "Corso Laghi, 84",
+    "0114149018",
+    "",
+    "",
+    "https://www.comune.avigliana.to.it/it-it/vivere-il-comune/dove-mangiare/bar-le-torri-39395-1-f91dcba078c1aca752544a496a20441d",
+    "",
+    "",
+    "1"
+  ],
+  [
+    "caffe-stazione",
+    "Al Binario 7 (Caffè Stazione)",
+    "Corso Laghi, 7",
+    "",
+    "",
+    "",
+    "https://turismoavigliana.it/portfolio-items/caffe-stazione/?portfolioCats=548%2C510",
+    "Orari da confermare",
+    "Recapiti discordanti tra le fonti. Passa di persona e conferma il numero prima di chiamare.",
+    "1"
+  ],
+  [
+    "avilius",
+    "Avilius Caffetteria Osteria",
+    "Corso Laghi, 147–149",
+    "3408402094",
+    "",
+    "",
+    "https://www.comune.avigliana.to.it/it-it/vivere-il-comune/dove-mangiare/avilius-caffetteria-osteria-53827-1-325911211c17830297215feb38cfb16a",
+    "",
+    "",
+    "1"
+  ],
+  [
+    "nonnare",
+    "Trattoria Nonnarè",
+    "Corso Laghi, 72",
+    "01119660439",
+    "trattorianonnare@gmail.com",
+    "https://www.facebook.com/p/Trattoria-Nonnare-61557577108858/?locale=it_IT",
+    "https://turismoavigliana.it/portfolio-items/trattoria-nonnare/",
+    "",
+    "",
+    "1"
+  ],
+  [
+    "dalmasso",
+    "Pasticceria Dalmasso",
+    "Corso Laghi, 10",
+    "0119311482",
+    "",
+    "https://pasticceriadalmasso.it/",
+    "https://pasticceriadalmasso.it/",
+    "Mar–dom 08:00–13:00 / 15:30–19:45; lun chiuso",
+    "",
+    "1"
+  ],
+  [
+    "capobianco",
+    "Capobianco Abbigliamento",
+    "Corso Laghi, 38",
+    "0119328044",
+    "",
+    "",
+    "https://www.capobiancoabbigliamento.it/contatti.html",
+    "Mar–sab 09:00–12:30 / 15:30–19:30; lun 15:30–19:30; dom chiuso",
+    "",
+    "1"
+  ],
+  [
+    "farmacia-illengo",
+    "Farmacia Illengo",
+    "Corso Laghi, 59",
+    "0119328859",
+    "",
+    "",
+    "https://www.dica33.it/cerca-la-farmacia/farmacia-illengo-sas-32569.asp",
+    "Orari e turni da confermare",
+    "",
+    "1"
+  ],
+  [
+    "merceria-corso",
+    "Merceria del Corso",
+    "Corso Laghi, 143",
+    "0119320204",
+    "",
+    "",
+    "https://merceriaavigliana.altervista.org/",
+    "Fasce pubblicate 09:30–12:30 / 16:00–19:00; verifica il giorno",
+    "",
+    "1"
+  ],
+  [
+    "ottica-laghi",
+    "Ottica dei Laghi",
+    "Corso Laghi, 174",
+    "0119313242",
+    "",
+    "",
+    "https://www.otticadeilaghi.it/contatti/",
+    "Mar 09:00–19:30; mer–sab 09:00–12:30 / 15:30–19:30; lun e dom chiuso",
+    "",
+    "1"
+  ],
+  [
+    "pummaro",
+    "Pummarò",
+    "Corso Laghi, 129",
+    "01119660134",
+    "",
+    "",
+    "https://www.comune.avigliana.to.it/it-it/vivere-il-comune/dove-mangiare",
+    "",
+    "",
+    "1"
+  ],
+  [
+    "perle-sud",
+    "Le Perle del Sud",
+    "Corso Laghi, 130",
+    "3807947807",
+    "",
+    "",
+    "https://www.comune.avigliana.to.it/it-it/vivere-il-comune/dove-mangiare",
+    "",
+    "",
+    "1"
+  ],
+  [
+    "birrificio-laval",
+    "Il Birrificio LaVal",
+    "Piazza del Popolo, 2",
+    "3938014714",
+    "",
+    "",
+    "https://turismoavigliana.it/portfolio-items/ristopub-il-birrificio-laval/",
+    "Venerdì dalle 19:00 (scheda pubblica); verifica prima di andare",
+    "",
+    "1"
+  ],
+  [
+    "tobitek",
+    "Tobitek Computer e Smartphone",
+    "Viale Roma, 2",
+    "",
+    "",
+    "",
+    "https://www.tobitek.it/contatti/",
+    "Mattina: solo appuntamenti privati; consultare sito per accesso al pubblico",
+    "L'attività indica WhatsApp come unico canale; nessuna chiamata. Visita solo se aperta al pubblico o con appuntamento.",
+    "1"
+  ],
+  [
+    "ortica",
+    "L’Ortica Articoli Regalo",
+    "Viale Roma, 4",
+    "0119313666",
+    "",
+    "",
+    "https://www.oraridiapertura24.it/filiale/Avigliana-L%2527Ortica%2520Articoli%2520Regalo-892556S.html",
+    "Mar–sab 09:00–12:30 / 16:00–19:30; lun e dom chiuso",
+    "Fonte directory: conferma attività prima del giro.",
+    "1"
+  ],
+  [
+    "minimarket-susy",
+    "Minimarket Da Susy",
+    "Viale Roma, 10",
+    "0119311014",
+    "",
+    "",
+    "https://odriu.eu/minimarket-da-susy/",
+    "Lun–sab 08:30–20:00 (scheda pubblica); da confermare",
+    "",
+    "1"
+  ],
+  [
+    "buffetti-rian",
+    "Buffetti RI.AN. Trentino",
+    "Viale Roma, 14",
+    "0119313388",
+    "",
+    "",
+    "https://www.oraridiapertura24.it/filiale/Avigliana-RI.AN.%2520Trentino%2520Srl-172594B.html",
+    "Orari pubblicati discordanti: verifica il giorno",
+    "",
+    "1"
+  ],
+  [
+    "torrefazione-palio",
+    "Torrefazione Caffè del Palio",
+    "Via Garibaldi, 2",
+    "0119312985",
+    "",
+    "",
+    "https://www.comune.avigliana.to.it/it-it/vivere-il-comune/dove-mangiare",
+    "Lun–ven 08:00–12:30 / 15:30–18:00; sab mattina (scheda pubblica)",
+    "",
+    "1"
+  ],
+  [
+    "ciclocucina",
+    "Ciclocucina",
+    "Piazza Conte Rosso, 20",
+    "0119617556",
+    "",
+    "",
+    "https://turismoavigliana.it/portfolio-items/ristorante-ciclocucina/?portfolioCats=548%2C510",
+    "",
+    "",
+    "1"
+  ],
+  [
+    "petit-japonais",
+    "Le Petit Restaurant Japonais",
+    "Piazza Conte Rosso, 34",
+    "3935909502",
+    "",
+    "",
+    "https://lepetitrestaurantjaponais.com/",
+    "Mar–sab a cena; dom pranzo e cena; lun chiuso",
+    "",
+    "1"
+  ],
+  [
+    "caffe-vecchio-borgo",
+    "Antica Caffetteria del Vecchio Borgo",
+    "Piazza Conte Rosso, 38",
+    "3466665801",
+    "",
+    "",
+    "https://turismoavigliana.it/portfolio-items/antica-caffetteria-del-vecchio-borgo/?portfolioCats=548%2C510",
+    "07:30–20:30 (portale turistico); verifica prima di andare",
+    "Civico 38 secondo Comune e Turismo Avigliana.",
+    "1"
+  ],
+  [
+    "croce-bianca",
+    "Trattoria Croce Bianca",
+    "Via XX Settembre, 56",
+    "0119328191",
+    "",
+    "",
+    "https://www.trattoriacrocebianca.it/",
+    "",
+    "Recapito nell'elenco comunale.",
+    "1"
+  ],
+  [
+    "carrozzeria-picciotto",
+    "Autocarrozzeria Picciotto",
+    "Via Sant'Agostino, 58",
+    "0119328188",
+    "",
+    "",
+    "https://www.carrozzeriapicciotto.it/contatti/",
+    "Lun–ven 08:00–12:30 / 14:00–18:30; sab 09:00–13:00 (scheda pubblica)",
+    "",
+    "2"
+  ],
+  [
+    "chalet-lago",
+    "Ristorante Chalet del Lago",
+    "Via Monginevro, 26",
+    "3272297010",
+    "",
+    "",
+    "https://www.chaletdelago.it/contatti",
+    "Orari variabili; consultare sito e confermare",
+    "",
+    "2"
+  ],
+  [
+    "green-beach",
+    "Green Beach",
+    "Via Monginevro, 30",
+    "3202796982",
+    "",
+    "",
+    "https://green-beach.com/contatti/",
+    "Lun, mar, gio dalle 18:00; ven 18:00–01:00; sab dalle 17:00; dom dalle 12:00; mer chiuso",
+    "Verifica la stagione prima della visita.",
+    "2"
+  ],
+  [
+    "cascina-drubi",
+    "Azienda Agricola Cascina Drubi",
+    "Via Drubiaglio, 12",
+    "3209496329",
+    "",
+    "https://www.cascinadrubi.it",
+    "https://www.portalgas.it/produttori/azienda-agricola-cascina-drubi.html",
+    "Ven 17:00–19:00; sab 10:00–12:30 (scheda pubblica)",
+    "Confermare l'apertura del punto vendita.",
+    "2"
+  ],
+  [
+    "antica-cappella",
+    "Ristorante Antica Cappella",
+    "Via Lino Maritano, 10",
+    "0119311155",
+    "",
+    "",
+    "https://turismoavigliana.it/portfolio-items/ristorante-antica-cappella/?portfolioCats=548%2C510",
+    "Orari da confermare",
+    "Frazione Bertassi.",
+    "2"
+  ],
+  [
+    "forno-borgo",
+    "Il Forno del Borgo",
+    "Via Mortera, 23/B",
+    "0119313466",
+    "",
+    "https://ilfornodelborgo.it/",
+    "https://www.ilgolosario.it/it/il-forno-del-borgo-di-bioagri-2003-ne17993",
+    "Fascia mattutina 08:00–13:00 (scheda pubblica); verifica il giorno",
+    "Frazione Bertassi.",
+    "2"
+  ],
+  [
+    "cibrario",
+    "Azienda Agricola Cibrario",
+    "Via Grignetto, 25",
+    "3333510018",
+    "",
+    "",
+    "https://www.portalgas.it/produttori/azienda-agricola-cibrario.html",
+    "Su conferma del produttore",
+    "Frazione Bertassi, ingresso via Fermi. Verifica se è aperta al pubblico.",
+    "2"
+  ],
+  [
+    "sor-riso",
+    "Il Sor Riso",
+    "Corso Laghi, 409",
+    "3924820520",
+    "",
+    "",
+    "https://www.comune.avigliana.to.it/it-it/vivere-il-comune/dove-mangiare",
+    "Orari da confermare",
+    "",
+    "2"
+  ],
+  [
+    "civette",
+    "Le Civette",
+    "Corso Laghi, 284",
+    "3394391212",
+    "",
+    "",
+    "https://www.comune.avigliana.to.it/it-it/vivere-il-comune/dove-mangiare",
+    "Orari da confermare",
+    "",
+    "2"
+  ]
+];
 
 const BASEKEY=KEY+"-cloud-base",BACKUPKEY=KEY+"-before-merge";
 let session=null,syncing=false,syncStatus=null,onSynced=null;
@@ -104,17 +518,50 @@ function syncPanel(refresh){
  transfer.append(btn("Esporta backup JSON",()=>{try{downloadBackup(read("live"));}catch(err){cloudMessage(err.message);}}),btn("Importa backup JSON",()=>file.click()),btn("Esporta copia prima della fusione",()=>{try{const b=JSON.parse(localStorage.getItem(BACKUPKEY)||"null");if(!b)throw Error("Nessuna copia precedente disponibile.");downloadBackup(b.data);}catch(err){cloudMessage(err.message);}}));x.append(transfer,file);if(session)cloudMessage("Sessione cloud disponibile · premi Sincronizza.");return x;
 }
 function contactPanel(p,status){
- const x=box("ATTIVITÀ COMMERCIALI · SCHEDE CONTATTO");
- x.append(el("p",contextEnv==="demo"?"Schede fittizie per provare gli esiti.":"Recapiti pubblicati dal Comune di Avigliana o dal portale Turismo Avigliana, consultati il 9 dicembre 2026. Non sono stati verificati con una telefonata; conferma operatività e disponibilità. Nessuna email o WhatsApp automatici.","coach-muted"));
- const list=contextEnv==="demo"?[["demo-1","Attività dimostrativa","Via di prova, 1","","","",""],["demo-2","Caffè dimostrativo","Via di prova, 2","","","",""]]:p.week===1?PUBLIC_CONTACTS:[];
- if(!list.length){x.append(el("p","Nessuna scheda verificata ancora per questa zona. Usa la ricerca Maps dell'ordine di servizio."));return x;}
- for(const [id,name,address,phone,email,web,source] of list){
-  let saved={};try{saved=read(contextEnv).contactResults||{};}catch(err){status.textContent="Archivio esiti non leggibile: "+err.message;return x;}const card=el("section",undefined,"coach-box"),prior=Object.entries(saved).filter(([k])=>k.startsWith(id+"|")).sort((a,b)=>b[0].localeCompare(a[0])),record=saved[id+"|"+p.iso]||{},opposed=prior.some(([,v])=>v.status==="Non ricontattare");
-  card.append(el("h3",name),el("p",address+(contextEnv==="live"?", Avigliana (TO)":"")),el("p",contextEnv==="demo"?"Numero di prova non chiamabile":phone+(email?" · "+email:"")));
-  if(prior.length)card.append(el("p","Ultimo esito: "+prior[0][0].slice(-10)+" · "+prior[0][1].status+(prior[0][1].next?" · Richiamo "+prior[0][1].next:""),"coach-muted"));if(opposed)card.append(el("p","NON RICONTATTARE · opposizione registrata.","coach-eyebrow"));
-  const actions=el("div",undefined,"coach-row");if(contextEnv==="live"){if(!opposed){const call=el("a","Chiama "+phone,"coach-link coach-primary");call.href="tel:+39"+phone;actions.append(call);}actions.append(link("Maps","https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(name+" "+address+" Avigliana TO")),link("Fonte recapiti",source));if(web)actions.append(link(web.includes("facebook.com")?"Facebook":"Instagram",web));}else actions.append(btn("Prova chiamata",()=>{status.textContent="Apertura chiamata simulata; nessun esito registrato.";}));card.append(actions);
-  const sel=el("select");for(const value of ["","Non raggiunto","Contattato","Incontro concordato","Non interessato","Non ricontattare"]){const o=el("option",value||"Seleziona esito");o.value=value;sel.append(o);}sel.value=record.status||"";const next=input("date",record.next||"");card.append(label("Esito effettivo",sel),label("Richiamo concordato (facoltativo)",next),btn("Salva esito",()=>{try{if(!sel.value)throw Error("Seleziona un esito reale.");const latest=read(contextEnv).contactResults||{};if(Object.entries(latest).some(([k,v])=>k.startsWith(id+"|")&&v.status==="Non ricontattare")&&sel.value!=="Non ricontattare")throw Error("Opposizione registrata: non ricontattare.");if(next.value&&(!valid(next.value)||next.value<p.iso))throw Error("Data richiamo non valida.");const s=read(contextEnv);write(contextEnv,{...s,contactResults:{...(s.contactResults||{}),[id+"|"+p.iso]:{status:sel.value,next:sel.value==="Non ricontattare"?"":next.value,updatedAt:new Date().toISOString()}}});status.textContent="Esito salvato. Nessuna comunicazione inviata.";if(sel.value==="Non ricontattare"){actions.replaceChildren(el("p","Contatto bloccato · non ricontattare."));}}catch(err){status.textContent=err.message;}}));x.append(card);
+ const x=box("ATTIVITÀ COMMERCIALI · VIE E SCHEDE CONTATTO");
+ const demo=contextEnv==="demo";
+ x.append(el("p",demo?"Stai consultando le attività reali in modalità prova. Gli esiti qui sono simulati.":"Recapiti pubblici da siti ufficiali, Comune, Turismo Avigliana e directory consultati il 18 dicembre 2026. Non sono stati verificati con telefonata; conferma operatività, orari e disponibilità. Nessuna comunicazione automatica.","coach-muted"));
+ if(demo){
+   const go=btn("Passa all'ambiente operativo",()=>{if(demoPage){location.assign("https://josephsocialmedia2-spec.github.io/joseph-link-in-bio-Copia/gestione/ztd/#ztd-networking");return;}const mode=document.getElementById("mode");if(mode){dialog.close();mode.value="live";mode.dispatchEvent(new Event("change",{bubbles:true}));open();}},"coach-primary");x.append(go);
  }
+ const list=PUBLIC_CONTACTS.filter(r=>Number(r[9])===p.week);
+ const byRoad=new Map();
+ const roads=[...new Set([...p.roads,...p.z[2],...list.map(r=>r[2].split(",")[0])])];
+ for(const road of roads){byRoad.set(road,[]);}
+ for(const row of list){const road=row[2].split(",")[0];byRoad.get(road).push(row);}
+ const priority=p.roads;
+ let saved={};try{saved=read(contextEnv).contactResults||{};}catch(err){status.textContent="Archivio esiti non leggibile: "+err.message;return x;}
+ const due=Object.entries(saved).filter(([k,v])=>v.next&&v.next<=p.iso&&!Object.entries(saved).some(([kk,vv])=>kk.startsWith(k.split("|")[0]+"|")&&(vv.status==="Non ricontattare"||kk>k))).map(([k])=>k.split("|")[0]);
+ const followupIds=new Set(due);
+ x.append(el("p",list.length+" attività censite · "+roads.length+" vie o piazze · "+list.filter(r=>priority.includes(r[2].split(",")[0])).length+" tappe nelle vie di oggi","coach-muted"));
+ const dueCount=list.filter(r=>followupIds.has(r[0])).length;
+ if(dueCount)x.append(el("p",dueCount+" richiami concordati da gestire in questa zona.","coach-eyebrow"));
+ const toolbar=el("div",undefined,"coach-row"), search=input("search","");search.placeholder="Cerca negozio o via";search.setAttribute("aria-label","Cerca negozio o via");x.append(search,toolbar);const groups=[];
+ const toggle=btn("Espandi tutte le vie",()=>{const open=groups.some(g=>!g.open);groups.forEach(g=>g.open=open);toggle.textContent=open?"Riduci le vie":"Espandi tutte le vie";});toolbar.append(toggle);
+ for(const [road,rows] of byRoad){
+  rows.sort((a,b)=>{const num=s=>Number(s.match(/,\s*(\d+)/)?.[1]||0);return num(a[2])-num(b[2])||a[1].localeCompare(b[1],"it")});
+  const group=el("details",undefined,"coach-road");groups.push(group);group.open=priority.includes(road)||rows.some(r=>followupIds.has(r[0]));
+  const heading=el("summary",road+" · "+rows.length+(priority.includes(road)?" · OGGI":""));group.append(heading);
+  const roadMap="https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(road+", "+p.z[1]+", Torino, Italia");
+  group.append(link("Apri la via in Maps",roadMap));
+  if(!rows.length)group.append(el("p","Nessuna attività con recapito sufficientemente confermato su questa via. Censimento sul posto.","coach-muted"));
+  for(const [id,name,address,phone,email,web,source,hours,note] of rows){
+   const card=el("section",undefined,"coach-box coach-contact"),prior=Object.entries(saved).filter(([k])=>k.startsWith(id+"|")).sort((a,b)=>b[0].localeCompare(a[0])),record=saved[id+"|"+p.iso]||{},opposed=prior.some(([,v])=>v.status==="Non ricontattare");
+   card.dataset.search=(name+" "+address).toLocaleLowerCase("it");
+   card.append(el("h3",name),el("p",address+", "+p.z[1]+" (TO)"),el("p",phone?"+39 "+phone:"Telefono non utilizzabile: da verificare"));
+   card.append(el("p",hours?"Orari indicati: "+hours:"Orari da verificare prima della visita.","coach-muted"));if(note)card.append(el("p",note,"coach-muted"));
+   if(prior.length)card.append(el("p","Ultimo esito: "+prior[0][0].slice(-10)+" · "+prior[0][1].status+(prior[0][1].next?" · Richiamo "+prior[0][1].next:""),"coach-muted"));if(opposed)card.append(el("p","NON RICONTATTARE · opposizione registrata.","coach-eyebrow"));if(!opposed&&followupIds.has(id))card.append(el("p","RICHIAMO CONCORDATO · da gestire","coach-eyebrow"));
+   const actions=el("div",undefined,"coach-row");
+   if(!demo&&!opposed&&phone){const call=el("a","Chiama +39 "+phone,"coach-link coach-primary");call.href="tel:+39"+phone;actions.append(call);}
+   if(demo&&!opposed)actions.append(btn("Simula esito",()=>{status.textContent="Simulazione: nessun contatto reale effettuato.";}));
+   actions.append(link("Maps","https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(name+" "+address+" "+p.z[1]+" TO")),link("Fonte recapiti",source));if(web&&web!==source)actions.append(link("Sito / pagina ufficiale",web));card.append(actions);
+   const sel=el("select");for(const value of ["","Non raggiunto","Contattato","Incontro concordato","Non interessato","Non ricontattare"]){const o=el("option",value||"Seleziona esito");o.value=value;sel.append(o);}sel.value=record.status||"";const next=input("date",record.next||"");
+   card.append(label(demo?"Esito simulato":"Esito effettivo",sel),label("Richiamo concordato (facoltativo)",next),btn(demo?"Salva prova":"Salva esito",()=>{try{if(!sel.value)throw Error("Seleziona un esito.");const latest=read(contextEnv).contactResults||{};if(Object.entries(latest).some(([k,v])=>k.startsWith(id+"|")&&v.status==="Non ricontattare")&&sel.value!=="Non ricontattare")throw Error("Opposizione registrata: non ricontattare.");if(next.value&&(!valid(next.value)||next.value<p.iso))throw Error("Data richiamo non valida.");const s=read(contextEnv);write(contextEnv,{...s,contactResults:{...(s.contactResults||{}),[id+"|"+p.iso]:{status:sel.value,next:sel.value==="Non ricontattare"?"":next.value,updatedAt:new Date().toISOString()}}});status.textContent=demo?"Esito simulato salvato. Nessun dato reale modificato.":"Esito salvato nel registro dell'ordine di servizio. Nessuna comunicazione inviata.";if(sel.value==="Non ricontattare"){actions.replaceChildren(el("p","Contatto bloccato · non ricontattare."));}}catch(err){status.textContent=err.message;}}));
+   group.append(card);
+  }
+  x.append(group);
+ }
+ search.addEventListener("input",()=>{const q=search.value.trim().toLocaleLowerCase("it");for(const g of groups){const cards=[...g.querySelectorAll(".coach-contact")];const matchRoad=g.querySelector("summary").textContent.toLocaleLowerCase("it").includes(q);let visible=matchRoad;for(const c of cards){const show=!q||matchRoad||c.dataset.search.includes(q);c.hidden=!show;visible=visible||show;}g.hidden=!!q&&!visible;if(q&&visible)g.open=true;}});
  return x;
 }
 
@@ -132,7 +579,7 @@ function open(){
 stop();if(demoPage){const pause=document.getElementById("pause");if(pause&&!pause.disabled)pause.click();}contextEnv=env();let state,err="";try{state=read(contextEnv);}catch(e){state={anchor:DEFAULT,days:{}};err=e.message;}
 if(!dialog){dialog=el("dialog");dialog.id="ztd-coach-dialog";dialog.setAttribute("aria-label","Ordine di servizio giornaliero");document.body.append(dialog);dialog.addEventListener("close",stop);dialog.addEventListener("cancel",stop);}
 dialog.replaceChildren();let date=today(),anchor=state.anchor,override=null;
-const h=el("div",undefined,"coach-head"),ht=el("div");ht.append(el("div","ACQUISIZIONE · ORDINE DI SERVIZIO","coach-eyebrow"),el("h2","Cosa faccio oggi?"),el("p",contextEnv==="demo"?"DEMO · dati fittizi, nessuna scrittura negli archivi reali":"OPERATIVO · salvataggio locale separato da CRM e KPI","coach-muted"));h.append(ht,btn("Chiudi ×",()=>dialog.close()));dialog.append(h);
+const h=el("div",undefined,"coach-head"),ht=el("div");ht.append(el("div","ACQUISIZIONE · ORDINE DI SERVIZIO","coach-eyebrow"),el("h2","Cosa faccio oggi?"),el("p",contextEnv==="demo"?"DEMO · schede reali in consultazione; esiti simulati, nessuna scrittura negli archivi reali":"OPERATIVO · salvataggio locale separato da CRM e KPI","coach-muted"));h.append(ht,btn("Chiudi ×",()=>dialog.close()));dialog.append(h);
 const dates=box("Rotazione territoriale"),grid=el("div",undefined,"coach-grid"),di=input("date",date),ai=input("date",anchor),status=el("p",err,"coach-status"),zb=el("div",undefined,"coach-zones"),body=el("div");status.setAttribute("role","status");grid.append(label("Giornata",di),label("Lunedì di partenza · settimana 1",ai));dates.append(grid,el("p","Rotazione continua di 4 settimane. Partenza iniziale 7 dicembre 2026, modificabile. L'anteprima di un'altra zona non cambia la rotazione.","coach-muted"),btn("Salva partenza",()=>{try{if(!valid(ai.value))throw Error("Inserire una data valida.");const next=monday(ai.value);write(contextEnv,{...read(contextEnv),anchor:next});anchor=next;ai.value=next;override=null;render();status.textContent="Partenza salvata.";}catch(e){status.textContent=e.message;}}),zb);dialog.append(syncPanel(merged=>{anchor=merged.anchor;ai.value=anchor;override=null;render();}),dates,body,status);
 function render(){
  stop();if(!valid(date)){status.textContent="Data non valida.";return;}const p=plan(date,anchor,override);zb.replaceChildren();zones.forEach((z,i)=>{const b=btn("Settimana "+(i+1)+" · "+z[0],()=>{override=i+1;render();});b.setAttribute("aria-current",String(p.week===i+1));zb.append(b);});zb.append(btn("Rotazione automatica",()=>{override=null;render();}));body.replaceChildren();
