@@ -5841,14 +5841,105 @@
       },
       "media_verified": true,
       "delivery_url": "https://raw.githubusercontent.com/josephsocialmedia2-spec/joseph-link-in-bio-Copia/main/campagne/case247/auto-feed/eight-assets/2026-12-18-18-2c17b4211f39d38b27c0.jpg"
+    },
+    "2026-12-18-20": {
+      "plan": [
+        {
+          "id": "1402024242991896",
+          "page_id": "1402024242991896",
+          "network": "facebook",
+          "locality": "Valle di Susa",
+          "content_id": "CASE247-SLOT-2026-12-18-20-1402024242991896",
+          "caption": "Valle di Susa | Rivedere un prezzo\n\nSe una casa riceve poco interesse, confronta presentazione, posizionamento e dati disponibili con l'agenzia.\n\nRichiedi una valutazione. Qual è la tua priorità? Scrivici: https://wa.me/393713708294\nhttps://www.josephdigitalstrategist.com/\n\nCASE IN PUBBLICITÀ 24/7 · Marketing e comunicazione immobiliare. Mediazione riservata ai professionisti abilitati.\n\nAPPARTAMENTO CON MANSARDA A SANT'AMBROGIO — € 169.000,00. Prima foto della scheda ufficiale: https://lasacraimmobiliare.it/products/appartamento-con-mansarda. Disponibilità e condizioni da confermare con l’agenzia."
+        },
+        {
+          "id": "17841415827906266",
+          "page_id": "1402024242991896",
+          "network": "instagram",
+          "locality": "Valle di Susa",
+          "content_id": "CASE247-SLOT-2026-12-18-20-17841415827906266",
+          "caption": "Valle di Susa | Rivedere un prezzo\n\nSe una casa riceve poco interesse, confronta presentazione, posizionamento e dati disponibili con l'agenzia.\n\nRichiedi una valutazione. Qual è la tua priorità? Scrivici: https://wa.me/393713708294\nhttps://www.josephdigitalstrategist.com/\n\nCASE IN PUBBLICITÀ 24/7 · Marketing e comunicazione immobiliare. Mediazione riservata ai professionisti abilitati.\n\nAPPARTAMENTO CON MANSARDA A SANT'AMBROGIO — € 169.000,00. Prima foto della scheda ufficiale: https://lasacraimmobiliare.it/products/appartamento-con-mansarda. Disponibilità e condizioni da confermare con l’agenzia."
+        },
+        {
+          "id": "1369886826218533",
+          "page_id": "1369886826218533",
+          "network": "facebook",
+          "locality": "Avigliana",
+          "content_id": "CASE247-SLOT-2026-12-18-20-1369886826218533",
+          "caption": "Avigliana | Rivedere un prezzo\n\nSe una casa riceve poco interesse, confronta presentazione, posizionamento e dati disponibili con l'agenzia.\n\nRichiedi una valutazione. Qual è la tua priorità? Scrivici: https://wa.me/393713708294\nhttps://www.josephdigitalstrategist.com/\n\nCASE IN PUBBLICITÀ 24/7 · Marketing e comunicazione immobiliare. Mediazione riservata ai professionisti abilitati.\n\nAPPARTAMENTO CON MANSARDA A SANT'AMBROGIO — € 169.000,00. Prima foto della scheda ufficiale: https://lasacraimmobiliare.it/products/appartamento-con-mansarda. Disponibilità e condizioni da confermare con l’agenzia."
+        },
+        {
+          "id": "1382063551667161",
+          "page_id": "1382063551667161",
+          "network": "facebook",
+          "locality": "Almese",
+          "content_id": "CASE247-SLOT-2026-12-18-20-1382063551667161",
+          "caption": "Almese | Rivedere un prezzo\n\nSe una casa riceve poco interesse, confronta presentazione, posizionamento e dati disponibili con l'agenzia.\n\nRichiedi una valutazione. Qual è la tua priorità? Scrivici: https://wa.me/393713708294\nhttps://www.josephdigitalstrategist.com/\n\nCASE IN PUBBLICITÀ 24/7 · Marketing e comunicazione immobiliare. Mediazione riservata ai professionisti abilitati.\n\nAPPARTAMENTO CON MANSARDA A SANT'AMBROGIO — € 169.000,00. Prima foto della scheda ufficiale: https://lasacraimmobiliare.it/products/appartamento-con-mansarda. Disponibilità e condizioni da confermare con l’agenzia."
+        },
+        {
+          "id": "1501277173066343",
+          "page_id": "1501277173066343",
+          "network": "facebook",
+          "locality": "Villar Dora",
+          "content_id": "CASE247-SLOT-2026-12-18-20-1501277173066343",
+          "caption": "Villar Dora | Rivedere un prezzo\n\nSe una casa riceve poco interesse, confronta presentazione, posizionamento e dati disponibili con l'agenzia.\n\nRichiedi una valutazione. Qual è la tua priorità? Scrivici: https://wa.me/393713708294\nhttps://www.josephdigitalstrategist.com/\n\nCASE IN PUBBLICITÀ 24/7 · Marketing e comunicazione immobiliare. Mediazione riservata ai professionisti abilitati.\n\nAPPARTAMENTO CON MANSARDA A SANT'AMBROGIO — € 169.000,00. Prima foto della scheda ufficiale: https://lasacraimmobiliare.it/products/appartamento-con-mansarda. Disponibilità e condizioni da confermare con l’agenzia."
+        }
+      ],
+      "image_url": "https://josephsocialmedia2-spec.github.io/joseph-link-in-bio-Copia/campagne/case247/auto-feed/eight-assets/2026-12-18-20-576ae14218a4897ba8ee.jpg",
+      "status": "PREPARED",
+      "graphics_revision": "LA_SACRA_PREMIUM_V6",
+      "photo_source": "https://lasacraimmobiliare.it/products/appartamento-con-mansarda",
+      "source_image_url": "https://cdn.shopify.com/s/files/1/0940/8662/7655/files/PHOTO-2026-08-31-15-43-08.jpg?v=1788186374",
+      "source_image_position": 1,
+      "source_verification": "LIVE_OFFICIAL_CATALOG",
+      "source_product_id": "11054442283335",
+      "source_product_title": "APPARTAMENTO CON MANSARDA A SANT'AMBROGIO",
+      "source_product_price": "169000.00",
+      "superseded_image_url": null,
+      "rows": {
+        "1402024242991896": {
+          "id": "1402024242991896",
+          "network": "facebook",
+          "stato": "INTENT",
+          "post_id": null,
+          "intent_at": "2026-12-18T21:50:55.408101+00:00",
+          "intent_run_id": "50395615608"
+        },
+        "17841415827906266": {
+          "id": "17841415827906266",
+          "network": "instagram",
+          "stato": "PRONTO",
+          "post_id": null
+        },
+        "1369886826218533": {
+          "id": "1369886826218533",
+          "network": "facebook",
+          "stato": "PRONTO",
+          "post_id": null
+        },
+        "1382063551667161": {
+          "id": "1382063551667161",
+          "network": "facebook",
+          "stato": "PRONTO",
+          "post_id": null
+        },
+        "1501277173066343": {
+          "id": "1501277173066343",
+          "network": "facebook",
+          "stato": "PRONTO",
+          "post_id": null
+        }
+      },
+      "media_verified": true,
+      "delivery_url": "https://raw.githubusercontent.com/josephsocialmedia2-spec/joseph-link-in-bio-Copia/main/campagne/case247/auto-feed/eight-assets/2026-12-18-20-576ae14218a4897ba8ee.jpg"
     }
   },
-  "status": "LIVE_CYCLE_DONE",
+  "status": "PREFLIGHT_OK",
   "catalog_status": "NO_VERIFIED_LISTINGS",
   "verified_channels": 5,
   "live": true,
-  "checked_at_utc": "2026-12-18T18:00:35.398324+00:00",
-  "run_id": "50354443818",
+  "checked_at_utc": "2026-12-18T21:50:55.408128+00:00",
+  "run_id": "50395615608",
   "verified_today": 30,
   "graphics_revision": "LA_SACRA_PREMIUM_V6",
   "trigger": "schedule",
@@ -5856,9 +5947,8 @@
   "external_slots": [],
   "state_driven": true,
   "selected_slots": [
-    14,
-    16,
-    18
+    20,
+    21
   ],
   "pending_due_slots": []
 }
