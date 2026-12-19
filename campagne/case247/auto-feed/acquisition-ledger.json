@@ -475,11 +475,12 @@
           "post_id": "18135352747881468",
           "permalink": "https://www.instagram.com/p/DhIeDJVICy6/",
           "errore": null,
-          "media_verified": false,
-          "media_status": "MEDIA_NON_VERIFICATO"
+          "media_verified": true,
+          "media_status": "VERIFIED",
+          "media_verified_at": "2026-12-19T13:47:27.709051+00:00"
         }
       }
     }
   },
-  "checked_at_utc": "2026-12-19T13:47:25.959371+00:00"
+  "checked_at_utc": "2026-12-19T13:47:27.709072+00:00"
 }
