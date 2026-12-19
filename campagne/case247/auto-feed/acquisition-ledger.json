@@ -474,10 +474,12 @@
           "container": "18161249761527597",
           "post_id": "18135352747881468",
           "permalink": "https://www.instagram.com/p/DhIeDJVICy6/",
-          "errore": null
+          "errore": null,
+          "media_verified": false,
+          "media_status": "MEDIA_NON_VERIFICATO"
         }
       }
     }
   },
-  "checked_at_utc": "2026-12-19T13:47:24.941106+00:00"
+  "checked_at_utc": "2026-12-19T13:47:25.959371+00:00"
 }
