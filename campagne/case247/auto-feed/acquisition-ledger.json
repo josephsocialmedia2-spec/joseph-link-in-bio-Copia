@@ -580,16 +580,18 @@
           "media_verified_at": "2026-12-19T22:43:39.047406+00:00"
         },
         "17841415827906266": {
-          "stato": "DA_VERIFICARE",
+          "stato": "PUBBLICATO",
           "id": "17841415827906266",
           "network": "instagram",
           "intent_at": "2026-12-19T22:43:46.065748+00:00",
           "intent_run_id": "50549382619",
           "container": "18161347435527597",
-          "post_id": "17898752265433780"
+          "post_id": "17898752265433780",
+          "permalink": "https://www.instagram.com/p/DhJbdVhDT1x/",
+          "errore": null
         }
       }
     }
   },
-  "checked_at_utc": "2026-12-19T22:43:56.080426+00:00"
+  "checked_at_utc": "2026-12-19T22:43:57.474342+00:00"
 }
