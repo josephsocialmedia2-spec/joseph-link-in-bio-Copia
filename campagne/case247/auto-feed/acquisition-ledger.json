@@ -602,11 +602,12 @@
           "post_id": "1369886826218533_122112319557566690",
           "permalink": "https://www.facebook.com/122109280455566690/posts/122112319557566690",
           "errore": null,
-          "media_verified": false,
-          "media_status": "MEDIA_NON_VERIFICATO"
+          "media_verified": true,
+          "media_status": "VERIFIED",
+          "media_verified_at": "2026-12-19T22:44:16.038645+00:00"
         }
       }
     }
   },
-  "checked_at_utc": "2026-12-19T22:44:14.369810+00:00"
+  "checked_at_utc": "2026-12-19T22:44:16.038669+00:00"
 }
