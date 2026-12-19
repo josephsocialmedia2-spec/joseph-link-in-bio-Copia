@@ -1,9 +1,9 @@
 {
   "version": 1,
-  "updated": "2026-12-18T11:14:00.176578+00:00",
+  "updated": "2026-12-19T10:42:17.690819+00:00",
   "mortgages": {
     "status": "ok",
-    "fetched": "2026-12-18T11:14:00.176578+00:00",
+    "fetched": "2026-12-19T10:42:17.690819+00:00",
     "points": [
       {
         "month": "2025-11",
@@ -58,7 +58,7 @@
   "feeds": {
     "economia": {
       "status": "ok",
-      "fetched": "2026-12-18T11:14:00.176578+00:00",
+      "fetched": "2026-12-19T10:42:17.690819+00:00",
       "items": [
         {
           "title": "Dati meteoclimatici nelle città – Anni 1971-2024",
@@ -99,40 +99,40 @@
     },
     "politica": {
       "status": "ok",
-      "fetched": "2026-12-18T11:14:00.176578+00:00",
+      "fetched": "2026-12-19T10:42:17.690819+00:00",
       "items": [
         {
-          "title": "Enlargement: EU opens accession negotiations with Ukraine on the remaining two clusters",
-          "url": "https://www.consilium.europa.eu/it/press/press-releases/2026/12/18/enlargement-eu-opens-accession-negotiations-with-ukraine-on-the-remaining-two-clusters/",
-          "date": "2026-12-18T09:30:00+00:00",
+          "title": "Council approves EU-UK fishing deal for 2027",
+          "url": "https://www.consilium.europa.eu/it/press/press-releases/2026/12/18/council-approves-eu-uk-fishing-deal-for-2027/",
+          "date": "2026-12-18T15:35:00+00:00",
           "category": "politica",
           "source": "Consiglio UE"
         },
         {
-          "title": "Simplification: Council greenlights law to cut red tape for small packaging producers",
-          "url": "https://www.consilium.europa.eu/it/press/press-releases/2026/12/17/simplification-council-greenlights-law-to-cut-red-tape-for-small-packaging-producers/",
-          "date": "2026-12-17T16:43:00+00:00",
+          "title": "Enlargement: EU and Albania provisionally close negotiations on trans-European networks",
+          "url": "https://www.consilium.europa.eu/it/press/press-releases/2026/12/18/enlargement-eu-and-albania-provisionally-close-negotiations-on-trans-european-networks/",
+          "date": "2026-12-18T12:25:00+00:00",
           "category": "politica",
           "source": "Consiglio UE"
         },
         {
-          "title": "Media advisory - Accession conferences with Ukraine, Republic of Moldova and Albania of 18 December 2026",
-          "url": "https://www.consilium.europa.eu/it/press/press-releases/2026/12/17/media-advisory-accession-conferences-with-ukraine-republic-of-moldova-and-albania-of-18-december-2026/",
-          "date": "2026-12-17T16:25:00+00:00",
+          "title": "Guatemala: Council upholds restrictive measures for another year",
+          "url": "https://www.consilium.europa.eu/it/press/press-releases/2026/12/18/guatemala-council-upholds-restrictive-measures-for-another-year/",
+          "date": "2026-12-18T12:00:00+00:00",
           "category": "politica",
           "source": "Consiglio UE"
         },
         {
-          "title": "22nd package of sanctions: EU extends sanctions for three more years and cuts off Russia’s financial networks, revenue streams, and access to the EU",
-          "url": "https://www.consilium.europa.eu/it/press/press-releases/2026/12/17/22nd-package-of-sanctions-eu-extends-sanctions-for-three-more-years-and-cuts-off-russia-s-financial-networks-revenue-streams-and-access-to-the-eu/",
-          "date": "2026-12-17T10:20:00+00:00",
+          "title": "European Peace Facility: Council adopts €20 million package to support the Army of the Republic of North Macedonia",
+          "url": "https://www.consilium.europa.eu/it/press/press-releases/2026/12/18/european-peace-facility-council-adopts-20-million-package-to-support-the-army-of-the-republic-of-north-macedonia/",
+          "date": "2026-12-18T11:20:00+00:00",
           "category": "politica",
           "source": "Consiglio UE"
         },
         {
-          "title": "Osservazioni del presidente António Costa alla conferenza stampa al termine della riunione del Consiglio europeo del 16 dicembre 2026",
-          "url": "https://www.consilium.europa.eu/it/press/press-releases/2026/12/17/remarks-by-president-antonio-costa-at-the-press-conference-following-the-european-council-meeting-of-16-december-2026/",
-          "date": "2026-12-16T23:00:00+00:00",
+          "title": "Enlargement: EU and Moldova open negotiations on two remaining clusters",
+          "url": "https://www.consilium.europa.eu/it/press/press-releases/2026/12/18/enlargement-eu-and-moldova-open-negotiations-on-two-remaining-clusters/",
+          "date": "2026-12-18T11:15:00+00:00",
           "category": "politica",
           "source": "Consiglio UE"
         }
@@ -143,8 +143,15 @@
     },
     "attualita": {
       "status": "ok",
-      "fetched": "2026-12-18T11:14:00.176578+00:00",
+      "fetched": "2026-12-19T10:42:17.690819+00:00",
       "items": [
+        {
+          "title": "Temperatura e precipitazione dei comuni capoluogo di provincia – Anno 2024 e Serie storica 2006-2024",
+          "url": "https://www.istat.it/tavole-di-dati/temperatura-e-precipitazione-dei-comuni-capoluogo-di-provincia-anno-2024-e-serie-storica-2006-2024/",
+          "date": "2026-12-18T11:30:00+00:00",
+          "category": "attualita",
+          "source": "Istat"
+        },
         {
           "title": "Dati meteoclimatici nelle città – Anni 1971-2024",
           "url": "https://www.istat.it/comunicato-stampa/dati-meteoclimatici-nelle-citta-anni-1971-2024/",
@@ -170,13 +177,6 @@
           "title": "Fatturato dell’industria e dei servizi – Ottobre 2026",
           "url": "https://www.istat.it/comunicato-stampa/fatturato-dellindustria-e-dei-servizi-ottobre-2026/",
           "date": "2026-12-18T09:00:00+00:00",
-          "category": "attualita",
-          "source": "Istat"
-        },
-        {
-          "title": "Concorso pubblico a 46 posti di tecnologo di III livello professionale a tempo indeterminato (cod",
-          "url": "https://www.istat.it/concorso-o-selezione/concorso-pubblico-a-46-posti-di-tecnologo-di-iii-livello-professionale-a-tempo-indeterminato-cod-tec-iii-2025/",
-          "date": "2026-12-18T08:50:00+00:00",
           "category": "attualita",
           "source": "Istat"
         }
