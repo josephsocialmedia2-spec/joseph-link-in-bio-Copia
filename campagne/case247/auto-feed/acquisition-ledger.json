@@ -732,9 +732,16 @@
           "media_verified": true,
           "media_status": "VERIFIED",
           "media_verified_at": "2026-12-20T14:01:41.738633+00:00"
+        },
+        "1501277173066343": {
+          "stato": "INTENT",
+          "id": "1501277173066343",
+          "network": "facebook",
+          "intent_at": "2026-12-20T14:01:49.097002+00:00",
+          "intent_run_id": "50634499442"
         }
       }
     }
   },
-  "checked_at_utc": "2026-12-20T14:01:41.738654+00:00"
+  "checked_at_utc": "2026-12-20T14:01:49.097031+00:00"
 }
