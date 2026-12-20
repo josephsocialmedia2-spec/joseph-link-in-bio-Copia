@@ -7161,13 +7161,104 @@
       },
       "media_verified": true,
       "delivery_url": "https://raw.githubusercontent.com/josephsocialmedia2-spec/joseph-link-in-bio-Copia/main/campagne/case247/auto-feed/eight-assets/2026-12-20-10-3b567851de47908d45b1.jpg"
+    },
+    "2026-12-20-12": {
+      "plan": [
+        {
+          "id": "1402024242991896",
+          "page_id": "1402024242991896",
+          "network": "facebook",
+          "locality": "Valle di Susa",
+          "content_id": "CASE247-SLOT-2026-12-20-12-1402024242991896",
+          "caption": "Valle di Susa | Una casa da valorizzare\n\nSe hai un immobile che non utilizzi, considera le diverse opzioni con professionisti abilitati.\n\nScrivici per vendere. Quale aspetto vuoi approfondire? Scrivici: https://wa.me/393713708294\nhttps://www.josephdigitalstrategist.com/\n\nCASE IN PUBBLICITÀ 24/7 · Marketing e comunicazione immobiliare. Mediazione riservata ai professionisti abilitati.\n\nALLOGGIO A TORINO TRE LOCALI — € 170.000,00. Prima foto della scheda ufficiale: https://lasacraimmobiliare.it/products/alloggio-a-torino-tre-locali. Disponibilità e condizioni da confermare con l’agenzia."
+        },
+        {
+          "id": "17841415827906266",
+          "page_id": "1402024242991896",
+          "network": "instagram",
+          "locality": "Valle di Susa",
+          "content_id": "CASE247-SLOT-2026-12-20-12-17841415827906266",
+          "caption": "Valle di Susa | Una casa da valorizzare\n\nSe hai un immobile che non utilizzi, considera le diverse opzioni con professionisti abilitati.\n\nScrivici per vendere. Quale aspetto vuoi approfondire? Scrivici: https://wa.me/393713708294\nhttps://www.josephdigitalstrategist.com/\n\nCASE IN PUBBLICITÀ 24/7 · Marketing e comunicazione immobiliare. Mediazione riservata ai professionisti abilitati.\n\nALLOGGIO A TORINO TRE LOCALI — € 170.000,00. Prima foto della scheda ufficiale: https://lasacraimmobiliare.it/products/alloggio-a-torino-tre-locali. Disponibilità e condizioni da confermare con l’agenzia."
+        },
+        {
+          "id": "1369886826218533",
+          "page_id": "1369886826218533",
+          "network": "facebook",
+          "locality": "Avigliana",
+          "content_id": "CASE247-SLOT-2026-12-20-12-1369886826218533",
+          "caption": "Avigliana | Una casa da valorizzare\n\nSe hai un immobile che non utilizzi, considera le diverse opzioni con professionisti abilitati.\n\nScrivici per vendere. Quale aspetto vuoi approfondire? Scrivici: https://wa.me/393713708294\nhttps://www.josephdigitalstrategist.com/\n\nCASE IN PUBBLICITÀ 24/7 · Marketing e comunicazione immobiliare. Mediazione riservata ai professionisti abilitati.\n\nALLOGGIO A TORINO TRE LOCALI — € 170.000,00. Prima foto della scheda ufficiale: https://lasacraimmobiliare.it/products/alloggio-a-torino-tre-locali. Disponibilità e condizioni da confermare con l’agenzia."
+        },
+        {
+          "id": "1382063551667161",
+          "page_id": "1382063551667161",
+          "network": "facebook",
+          "locality": "Almese",
+          "content_id": "CASE247-SLOT-2026-12-20-12-1382063551667161",
+          "caption": "Almese | Una casa da valorizzare\n\nSe hai un immobile che non utilizzi, considera le diverse opzioni con professionisti abilitati.\n\nScrivici per vendere. Quale aspetto vuoi approfondire? Scrivici: https://wa.me/393713708294\nhttps://www.josephdigitalstrategist.com/\n\nCASE IN PUBBLICITÀ 24/7 · Marketing e comunicazione immobiliare. Mediazione riservata ai professionisti abilitati.\n\nALLOGGIO A TORINO TRE LOCALI — € 170.000,00. Prima foto della scheda ufficiale: https://lasacraimmobiliare.it/products/alloggio-a-torino-tre-locali. Disponibilità e condizioni da confermare con l’agenzia."
+        },
+        {
+          "id": "1501277173066343",
+          "page_id": "1501277173066343",
+          "network": "facebook",
+          "locality": "Villar Dora",
+          "content_id": "CASE247-SLOT-2026-12-20-12-1501277173066343",
+          "caption": "Villar Dora | Una casa da valorizzare\n\nSe hai un immobile che non utilizzi, considera le diverse opzioni con professionisti abilitati.\n\nScrivici per vendere. Quale aspetto vuoi approfondire? Scrivici: https://wa.me/393713708294\nhttps://www.josephdigitalstrategist.com/\n\nCASE IN PUBBLICITÀ 24/7 · Marketing e comunicazione immobiliare. Mediazione riservata ai professionisti abilitati.\n\nALLOGGIO A TORINO TRE LOCALI — € 170.000,00. Prima foto della scheda ufficiale: https://lasacraimmobiliare.it/products/alloggio-a-torino-tre-locali. Disponibilità e condizioni da confermare con l’agenzia."
+        }
+      ],
+      "image_url": "https://josephsocialmedia2-spec.github.io/joseph-link-in-bio-Copia/campagne/case247/auto-feed/eight-assets/2026-12-20-12-3906b24086e9dba8dcea.jpg",
+      "status": "PREPARED",
+      "graphics_revision": "LA_SACRA_PREMIUM_V6",
+      "photo_source": "https://lasacraimmobiliare.it/products/alloggio-a-torino-tre-locali",
+      "source_image_url": "https://cdn.shopify.com/s/files/1/0940/8662/7655/files/ChatGPT_Image_11_set_2026_15_00_46.png?v=1790535345",
+      "source_image_position": 1,
+      "source_verification": "LIVE_OFFICIAL_CATALOG",
+      "source_product_id": "10974704042311",
+      "source_product_title": "ALLOGGIO A TORINO TRE LOCALI",
+      "source_product_price": "170000.00",
+      "superseded_image_url": null,
+      "rows": {
+        "1402024242991896": {
+          "id": "1402024242991896",
+          "network": "facebook",
+          "stato": "INTENT",
+          "post_id": null,
+          "intent_at": "2026-12-20T12:01:28.391698+00:00",
+          "intent_run_id": "50621894934"
+        },
+        "17841415827906266": {
+          "id": "17841415827906266",
+          "network": "instagram",
+          "stato": "PRONTO",
+          "post_id": null
+        },
+        "1369886826218533": {
+          "id": "1369886826218533",
+          "network": "facebook",
+          "stato": "PRONTO",
+          "post_id": null
+        },
+        "1382063551667161": {
+          "id": "1382063551667161",
+          "network": "facebook",
+          "stato": "PRONTO",
+          "post_id": null
+        },
+        "1501277173066343": {
+          "id": "1501277173066343",
+          "network": "facebook",
+          "stato": "PRONTO",
+          "post_id": null
+        }
+      },
+      "media_verified": true,
+      "delivery_url": "https://raw.githubusercontent.com/josephsocialmedia2-spec/joseph-link-in-bio-Copia/main/campagne/case247/auto-feed/eight-assets/2026-12-20-12-3906b24086e9dba8dcea.jpg"
     }
   },
   "status": "PREFLIGHT_OK",
   "catalog_status": "NO_VERIFIED_LISTINGS",
   "verified_channels": 5,
   "live": true,
-  "checked_at_utc": "2026-12-20T12:00:38.585822+00:00",
+  "checked_at_utc": "2026-12-20T12:01:28.391726+00:00",
   "run_id": "50621894934",
   "verified_today": 40,
   "graphics_revision": "LA_SACRA_PREMIUM_V6",
