@@ -7560,11 +7560,13 @@
         "17841415827906266": {
           "id": "17841415827906266",
           "network": "instagram",
-          "stato": "DA_VERIFICARE",
+          "stato": "PUBBLICATO",
           "post_id": "18103788587661753",
           "intent_at": "2026-12-20T17:14:33.843085+00:00",
           "intent_run_id": "50654746255",
-          "container": "18161513308527597"
+          "container": "18161513308527597",
+          "permalink": "https://www.instagram.com/p/DhLalFuDRMs/",
+          "errore": null
         },
         "1369886826218533": {
           "id": "1369886826218533",
@@ -7593,7 +7595,7 @@
   "catalog_status": "NO_VERIFIED_LISTINGS",
   "verified_channels": 5,
   "live": true,
-  "checked_at_utc": "2026-12-20T17:14:47.679542+00:00",
+  "checked_at_utc": "2026-12-20T17:14:49.350372+00:00",
   "run_id": "50654746255",
   "verified_today": 15,
   "graphics_revision": "LA_SACRA_PREMIUM_V6",
