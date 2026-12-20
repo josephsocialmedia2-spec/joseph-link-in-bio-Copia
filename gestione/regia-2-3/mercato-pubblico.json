@@ -1,9 +1,9 @@
 {
   "version": 1,
-  "updated": "2026-12-19T10:42:17.690819+00:00",
+  "updated": "2026-12-20T10:45:34.629356+00:00",
   "mortgages": {
     "status": "ok",
-    "fetched": "2026-12-19T10:42:17.690819+00:00",
+    "fetched": "2026-12-20T10:45:34.629356+00:00",
     "points": [
       {
         "month": "2025-11",
@@ -58,7 +58,7 @@
   "feeds": {
     "economia": {
       "status": "ok",
-      "fetched": "2026-12-19T10:42:17.690819+00:00",
+      "fetched": "2026-12-20T10:45:34.629356+00:00",
       "items": [
         {
           "title": "Dati meteoclimatici nelle città – Anni 1971-2024",
@@ -99,7 +99,7 @@
     },
     "politica": {
       "status": "ok",
-      "fetched": "2026-12-19T10:42:17.690819+00:00",
+      "fetched": "2026-12-20T10:45:34.629356+00:00",
       "items": [
         {
           "title": "Council approves EU-UK fishing deal for 2027",
@@ -143,7 +143,7 @@
     },
     "attualita": {
       "status": "ok",
-      "fetched": "2026-12-19T10:42:17.690819+00:00",
+      "fetched": "2026-12-20T10:45:34.629356+00:00",
       "items": [
         {
           "title": "Temperatura e precipitazione dei comuni capoluogo di provincia – Anno 2024 e Serie storica 2006-2024",
