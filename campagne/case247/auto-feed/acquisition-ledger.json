@@ -702,10 +702,12 @@
           "container": "18161479405527597",
           "post_id": "18146395723618342",
           "permalink": "https://www.instagram.com/p/DhLEaVUksry/",
-          "errore": null
+          "errore": null,
+          "media_verified": false,
+          "media_status": "MEDIA_NON_VERIFICATO"
         }
       }
     }
   },
-  "checked_at_utc": "2026-12-20T14:01:05.453348+00:00"
+  "checked_at_utc": "2026-12-20T14:01:06.656210+00:00"
 }
