@@ -158,7 +158,7 @@ class DiagnosticSafety(unittest.TestCase):
   import case247_b2b_publish as pub
   from unittest.mock import patch
   self.pub=pub;self.patch=patch
-  self.env={"META_PAGE_ACCESS_TOKEN":"test-only","META_FACEBOOK_PAGE_ID":"page","META_INSTAGRAM_USER_ID":"ig"}
+  self.env={"CASE247_META_SYSTEM_USER_TOKEN":"","META_PAGE_ACCESS_TOKEN":"test-only","META_FACEBOOK_PAGE_ID":"page","META_INSTAGRAM_USER_ID":"ig"}
  def response(self,path,body=None):
   if body is not None:raise AssertionError("Unexpected write")
   if path=="me?fields=id":return {"id":"page"}
@@ -177,6 +177,13 @@ class DiagnosticSafety(unittest.TestCase):
   def denied(path,body=None):return {"data":[]} if path=="me/permissions" else self.response(path,body)
   self.assertEqual(self.auth(denied),"PERMISSIONS_UNVERIFIED")
  def test_ready_read_only(self):self.assertEqual(self.auth(),"READY_TO_PUBLISH")
+ def test_system_user_priority(self):
+  import case247_cloud as cloud
+  with self.patch.dict(os.environ,{**self.env,"CASE247_META_SYSTEM_USER_TOKEN":"mock-system"}),self.patch.object(cloud,"system_page_tokens",return_value={"page":"mock-derived"}) as derive,self.patch.object(cloud,"identity") as identity,self.patch.object(self.pub,"meta") as api:
+   self.assertEqual(self.pub.authenticate()[0],"READY_TO_PUBLISH")
+   derive.assert_called_once_with("mock-system",{"page"})
+   identity.assert_called_once_with("mock-derived","page","ig")
+   api.assert_not_called()
  def test_double_lock_and_push(self):
   with self.patch.dict(os.environ,{"DRY_RUN":"false","CASE247_B2B_SCHEDULE":"true","CASE247_B2B_DRY_RUN":"false","GITHUB_EVENT_NAME":"schedule"}):
    self.assertTrue(self.pub.live_authorized())
