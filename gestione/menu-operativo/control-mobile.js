@@ -24,7 +24,7 @@ function append(host,...nodes){host.append(...nodes);return host}
 function button(text,fn,cls="secondary"){let b=el("button",text,cls);b.type="button";b.onclick=fn;return b}
 function link(text,url){let a=el("a",text,"link");a.href=url;a.target="_blank";a.rel="noopener noreferrer";return a}
 function section(title,host=$("body")){let s=el("section",undefined,"panel");s.append(el("h3",title));host.append(s);return s}
-function field(name,type="text",value="",opts=null){let label=el("label",name);let input=el(opts?"select":"input");if(opts){opts.forEach(o=>{let op=el("option",Array.isArray(o)?o[1]:o);op.value=Array.isArray(o)?o[0]:o;input.append(op)})}else input.type=type;input.value=value;input.required=true;label.append(input);return {label,input}}
+function field(name,type="text",value="",opts=null){let label=el("label",name);let input=el(opts?"select":"input");if(opts){opts.forEach(o=>{let op=el("option",Array.isArray(o)?o[1]:o);op.value=Array.isArray(o)?o[0]:o;input.append(op)})}else input.type=type;input.value=value;input.required=true;input.setAttribute("aria-label",name);label.append(input);return {label,input}}
 function check(text){let l=el("label",undefined,"check"),i=el("input");i.type="checkbox";i.required=true;l.append(i,document.createTextNode(text));return {label:l,input:i}}
 function form(host,fields,label,fn){let f=el("form");fields.forEach(x=>f.append(x.label));let b=el("button",label,"primary");b.disabled=busy||!ready;f.append(b);f.onsubmit=async e=>{e.preventDefault();if(!f.checkValidity())return;try{b.disabled=true;await fn()}catch(err){alert(err.message)}finally{b.disabled=busy||!ready}};host.append(f);return f}
 const uid=()=>crypto.randomUUID(),date=()=>C.day(),state=()=>C.reduce(events),view=()=>C.select(state(),zone,date());
