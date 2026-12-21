@@ -816,10 +816,12 @@
           "container": "18161687017527597",
           "post_id": "18117097180882147",
           "permalink": "https://www.instagram.com/p/DhOBHJeDxKm/",
-          "errore": null
+          "errore": null,
+          "media_verified": false,
+          "media_status": "MEDIA_NON_VERIFICATO"
         }
       }
     }
   },
-  "checked_at_utc": "2026-12-21T17:30:01.876555+00:00"
+  "checked_at_utc": "2026-12-21T17:30:03.581371+00:00"
 }
