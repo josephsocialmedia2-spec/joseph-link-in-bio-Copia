@@ -8141,10 +8141,12 @@
         "1501277173066343": {
           "id": "1501277173066343",
           "network": "facebook",
-          "stato": "DA_VERIFICARE",
+          "stato": "PUBBLICATO",
           "post_id": "1501277173066343_122112839037567896",
           "intent_at": "2026-12-21T15:00:27.065845+00:00",
-          "intent_run_id": "50827334852"
+          "intent_run_id": "50827334852",
+          "permalink": "https://www.facebook.com/122109265275567896/posts/122112839037567896",
+          "errore": null
         }
       },
       "media_verified": true,
@@ -8155,7 +8157,7 @@
   "catalog_status": "NO_VERIFIED_LISTINGS",
   "verified_channels": 5,
   "live": true,
-  "checked_at_utc": "2026-12-21T15:00:32.269159+00:00",
+  "checked_at_utc": "2026-12-21T15:00:34.167718+00:00",
   "run_id": "50827334852",
   "verified_today": 40,
   "graphics_revision": "LA_SACRA_PREMIUM_V6",
