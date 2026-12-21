@@ -8011,8 +8011,10 @@
         "1369886826218533": {
           "id": "1369886826218533",
           "network": "facebook",
-          "stato": "PRONTO",
-          "post_id": null
+          "stato": "INTENT",
+          "post_id": null,
+          "intent_at": "2026-12-21T14:57:45.252372+00:00",
+          "intent_run_id": "50827334852"
         },
         "1382063551667161": {
           "id": "1382063551667161",
@@ -8035,7 +8037,7 @@
   "catalog_status": "NO_VERIFIED_LISTINGS",
   "verified_channels": 5,
   "live": true,
-  "checked_at_utc": "2026-12-21T14:57:37.740986+00:00",
+  "checked_at_utc": "2026-12-21T14:57:45.252396+00:00",
   "run_id": "50827334852",
   "verified_today": 40,
   "graphics_revision": "LA_SACRA_PREMIUM_V6",
