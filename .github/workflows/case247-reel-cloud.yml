@@ -21,12 +21,12 @@ jobs:
           python -m pip install Pillow imageio-ffmpeg 'rembg[cpu]'
       - name: Prepare local layout
         env:
-          MUSIC_URL: ${{ secrets.CASE247_MUSIC_URL }}
+          GH_TOKEN: ${{ secrets.CASE247_MUSIC_TOKEN }}
         run: |
-          test -n "$MUSIC_URL" || { echo 'Missing authorized private music archive URL'; exit 1; }
+          test -n "$GH_TOKEN" || { echo 'Missing authorized private music archive URL'; exit 1; }
           mkdir -p "$HOME/Downloads/CASE247_MUSICA"
           ln -s "$GITHUB_WORKSPACE" "$HOME/CASE247"
-          curl --fail --silent --show-error --location --retry 3 "$MUSIC_URL" -o "$RUNNER_TEMP/music.zip"
+          gh release download music-v1 -R josephsocialmedia2-spec/case247-musica-privata --pattern CASE247_MUSICA.zip --output "$RUNNER_TEMP/music.zip"
           python -c 'import zipfile, pathlib, os; z=zipfile.ZipFile(os.environ["RUNNER_TEMP"]+"/music.zip"); d=pathlib.Path.home()/"Downloads/CASE247_MUSICA"; [(d/pathlib.Path(i.filename).name).write_bytes(z.read(i)) for i in z.infolist() if pathlib.Path(i.filename).suffix.lower() in (".mp3", ".wav", ".m4a")]'
       - run: python scripts/case247_reel_approved.py --headless
       - uses: actions/upload-artifact@v4
