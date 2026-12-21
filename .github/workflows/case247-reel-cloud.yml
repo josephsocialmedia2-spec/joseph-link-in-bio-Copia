@@ -1,6 +1,8 @@
 name: CASE247 Reel Cloud (collaudo)
 on:
   workflow_dispatch:
+  schedule:
+    - cron: '0 3 * * *'
 permissions:
   contents: read
 concurrency:
