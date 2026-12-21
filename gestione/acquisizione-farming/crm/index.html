@@ -47,7 +47,7 @@ td.num{text-align:right;font-variant-numeric:tabular-nums}
 @media(max-width:700px){.shell{padding:9px}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.form{grid-template-columns:1fr}.kpi{grid-template-columns:repeat(2,minmax(0,1fr))}.tabs button{flex:1}}
 @media print{.tabs,.actions,.btn,.form,#unlockArea{display:none!important}.panel:not(.active){display:none}.shell{padding:0}}
 </style>
-</head>
+<link rel="stylesheet" href="../../case247-conversioni/panel.css"></head>
 <body>
 <div class="shell">
 <header class="top">
@@ -59,7 +59,7 @@ td.num{text-align:right;font-variant-numeric:tabular-nums}
 <button type="button" id="tabAcq" role="tab" aria-selected="true" aria-controls="acquisizione">1. ACQUISIZIONE</button>
 <button type="button" id="tabPesa" role="tab" aria-selected="false" aria-controls="pesa">2. PESA</button>
 </nav>
-<section class="panel active" id="acquisizione" role="tabpanel" aria-labelledby="tabAcq">
+<section class="panel active" id="acquisizione" role="tabpanel" aria-labelledby="tabAcq"><section data-case247-conversioni="crm" aria-label="Reel e conversioni"></section>
 <div class="card">
 <div class="card-head"><h2>Risultati raggiunti · Farming di zona</h2><span class="status" id="syncStatus" role="status">Lettura registro locale…</span></div>
 <p>Il CRM si aggiorna automaticamente dai risultati conclusi registrati nello <a href="../storico/">Storico Farming</a> e in <a href="../">Notizie &amp; Contatti</a>, soltanto su questo dispositivo e in questo browser. Non conta attività future o preparazioni.</p>
@@ -128,4 +128,4 @@ td.num{text-align:right;font-variant-numeric:tabular-nums}
 <script src="../farming-results.js"></script>
 <script src="./logic.js"></script>
 <script defer src="./app.js"></script>
-</body></html>
+<script defer src="../../case247-conversioni/store.js"></script><script defer src="../../case247-conversioni/panel.js"></script></body></html>
