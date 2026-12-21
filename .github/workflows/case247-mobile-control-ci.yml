@@ -1,0 +1,33 @@
+name: CASE247 Mobile Control Center QA
+on:
+  pull_request:
+    paths:
+      - 'gestione/menu-operativo/**'
+      - 'tests/control-mobile*'
+      - '.github/workflows/case247-mobile-control-ci.yml'
+permissions:
+  contents: read
+jobs:
+  quality:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - name: Node state tests
+        run: |
+          node --check gestione/menu-operativo/core.js
+          node --check gestione/menu-operativo/sheets.js
+          node --check gestione/menu-operativo/control-mobile.js
+          node --test tests/control-mobile.test.cjs
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Browser installation
+        run: |
+          pip install playwright
+          python -m playwright install --with-deps chromium
+      - name: Browser acceptance, synthetic only
+        run: |
+          python -m http.server 8765 > /tmp/case247-http.log 2>&1 &
+          sleep 1
+          python tests/control-mobile-browser.py
