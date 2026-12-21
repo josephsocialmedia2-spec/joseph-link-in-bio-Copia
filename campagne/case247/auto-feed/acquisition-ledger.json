@@ -795,14 +795,15 @@
       "original_sha256": "e2077a444c68a0bac1dae7bafb1a14753a00eb1e4735e049d9053e19b4386e9f",
       "rows": {
         "1402024242991896": {
-          "stato": "INTENT",
+          "stato": "DA_VERIFICARE",
           "id": "1402024242991896",
           "network": "facebook",
           "intent_at": "2026-12-21T17:29:23.585970+00:00",
-          "intent_run_id": "50858214320"
+          "intent_run_id": "50858214320",
+          "post_id": "1402024242991896_122121246237539346"
         }
       }
     }
   },
-  "checked_at_utc": "2026-12-21T17:29:23.585999+00:00"
+  "checked_at_utc": "2026-12-21T17:29:30.376548+00:00"
 }
