@@ -150,3 +150,6 @@
  #case247-control-center #cc-new{flex:1 1 100%}
 }
 @media(max-width:340px){#case247-control-center .cc-day-nav{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* CASE247 AUTONOMOUS FIX */
+.control-grid button, .control-grid a, .module-card, .tile-label, .menu-tile span {word-break:keep-all;overflow-wrap:normal;hyphens:none;white-space:nowrap;font-size:clamp(10px,2.7vw,14px);letter-spacing:-.02em;}

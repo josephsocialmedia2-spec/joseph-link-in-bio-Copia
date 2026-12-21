@@ -3,3 +3,6 @@
 /* Keep the longest Italian labels intact even at a 320px viewport. */
 .tile .label{display:block;white-space:nowrap;word-break:keep-all;overflow-wrap:normal;hyphens:none;max-width:none;letter-spacing:-.02em;font-size:clamp(10px,2.7vw,15px)}
 @media(max-width:350px){.tile .label{font-size:10px;letter-spacing:-.03em}.tile{padding-inline:1px}}
+
+/* CASE247 AUTONOMOUS FIX */
+.control-grid button, .control-grid a, .module-card, .tile-label, .menu-tile span {word-break:keep-all;overflow-wrap:normal;hyphens:none;white-space:nowrap;font-size:clamp(10px,2.7vw,14px);letter-spacing:-.02em;}
