@@ -21,5 +21,11 @@ class Sheets{
  async contacts(){const ranges=["Rubrica!W12:W","Rubrica!N12:N","Rubrica!G12:G"].map(x=>"ranges="+encodeURIComponent(x)).join("&");let r=await this.call("/values:batchGet?"+ranges);let [ids,towns,states]=r.valueRanges.map(x=>(x.values||[]).map(row=>row[0]||""));this.refs=new Map();ids.forEach((raw,i)=>{const id=String(raw||"").trim();if(id&&!this.refs.has(id))this.refs.set(id,{zone:root.Case247.zoneFor(towns[i]),town:towns[i],blocked:/non ricontattare|no agenzie|opposizion/i.test(states[i])});else if(id)this.refs.set(id,{blocked:true,ambiguous:true})});return this.refs}
  async append(event){return this.call(this.valuePath(TAB+"!A:D")+":append?valueInputOption=RAW&insertDataOption=INSERT_ROWS","POST",{values:[root.Case247.toRow(event)]})}
 }
+// Tokens never leave this page or enter persistent browser storage.
+Sheets.authorize=async function(cfg,onAuthorized,onError){
+ const u=new URL(cfg.url),m=u.pathname.match(/^\/spreadsheets\/d\/([A-Za-z0-9_-]{20,})(?:\/|$)/);if(u.origin!=="https://docs.google.com"||!m||!(/^[A-Za-z0-9_.-]+\.apps\.googleusercontent\.com$/.test(cfg.client)))throw Error("Configurazione Google non valida");
+ if(!root.google?.accounts?.oauth2)await new Promise((ok,no)=>{const s=document.createElement('script');s.src='https://accounts.google.com/gsi/client';s.onload=ok;s.onerror=()=>no(Error('Google Identity non raggiungibile'));document.head.append(s)});
+ const client=root.google.accounts.oauth2.initTokenClient({client_id:cfg.client,scope:'https://www.googleapis.com/auth/spreadsheets',callback:r=>{if(r.error||!r.access_token)return onError(Error('Accesso non concesso'));onAuthorized(new Sheets(m[1],r.access_token));},error_callback:()=>onError(Error('Autorizzazione Google interrotta'))});client.requestAccessToken({prompt:'consent'});
+};
 root.Case247Sheets=Sheets;
 })(window);

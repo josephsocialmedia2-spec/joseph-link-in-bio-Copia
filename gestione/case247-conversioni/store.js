@@ -105,5 +105,70 @@
   }
   return {get,dispatch,subscribe,key};
  }
- return {ZONES,CHANNELS,STAGES,KEY,today,empty,load,apply,metrics,utm,safeLink,browserStore};
+ // The browser integrations use one journal (existing Sheet in live mode, isolated event array in QA).
+ // The old pure reducer/API is retained for reading historical v1 backups and unit compatibility;
+ // it is not selected by any operational page.
+ const QA_KEY='case247-control-qa-events-v1',ZONE_KEY='case247-control-zone-v1',DATE_KEY='case247-control-date-v1',UPDATE='case247-journal-update';
+ const core=()=>typeof module==='object'&&module.exports?require('../menu-operativo/core.js'):window.Case247;
+ function readFilter(w){const zone=w.localStorage.getItem(ZONE_KEY)||'Tutte',date=w.localStorage.getItem(DATE_KEY)||today();return {zone:ZONES.includes(zone)?zone:'Tutte',date:validDate(date)?date:today()}}
+ function setFilter(w,filter){assert(validDate(filter.date)&&['Tutte',...ZONES].includes(filter.zone),'Filtro non valido.');w.localStorage.setItem(ZONE_KEY,filter.zone==='Tutte'?'':filter.zone);w.localStorage.setItem(DATE_KEY,filter.date);w.dispatchEvent(new Event(UPDATE))}
+ function project(events,filter){
+  const state=core().reduce(events),s={...empty(),filter};
+  for(const r of state.reels){s.reels.push({id:r.id,date:r.date,zone:r.zone,title:r.title,status:r.scheduled?'Programmato':r.done?'Prodotto':'Da produrre'});
+   for(const channel of new Set([...Object.keys(r.plans||{}),...Object.keys(r.published)])){
+    const pub=r.published[channel],id=r.id+'|'+channel;
+    s.distributions.push({id,reelId:r.id,channel,utm:r.plans?.[channel]?.utm||utm(r,channel,'https://josephsocialmedia2-spec.github.io/joseph-link-in-bio-Copia/'),status:pub?'Pubblicata':'Pianificata',...(pub?{permalink:pub.url,publishedDate:pub.date,confirmedAt:pub.at}:{})});
+   }
+  }
+  for(const l of state.leads){
+   if(!l.reelId||!l.network)continue;const distributionId=l.reelId+'|'+l.network;
+   if(!s.distributions.some(d=>d.id===distributionId&&d.status==='Pubblicata'))continue;
+   const push=(stage,evidenceRef,date)=>s.conversions.push({id:l.ref+'|'+stage,distributionId,crmRef:l.ref,stage,evidenceRef,date});
+   push(STAGES[0],l.evidence||l.ref,l.date);if(l.appointment)push(STAGES[1],l.appointment.proof,l.appointment.date);if(l.mandate)push(STAGES[2],l.mandate.proof,l.mandate.date);
+  }
+  return s;
+ }
+ function commandEvent(events,filter,cmd){
+  const s=project(events,filter),p=cmd.data||{},r=s.reels.find(x=>x.id===p.reelId),d=s.distributions.find(x=>x.id===p.distributionId),stamp=new Date().toISOString();
+  let kind,data;
+  if(cmd.type==='reel'){assert(validDate(p.date)&&ZONES.includes(p.zone)&&typeof p.title==='string'&&p.title.trim().length>=2&&p.title.length<=100&&!/@|(?:\d[\s.-]*){8,}/.test(p.title),'Reel non valido');kind='REEL_CREATE';data={reelId:id(),date:p.date,zone:p.zone,title:p.title.trim()}}
+  else if(cmd.type==='production'){assert(r,'Reel non trovato');assert(p.status==='Prodotto'&&r.status==='Da produrre'||p.status==='Programmato'&&r.status==='Prodotto','Sequenza produzione non valida');kind=p.status==='Prodotto'?'REEL_DONE':'REEL_SCHEDULED';data={reelId:r.id}}
+  else if(cmd.type==='distribution'){assert(r&&CHANNELS.includes(p.channel),'Reel/canale non valido');kind='SOCIAL_PLAN';data={reelId:r.id,network:p.channel,utm:utm(r,p.channel,p.landing)}}
+  else if(cmd.type==='publish'){assert(d&&d.status==='Pianificata'&&p.confirm===true,'Pubblicazione non confermata');assert(validDate(p.date)&&p.date<=today(),'Data pubblicazione non valida');const url=safeLink(p.link,d.channel);assert(!s.distributions.some(x=>x.permalink===url),'Permalink già registrato');kind='SOCIAL_PUBLISHED';data={reelId:d.reelId,network:d.channel,url,date:p.date}}
+  else if(cmd.type==='conversion'){
+   assert(d?.status==='Pubblicata'&&p.confirm===true&&refOK(p.crmRef)&&refOK(p.evidenceRef),'Conferma, ID CRM e riferimento evidenza obbligatori');assert(validDate(p.date)&&p.date<=today()&&p.date>=d.publishedDate,'Data esito non valida');
+   const prior=s.conversions.filter(x=>x.crmRef===p.crmRef),level=STAGES.indexOf(p.stage);assert(level>=0&&prior.length===level&&prior.every(x=>x.distributionId===d.id),'Sequenza o attribuzione non valida');assert(!s.conversions.some(x=>x.evidenceRef===p.evidenceRef),'Evidenza duplicata');assert(!prior.length||p.date>=prior.at(-1).date,'Data anteriore allo stadio precedente');
+   const reel=s.reels.find(x=>x.id===d.reelId);kind=['LEAD_CAPTURE','APPOINTMENT','MANDATE'][level];data={ref:p.crmRef,date:p.date,confirmed:true,...(level===0?{zone:reel.zone,source:'Social',reelId:reel.id,network:d.channel,evidence:p.evidenceRef}:{proof:p.evidenceRef,...(level===1?{attended:true,time:null}:{})})};
+  }else throw Error('Azione non riconosciuta');return core().makeEvent(kind,data,id(),stamp);
+ }
+ function journal(win,{qa=false,adapter=null}={}){
+  let cache=[],queue=Promise.resolve(),connected=qa||!!adapter, listeners=new Set();
+  function local(){let v=JSON.parse(win.localStorage.getItem(QA_KEY)||'[]');assert(Array.isArray(v),'Registro di collaudo non valido');return v}
+  function getEvents(){return qa?local():cache.slice()}
+  function notify(){listeners.forEach(fn=>fn())}
+  function storage(e){if(e.key===ZONE_KEY||e.key===DATE_KEY||qa&&e.key===QA_KEY)notify()}
+  win.addEventListener('storage',storage);win.addEventListener(UPDATE,notify);
+  const get=()=>project(getEvents(),readFilter(win));
+  async function refresh(){if(!qa&&adapter&&connected){try{cache=await adapter.events()}catch(e){connected=false;cache=[];notify();throw e}}return getEvents()}
+  function setAdapter(a){adapter=a;connected=qa||!!a;cache=[];notify()}
+  function append(build){
+   const work=async()=>{
+    assert(connected,'CRM non collegato. Accedi al Google Sheet originale.');
+    const latest=qa?local():await adapter.events(),e=typeof build==='function'?build(latest):build;
+    if(!qa&&e.data.ref&&['LEAD_CAPTURE','CALLBACK','APPOINTMENT','MANDATE'].includes(e.kind)){
+      await adapter.contacts();const row=adapter.refs.get(e.data.ref),lead=core().reduce(latest).leads.find(l=>l.ref===e.data.ref);
+      assert(row&&!row.blocked&&row.zone===(e.data.zone||lead?.zone),'ID Rubrica assente, zona diversa, opposizione o conflitto.');
+    }
+    const verdict=core().reduce([...latest,e]);const rejection=verdict.rejected.find(x=>x.id===e.id);assert(!rejection,rejection?.reason);
+    if(qa){win.localStorage.setItem(QA_KEY,JSON.stringify([...latest,e]));win.dispatchEvent(new Event(UPDATE));return [...latest,e]}
+    try{await adapter.append(e)}catch(err){const check=await adapter.events().catch(()=>null);if(!check?.some(x=>x.id===e.id)){connected=false;cache=[];notify();throw Error('Scrittura non confermata: riconnetti e verifica prima di ripetere.')}}
+    try{cache=await adapter.events()}catch(err){connected=false;cache=[];notify();throw Error('Rilettura non confermata: riconnetti prima di ripetere.')}
+    notify();assert(cache.some(x=>x.id===e.id),'Evento non confermato dal foglio');const rejected=core().reduce(cache).rejected.find(x=>x.id===e.id);assert(!rejected,rejected?.reason);return cache.slice();
+   };
+   const task=()=>qa&&win.navigator?.locks?win.navigator.locks.request(QA_KEY,work):work();queue=queue.catch(()=>{}).then(task);return queue;
+  }
+  async function dispatch(cmd){if(cmd.type==='filter'){setFilter(win,cmd.data);return get()}await append(latest=>commandEvent(latest,readFilter(win),cmd));return get()}
+  return {get,getEvents,append,dispatch,refresh,setAdapter,connected:()=>connected,subscribe(fn){listeners.add(fn);return()=>listeners.delete(fn)},dispose(){win.removeEventListener('storage',storage);win.removeEventListener(UPDATE,notify);listeners.clear()}};
+ }
+ return {ZONES,CHANNELS,STAGES,KEY,today,empty,load,apply,metrics,utm,safeLink,browserStore,journal,project,commandEvent,readFilter,setFilter,QA_KEY,ZONE_KEY,DATE_KEY,UPDATE};
 });

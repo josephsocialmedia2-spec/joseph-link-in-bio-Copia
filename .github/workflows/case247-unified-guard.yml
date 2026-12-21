@@ -1,0 +1,53 @@
+name: CASE247 Unified Guard
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'gestione/menu-operativo/**'
+      - 'gestione/case247-conversioni/**'
+      - 'gestione/acquisizione-farming/crm/**'
+      - 'gestione/index.html'
+      - 'gestione/regia-2-3/index.html'
+      - 'gestione/ztd-social-growth/index.html'
+      - 'gestione/ztd/social-growth/index.html'
+      - 'scripts/case247_reel_receipts.py'
+      - 'scripts/test_case247_reel_receipts.py'
+      - 'tests/control-*.test.cjs'
+      - 'tests/control-mobile-browser.py'
+      - 'tests/case247-conversioni*'
+      - 'tests/case247-unified.test.cjs'
+      - 'tests/crm-connect.test.cjs'
+      - '.github/workflows/case247-unified-guard.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  regression:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Node state and regression suites
+        run: node --test tests/control-mobile.test.cjs tests/case247-conversioni.test.cjs tests/control-center.test.cjs tests/crm-connect.test.cjs tests/case247-unified.test.cjs
+      - name: Publisher receipt validation (offline)
+        run: python scripts/test_case247_reel_receipts.py
+      - name: Install Chromium
+        run: |
+          python -m pip install playwright
+          python -m playwright install --with-deps chromium
+      - name: Browser mobile acceptance (synthetic only)
+        run: |
+          python -m http.server 8765 >/tmp/case247-http.log 2>&1 &
+          sleep 1
+          python tests/control-mobile-browser.py
+      - name: Browser conversion acceptance (synthetic only)
+        run: |
+          python -m http.server 8765 >/tmp/case247-http2.log 2>&1 &
+          sleep 1
+          python tests/case247-conversioni-browser.py

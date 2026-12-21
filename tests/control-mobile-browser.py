@@ -41,10 +41,11 @@ with sync_playwright() as pw:
         f=page.get_by_role("button",name="Registra pubblicazione",exact=True).first.locator("..")
         title=f.locator("..").locator("h3").inner_text()
         network=title.split(" · ")[0]
-        f.get_by_label("Permalink del post pubblicato").fill(urls[network])
+        f.get_by_label("Permalink del post pubblicato").fill(urls[network].replace("123",str(100+i)).replace("TEST",f"TEST{i}"))
         f.get_by_role("button",name="Registra pubblicazione",exact=True).click()
     page.get_by_label("ID storico della Rubrica").fill("TEST-AVI-01")
     page.get_by_label("Reel collegato (facoltativo)").select_option(index=1)
+    page.get_by_label("Canale della pubblicazione (facoltativo)").select_option("Instagram")
     page.get_by_label("Proprietario realmente interessato; contatto e base lecita verificati").check()
     page.get_by_role("button",name="Registra nel CRM operativo").click()
     back();assert kpi()==["1","0","0"]

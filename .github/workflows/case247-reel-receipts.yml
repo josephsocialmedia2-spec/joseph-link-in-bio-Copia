@@ -1,0 +1,36 @@
+name: CASE247 verified Reel receipts
+on:
+  schedule:
+    - cron: '13,43 * * * *'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: case247-reel-receipts
+  cancel-in-progress: false
+jobs:
+  reconcile:
+    if: github.repository == 'josephsocialmedia2-spec/joseph-link-in-bio-Copia' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Offline gate
+        run: python scripts/test_case247_reel_receipts.py
+      - name: Reconcile proof only (never publishes)
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          CASE247_SHEETS_ID: ${{ secrets.CASE247_SHEETS_ID }}
+          CASE247_SHEETS_SERVICE_ACCOUNT_JSON: ${{ secrets.CASE247_SHEETS_SERVICE_ACCOUNT_JSON }}
+        run: |
+          if [ -z "$CASE247_SHEETS_ID" ] || [ -z "$CASE247_SHEETS_SERVICE_ACCOUNT_JSON" ]; then
+            echo 'NOT_CONFIGURED: no authorized Sheet service identity; zero writes'
+            exit 0
+          fi
+          python -m pip install google-auth requests
+          python scripts/case247_reel_receipts.py

@@ -8,7 +8,7 @@ def go(page,path,qa=True):
 def metric(page,name):
     return page.locator(f'[data-metric="{name}"] b').inner_text()
 with sync_playwright() as p:
-    browser=p.chromium.launch(executable_path=os.environ.get('CHROMIUM','/usr/bin/chromium'),args=['--no-sandbox'])
+    browser=p.chromium.launch(args=['--no-sandbox'],**({'executable_path':os.environ['CHROMIUM']} if os.environ.get('CHROMIUM') else {}))
     ctx=browser.new_context(viewport={'width':1366,'height':900})
     ctx.route('**/*',lambda route:route.continue_() if route.request.url.startswith(BASE.split('/gestione/')[0]) else route.abort())
     dash=ctx.new_page();social=ctx.new_page();crm=ctx.new_page()
@@ -55,8 +55,13 @@ with sync_playwright() as p:
         assert metric(page,'Proprietari interessati')=='1'
         assert metric(page,'Appuntamenti svolti')=='1'
         assert metric(page,'Reel con incarico')=='100%'
+    mobile=ctx.new_page();mobile.goto(BASE+'menu-operativo/',wait_until='domcontentloaded');mobile.locator('#settings').click();mobile.locator('#qa').click()
+    mobile.wait_for_function("document.querySelectorAll('.kpi strong')[2].textContent==='1'")
+    assert [x.inner_text() for x in mobile.locator('.kpi strong').all()]==['1','1','1']
+    assert mobile.locator('[data-module=Report] .badge').inner_text()=='1'
     cp.locator('[name=filterZone]').select_option('Avigliana')
     dash.wait_for_function("document.querySelector('[data-metric=\"Incarichi acquisiti\"] b').textContent==='0'")
+    mobile.wait_for_function("document.querySelectorAll('.kpi strong')[2].textContent==='0'")
     panel.locator('[name=filterZone]').select_option('Condove')
     social.wait_for_function("document.querySelector('[data-metric=\"Incarichi acquisiti\"] b').textContent==='1'")
     with dash.expect_download() as dl:panel.get_by_role('button',name='Esporta report KPI (CSV)').click()
@@ -73,6 +78,6 @@ with sync_playwright() as p:
             assert page.locator('#case247-conversioni').evaluate('(e)=>e.scrollWidth<=e.clientWidth+2'),f'overflow {page.url} {width}'
     legacy=ctx.new_page();go(legacy,'ztd/social-growth/');assert metric(legacy,'Incarichi acquisiti')=='1'
     prod=ctx.new_page();go(prod,'ztd-social-growth/',False);assert metric(prod,'Incarichi acquisiti')=='0'
-    print('PASS: 4 viste, 3 Reel, 3 canali, 1 post, 1 lead, 1 appuntamento, 1 incarico, filtro cross-tab, CSV, reload, QA isolato, 390/1366 px.')
+    print('PASS: 5 viste (incluso Control Center mobile), 3 Reel, 3 canali, 1 post, 1 lead, 1 appuntamento, 1 incarico, filtro cross-tab, CSV, reload, QA isolato, 390/1366 px.')
     print('Errori JS di pagina (anche preesistenti):',errs)
     browser.close()

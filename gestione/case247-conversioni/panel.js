@@ -3,7 +3,7 @@
  const C=window.CASE247Conversion,host=document.querySelector('[data-case247-conversioni]');
  if(!C||!host)return;
  const qa=new URLSearchParams(location.search).get('case247qa')==='1';
- const store=C.browserStore(window,qa),view=host.dataset.case247Conversioni;
+ const store=C.journal(window,{qa}),view=host.dataset.case247Conversioni;
  host.className='case247-conv';
  const node=(tag,text,cls)=>{const e=document.createElement(tag);if(text!==undefined)e.textContent=text;if(cls)e.className=cls;return e};
  const add=(parent,...nodes)=>{parent.append(...nodes);return parent};
@@ -18,18 +18,23 @@
  const day=field('filterDate','date'),zone=select('filterZone');choices(zone,['Tutte',...C.ZONES]);
  const filters=add(node('div',undefined,'cv-row'),label('Giornata dei Reel',day),label('Territorio',zone));
  const nav=node('div',undefined,'cv-row'),base=new URL('../',document.currentScript.src),q=qa?'?case247qa=1':'';
- for(const [name,path] of [['Dashboard','regia-2-3/'],['Distribuzione','ztd-social-growth/'],['CRM','acquisizione-farming/crm/']]){
+ for(const [name,path] of [['Control Center','menu-operativo/'],['Dashboard','regia-2-3/'],['Distribuzione','ztd-social-growth/'],['CRM','acquisizione-farming/crm/']]){
   const a=el('a',{href:new URL(path,base).href+q+'#case247-conversioni',text:name});a.className='cv-link';nav.append(a);
  }
  const roleTitle={dashboard:'Regia · Reel → acquisizione',distribution:'Distribuzione · Reel e risultati',crm:'CRM · Attribuzione delle acquisizioni'};
  host.id='case247-conversioni';host.append(node('h2',roleTitle[view]||'Reel → acquisizione'));
  if(qa)host.append(node('div','COLLAUDO ISOLATO · Nessun dato reale', 'cv-qa'));
- else host.append(node('p','Archivio di attribuzione locale. Gli esiti si registrano solo con ID del CRM originale ed evidenza verificata dall’operatore. Nessun aggiornamento automatico del CRM cloud.','cv-note'));
+ else{
+  const connect=el('button',{type:'button',text:'Collega CRM Google esistente'}),info=node('p','CRM non collegato · nessun dato operativo disponibile. Accedi al medesimo registro CASE247_Operazioni.','cv-note');
+  host.append(info,connect);let timer=null;
+  connect.onclick=async()=>{try{const cfg=JSON.parse(localStorage.getItem('case247-control-google-config-v1')||'null');if(!cfg)throw Error('Configura prima il collegamento nel Control Center mobile.');await window.Case247Sheets.authorize(cfg,async(adapter)=>{try{if(!(await adapter.inspect()).ready)throw Error('Inizializza il registro dal Control Center mobile.');store.setAdapter(adapter);await store.refresh();info.textContent='CRM cloud collegato · aggiornamento automatico ogni 20 secondi.';render();clearInterval(timer);timer=setInterval(async()=>{try{await store.refresh();render()}catch(e){clearInterval(timer);info.textContent=e.message;render()}},20000)}catch(e){info.textContent=e.message;store.setAdapter(null);render()}},e=>{info.textContent=e.message});}catch(e){info.textContent=e.message}};
+  host.append(el('a',{href:new URL('menu-operativo/',base).href,text:'Apri Control Center mobile'}));
+ }
  host.append(nav,filters,metricsBox,funnel,status,report);
  async function send(type,data,form){
   const b=form?.querySelector('button[type=submit]');if(b)b.disabled=true;
   status.classList.remove('cv-error');status.textContent='Salvataggio…';
-  try{await store.dispatch({type,data});status.textContent='Salvato · viste sincronizzate nel browser.';return true}
+  try{await store.dispatch({type,data});status.textContent=qa?'Salvato · viste di collaudo sincronizzate.':'Salvato e riletto dal CRM Google.';return true}
   catch(e){status.classList.add('cv-error');status.textContent=e.message||'Errore: nessun salvataggio confermato.';return false}
   finally{if(b)b.disabled=type==='reel'&&(()=>{try{return C.metrics(store.get()).allCount>=3}catch{return false}})()}
  }
@@ -67,6 +72,7 @@
   metricsBox.replaceChildren(tile('Budget Reel della giornata',m.allCount+'/3','Volume · tutte le zone'),tile('Reel prodotti',m.produced,'Volume'),tile('Reel pubblicati',m.publishedReels,'Volume'),tile('Pubblicazioni confermate',m.pubs,'Volume'),tile('Proprietari interessati',m.leads,'Esiti attribuiti'),tile('Appuntamenti svolti',m.appointments,'Esiti attribuiti'),tile('Incarichi acquisiti',m.mandates,'Esiti attribuiti'),tile('Reel con incarico',m.conversion===null?'—':m.conversion.toLocaleString('it-IT',{maximumFractionDigits:1})+'%','Conversione · Reel pubblicati'));
   const max=Math.max(1,m.pubs,m.leads,m.appointments,m.mandates);
   funnel.replaceChildren(node('p','Funnel per coorte del giorno del Reel · gli esiti successivi restano attribuiti alla coorte.','cv-note'));
+  if(view==='crm'&&window.CASE247CRMLogic){const all=window.CASE247CRMLogic.operationalProjection(store.getEvents(),s.filter.zone,s.filter.date);funnel.append(node('p',`Funnel CRM complessivo della zona: ${all.kpi.interessati} interessati · ${all.kpi.appuntamenti} appuntamenti · ${all.kpi.incarichi} incarichi`,'cv-note'));}
   for(const [k,v] of [['Pubblicazioni',m.pubs],['Proprietari',m.leads],['Appuntamenti svolti',m.appointments],['Incarichi',m.mandates]]){
    const b=node('div',undefined,'cv-bar'),span=node('span');span.style.width=(100*v/max)+'%';b.append(span);funnel.append(node('small',k+' · '+v),b)
   }
@@ -88,7 +94,7 @@
     for(const c of m.c.filter(x=>x.distributionId===d.id))card.append(node('p',c.stage+' · '+c.date+' · '+c.crmRef,'cv-note cv-wrap'));
    }listing.append(card);
   }
-  production.f.querySelector('button').disabled=m.allCount>=3;
+  production.f.querySelector('button').disabled=m.allCount>=3||!store.connected();for(const f of [dist.f,pub.f,conv.f])f.querySelector('button').disabled=!store.connected();
  }
  store.subscribe(render);render();
 })();

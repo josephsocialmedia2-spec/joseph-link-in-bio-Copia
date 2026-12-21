@@ -43,5 +43,7 @@
     if(!/^\d{4}-\d{2}-\d{2}$/.test(s))return s;
     return s.slice(8,10)+'/'+s.slice(5,7)+'/'+s.slice(0,4);
   }
-  return {START,END,dates,isoDate,bmi,classify,isValidResult,displayDate};
+  // KPI acquisition comes from the same operational event reducer, not Farming or PESA totals.
+  function operationalProjection(events,zone,date){const core=typeof module==='object'&&module.exports?require('../../menu-operativo/core.js'):window.Case247;return core.select(core.reduce(events),zone==='Tutte'?'':zone,date);}
+  return {START,END,dates,isoDate,bmi,classify,isValidResult,displayDate,operationalProjection};
 });

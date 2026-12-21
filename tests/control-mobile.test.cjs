@@ -10,7 +10,7 @@ test('3 Reel -> Social queue 12 -> CRM -> Agenda -> Report; unique milestones',(
  const e=[reel('r1'),reel('r2'),reel('r3'),done('r1'),done('r2'),done('r3')];
  let v=C.select(C.reduce(e),'Avigliana',day);assert.equal(v.todayCompleted,3);assert.equal(v.queue.length,12);
  const urls={Facebook:'https://www.facebook.com/test/posts/123',Instagram:'https://www.instagram.com/reel/example/',TikTok:'https://www.tiktok.com/@test/video/123',LinkedIn:'https://www.linkedin.com/posts/example'};
- for(let r of ['r1','r2','r3'])for(const [network,url] of Object.entries(urls))e.push(ev('SOCIAL_PUBLISHED',{reelId:r,network,url}));
+ for(let r of ['r1','r2','r3'])for(const [network,url] of Object.entries(urls))e.push(ev('SOCIAL_PUBLISHED',{reelId:r,network,url:url.replace(/123|example/g,r.replace("r","" )+"123")}));
  e.push(lead('C000','Avigliana','Social','r1'),meet('C000'));
  v=C.select(C.reduce(e),'Avigliana',day);assert.equal(v.queue.filter(x=>x.post).length,12);assert.equal(v.todayAppointments,1);assert.equal(v.kpi.appuntamenti,1);
  e.push(mandate('C000'));v=C.select(C.reduce(e),'Avigliana',day);assert.deepEqual(v.kpi,{interessati:1,appuntamenti:1,incarichi:1});assert.equal(v.bySource.find(x=>x.label==='Social').incarichi,1);

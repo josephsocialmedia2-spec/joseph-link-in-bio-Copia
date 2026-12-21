@@ -1,13 +1,10 @@
 const test=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('node:vm');
 const read=p=>fs.readFileSync(p,'utf8');
-const html=read('gestione/index.html'),js=read('gestione/control-center.js'),css=read('gestione/control-center.css');
-test('the control center is integrated into the existing dashboard, once',()=>{
- assert.equal((html.match(/id="case247-control-center"/g)||[]).length,1);
- assert.match(html,/control-center\.js\?v=20261120-farming1/);
- assert.match(html,/control-center\.css\?v=20261115-studio-2scat/);
- assert.match(html,/id="landing-data"/);
- assert.match(html,/id="detail"/);
- assert.match(html,/id="list"/);
+const html=read('gestione/index.html'),mobile=read('gestione/menu-operativo/index.html'),mobileJS=read('gestione/menu-operativo/control-mobile.js'),mobileCSS=read('gestione/menu-operativo/control-mobile.css'),js=read('gestione/control-center.js'),css=read('gestione/control-center.css');
+test('single main entry redirects to the current mobile Control Center, retaining the Regia link',()=>{
+ assert.match(html,/menu-operativo\//);assert.match(html,/regia-2-3\//);assert.match(html,/location.replace/);
+ assert.equal((mobile.match(/id="grid"/g)||[]).length,1);assert.equal((mobile.match(/id="open"/g)||[]).length,1);
+ assert.match(mobile,/core\.js/);assert.match(mobile,/case247-conversioni\/store\.js/);assert.match(mobile,/control-mobile\.js/);assert.match(mobileJS,/C\.MODULES\.map/);
 });
 test('JavaScript is syntactically valid and modular',()=>{assert.doesNotThrow(()=>new vm.Script(js));assert.match(js,/function refreshBranches/);assert.match(js,/function importTasks/);assert.match(js,/function agenda/);});
 test('the GitHub snapshot is nonempty, unique and marked as a historical fallback',()=>{
@@ -56,22 +53,14 @@ test('acquisition slot is a direct Excel CRM link after local one-time setup',()
  assert.match(validate('https://drive.google.com/file/d/abc'),/^https:\/\/drive\.google\.com\//);
 });
 
-test('Agenda is structurally first and preserves the original dashboard and local persistence',()=>{
- const app=html.indexOf('id="case247-control-center"');
- const boards=html.indexOf('id="case247-two-boards"');
- const acquisition=html.indexOf('id="sv-acquisizione"');
- assert.ok(acquisition>=0&&app>acquisition&&boards>app,'Acquisition must precede Control Center and two boards');
- assert.doesNotMatch(html,/<header id="case247-site-header">/);
- assert.equal((html.match(/id="case247-control-center"/g)||[]).length,1);
+test('Agenda is the first module and old agenda persistence and studio utilities remain available',()=>{
+ const core=require('../gestione/menu-operativo/core.js');assert.equal(core.MODULES[0],'Agenda');assert.equal(core.MODULES.length,12);
+ assert.match(mobileJS,/active==="Agenda"/);assert.match(mobileJS,/v\.appointments/);
  assert.ok(js.indexOf("'<section id=\"cc-calendar\"")<js.indexOf("'<div class=\"cc-stats\""));
  assert.ok(js.indexOf("'<section id=\"cc-calendar\"")<js.indexOf("'<section id=\"cc-overview\""));
  assert.ok(js.indexOf("'<section id=\"cc-crm\"")<js.indexOf("'<section id=\"cc-overview\""));
- assert.equal((js.match(/id="cc-new"/g)||[]).length,1);
- assert.match(js,/case247-cc-tasks-v1/);
- assert.match(js,/case247-cc-private-excel-url-v1/);
- assert.match(js,/CASE247StudioUI\.mount/);
- assert.match(js,/function ics\(\)/);
- assert.match(js,/function importTasks/);
+ assert.equal((js.match(/id="cc-new"/g)||[]).length,1);assert.match(js,/case247-cc-tasks-v1/);assert.match(js,/case247-cc-private-excel-url-v1/);
+ assert.match(js,/CASE247StudioUI\.mount/);assert.match(js,/function ics\(\)/);assert.match(js,/function importTasks/);
 });
 test('Mobile Agenda has a real single-day picker and responsive CSS',()=>{
  assert.match(js,/id="cc-day-nav"/);
@@ -85,17 +74,7 @@ test('Mobile Agenda has a real single-day picker and responsive CSS',()=>{
  assert.match(js,/href="#cc-crm"/);
 });
 
-test('The Perché ticker is first above Agenda and uses localStorage without HTML injection',()=>{
- const widget=html.indexOf('id="perche-widget"');
- const acquisition=html.indexOf('id="sv-acquisizione"');
- const agenda=html.indexOf('id="case247-control-center"');
- assert.ok(widget>=0&&acquisition>widget&&agenda>acquisition);
- assert.equal((html.match(/id="perche-widget"/g)||[]).length,1);
- assert.match(html,/id="perche-form"/);
- assert.match(html,/id="input-perche"/);
- assert.match(html,/id="ticker-container"/);
- assert.match(html,/perche-widget\.js\?v=/);
- assert.match(html,/perche-widget\.css\?v=/);
+test('Legacy Perché ticker retains its localStorage and injection safety contract',()=>{
  const ticker=read('gestione/perche-widget.js');
  const tickerCss=read('gestione/perche-widget.css');
  assert.doesNotThrow(()=>new vm.Script(ticker));
@@ -108,15 +87,8 @@ test('The Perché ticker is first above Agenda and uses localStorage without HTM
  assert.match(tickerCss,/#perche-widget/);
 });
 
-test('Horizontal dashboard shows all six days and moves the 14 selling pillars above the agenda',()=>{
- const layout=read('gestione/layout-orizzontale.css');
- const pillars=read('gestione/pilastri-vendite-agenda.js');
- assert.match(layout,/grid-template-columns:repeat\(6,minmax\(0,1fr\)\)/);
- assert.match(layout,/\.cc-sidebar\{display:flex!important/);
- assert.match(layout,/\.pilastri-gruppi\{display:grid;grid-template-columns:repeat\(3,minmax\(0,1fr\)\)/);
- assert.match(pillars,/control\.parentNode\.insertBefore\(aside, control\)/);
- assert.match(html,/layout-orizzontale\.css\?v=/);
- assert.match(html,/sv-acquisizione\.js\?v=/);
- assert.match(html,/pilastri-vendite-agenda\.js\?v=/);
- assert.doesNotMatch(html,/<header id="case247-site-header">/);
+test('legacy horizontal layout assets remain and active mobile grid is three columns',()=>{
+ const layout=read('gestione/layout-orizzontale.css');const pillars=read('gestione/pilastri-vendite-agenda.js');
+ assert.match(layout,/grid-template-columns:repeat\(6,minmax\(0,1fr\)\)/);assert.match(layout,/\.cc-sidebar\{display:flex!important/);assert.match(layout,/\.pilastri-gruppi\{display:grid;grid-template-columns:repeat\(3,minmax\(0,1fr\)\)/);assert.match(pillars,/control\.parentNode\.insertBefore\(aside, control\)/);
+ assert.match(mobileCSS,/grid-template-columns:repeat\(3,minmax\(0,1fr\)\)/);assert.match(mobileCSS,/white-space:nowrap/);assert.match(mobile,/id="grid"/);
 });
