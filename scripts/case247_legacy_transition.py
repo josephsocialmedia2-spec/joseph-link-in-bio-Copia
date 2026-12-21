@@ -139,6 +139,12 @@ def current_reservations_for_day(day, snapshot, transition):
                 raise ValueError("Missing or duplicate operational Metricool ID")
             ids.add(provider_id)
             status = record.get("status")
+            if isinstance(status, str):
+                providers = record.get("providers")
+                if status not in ("PENDING", "PUBLISHED", "FAILED", "CANCELLED") or not isinstance(providers, dict):
+                    raise ValueError("Missing or unknown operational provider status")
+                status = {name: providers[name].get("status") for name in ("facebook", "instagram")
+                          if isinstance(providers.get(name), dict)}
             if (not isinstance(status, dict)
                     or not all(status.get(n) in
                                ("PENDING", "PUBLISHED", "FAILED", "CANCELLED")
