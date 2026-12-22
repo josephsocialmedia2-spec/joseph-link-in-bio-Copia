@@ -6,15 +6,18 @@
       "network": "facebook",
       "locality": "Valle di Susa",
       "url": "https://www.facebook.com/JosephPromoCase/",
-      "target": null
+      "target": null,
+      "publishing_enabled": false
     },
     {
       "id": "17841415827906266",
       "page_id": "1402024242991896",
       "network": "instagram",
       "locality": "Valle di Susa",
-      "url": "https://www.instagram.com/caseinpubblicita/",
-      "target": null
+      "url": "https://www.instagram.com/caseinvenditavalledisusa/",
+      "target": null,
+      "username": "caseinvenditavalledisusa",
+      "publishing_enabled": false
     },
     {
       "id": "1369886826218533",
@@ -22,7 +25,8 @@
       "network": "facebook",
       "locality": "Avigliana",
       "url": "https://www.facebook.com/profile.php?id=61597000709278",
-      "target": 500
+      "target": 500,
+      "publishing_enabled": false
     },
     {
       "id": "1382063551667161",
@@ -30,7 +34,8 @@
       "network": "facebook",
       "locality": "Almese",
       "url": "https://www.facebook.com/profile.php?id=61597100575007",
-      "target": 500
+      "target": 500,
+      "publishing_enabled": false
     },
     {
       "id": "1501277173066343",
@@ -38,7 +43,8 @@
       "network": "facebook",
       "locality": "Villar Dora",
       "url": "https://www.facebook.com/profile.php?id=61597036888260",
-      "target": 500
+      "target": 500,
+      "publishing_enabled": false
     }
   ],
   "goal_days": 30,
@@ -68,5 +74,7 @@
       "Registra risultati e attività"
     ]
   ],
-  "policy": "Only human-initiated invitations, group participation, comments and shares. No automated engagement, scraping personal profiles, unsolicited mass messaging or purchased followers."
+  "policy": "Only human-initiated invitations, group participation, comments and shares. No automated engagement, scraping personal profiles, unsolicited mass messaging or purchased followers.",
+  "publication_allowed": false,
+  "territorial_registry": "config/case247-territorial-social-setup.json"
 }
