@@ -9,13 +9,16 @@
   "catalog_schedule": "05:20 Europe/Rome",
   "town_match_policy": "Comune verificato nella descrizione della fonte, con evidenza registrata. Nessuna assegnazione dal solo titolo. Modifiche della descrizione invalidano la verifica.",
   "central": {
-    "facebook_url": "https://www.facebook.com/profile.php?id=61596180383970",
-    "instagram_url": "https://www.instagram.com/caseinpubblicita/",
+    "facebook_url": "https://www.facebook.com/JosephPromoCase/",
+    "instagram_url": "https://www.instagram.com/caseinvenditavalledisusa/",
     "metricool_brand_id": 7844901,
     "metricool_connection": "FACEBOOK_INSTAGRAM_RILEVATI_DAL_CONNETTORE",
     "publishing_permissions": "NON_VERIFICATE_DA_QUESTO_INTERVENTO",
     "metricool_facebook_id": "1402024242991896",
-    "metricool_identity_status": "DA_VERIFICARE: ID restituito da Metricool diverso dall’ID nell’URL centrale; non attribuire controllo o equivalenza senza verifica Meta."
+    "metricool_identity_status": "DA_VERIFICARE: ID restituito da Metricool diverso dall’ID nell’URL centrale; non attribuire controllo o equivalenza senza verifica Meta.",
+    "facebook_id": "1402024242991896",
+    "instagram_id": "17841415827906266",
+    "publishing_enabled": false
   },
   "towns": [
     {
@@ -28,13 +31,14 @@
       "social_page_name": "Case in Pubblicità 24/7 - Avigliana",
       "channels": {
         "facebook": {
-          "url": "",
-          "status": "DA_VERIFICARE"
+          "url": "https://www.facebook.com/1369886826218533",
+          "status": "verified",
+          "provider_id": "1369886826218533"
         },
         "instagram": {
-          "url": "",
-          "status": "DA_VERIFICARE",
-          "display_name": "Case in Pubblicità 24/7 - Avigliana"
+          "url": "https://www.instagram.com/caseinvenditavalledisusa/",
+          "provider_id": "17841415827906266",
+          "status": "shared_central"
         }
       },
       "auto_publish": false,
@@ -49,7 +53,7 @@
         "status": "DA_COLLEGARE",
         "reason": "Nessun brand territoriale rilevato; disponibilità del piano da verificare."
       },
-      "operational_status": "PILOTA_IN_VERIFICA_META",
+      "operational_status": "verified",
       "blocker": "Pagina Facebook Avigliana e account Instagram professionale non ancora identificati tramite sessione amministratore Meta. Collegamento possibile dalla Regia pilota: richiede selezione/autorizzazione del titolare.",
       "bio": "Immobili a Avigliana. Comunicazione: Case in Pubblicità 24/7. Annunci e intermediazione: La Sacra Immobiliare.",
       "landing_check": {
@@ -66,7 +70,6 @@
       "social_onboarding": {
         "status": "PREPARED_NOT_CREATED",
         "facebook_page_name": "Case in Pubblicità 24/7 - Avigliana",
-        "instagram_suggested_username": "case247_avigliana",
         "administration_url": "https://josephsocialmedia2-spec.github.io/joseph-link-in-bio-Copia/gestione/territori/?town=avigliana",
         "provider": "META_GRAPH_API_DIRECT",
         "meta_app_existing": "1639756567549382",
@@ -85,13 +88,14 @@
       "social_page_name": "Case in Pubblicità 24/7 - Almese",
       "channels": {
         "facebook": {
-          "url": "",
-          "status": "DA_VERIFICARE"
+          "url": "https://www.facebook.com/1382063551667161",
+          "status": "verified",
+          "provider_id": "1382063551667161"
         },
         "instagram": {
-          "url": "",
-          "status": "DA_VERIFICARE",
-          "display_name": "Case in Pubblicità 24/7 - Almese"
+          "url": "https://www.instagram.com/caseinvenditavalledisusa/",
+          "provider_id": "17841415827906266",
+          "status": "shared_central"
         }
       },
       "auto_publish": false,
@@ -106,7 +110,7 @@
         "status": "DA_COLLEGARE",
         "reason": "Nessun brand territoriale rilevato; disponibilità del piano da verificare."
       },
-      "operational_status": "DA_VERIFICARE",
+      "operational_status": "verified",
       "blocker": "Autenticazione Facebook necessaria per censire le risorse esistenti e verificare controllo completo e collegamento Instagram.",
       "bio": "Immobili a Almese. Comunicazione: Case in Pubblicità 24/7. Annunci e intermediazione: La Sacra Immobiliare.",
       "landing_check": {
@@ -116,7 +120,6 @@
       "social_onboarding": {
         "status": "PREPARED_NOT_CREATED",
         "facebook_page_name": "Case in Pubblicità 24/7 - Almese",
-        "instagram_suggested_username": "case247_almese",
         "administration_url": "https://josephsocialmedia2-spec.github.io/joseph-link-in-bio-Copia/gestione/territori/?town=almese",
         "provider": "META_GRAPH_API_DIRECT",
         "meta_app_existing": "1639756567549382",
@@ -136,12 +139,13 @@
       "channels": {
         "facebook": {
           "url": "",
-          "status": "DA_VERIFICARE"
+          "status": "pending_creation",
+          "provider_id": null
         },
         "instagram": {
-          "url": "",
-          "status": "DA_VERIFICARE",
-          "display_name": "Case in Pubblicità 24/7 - Rubiana"
+          "url": "https://www.instagram.com/caseinvenditavalledisusa/",
+          "provider_id": "17841415827906266",
+          "status": "shared_central"
         }
       },
       "auto_publish": false,
@@ -156,7 +160,7 @@
         "status": "DA_COLLEGARE",
         "reason": "Nessun brand territoriale rilevato; disponibilità del piano da verificare."
       },
-      "operational_status": "DA_VERIFICARE",
+      "operational_status": "pending_creation",
       "blocker": "Autenticazione Facebook necessaria per censire le risorse esistenti e verificare controllo completo e collegamento Instagram.",
       "bio": "Immobili a Rubiana. Comunicazione: Case in Pubblicità 24/7. Annunci e intermediazione: La Sacra Immobiliare.",
       "landing_check": {
@@ -166,7 +170,6 @@
       "social_onboarding": {
         "status": "PREPARED_NOT_CREATED",
         "facebook_page_name": "Case in Pubblicità 24/7 - Rubiana",
-        "instagram_suggested_username": "case247_rubiana",
         "administration_url": "https://josephsocialmedia2-spec.github.io/joseph-link-in-bio-Copia/gestione/territori/?town=rubiana",
         "provider": "META_GRAPH_API_DIRECT",
         "meta_app_existing": "1639756567549382",
@@ -185,13 +188,14 @@
       "social_page_name": "Case in Pubblicità 24/7 - Villar Dora",
       "channels": {
         "facebook": {
-          "url": "",
-          "status": "DA_VERIFICARE"
+          "url": "https://www.facebook.com/1501277173066343",
+          "status": "verified",
+          "provider_id": "1501277173066343"
         },
         "instagram": {
-          "url": "",
-          "status": "DA_VERIFICARE",
-          "display_name": "Case in Pubblicità 24/7 - Villar Dora"
+          "url": "https://www.instagram.com/caseinvenditavalledisusa/",
+          "provider_id": "17841415827906266",
+          "status": "shared_central"
         }
       },
       "auto_publish": false,
@@ -206,7 +210,7 @@
         "status": "DA_COLLEGARE",
         "reason": "Nessun brand territoriale rilevato; disponibilità del piano da verificare."
       },
-      "operational_status": "DA_VERIFICARE",
+      "operational_status": "verified",
       "blocker": "Autenticazione Facebook necessaria per censire le risorse esistenti e verificare controllo completo e collegamento Instagram.",
       "bio": "Immobili a Villar Dora. Comunicazione: Case in Pubblicità 24/7. Annunci e intermediazione: La Sacra Immobiliare.",
       "landing_check": {
@@ -216,7 +220,6 @@
       "social_onboarding": {
         "status": "PREPARED_NOT_CREATED",
         "facebook_page_name": "Case in Pubblicità 24/7 - Villar Dora",
-        "instagram_suggested_username": "case247_villardora",
         "administration_url": "https://josephsocialmedia2-spec.github.io/joseph-link-in-bio-Copia/gestione/territori/?town=villar-dora",
         "provider": "META_GRAPH_API_DIRECT",
         "meta_app_existing": "1639756567549382",
@@ -236,12 +239,13 @@
       "channels": {
         "facebook": {
           "url": "",
-          "status": "DA_VERIFICARE"
+          "status": "pending_creation",
+          "provider_id": null
         },
         "instagram": {
-          "url": "",
-          "status": "DA_VERIFICARE",
-          "display_name": "Case in Pubblicità 24/7 - Caprie"
+          "url": "https://www.instagram.com/caseinvenditavalledisusa/",
+          "provider_id": "17841415827906266",
+          "status": "shared_central"
         }
       },
       "auto_publish": false,
@@ -256,7 +260,7 @@
         "status": "DA_COLLEGARE",
         "reason": "Nessun brand territoriale rilevato; disponibilità del piano da verificare."
       },
-      "operational_status": "DA_VERIFICARE",
+      "operational_status": "pending_creation",
       "blocker": "Autenticazione Facebook necessaria per censire le risorse esistenti e verificare controllo completo e collegamento Instagram.",
       "bio": "Immobili a Caprie. Comunicazione: Case in Pubblicità 24/7. Annunci e intermediazione: La Sacra Immobiliare.",
       "landing_check": {
@@ -266,7 +270,6 @@
       "social_onboarding": {
         "status": "PREPARED_NOT_CREATED",
         "facebook_page_name": "Case in Pubblicità 24/7 - Caprie",
-        "instagram_suggested_username": "case247_caprie",
         "administration_url": "https://josephsocialmedia2-spec.github.io/joseph-link-in-bio-Copia/gestione/territori/?town=caprie",
         "provider": "META_GRAPH_API_DIRECT",
         "meta_app_existing": "1639756567549382",
@@ -286,12 +289,13 @@
       "channels": {
         "facebook": {
           "url": "",
-          "status": "DA_VERIFICARE"
+          "status": "pending_creation",
+          "provider_id": null
         },
         "instagram": {
-          "url": "",
-          "status": "DA_VERIFICARE",
-          "display_name": "Case in Pubblicità 24/7 - Condove"
+          "url": "https://www.instagram.com/caseinvenditavalledisusa/",
+          "provider_id": "17841415827906266",
+          "status": "shared_central"
         }
       },
       "auto_publish": false,
@@ -306,7 +310,7 @@
         "status": "DA_COLLEGARE",
         "reason": "Nessun brand territoriale rilevato; disponibilità del piano da verificare."
       },
-      "operational_status": "DA_VERIFICARE",
+      "operational_status": "pending_creation",
       "blocker": "Autenticazione Facebook necessaria per censire le risorse esistenti e verificare controllo completo e collegamento Instagram.",
       "bio": "Immobili a Condove. Comunicazione: Case in Pubblicità 24/7. Annunci e intermediazione: La Sacra Immobiliare.",
       "landing_check": {
@@ -316,7 +320,6 @@
       "social_onboarding": {
         "status": "PREPARED_NOT_CREATED",
         "facebook_page_name": "Case in Pubblicità 24/7 - Condove",
-        "instagram_suggested_username": "case247_condove",
         "administration_url": "https://josephsocialmedia2-spec.github.io/joseph-link-in-bio-Copia/gestione/territori/?town=condove",
         "provider": "META_GRAPH_API_DIRECT",
         "meta_app_existing": "1639756567549382",
@@ -338,12 +341,13 @@
       "channels": {
         "facebook": {
           "url": "",
-          "status": "DA_VERIFICARE"
+          "status": "pending_creation",
+          "provider_id": null
         },
         "instagram": {
-          "url": "",
-          "status": "DA_VERIFICARE",
-          "display_name": "Case in Pubblicità 24/7 - Sant’Ambrogio di Torino"
+          "url": "https://www.instagram.com/caseinvenditavalledisusa/",
+          "provider_id": "17841415827906266",
+          "status": "shared_central"
         }
       },
       "auto_publish": false,
@@ -358,7 +362,7 @@
         "status": "DA_COLLEGARE",
         "reason": "Nessun brand territoriale rilevato; disponibilità del piano da verificare."
       },
-      "operational_status": "DA_VERIFICARE",
+      "operational_status": "pending_creation",
       "blocker": "Autenticazione Facebook necessaria per censire le risorse esistenti e verificare controllo completo e collegamento Instagram.",
       "bio": "Immobili a Sant’Ambrogio di Torino. Comunicazione: Case in Pubblicità 24/7. Annunci e intermediazione: La Sacra Immobiliare.",
       "landing_check": {
@@ -368,7 +372,6 @@
       "social_onboarding": {
         "status": "PREPARED_NOT_CREATED",
         "facebook_page_name": "Case in Pubblicità 24/7 - Sant’Ambrogio di Torino",
-        "instagram_suggested_username": "case247_santambrogioditorino",
         "administration_url": "https://josephsocialmedia2-spec.github.io/joseph-link-in-bio-Copia/gestione/territori/?town=sant-ambrogio-di-torino",
         "provider": "META_GRAPH_API_DIRECT",
         "meta_app_existing": "1639756567549382",
@@ -388,12 +391,13 @@
       "channels": {
         "facebook": {
           "url": "",
-          "status": "DA_VERIFICARE"
+          "status": "pending_creation",
+          "provider_id": null
         },
         "instagram": {
-          "url": "",
-          "status": "DA_VERIFICARE",
-          "display_name": "Case in Pubblicità 24/7 - Chiusa di San Michele"
+          "url": "https://www.instagram.com/caseinvenditavalledisusa/",
+          "provider_id": "17841415827906266",
+          "status": "shared_central"
         }
       },
       "auto_publish": false,
@@ -408,7 +412,7 @@
         "status": "DA_COLLEGARE",
         "reason": "Nessun brand territoriale rilevato; disponibilità del piano da verificare."
       },
-      "operational_status": "DA_VERIFICARE",
+      "operational_status": "pending_creation",
       "blocker": "Autenticazione Facebook necessaria per censire le risorse esistenti e verificare controllo completo e collegamento Instagram.",
       "bio": "Immobili a Chiusa di San Michele. Comunicazione: Case in Pubblicità 24/7. Annunci e intermediazione: La Sacra Immobiliare.",
       "landing_check": {
@@ -418,7 +422,6 @@
       "social_onboarding": {
         "status": "PREPARED_NOT_CREATED",
         "facebook_page_name": "Case in Pubblicità 24/7 - Chiusa di San Michele",
-        "instagram_suggested_username": "case247_chiusadisanmichele",
         "administration_url": "https://josephsocialmedia2-spec.github.io/joseph-link-in-bio-Copia/gestione/territori/?town=chiusa-di-san-michele",
         "provider": "META_GRAPH_API_DIRECT",
         "meta_app_existing": "1639756567549382",
@@ -438,12 +441,13 @@
       "channels": {
         "facebook": {
           "url": "",
-          "status": "DA_VERIFICARE"
+          "status": "pending_creation",
+          "provider_id": null
         },
         "instagram": {
-          "url": "",
-          "status": "DA_VERIFICARE",
-          "display_name": "Case in Pubblicità 24/7 - Vaie"
+          "url": "https://www.instagram.com/caseinvenditavalledisusa/",
+          "provider_id": "17841415827906266",
+          "status": "shared_central"
         }
       },
       "auto_publish": false,
@@ -458,7 +462,7 @@
         "status": "DA_COLLEGARE",
         "reason": "Nessun brand territoriale rilevato; disponibilità del piano da verificare."
       },
-      "operational_status": "DA_VERIFICARE",
+      "operational_status": "pending_creation",
       "blocker": "Autenticazione Facebook necessaria per censire le risorse esistenti e verificare controllo completo e collegamento Instagram.",
       "bio": "Immobili a Vaie. Comunicazione: Case in Pubblicità 24/7. Annunci e intermediazione: La Sacra Immobiliare.",
       "landing_check": {
@@ -468,7 +472,6 @@
       "social_onboarding": {
         "status": "PREPARED_NOT_CREATED",
         "facebook_page_name": "Case in Pubblicità 24/7 - Vaie",
-        "instagram_suggested_username": "case247_vaie",
         "administration_url": "https://josephsocialmedia2-spec.github.io/joseph-link-in-bio-Copia/gestione/territori/?town=vaie",
         "provider": "META_GRAPH_API_DIRECT",
         "meta_app_existing": "1639756567549382",
@@ -488,12 +491,13 @@
       "channels": {
         "facebook": {
           "url": "",
-          "status": "DA_VERIFICARE"
+          "status": "pending_creation",
+          "provider_id": null
         },
         "instagram": {
-          "url": "",
-          "status": "DA_VERIFICARE",
-          "display_name": "Case in Pubblicità 24/7 - San Didero"
+          "url": "https://www.instagram.com/caseinvenditavalledisusa/",
+          "provider_id": "17841415827906266",
+          "status": "shared_central"
         }
       },
       "auto_publish": false,
@@ -508,7 +512,7 @@
         "status": "DA_COLLEGARE",
         "reason": "Nessun brand territoriale rilevato; disponibilità del piano da verificare."
       },
-      "operational_status": "DA_VERIFICARE",
+      "operational_status": "pending_creation",
       "blocker": "Autenticazione Facebook necessaria per censire le risorse esistenti e verificare controllo completo e collegamento Instagram.",
       "bio": "Immobili a San Didero. Comunicazione: Case in Pubblicità 24/7. Annunci e intermediazione: La Sacra Immobiliare.",
       "landing_check": {
@@ -518,7 +522,6 @@
       "social_onboarding": {
         "status": "PREPARED_NOT_CREATED",
         "facebook_page_name": "Case in Pubblicità 24/7 - San Didero",
-        "instagram_suggested_username": "case247_sandidero",
         "administration_url": "https://josephsocialmedia2-spec.github.io/joseph-link-in-bio-Copia/gestione/territori/?town=san-didero",
         "provider": "META_GRAPH_API_DIRECT",
         "meta_app_existing": "1639756567549382",
@@ -538,12 +541,13 @@
       "channels": {
         "facebook": {
           "url": "",
-          "status": "DA_VERIFICARE"
+          "status": "pending_creation",
+          "provider_id": null
         },
         "instagram": {
-          "url": "",
-          "status": "DA_VERIFICARE",
-          "display_name": "Case in Pubblicità 24/7 - Borgone Susa"
+          "url": "https://www.instagram.com/caseinvenditavalledisusa/",
+          "provider_id": "17841415827906266",
+          "status": "shared_central"
         }
       },
       "auto_publish": false,
@@ -558,7 +562,7 @@
         "status": "DA_COLLEGARE",
         "reason": "Nessun brand territoriale rilevato; disponibilità del piano da verificare."
       },
-      "operational_status": "DA_VERIFICARE",
+      "operational_status": "pending_creation",
       "blocker": "Autenticazione Facebook necessaria per censire le risorse esistenti e verificare controllo completo e collegamento Instagram.",
       "bio": "Immobili a Borgone Susa. Comunicazione: Case in Pubblicità 24/7. Annunci e intermediazione: La Sacra Immobiliare.",
       "landing_check": {
@@ -568,7 +572,6 @@
       "social_onboarding": {
         "status": "PREPARED_NOT_CREATED",
         "facebook_page_name": "Case in Pubblicità 24/7 - Borgone Susa",
-        "instagram_suggested_username": "case247_borgonesusa",
         "administration_url": "https://josephsocialmedia2-spec.github.io/joseph-link-in-bio-Copia/gestione/territori/?town=borgone-susa",
         "provider": "META_GRAPH_API_DIRECT",
         "meta_app_existing": "1639756567549382",
@@ -588,12 +591,13 @@
       "channels": {
         "facebook": {
           "url": "",
-          "status": "DA_VERIFICARE"
+          "status": "pending_creation",
+          "provider_id": null
         },
         "instagram": {
-          "url": "",
-          "status": "DA_VERIFICARE",
-          "display_name": "Case in Pubblicità 24/7 - Bussoleno"
+          "url": "https://www.instagram.com/caseinvenditavalledisusa/",
+          "provider_id": "17841415827906266",
+          "status": "shared_central"
         }
       },
       "auto_publish": false,
@@ -608,7 +612,7 @@
         "status": "DA_COLLEGARE",
         "reason": "Nessun brand territoriale rilevato; disponibilità del piano da verificare."
       },
-      "operational_status": "DA_VERIFICARE",
+      "operational_status": "pending_creation",
       "blocker": "Autenticazione Facebook necessaria per censire le risorse esistenti e verificare controllo completo e collegamento Instagram.",
       "bio": "Immobili a Bussoleno. Comunicazione: Case in Pubblicità 24/7. Annunci e intermediazione: La Sacra Immobiliare.",
       "landing_check": {
@@ -618,7 +622,6 @@
       "social_onboarding": {
         "status": "PREPARED_NOT_CREATED",
         "facebook_page_name": "Case in Pubblicità 24/7 - Bussoleno",
-        "instagram_suggested_username": "case247_bussoleno",
         "administration_url": "https://josephsocialmedia2-spec.github.io/joseph-link-in-bio-Copia/gestione/territori/?town=bussoleno",
         "provider": "META_GRAPH_API_DIRECT",
         "meta_app_existing": "1639756567549382",
@@ -638,12 +641,13 @@
       "channels": {
         "facebook": {
           "url": "",
-          "status": "DA_VERIFICARE"
+          "status": "pending_creation",
+          "provider_id": null
         },
         "instagram": {
-          "url": "",
-          "status": "DA_VERIFICARE",
-          "display_name": "Case in Pubblicità 24/7 - Chianocco"
+          "url": "https://www.instagram.com/caseinvenditavalledisusa/",
+          "provider_id": "17841415827906266",
+          "status": "shared_central"
         }
       },
       "auto_publish": false,
@@ -658,7 +662,7 @@
         "status": "DA_COLLEGARE",
         "reason": "Nessun brand territoriale rilevato; disponibilità del piano da verificare."
       },
-      "operational_status": "DA_VERIFICARE",
+      "operational_status": "pending_creation",
       "blocker": "Autenticazione Facebook necessaria per censire le risorse esistenti e verificare controllo completo e collegamento Instagram.",
       "bio": "Immobili a Chianocco. Comunicazione: Case in Pubblicità 24/7. Annunci e intermediazione: La Sacra Immobiliare.",
       "landing_check": {
@@ -668,7 +672,6 @@
       "social_onboarding": {
         "status": "PREPARED_NOT_CREATED",
         "facebook_page_name": "Case in Pubblicità 24/7 - Chianocco",
-        "instagram_suggested_username": "case247_chianocco",
         "administration_url": "https://josephsocialmedia2-spec.github.io/joseph-link-in-bio-Copia/gestione/territori/?town=chianocco",
         "provider": "META_GRAPH_API_DIRECT",
         "meta_app_existing": "1639756567549382",
@@ -688,12 +691,13 @@
       "channels": {
         "facebook": {
           "url": "",
-          "status": "DA_VERIFICARE"
+          "status": "pending_creation",
+          "provider_id": null
         },
         "instagram": {
-          "url": "",
-          "status": "DA_VERIFICARE",
-          "display_name": "Case in Pubblicità 24/7 - Susa"
+          "url": "https://www.instagram.com/caseinvenditavalledisusa/",
+          "provider_id": "17841415827906266",
+          "status": "shared_central"
         }
       },
       "auto_publish": false,
@@ -708,7 +712,7 @@
         "status": "DA_COLLEGARE",
         "reason": "Nessun brand territoriale rilevato; disponibilità del piano da verificare."
       },
-      "operational_status": "DA_VERIFICARE",
+      "operational_status": "pending_creation",
       "blocker": "Autenticazione Facebook necessaria per censire le risorse esistenti e verificare controllo completo e collegamento Instagram.",
       "bio": "Immobili a Susa. Comunicazione: Case in Pubblicità 24/7. Annunci e intermediazione: La Sacra Immobiliare.",
       "landing_check": {
@@ -718,7 +722,6 @@
       "social_onboarding": {
         "status": "PREPARED_NOT_CREATED",
         "facebook_page_name": "Case in Pubblicità 24/7 - Susa",
-        "instagram_suggested_username": "case247_susa",
         "administration_url": "https://josephsocialmedia2-spec.github.io/joseph-link-in-bio-Copia/gestione/territori/?town=susa",
         "provider": "META_GRAPH_API_DIRECT",
         "meta_app_existing": "1639756567549382",
@@ -738,12 +741,13 @@
       "channels": {
         "facebook": {
           "url": "",
-          "status": "DA_VERIFICARE"
+          "status": "pending_creation",
+          "provider_id": null
         },
         "instagram": {
-          "url": "",
-          "status": "DA_VERIFICARE",
-          "display_name": "Case in Pubblicità 24/7 - Mompantero"
+          "url": "https://www.instagram.com/caseinvenditavalledisusa/",
+          "provider_id": "17841415827906266",
+          "status": "shared_central"
         }
       },
       "auto_publish": false,
@@ -758,7 +762,7 @@
         "status": "DA_COLLEGARE",
         "reason": "Nessun brand territoriale rilevato; disponibilità del piano da verificare."
       },
-      "operational_status": "DA_VERIFICARE",
+      "operational_status": "pending_creation",
       "blocker": "Autenticazione Facebook necessaria per censire le risorse esistenti e verificare controllo completo e collegamento Instagram.",
       "bio": "Immobili a Mompantero. Comunicazione: Case in Pubblicità 24/7. Annunci e intermediazione: La Sacra Immobiliare.",
       "landing_check": {
@@ -768,7 +772,6 @@
       "social_onboarding": {
         "status": "PREPARED_NOT_CREATED",
         "facebook_page_name": "Case in Pubblicità 24/7 - Mompantero",
-        "instagram_suggested_username": "case247_mompantero",
         "administration_url": "https://josephsocialmedia2-spec.github.io/joseph-link-in-bio-Copia/gestione/territori/?town=mompantero",
         "provider": "META_GRAPH_API_DIRECT",
         "meta_app_existing": "1639756567549382",
@@ -788,12 +791,13 @@
       "channels": {
         "facebook": {
           "url": "",
-          "status": "DA_VERIFICARE"
+          "status": "pending_creation",
+          "provider_id": null
         },
         "instagram": {
-          "url": "",
-          "status": "DA_VERIFICARE",
-          "display_name": "Case in Pubblicità 24/7 - San Giorio di Susa"
+          "url": "https://www.instagram.com/caseinvenditavalledisusa/",
+          "provider_id": "17841415827906266",
+          "status": "shared_central"
         }
       },
       "auto_publish": false,
@@ -808,7 +812,7 @@
         "status": "DA_COLLEGARE",
         "reason": "Nessun brand territoriale rilevato; disponibilità del piano da verificare."
       },
-      "operational_status": "DA_VERIFICARE",
+      "operational_status": "pending_creation",
       "blocker": "Autenticazione Facebook necessaria per censire le risorse esistenti e verificare controllo completo e collegamento Instagram.",
       "bio": "Immobili a San Giorio di Susa. Comunicazione: Case in Pubblicità 24/7. Annunci e intermediazione: La Sacra Immobiliare.",
       "landing_check": {
@@ -818,7 +822,6 @@
       "social_onboarding": {
         "status": "PREPARED_NOT_CREATED",
         "facebook_page_name": "Case in Pubblicità 24/7 - San Giorio di Susa",
-        "instagram_suggested_username": "case247_sangioriodisusa",
         "administration_url": "https://josephsocialmedia2-spec.github.io/joseph-link-in-bio-Copia/gestione/territori/?town=san-giorio-di-susa",
         "provider": "META_GRAPH_API_DIRECT",
         "meta_app_existing": "1639756567549382",
@@ -838,12 +841,13 @@
       "channels": {
         "facebook": {
           "url": "",
-          "status": "DA_VERIFICARE"
+          "status": "pending_creation",
+          "provider_id": null
         },
         "instagram": {
-          "url": "",
-          "status": "DA_VERIFICARE",
-          "display_name": "Case in Pubblicità 24/7 - Villar Focchiardo"
+          "url": "https://www.instagram.com/caseinvenditavalledisusa/",
+          "provider_id": "17841415827906266",
+          "status": "shared_central"
         }
       },
       "auto_publish": false,
@@ -858,7 +862,7 @@
         "status": "DA_COLLEGARE",
         "reason": "Nessun brand territoriale rilevato; disponibilità del piano da verificare."
       },
-      "operational_status": "DA_VERIFICARE",
+      "operational_status": "pending_creation",
       "blocker": "Autenticazione Facebook necessaria per censire le risorse esistenti e verificare controllo completo e collegamento Instagram.",
       "bio": "Immobili a Villar Focchiardo. Comunicazione: Case in Pubblicità 24/7. Annunci e intermediazione: La Sacra Immobiliare.",
       "landing_check": {
@@ -868,7 +872,6 @@
       "social_onboarding": {
         "status": "PREPARED_NOT_CREATED",
         "facebook_page_name": "Case in Pubblicità 24/7 - Villar Focchiardo",
-        "instagram_suggested_username": "case247_villarfocchiardo",
         "administration_url": "https://josephsocialmedia2-spec.github.io/joseph-link-in-bio-Copia/gestione/territori/?town=villar-focchiardo",
         "provider": "META_GRAPH_API_DIRECT",
         "meta_app_existing": "1639756567549382",
@@ -888,12 +891,13 @@
       "channels": {
         "facebook": {
           "url": "",
-          "status": "DA_VERIFICARE"
+          "status": "pending_creation",
+          "provider_id": null
         },
         "instagram": {
-          "url": "",
-          "status": "DA_VERIFICARE",
-          "display_name": "Case in Pubblicità 24/7 - Venaus"
+          "url": "https://www.instagram.com/caseinvenditavalledisusa/",
+          "provider_id": "17841415827906266",
+          "status": "shared_central"
         }
       },
       "auto_publish": false,
@@ -908,7 +912,7 @@
         "status": "DA_COLLEGARE",
         "reason": "Nessun brand territoriale rilevato; disponibilità del piano da verificare."
       },
-      "operational_status": "DA_VERIFICARE",
+      "operational_status": "pending_creation",
       "blocker": "Autenticazione Facebook necessaria per censire le risorse esistenti e verificare controllo completo e collegamento Instagram.",
       "bio": "Immobili a Venaus. Comunicazione: Case in Pubblicità 24/7. Annunci e intermediazione: La Sacra Immobiliare.",
       "landing_check": {
@@ -918,7 +922,6 @@
       "social_onboarding": {
         "status": "PREPARED_NOT_CREATED",
         "facebook_page_name": "Case in Pubblicità 24/7 - Venaus",
-        "instagram_suggested_username": "case247_venaus",
         "administration_url": "https://josephsocialmedia2-spec.github.io/joseph-link-in-bio-Copia/gestione/territori/?town=venaus",
         "provider": "META_GRAPH_API_DIRECT",
         "meta_app_existing": "1639756567549382",
@@ -938,12 +941,13 @@
       "channels": {
         "facebook": {
           "url": "",
-          "status": "DA_VERIFICARE"
+          "status": "pending_creation",
+          "provider_id": null
         },
         "instagram": {
-          "url": "",
-          "status": "DA_VERIFICARE",
-          "display_name": "Case in Pubblicità 24/7 - Giaglione"
+          "url": "https://www.instagram.com/caseinvenditavalledisusa/",
+          "provider_id": "17841415827906266",
+          "status": "shared_central"
         }
       },
       "auto_publish": false,
@@ -958,7 +962,7 @@
         "status": "DA_COLLEGARE",
         "reason": "Nessun brand territoriale rilevato; disponibilità del piano da verificare."
       },
-      "operational_status": "DA_VERIFICARE",
+      "operational_status": "pending_creation",
       "blocker": "Autenticazione Facebook necessaria per censire le risorse esistenti e verificare controllo completo e collegamento Instagram.",
       "bio": "Immobili a Giaglione. Comunicazione: Case in Pubblicità 24/7. Annunci e intermediazione: La Sacra Immobiliare.",
       "landing_check": {
@@ -968,7 +972,6 @@
       "social_onboarding": {
         "status": "PREPARED_NOT_CREATED",
         "facebook_page_name": "Case in Pubblicità 24/7 - Giaglione",
-        "instagram_suggested_username": "case247_giaglione",
         "administration_url": "https://josephsocialmedia2-spec.github.io/joseph-link-in-bio-Copia/gestione/territori/?town=giaglione",
         "provider": "META_GRAPH_API_DIRECT",
         "meta_app_existing": "1639756567549382",
@@ -988,12 +991,13 @@
       "channels": {
         "facebook": {
           "url": "",
-          "status": "DA_VERIFICARE"
+          "status": "pending_creation",
+          "provider_id": null
         },
         "instagram": {
-          "url": "",
-          "status": "DA_VERIFICARE",
-          "display_name": "Case in Pubblicità 24/7 - Gravere"
+          "url": "https://www.instagram.com/caseinvenditavalledisusa/",
+          "provider_id": "17841415827906266",
+          "status": "shared_central"
         }
       },
       "auto_publish": false,
@@ -1008,7 +1012,7 @@
         "status": "DA_COLLEGARE",
         "reason": "Nessun brand territoriale rilevato; disponibilità del piano da verificare."
       },
-      "operational_status": "DA_VERIFICARE",
+      "operational_status": "pending_creation",
       "blocker": "Autenticazione Facebook necessaria per censire le risorse esistenti e verificare controllo completo e collegamento Instagram.",
       "bio": "Immobili a Gravere. Comunicazione: Case in Pubblicità 24/7. Annunci e intermediazione: La Sacra Immobiliare.",
       "landing_check": {
@@ -1018,7 +1022,6 @@
       "social_onboarding": {
         "status": "PREPARED_NOT_CREATED",
         "facebook_page_name": "Case in Pubblicità 24/7 - Gravere",
-        "instagram_suggested_username": "case247_gravere",
         "administration_url": "https://josephsocialmedia2-spec.github.io/joseph-link-in-bio-Copia/gestione/territori/?town=gravere",
         "provider": "META_GRAPH_API_DIRECT",
         "meta_app_existing": "1639756567549382",
@@ -1038,12 +1041,13 @@
       "channels": {
         "facebook": {
           "url": "",
-          "status": "DA_VERIFICARE"
+          "status": "pending_creation",
+          "provider_id": null
         },
         "instagram": {
-          "url": "",
-          "status": "DA_VERIFICARE",
-          "display_name": "Case in Pubblicità 24/7 - Exilles"
+          "url": "https://www.instagram.com/caseinvenditavalledisusa/",
+          "provider_id": "17841415827906266",
+          "status": "shared_central"
         }
       },
       "auto_publish": false,
@@ -1058,7 +1062,7 @@
         "status": "DA_COLLEGARE",
         "reason": "Nessun brand territoriale rilevato; disponibilità del piano da verificare."
       },
-      "operational_status": "DA_VERIFICARE",
+      "operational_status": "pending_creation",
       "blocker": "Autenticazione Facebook necessaria per censire le risorse esistenti e verificare controllo completo e collegamento Instagram.",
       "bio": "Immobili a Exilles. Comunicazione: Case in Pubblicità 24/7. Annunci e intermediazione: La Sacra Immobiliare.",
       "landing_check": {
@@ -1068,7 +1072,6 @@
       "social_onboarding": {
         "status": "PREPARED_NOT_CREATED",
         "facebook_page_name": "Case in Pubblicità 24/7 - Exilles",
-        "instagram_suggested_username": "case247_exilles",
         "administration_url": "https://josephsocialmedia2-spec.github.io/joseph-link-in-bio-Copia/gestione/territori/?town=exilles",
         "provider": "META_GRAPH_API_DIRECT",
         "meta_app_existing": "1639756567549382",
@@ -1088,12 +1091,13 @@
       "channels": {
         "facebook": {
           "url": "",
-          "status": "DA_VERIFICARE"
+          "status": "pending_creation",
+          "provider_id": null
         },
         "instagram": {
-          "url": "",
-          "status": "DA_VERIFICARE",
-          "display_name": "Case in Pubblicità 24/7 - Salbertrand"
+          "url": "https://www.instagram.com/caseinvenditavalledisusa/",
+          "provider_id": "17841415827906266",
+          "status": "shared_central"
         }
       },
       "auto_publish": false,
@@ -1108,7 +1112,7 @@
         "status": "DA_COLLEGARE",
         "reason": "Nessun brand territoriale rilevato; disponibilità del piano da verificare."
       },
-      "operational_status": "DA_VERIFICARE",
+      "operational_status": "pending_creation",
       "blocker": "Autenticazione Facebook necessaria per censire le risorse esistenti e verificare controllo completo e collegamento Instagram.",
       "bio": "Immobili a Salbertrand. Comunicazione: Case in Pubblicità 24/7. Annunci e intermediazione: La Sacra Immobiliare.",
       "landing_check": {
@@ -1118,7 +1122,6 @@
       "social_onboarding": {
         "status": "PREPARED_NOT_CREATED",
         "facebook_page_name": "Case in Pubblicità 24/7 - Salbertrand",
-        "instagram_suggested_username": "case247_salbertrand",
         "administration_url": "https://josephsocialmedia2-spec.github.io/joseph-link-in-bio-Copia/gestione/territori/?town=salbertrand",
         "provider": "META_GRAPH_API_DIRECT",
         "meta_app_existing": "1639756567549382",
@@ -1138,12 +1141,13 @@
       "channels": {
         "facebook": {
           "url": "",
-          "status": "DA_VERIFICARE"
+          "status": "pending_creation",
+          "provider_id": null
         },
         "instagram": {
-          "url": "",
-          "status": "DA_VERIFICARE",
-          "display_name": "Case in Pubblicità 24/7 - Oulx"
+          "url": "https://www.instagram.com/caseinvenditavalledisusa/",
+          "provider_id": "17841415827906266",
+          "status": "shared_central"
         }
       },
       "auto_publish": false,
@@ -1158,7 +1162,7 @@
         "status": "DA_COLLEGARE",
         "reason": "Nessun brand territoriale rilevato; disponibilità del piano da verificare."
       },
-      "operational_status": "DA_VERIFICARE",
+      "operational_status": "pending_creation",
       "blocker": "Autenticazione Facebook necessaria per censire le risorse esistenti e verificare controllo completo e collegamento Instagram.",
       "bio": "Immobili a Oulx. Comunicazione: Case in Pubblicità 24/7. Annunci e intermediazione: La Sacra Immobiliare.",
       "landing_check": {
@@ -1168,7 +1172,6 @@
       "social_onboarding": {
         "status": "PREPARED_NOT_CREATED",
         "facebook_page_name": "Case in Pubblicità 24/7 - Oulx",
-        "instagram_suggested_username": "case247_oulx",
         "administration_url": "https://josephsocialmedia2-spec.github.io/joseph-link-in-bio-Copia/gestione/territori/?town=oulx",
         "provider": "META_GRAPH_API_DIRECT",
         "meta_app_existing": "1639756567549382",
@@ -1188,12 +1191,13 @@
       "channels": {
         "facebook": {
           "url": "",
-          "status": "DA_VERIFICARE"
+          "status": "pending_creation",
+          "provider_id": null
         },
         "instagram": {
-          "url": "",
-          "status": "DA_VERIFICARE",
-          "display_name": "Case in Pubblicità 24/7 - Sauze d’Oulx"
+          "url": "https://www.instagram.com/caseinvenditavalledisusa/",
+          "provider_id": "17841415827906266",
+          "status": "shared_central"
         }
       },
       "auto_publish": false,
@@ -1208,7 +1212,7 @@
         "status": "DA_COLLEGARE",
         "reason": "Nessun brand territoriale rilevato; disponibilità del piano da verificare."
       },
-      "operational_status": "DA_VERIFICARE",
+      "operational_status": "pending_creation",
       "blocker": "Autenticazione Facebook necessaria per censire le risorse esistenti e verificare controllo completo e collegamento Instagram.",
       "bio": "Immobili a Sauze d’Oulx. Comunicazione: Case in Pubblicità 24/7. Annunci e intermediazione: La Sacra Immobiliare.",
       "landing_check": {
@@ -1218,7 +1222,6 @@
       "social_onboarding": {
         "status": "PREPARED_NOT_CREATED",
         "facebook_page_name": "Case in Pubblicità 24/7 - Sauze d’Oulx",
-        "instagram_suggested_username": "case247_sauzedoulx",
         "administration_url": "https://josephsocialmedia2-spec.github.io/joseph-link-in-bio-Copia/gestione/territori/?town=sauze-d-oulx",
         "provider": "META_GRAPH_API_DIRECT",
         "meta_app_existing": "1639756567549382",
@@ -1238,12 +1241,13 @@
       "channels": {
         "facebook": {
           "url": "",
-          "status": "DA_VERIFICARE"
+          "status": "pending_creation",
+          "provider_id": null
         },
         "instagram": {
-          "url": "",
-          "status": "DA_VERIFICARE",
-          "display_name": "Case in Pubblicità 24/7 - Cesana Torinese"
+          "url": "https://www.instagram.com/caseinvenditavalledisusa/",
+          "provider_id": "17841415827906266",
+          "status": "shared_central"
         }
       },
       "auto_publish": false,
@@ -1258,7 +1262,7 @@
         "status": "DA_COLLEGARE",
         "reason": "Nessun brand territoriale rilevato; disponibilità del piano da verificare."
       },
-      "operational_status": "DA_VERIFICARE",
+      "operational_status": "pending_creation",
       "blocker": "Autenticazione Facebook necessaria per censire le risorse esistenti e verificare controllo completo e collegamento Instagram.",
       "bio": "Immobili a Cesana Torinese. Comunicazione: Case in Pubblicità 24/7. Annunci e intermediazione: La Sacra Immobiliare.",
       "landing_check": {
@@ -1268,7 +1272,6 @@
       "social_onboarding": {
         "status": "PREPARED_NOT_CREATED",
         "facebook_page_name": "Case in Pubblicità 24/7 - Cesana Torinese",
-        "instagram_suggested_username": "case247_cesanatorinese",
         "administration_url": "https://josephsocialmedia2-spec.github.io/joseph-link-in-bio-Copia/gestione/territori/?town=cesana-torinese",
         "provider": "META_GRAPH_API_DIRECT",
         "meta_app_existing": "1639756567549382",
@@ -1288,12 +1291,13 @@
       "channels": {
         "facebook": {
           "url": "",
-          "status": "DA_VERIFICARE"
+          "status": "pending_creation",
+          "provider_id": null
         },
         "instagram": {
-          "url": "",
-          "status": "DA_VERIFICARE",
-          "display_name": "Case in Pubblicità 24/7 - Claviere"
+          "url": "https://www.instagram.com/caseinvenditavalledisusa/",
+          "provider_id": "17841415827906266",
+          "status": "shared_central"
         }
       },
       "auto_publish": false,
@@ -1308,7 +1312,7 @@
         "status": "DA_COLLEGARE",
         "reason": "Nessun brand territoriale rilevato; disponibilità del piano da verificare."
       },
-      "operational_status": "DA_VERIFICARE",
+      "operational_status": "pending_creation",
       "blocker": "Autenticazione Facebook necessaria per censire le risorse esistenti e verificare controllo completo e collegamento Instagram.",
       "bio": "Immobili a Claviere. Comunicazione: Case in Pubblicità 24/7. Annunci e intermediazione: La Sacra Immobiliare.",
       "landing_check": {
@@ -1318,7 +1322,6 @@
       "social_onboarding": {
         "status": "PREPARED_NOT_CREATED",
         "facebook_page_name": "Case in Pubblicità 24/7 - Claviere",
-        "instagram_suggested_username": "case247_claviere",
         "administration_url": "https://josephsocialmedia2-spec.github.io/joseph-link-in-bio-Copia/gestione/territori/?town=claviere",
         "provider": "META_GRAPH_API_DIRECT",
         "meta_app_existing": "1639756567549382",
@@ -1338,12 +1341,13 @@
       "channels": {
         "facebook": {
           "url": "",
-          "status": "DA_VERIFICARE"
+          "status": "pending_creation",
+          "provider_id": null
         },
         "instagram": {
-          "url": "",
-          "status": "DA_VERIFICARE",
-          "display_name": "Case in Pubblicità 24/7 - Novalesa"
+          "url": "https://www.instagram.com/caseinvenditavalledisusa/",
+          "provider_id": "17841415827906266",
+          "status": "shared_central"
         }
       },
       "auto_publish": false,
@@ -1358,7 +1362,7 @@
         "status": "DA_COLLEGARE",
         "reason": "Nessun brand territoriale rilevato; disponibilità del piano da verificare."
       },
-      "operational_status": "DA_VERIFICARE",
+      "operational_status": "pending_creation",
       "blocker": "Autenticazione Facebook necessaria per censire le risorse esistenti e verificare controllo completo e collegamento Instagram.",
       "bio": "Immobili a Novalesa. Comunicazione: Case in Pubblicità 24/7. Annunci e intermediazione: La Sacra Immobiliare.",
       "landing_check": {
@@ -1368,7 +1372,6 @@
       "social_onboarding": {
         "status": "PREPARED_NOT_CREATED",
         "facebook_page_name": "Case in Pubblicità 24/7 - Novalesa",
-        "instagram_suggested_username": "case247_novalesa",
         "administration_url": "https://josephsocialmedia2-spec.github.io/joseph-link-in-bio-Copia/gestione/territori/?town=novalesa",
         "provider": "META_GRAPH_API_DIRECT",
         "meta_app_existing": "1639756567549382",
@@ -1388,12 +1391,13 @@
       "channels": {
         "facebook": {
           "url": "",
-          "status": "DA_VERIFICARE"
+          "status": "pending_creation",
+          "provider_id": null
         },
         "instagram": {
-          "url": "",
-          "status": "DA_VERIFICARE",
-          "display_name": "Case in Pubblicità 24/7 - Moncenisio"
+          "url": "https://www.instagram.com/caseinvenditavalledisusa/",
+          "provider_id": "17841415827906266",
+          "status": "shared_central"
         }
       },
       "auto_publish": false,
@@ -1408,7 +1412,7 @@
         "status": "DA_COLLEGARE",
         "reason": "Nessun brand territoriale rilevato; disponibilità del piano da verificare."
       },
-      "operational_status": "DA_VERIFICARE",
+      "operational_status": "pending_creation",
       "blocker": "Autenticazione Facebook necessaria per censire le risorse esistenti e verificare controllo completo e collegamento Instagram.",
       "bio": "Immobili a Moncenisio. Comunicazione: Case in Pubblicità 24/7. Annunci e intermediazione: La Sacra Immobiliare.",
       "landing_check": {
@@ -1418,7 +1422,6 @@
       "social_onboarding": {
         "status": "PREPARED_NOT_CREATED",
         "facebook_page_name": "Case in Pubblicità 24/7 - Moncenisio",
-        "instagram_suggested_username": "case247_moncenisio",
         "administration_url": "https://josephsocialmedia2-spec.github.io/joseph-link-in-bio-Copia/gestione/territori/?town=moncenisio",
         "provider": "META_GRAPH_API_DIRECT",
         "meta_app_existing": "1639756567549382",
@@ -1438,12 +1441,13 @@
       "channels": {
         "facebook": {
           "url": "",
-          "status": "DA_VERIFICARE"
+          "status": "pending_creation",
+          "provider_id": null
         },
         "instagram": {
-          "url": "",
-          "status": "DA_VERIFICARE",
-          "display_name": "Case in Pubblicità 24/7 - Pragelato"
+          "url": "https://www.instagram.com/caseinvenditavalledisusa/",
+          "provider_id": "17841415827906266",
+          "status": "shared_central"
         }
       },
       "auto_publish": false,
@@ -1458,7 +1462,7 @@
         "status": "DA_COLLEGARE",
         "reason": "Nessun brand territoriale rilevato; disponibilità del piano da verificare."
       },
-      "operational_status": "DA_VERIFICARE",
+      "operational_status": "pending_creation",
       "blocker": "Autenticazione Facebook necessaria per censire le risorse esistenti e verificare controllo completo e collegamento Instagram.",
       "bio": "Immobili a Pragelato. Comunicazione: Case in Pubblicità 24/7. Annunci e intermediazione: La Sacra Immobiliare.",
       "landing_check": {
@@ -1468,7 +1472,6 @@
       "social_onboarding": {
         "status": "PREPARED_NOT_CREATED",
         "facebook_page_name": "Case in Pubblicità 24/7 - Pragelato",
-        "instagram_suggested_username": "case247_pragelato",
         "administration_url": "https://josephsocialmedia2-spec.github.io/joseph-link-in-bio-Copia/gestione/territori/?town=pragelato",
         "provider": "META_GRAPH_API_DIRECT",
         "meta_app_existing": "1639756567549382",
@@ -1488,12 +1491,13 @@
       "channels": {
         "facebook": {
           "url": "",
-          "status": "DA_VERIFICARE"
+          "status": "pending_creation",
+          "provider_id": null
         },
         "instagram": {
-          "url": "",
-          "status": "DA_VERIFICARE",
-          "display_name": "Case in Pubblicità 24/7 - Bardonecchia"
+          "url": "https://www.instagram.com/caseinvenditavalledisusa/",
+          "provider_id": "17841415827906266",
+          "status": "shared_central"
         }
       },
       "auto_publish": false,
@@ -1508,7 +1512,7 @@
         "status": "DA_COLLEGARE",
         "reason": "Nessun brand territoriale rilevato; disponibilità del piano da verificare."
       },
-      "operational_status": "DA_VERIFICARE",
+      "operational_status": "pending_creation",
       "blocker": "Autenticazione Facebook necessaria per censire le risorse esistenti e verificare controllo completo e collegamento Instagram.",
       "bio": "Immobili a Bardonecchia. Comunicazione: Case in Pubblicità 24/7. Annunci e intermediazione: La Sacra Immobiliare.",
       "landing_check": {
@@ -1518,7 +1522,6 @@
       "social_onboarding": {
         "status": "PREPARED_NOT_CREATED",
         "facebook_page_name": "Case in Pubblicità 24/7 - Bardonecchia",
-        "instagram_suggested_username": "case247_bardonecchia",
         "administration_url": "https://josephsocialmedia2-spec.github.io/joseph-link-in-bio-Copia/gestione/territori/?town=bardonecchia",
         "provider": "META_GRAPH_API_DIRECT",
         "meta_app_existing": "1639756567549382",
@@ -1538,12 +1541,13 @@
       "channels": {
         "facebook": {
           "url": "",
-          "status": "DA_VERIFICARE"
+          "status": "pending_creation",
+          "provider_id": null
         },
         "instagram": {
-          "url": "",
-          "status": "DA_VERIFICARE",
-          "display_name": "Case in Pubblicità 24/7 - Chiomonte"
+          "url": "https://www.instagram.com/caseinvenditavalledisusa/",
+          "provider_id": "17841415827906266",
+          "status": "shared_central"
         }
       },
       "auto_publish": false,
@@ -1558,7 +1562,7 @@
         "status": "DA_COLLEGARE",
         "reason": "Nessun brand territoriale rilevato; disponibilità del piano da verificare."
       },
-      "operational_status": "DA_VERIFICARE",
+      "operational_status": "pending_creation",
       "blocker": "Autenticazione Facebook necessaria per censire le risorse esistenti e verificare controllo completo e collegamento Instagram.",
       "bio": "Immobili a Chiomonte. Comunicazione: Case in Pubblicità 24/7. Annunci e intermediazione: La Sacra Immobiliare.",
       "landing_check": {
@@ -1568,7 +1572,6 @@
       "social_onboarding": {
         "status": "PREPARED_NOT_CREATED",
         "facebook_page_name": "Case in Pubblicità 24/7 - Chiomonte",
-        "instagram_suggested_username": "case247_chiomonte",
         "administration_url": "https://josephsocialmedia2-spec.github.io/joseph-link-in-bio-Copia/gestione/territori/?town=chiomonte",
         "provider": "META_GRAPH_API_DIRECT",
         "meta_app_existing": "1639756567549382",
@@ -1590,12 +1593,13 @@
       "channels": {
         "facebook": {
           "url": "",
-          "status": "DA_VERIFICARE"
+          "status": "pending_creation",
+          "provider_id": null
         },
         "instagram": {
-          "url": "",
-          "status": "DA_VERIFICARE",
-          "display_name": "Case in Pubblicità 24/7 - Sant’Antonino di Susa"
+          "url": "https://www.instagram.com/caseinvenditavalledisusa/",
+          "provider_id": "17841415827906266",
+          "status": "shared_central"
         }
       },
       "auto_publish": false,
@@ -1610,7 +1614,7 @@
         "status": "DA_COLLEGARE",
         "reason": "Nessun brand territoriale rilevato; disponibilità del piano da verificare."
       },
-      "operational_status": "DA_VERIFICARE",
+      "operational_status": "pending_creation",
       "blocker": "Autenticazione Facebook necessaria per censire le risorse esistenti e verificare controllo completo e collegamento Instagram.",
       "bio": "Immobili a Sant’Antonino di Susa. Comunicazione: Case in Pubblicità 24/7. Annunci e intermediazione: La Sacra Immobiliare.",
       "landing_check": {
@@ -1620,7 +1624,6 @@
       "social_onboarding": {
         "status": "PREPARED_NOT_CREATED",
         "facebook_page_name": "Case in Pubblicità 24/7 - Sant’Antonino di Susa",
-        "instagram_suggested_username": "case247_santantoninodisusa",
         "administration_url": "https://josephsocialmedia2-spec.github.io/joseph-link-in-bio-Copia/gestione/territori/?town=sant-antonino-di-susa",
         "provider": "META_GRAPH_API_DIRECT",
         "meta_app_existing": "1639756567549382",
@@ -1640,12 +1643,13 @@
       "channels": {
         "facebook": {
           "url": "",
-          "status": "DA_VERIFICARE"
+          "status": "pending_creation",
+          "provider_id": null
         },
         "instagram": {
-          "url": "",
-          "status": "DA_VERIFICARE",
-          "display_name": "Case in Pubblicità 24/7 - Rivoli"
+          "url": "https://www.instagram.com/caseinvenditavalledisusa/",
+          "provider_id": "17841415827906266",
+          "status": "shared_central"
         }
       },
       "auto_publish": false,
@@ -1660,7 +1664,7 @@
         "status": "DA_COLLEGARE",
         "reason": "Nessun brand territoriale rilevato; disponibilità del piano da verificare."
       },
-      "operational_status": "DA_VERIFICARE",
+      "operational_status": "pending_creation",
       "blocker": "Autenticazione Facebook necessaria per censire le risorse esistenti e verificare controllo completo e collegamento Instagram.",
       "bio": "Immobili a Rivoli. Comunicazione: Case in Pubblicità 24/7. Annunci e intermediazione: La Sacra Immobiliare.",
       "landing_check": {
@@ -1670,7 +1674,6 @@
       "social_onboarding": {
         "status": "PREPARED_NOT_CREATED",
         "facebook_page_name": "Case in Pubblicità 24/7 - Rivoli",
-        "instagram_suggested_username": "case247_rivoli",
         "administration_url": "https://josephsocialmedia2-spec.github.io/joseph-link-in-bio-Copia/gestione/territori/?town=rivoli",
         "provider": "META_GRAPH_API_DIRECT",
         "meta_app_existing": "1639756567549382",
@@ -1690,12 +1693,13 @@
       "channels": {
         "facebook": {
           "url": "",
-          "status": "DA_VERIFICARE"
+          "status": "pending_creation",
+          "provider_id": null
         },
         "instagram": {
-          "url": "",
-          "status": "DA_VERIFICARE",
-          "display_name": "Case in Pubblicità 24/7 - Giaveno"
+          "url": "https://www.instagram.com/caseinvenditavalledisusa/",
+          "provider_id": "17841415827906266",
+          "status": "shared_central"
         }
       },
       "auto_publish": false,
@@ -1710,7 +1714,7 @@
         "status": "DA_COLLEGARE",
         "reason": "Nessun brand territoriale rilevato; disponibilità del piano da verificare."
       },
-      "operational_status": "DA_VERIFICARE",
+      "operational_status": "pending_creation",
       "blocker": "Autenticazione Facebook necessaria per censire le risorse esistenti e verificare controllo completo e collegamento Instagram.",
       "bio": "Immobili a Giaveno. Comunicazione: Case in Pubblicità 24/7. Annunci e intermediazione: La Sacra Immobiliare.",
       "landing_check": {
@@ -1720,7 +1724,6 @@
       "social_onboarding": {
         "status": "PREPARED_NOT_CREATED",
         "facebook_page_name": "Case in Pubblicità 24/7 - Giaveno",
-        "instagram_suggested_username": "case247_giaveno",
         "administration_url": "https://josephsocialmedia2-spec.github.io/joseph-link-in-bio-Copia/gestione/territori/?town=giaveno",
         "provider": "META_GRAPH_API_DIRECT",
         "meta_app_existing": "1639756567549382",
@@ -1740,12 +1743,13 @@
       "channels": {
         "facebook": {
           "url": "",
-          "status": "DA_VERIFICARE"
+          "status": "pending_creation",
+          "provider_id": null
         },
         "instagram": {
-          "url": "",
-          "status": "DA_VERIFICARE",
-          "display_name": "Case in Pubblicità 24/7 - Grugliasco"
+          "url": "https://www.instagram.com/caseinvenditavalledisusa/",
+          "provider_id": "17841415827906266",
+          "status": "shared_central"
         }
       },
       "auto_publish": false,
@@ -1760,7 +1764,7 @@
         "status": "DA_COLLEGARE",
         "reason": "Nessun brand territoriale rilevato; disponibilità del piano da verificare."
       },
-      "operational_status": "DA_VERIFICARE",
+      "operational_status": "pending_creation",
       "blocker": "Autenticazione Facebook necessaria per censire le risorse esistenti e verificare controllo completo e collegamento Instagram.",
       "bio": "Immobili a Grugliasco. Comunicazione: Case in Pubblicità 24/7. Annunci e intermediazione: La Sacra Immobiliare.",
       "landing_check": {
@@ -1770,7 +1774,6 @@
       "social_onboarding": {
         "status": "PREPARED_NOT_CREATED",
         "facebook_page_name": "Case in Pubblicità 24/7 - Grugliasco",
-        "instagram_suggested_username": "case247_grugliasco",
         "administration_url": "https://josephsocialmedia2-spec.github.io/joseph-link-in-bio-Copia/gestione/territori/?town=grugliasco",
         "provider": "META_GRAPH_API_DIRECT",
         "meta_app_existing": "1639756567549382",
@@ -1790,12 +1793,13 @@
       "channels": {
         "facebook": {
           "url": "",
-          "status": "DA_VERIFICARE"
+          "status": "pending_creation",
+          "provider_id": null
         },
         "instagram": {
-          "url": "",
-          "status": "DA_VERIFICARE",
-          "display_name": "Case in Pubblicità 24/7 - Torino"
+          "url": "https://www.instagram.com/caseinvenditavalledisusa/",
+          "provider_id": "17841415827906266",
+          "status": "shared_central"
         }
       },
       "auto_publish": false,
@@ -1810,7 +1814,7 @@
         "status": "DA_COLLEGARE",
         "reason": "Nessun brand territoriale rilevato; disponibilità del piano da verificare."
       },
-      "operational_status": "DA_VERIFICARE",
+      "operational_status": "pending_creation",
       "blocker": "Autenticazione Facebook necessaria per censire le risorse esistenti e verificare controllo completo e collegamento Instagram.",
       "bio": "Immobili a Torino. Comunicazione: Case in Pubblicità 24/7. Annunci e intermediazione: La Sacra Immobiliare.",
       "landing_check": {
@@ -1820,7 +1824,6 @@
       "social_onboarding": {
         "status": "PREPARED_NOT_CREATED",
         "facebook_page_name": "Case in Pubblicità 24/7 - Torino",
-        "instagram_suggested_username": "case247_torino",
         "administration_url": "https://josephsocialmedia2-spec.github.io/joseph-link-in-bio-Copia/gestione/territori/?town=torino",
         "provider": "META_GRAPH_API_DIRECT",
         "meta_app_existing": "1639756567549382",
@@ -1840,12 +1843,13 @@
       "channels": {
         "facebook": {
           "url": "",
-          "status": "DA_VERIFICARE"
+          "status": "pending_creation",
+          "provider_id": null
         },
         "instagram": {
-          "url": "",
-          "status": "DA_VERIFICARE",
-          "display_name": "Case in Pubblicità 24/7 - Moncalieri"
+          "url": "https://www.instagram.com/caseinvenditavalledisusa/",
+          "provider_id": "17841415827906266",
+          "status": "shared_central"
         }
       },
       "auto_publish": false,
@@ -1860,7 +1864,7 @@
         "status": "DA_COLLEGARE",
         "reason": "Nessun brand territoriale rilevato; disponibilità del piano da verificare."
       },
-      "operational_status": "DA_VERIFICARE",
+      "operational_status": "pending_creation",
       "blocker": "Autenticazione Facebook necessaria per censire le risorse esistenti e verificare controllo completo e collegamento Instagram.",
       "bio": "Immobili a Moncalieri. Comunicazione: Case in Pubblicità 24/7. Annunci e intermediazione: La Sacra Immobiliare.",
       "landing_check": {
@@ -1870,7 +1874,6 @@
       "social_onboarding": {
         "status": "PREPARED_NOT_CREATED",
         "facebook_page_name": "Case in Pubblicità 24/7 - Moncalieri",
-        "instagram_suggested_username": "case247_moncalieri",
         "administration_url": "https://josephsocialmedia2-spec.github.io/joseph-link-in-bio-Copia/gestione/territori/?town=moncalieri",
         "provider": "META_GRAPH_API_DIRECT",
         "meta_app_existing": "1639756567549382",
@@ -1890,12 +1893,13 @@
       "channels": {
         "facebook": {
           "url": "",
-          "status": "DA_VERIFICARE"
+          "status": "pending_creation",
+          "provider_id": null
         },
         "instagram": {
-          "url": "",
-          "status": "DA_VERIFICARE",
-          "display_name": "Case in Pubblicità 24/7 - Collegno"
+          "url": "https://www.instagram.com/caseinvenditavalledisusa/",
+          "provider_id": "17841415827906266",
+          "status": "shared_central"
         }
       },
       "auto_publish": false,
@@ -1910,7 +1914,7 @@
         "status": "DA_COLLEGARE",
         "reason": "Nessun brand territoriale rilevato; disponibilità del piano da verificare."
       },
-      "operational_status": "DA_VERIFICARE",
+      "operational_status": "pending_creation",
       "blocker": "Autenticazione Facebook necessaria per censire le risorse esistenti e verificare controllo completo e collegamento Instagram.",
       "bio": "Immobili a Collegno. Comunicazione: Case in Pubblicità 24/7. Annunci e intermediazione: La Sacra Immobiliare.",
       "landing_check": {
@@ -1920,7 +1924,6 @@
       "social_onboarding": {
         "status": "PREPARED_NOT_CREATED",
         "facebook_page_name": "Case in Pubblicità 24/7 - Collegno",
-        "instagram_suggested_username": "case247_collegno",
         "administration_url": "https://josephsocialmedia2-spec.github.io/joseph-link-in-bio-Copia/gestione/territori/?town=collegno",
         "provider": "META_GRAPH_API_DIRECT",
         "meta_app_existing": "1639756567549382",
@@ -1940,12 +1943,13 @@
       "channels": {
         "facebook": {
           "url": "",
-          "status": "DA_VERIFICARE"
+          "status": "pending_creation",
+          "provider_id": null
         },
         "instagram": {
-          "url": "",
-          "status": "DA_VERIFICARE",
-          "display_name": "Case in Pubblicità 24/7 - Pianezza"
+          "url": "https://www.instagram.com/caseinvenditavalledisusa/",
+          "provider_id": "17841415827906266",
+          "status": "shared_central"
         }
       },
       "auto_publish": false,
@@ -1960,7 +1964,7 @@
         "status": "DA_COLLEGARE",
         "reason": "Nessun brand territoriale rilevato; disponibilità del piano da verificare."
       },
-      "operational_status": "DA_VERIFICARE",
+      "operational_status": "pending_creation",
       "blocker": "Autenticazione Facebook necessaria per censire le risorse esistenti e verificare controllo completo e collegamento Instagram.",
       "bio": "Immobili a Pianezza. Comunicazione: Case in Pubblicità 24/7. Annunci e intermediazione: La Sacra Immobiliare.",
       "landing_check": {
@@ -1970,7 +1974,6 @@
       "social_onboarding": {
         "status": "PREPARED_NOT_CREATED",
         "facebook_page_name": "Case in Pubblicità 24/7 - Pianezza",
-        "instagram_suggested_username": "case247_pianezza",
         "administration_url": "https://josephsocialmedia2-spec.github.io/joseph-link-in-bio-Copia/gestione/territori/?town=pianezza",
         "provider": "META_GRAPH_API_DIRECT",
         "meta_app_existing": "1639756567549382",
@@ -1991,12 +1994,13 @@
       "channels": {
         "facebook": {
           "url": "",
-          "status": "DA_VERIFICARE"
+          "status": "pending_creation",
+          "provider_id": null
         },
         "instagram": {
-          "url": "",
-          "status": "DA_VERIFICARE",
-          "display_name": "Case in Pubblicità 24/7 - Borgaro Torinese"
+          "url": "https://www.instagram.com/caseinvenditavalledisusa/",
+          "provider_id": "17841415827906266",
+          "status": "shared_central"
         }
       },
       "auto_publish": false,
@@ -2011,7 +2015,7 @@
         "status": "DA_COLLEGARE",
         "reason": "Nessun brand territoriale rilevato; disponibilità del piano da verificare."
       },
-      "operational_status": "DA_VERIFICARE",
+      "operational_status": "pending_creation",
       "blocker": "Autenticazione Facebook necessaria per censire le risorse esistenti e verificare controllo completo e collegamento Instagram.",
       "bio": "Immobili a Borgaro Torinese. Comunicazione: Case in Pubblicità 24/7. Annunci e intermediazione: La Sacra Immobiliare.",
       "landing_check": {
@@ -2021,7 +2025,6 @@
       "social_onboarding": {
         "status": "PREPARED_NOT_CREATED",
         "facebook_page_name": "Case in Pubblicità 24/7 - Borgaro Torinese",
-        "instagram_suggested_username": "case247_borgarotorinese",
         "administration_url": "https://josephsocialmedia2-spec.github.io/joseph-link-in-bio-Copia/gestione/territori/?town=borgaro-torinese",
         "provider": "META_GRAPH_API_DIRECT",
         "meta_app_existing": "1639756567549382",
@@ -2041,12 +2044,13 @@
       "channels": {
         "facebook": {
           "url": "",
-          "status": "DA_VERIFICARE"
+          "status": "pending_creation",
+          "provider_id": null
         },
         "instagram": {
-          "url": "",
-          "status": "DA_VERIFICARE",
-          "display_name": "Case in Pubblicità 24/7 - Valgioie"
+          "url": "https://www.instagram.com/caseinvenditavalledisusa/",
+          "provider_id": "17841415827906266",
+          "status": "shared_central"
         }
       },
       "auto_publish": false,
@@ -2061,7 +2065,7 @@
         "status": "DA_COLLEGARE",
         "reason": "Nessun brand territoriale rilevato; disponibilità del piano da verificare."
       },
-      "operational_status": "DA_VERIFICARE",
+      "operational_status": "pending_creation",
       "blocker": "Autenticazione Facebook necessaria per censire le risorse esistenti e verificare controllo completo e collegamento Instagram.",
       "bio": "Immobili a Valgioie. Comunicazione: Case in Pubblicità 24/7. Annunci e intermediazione: La Sacra Immobiliare.",
       "landing_check": {
@@ -2071,7 +2075,6 @@
       "social_onboarding": {
         "status": "PREPARED_NOT_CREATED",
         "facebook_page_name": "Case in Pubblicità 24/7 - Valgioie",
-        "instagram_suggested_username": "case247_valgioie",
         "administration_url": "https://josephsocialmedia2-spec.github.io/joseph-link-in-bio-Copia/gestione/territori/?town=valgioie",
         "provider": "META_GRAPH_API_DIRECT",
         "meta_app_existing": "1639756567549382",
@@ -2091,12 +2094,13 @@
       "channels": {
         "facebook": {
           "url": "",
-          "status": "DA_VERIFICARE"
+          "status": "pending_creation",
+          "provider_id": null
         },
         "instagram": {
-          "url": "",
-          "status": "DA_VERIFICARE",
-          "display_name": "Case in Pubblicità 24/7 - Beinasco"
+          "url": "https://www.instagram.com/caseinvenditavalledisusa/",
+          "provider_id": "17841415827906266",
+          "status": "shared_central"
         }
       },
       "auto_publish": false,
@@ -2110,12 +2114,11 @@
       "metricool": {
         "status": "DA_COLLEGARE"
       },
-      "operational_status": "PAGINA_WEB_OPERATIVA_SOCIAL_NON_ATTIVI",
+      "operational_status": "pending_creation",
       "bio": "Immobili a Beinasco. Comunicazione: Case in Pubblicità 24/7. Annunci e intermediazione: La Sacra Immobiliare.",
       "social_onboarding": {
         "status": "PREPARED_NOT_CREATED",
         "facebook_page_name": "Case in Pubblicità 24/7 - Beinasco",
-        "instagram_suggested_username": "case247_beinasco",
         "administration_url": "https://josephsocialmedia2-spec.github.io/joseph-link-in-bio-Copia/gestione/territori/?town=beinasco",
         "provider": "META_GRAPH_API_DIRECT",
         "meta_app_existing": "1639756567549382",
@@ -2125,5 +2128,6 @@
       },
       "blocker": "Pagina Facebook e Instagram di Beinasco non ancora identificati e autorizzati via Meta. Nessuna pubblicazione automatica."
     }
-  ]
+  ],
+  "publication_allowed": false
 }
