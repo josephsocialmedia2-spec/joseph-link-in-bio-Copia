@@ -7,6 +7,7 @@ on:
     paths:
       - '.github/workflows/case247-dry-run-qa.yml'
       - 'tests/test_case247_pipeline.py'
+      - 'scripts/ztd_social_growth.py'
 permissions:
   contents: read
 concurrency:
@@ -26,6 +27,8 @@ jobs:
           python-version: '3.11'
       - name: Dependencies
         run: pip install pytest pillow requests
+      - name: Verify migration safety
+        run: python -m compileall -q scripts/case247_qa_gate.py scripts/case247_valuation_sync.py scripts/case247_reel_approved.py
       - name: Regression tests
         run: |
           mkdir -p evidence
