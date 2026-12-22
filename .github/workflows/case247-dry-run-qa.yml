@@ -28,7 +28,7 @@ jobs:
         with:
           python-version: '3.11'
       - name: Dependencies
-        run: pip install pytest pillow requests
+        run: pip install pytest pillow requests google-auth
       - name: Verify migration safety
         run: python -m compileall -q scripts/case247_qa_gate.py scripts/case247_valuation_sync.py scripts/case247_reel_approved.py
       - name: Regression tests
@@ -45,11 +45,34 @@ jobs:
       - name: Real listing previews and QA
         if: always()
         run: python scripts/case247_phase4_previews.py
+      - name: Verify existing Sheets identity read-only
+        if: always()
+        env:
+          CASE247_SHEETS_ID: ${{ secrets.CASE247_SHEETS_ID }}
+          CASE247_SHEETS_SERVICE_ACCOUNT_JSON: ${{ secrets.CASE247_SHEETS_SERVICE_ACCOUNT_JSON }}
+        run: |
+          mkdir -p evidence
+          PYTHONPATH=scripts python - <<'PY'
+          import json, os
+          from pathlib import Path
+          from case247_valuation_sync import verify_sheets_connection
+          result={"publication_allowed":False,"sheets_writes":0}
+          try:
+              if not all(os.getenv(k) for k in ("CASE247_SHEETS_ID","CASE247_SHEETS_SERVICE_ACCOUNT_JSON")):
+                  result["connection"]="SECRETS_NOT_AVAILABLE"
+              else:
+                  result.update(verify_sheets_connection())
+          except Exception as exc:
+              result.update(connection="FAILED",error_type=type(exc).__name__)
+          Path("evidence/sheets-auth.json").write_text(json.dumps(result))
+          print(result["connection"])
+          if result["connection"]=="FAILED":raise SystemExit(1)
+          PY
       - name: Record outstanding integration gates
         if: always()
         run: |
           mkdir -p evidence
-          printf '%s\n' '{"publication_allowed":false,"production_persistence":"NOT_RUN","sheets_sync":"NOT_RUN","reason":"local HTTP and preview evidence do not certify production"}' > evidence/integration-status.json
+          printf '%s\n' '{"publication_allowed":false,"production_persistence":"NOT_RUN","sheets_sync":"SEE_SHEETS_AUTH_JSON","reason":"local HTTP and preview evidence do not certify production"}' > evidence/integration-status.json
       - uses: actions/upload-artifact@v4
         if: always()
         with:
