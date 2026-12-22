@@ -172,7 +172,29 @@ def valid_plan_radius(plan):
             and plan["max_distance_km"] == RADIUS_KM)
 
 
+def dry_run_manifest(path):
+    from case247_qa_gate import validate
+    import hashlib
+    manifest=json.loads(Path(path).read_text(encoding="utf-8"))
+    cfg=read_json(CONFIG)
+    if cfg.get("publication_allowed") is not False:
+        raise RuntimeError("DRY_RUN_REQUIRED")
+    towns={t["id"] for t in cfg["towns"]}
+    seen=set()
+    receipts=[]
+    for asset in manifest["assets"]:
+        qa=validate(asset,Path(path).parent,towns,seen)
+        receipt={"status":"SIMULATED" if qa["status"]=="PASS" else "BLOCKED",
+                 "publication_allowed":False,"qa":qa,"file":asset.get("file"),
+                 "town_id":asset.get("town_id"),"format":asset.get("format")}
+        receipt["receipt_id"]="dry-"+hashlib.sha256(json.dumps(receipt,sort_keys=True).encode()).hexdigest()
+        receipts.append(receipt)
+    print(json.dumps({"publication_allowed":False,"receipts":receipts},ensure_ascii=False))
+    return receipts
+
 def run(live=False,max_per_run=10):
+    if live:
+        raise SystemExit("PUBLICATION_DISABLED_ON_MIGRATION_BRANCH")
     if live and os.getenv("CASE247_TERRITORIAL_LIVE")!="true":
         raise SystemExit("Live disabled by environment")
     if live and not os.getenv("GITHUB_ACTIONS"):
@@ -293,5 +315,8 @@ if __name__=="__main__":
     parser=argparse.ArgumentParser()
     parser.add_argument("--live",action="store_true")
     parser.add_argument("--max-per-run",type=int,default=10)
+    parser.add_argument("--asset-manifest")
     a=parser.parse_args()
-    run(live=a.live,max_per_run=a.max_per_run)
+    if a.live: raise SystemExit("PUBLICATION_DISABLED_ON_MIGRATION_BRANCH")
+    if a.asset_manifest: dry_run_manifest(a.asset_manifest)
+    else: run(live=False,max_per_run=a.max_per_run)
