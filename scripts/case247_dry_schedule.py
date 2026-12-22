@@ -30,5 +30,40 @@ def dispatch_day(now, handlers, *, sleep=time.sleep):
         row["status"]="EXECUTED"
     return result
 
+def operational_handlers(workdir, manifest, weekly_import, receipt):
+    """Offline operational entrypoints only; never invoke legacy live mains."""
+    from pathlib import Path
+    from ztd_social_growth import weekly_tasks
+    from case247_territorial_engine import normalize_changes
+    from case247_qa_gate import validate
+    from case247_territorial_publisher import dry_run_manifest
+    from case247_reel_receipts import receipt_events
+    from case247_valuation_sync import sync_preview
+    root=Path(workdir)
+    root.mkdir(parents=True,exist_ok=True)
+    manifest=Path(manifest)
+    def assets():
+        return json.loads(manifest.read_text())["assets"]
+    def qa():
+        seen=set()
+        return [validate(a,manifest.parent,{a["town_id"]},seen) for a in assets()]
+    def tasks():
+        return weekly_tasks(weekly_import)
+    def sync():
+        return sync_preview(receipt,root/"dry.sqlite")
+    def safe(value):
+        return {"publication_allowed":False,"result":value}
+    return {
+        "meta_inventory":lambda:safe(tasks()),
+        "creative":lambda:safe(normalize_changes([],{})),
+        "qa":lambda:safe(qa()),
+        "benchmark":lambda:safe(tasks()),
+        "groups_hitl":lambda:safe([t for t in tasks() if t["mode"]=="HITL"]),
+        "receipts_crm":lambda:safe(sync()),
+        "multichannel_hitl":lambda:safe(dry_run_manifest(manifest)),
+        "health":lambda:safe(qa()),
+        "kpi":lambda:safe(receipt_events([],[])),
+    }
+
 if __name__=="__main__":
     print(json.dumps(plan(dt.datetime.now(dt.timezone.utc)),indent=2))
