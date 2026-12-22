@@ -372,6 +372,10 @@ def main():
                      past_assignments, reserved_urls=reserved)
     plan["legacy_central_reservations_excluded"] = len(reserved)
     plan["publisher"] = "META_GRAPH_API_DIRECT"
+    plan["publication_allowed"] = False
+    plan["creative_policy"] = {"palette": ["#0A3678", "#0072CE", "#E30613", "#FFFFFF"], "real_photos_only": True, "daily_reels": 3, "formats": ["reel", "personal_video", "carousel", "story", "static"], "official_cover": None, "personal_video_mode": "HITL"}
+    for assignment in plan["assignments"]:
+        assignment["publication_allowed"] = False
     plan["generated_at"] = dt.datetime.now(dt.timezone.utc).isoformat()
     plan["source_snapshot_at"] = catalog["last_success_at"]
     plan["catalog_count"] = len(catalog["items"])
