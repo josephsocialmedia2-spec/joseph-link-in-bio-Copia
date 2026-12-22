@@ -52,7 +52,7 @@ def weekly_tasks(path):
     return out
 
 def main():
-    c.need(os.getenv('GITHUB_ACTIONS')=='true' and os.getenv('GITHUB_REPOSITORY')==c.REPO and os.getenv('GITHUB_REF')=='refs/heads/main','CLOUD_ONLY')
+    c.need(os.getenv('GITHUB_ACTIONS')=='true' and os.getenv('GITHUB_REPOSITORY')==c.REPO and os.getenv('GITHUB_REF')=='refs/heads/case247/migration-dry-run-20261222','CLOUD_ONLY')
     cfg=json.loads(CFG.read_text())
     channels=cfg['channels']
     c.need({x['id'] for x in channels}=={'1402024242991896','17841415827906266','1369886826218533','1382063551667161','1501277173066343'},'TARGET_ALLOWLIST')
