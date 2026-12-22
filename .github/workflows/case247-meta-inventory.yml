@@ -1,0 +1,56 @@
+name: CASE247 Meta inventory read only
+on:
+  push:
+    paths:
+      - '.github/workflows/case247-meta-inventory.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  inventory:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Inventory assigned pages without publishing
+        env:
+          CASE247_META_SYSTEM_USER_TOKEN: ${{ secrets.CASE247_META_SYSTEM_USER_TOKEN }}
+        run: |
+          python - <<'PY'
+          import os, sys, json
+          from urllib.parse import urlencode
+          sys.path.insert(0,'scripts')
+          from case247_cloud import checked_read
+          token=os.environ.get('CASE247_META_SYSTEM_USER_TOKEN')
+          if not token:
+              raise SystemExit('SYSTEM_USER_TOKEN_MISSING')
+          pages=[]
+          seen=set()
+          after=None
+          for _ in range(100):
+              q={'fields':'id,name,instagram_business_account{id,username}','limit':100}
+              if after: q['after']=after
+              obj=checked_read(token,'me/accounts?'+urlencode(q),'INVENTORY')
+              for item in obj['data']:
+                  ig=item.get('instagram_business_account') or {}
+                  pages.append({'id':item['id'],'name':item.get('name'),'instagram':{k:ig[k] for k in ('id','username') if k in ig}})
+              paging=obj.get('paging') or {}
+              if not paging.get('next'): break
+              after=(paging.get('cursors') or {}).get('after')
+              if not after or after in seen: raise SystemExit('INCOMPLETE_INVENTORY')
+              seen.add(after)
+          else: raise SystemExit('INCOMPLETE_INVENTORY')
+          known={'avigliana':'1369886826218533','almese':'1382063551667161','villar-dora':'1501277173066343','central':'1402024242991896'}
+          towns=json.load(open('config/case247-territorio.json',encoding='utf-8'))['towns']
+          ids={p['id'] for p in pages}
+          report={'pages':pages,'known_assignments':{k:v in ids for k,v in known.items()},'towns':[t['name'] for t in towns],'mode':'READ_ONLY','unmatched_is_not_missing':True}
+          print(json.dumps(report,ensure_ascii=False))
+          with open('meta-inventory.json','w',encoding='utf-8') as f: json.dump(report,f,ensure_ascii=False,indent=2)
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: meta-inventory
+          path: meta-inventory.json
+          retention-days: 7
