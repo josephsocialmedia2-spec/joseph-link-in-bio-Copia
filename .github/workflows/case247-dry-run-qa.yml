@@ -1,0 +1,46 @@
+name: CASE247 Phase 4 QA
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - case247/migration-dry-run-20261222
+    paths:
+      - '.github/workflows/case247-dry-run-qa.yml'
+      - 'tests/test_case247_pipeline.py'
+permissions:
+  contents: read
+concurrency:
+  group: case247-phase4-qa
+  cancel-in-progress: false
+jobs:
+  qa:
+    if: github.ref == 'refs/heads/case247/migration-dry-run-20261222'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      PUBLICATION_ALLOWED: 'false'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Dependencies
+        run: pip install pytest pillow requests
+      - name: Regression tests
+        run: |
+          mkdir -p evidence
+          python -m pytest -v tests/test_case247_pipeline.py --junitxml=evidence/pytest.xml
+      - name: Record outstanding integration gates
+        if: always()
+        run: |
+          mkdir -p evidence
+          printf '%s\n' '{"publication_allowed":false,"e2e":"NOT_RUN","creative_preview":"NOT_RUN","reason":"isolated endpoint and renderer integration require verification"}' > evidence/integration-status.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: case247-phase4-qa-evidence
+          path: evidence/
+          retention-days: 7
+      - name: Prevent incomplete certification
+        if: always()
+        run: exit 1
