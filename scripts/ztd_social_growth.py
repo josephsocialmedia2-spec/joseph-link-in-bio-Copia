@@ -19,6 +19,38 @@ def measure(d,token):
     except c.Limit:raise
     except c.Block as e:row['status']=str(e)
     return row
+def weekly_tasks(path):
+    """Import assisted exports using explicit normalized columns, never browser scraping."""
+    import csv, re
+    if not path:
+        return []
+    p=Path(path)
+    if p.suffix.lower()=='.csv':
+        with p.open(encoding='utf-8-sig',newline='') as f:
+            rows=list(csv.DictReader(f))
+    else:
+        rows=json.loads(p.read_text(encoding='utf-8'))
+        if isinstance(rows,dict): rows=rows['tasks']
+    out=[]; seen=set()
+    for row in rows:
+        kind=str(row.get('kind','')).strip().lower()
+        channel=str(row.get('channel','')).strip().lower()
+        title=str(row.get('title','')).strip()
+        if kind not in {'organic_post','organic_reel','organic_story','organic_engagement','organic_insights','organic_carousel'}:continue
+        if str(row.get('paid','false')).lower() not in {'false','0','no',''}:continue
+        if re.search(r'\b(ads?|advertising|inserzion\w*|sponsoriz\w*|boost|paid|nuov\w* account|new account)\b',title,re.I):continue
+        if channel not in {'facebook','instagram','tiktok','linkedin','youtube','facebook_groups'} or not title:continue
+        if channel=='instagram' and str(row.get('account_id','17841415827906266'))!='17841415827906266':continue
+        due=str(row.get('due_date','')).strip()
+        if due: dt.date.fromisoformat(due)
+        key=(channel,kind,title.casefold(),due)
+        if key in seen:continue
+        seen.add(key)
+        out.append({'channel':channel,'kind':kind,'title':title,'due_date':due or None,
+                    'progress':row.get('progress'),'mode':'HITL' if channel in {'tiktok','linkedin','youtube','facebook_groups'} or kind=='organic_engagement' else 'DRAFT',
+                    'publication_allowed':False,'source':'assisted_import'})
+    return out
+
 def main():
     c.need(os.getenv('GITHUB_ACTIONS')=='true' and os.getenv('GITHUB_REPOSITORY')==c.REPO and os.getenv('GITHUB_REF')=='refs/heads/main','CLOUD_ONLY')
     cfg=json.loads(CFG.read_text())
@@ -32,6 +64,10 @@ def main():
     history[now.date().isoformat()]=rows
     for k in sorted(history)[:-90]:del history[k]
     data.update(checked_at=now.isoformat(),rows=rows,run_id=os.getenv('GITHUB_RUN_ID'))
-    old.write(OUT,data,sha)
+    data['weekly_tasks']=weekly_tasks(os.getenv('CASE247_META_WEEKLY_IMPORT'))
+    data['weekly_plan_source']='ASSISTED_IMPORT_ONLY'
+    data['publication_allowed']=False
+    if cfg.get('publication_allowed') is not False: raise RuntimeError('DRY_RUN_REQUIRED')
+    print(json.dumps(data,ensure_ascii=False))
     print('FOLLOWER_METRICS_VERIFIED',sum(x['status']=='VERIFIED' for x in rows),'/',len(rows))
 if __name__=='__main__':main()
