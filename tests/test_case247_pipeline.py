@@ -57,3 +57,21 @@ def test_sync_idempotence(tmp_path):
     assert sync_preview(p,ledger)["duplicate"] is False
     assert sync_preview(p,ledger)["duplicate"] is True
     assert sync_preview(p,ledger)["sheets_writes"]==0
+
+
+def test_nine_slot_retry():
+    import datetime as dt
+    from case247_dry_schedule import SLOTS,dispatch_day
+    calls={k:0 for k in SLOTS.values()}
+    waits=[]
+    def handler(k):
+        calls[k]+=1
+        if calls[k]<4:raise TimeoutError("synthetic transient")
+        return {"publication_allowed":False}
+    result=dispatch_day(dt.datetime(2026,12,22,tzinfo=dt.timezone.utc),
+        {k:lambda k=k:handler(k) for k in calls},sleep=waits.append)
+    assert list(calls.values())==[4]*9
+    assert waits==[1,2,4]*9
+    assert len(result["slots"])==9
+    assert result["publication_allowed"] is False
+    assert all(r["status"]=="EXECUTED" for r in result["slots"])
