@@ -8,6 +8,8 @@ on:
       - '.github/workflows/case247-dry-run-qa.yml'
       - 'tests/test_case247_pipeline.py'
       - 'scripts/ztd_social_growth.py'
+      - 'scripts/case247_phase4_e2e.py'
+      - 'scripts/case247_phase4_previews.py'
 permissions:
   contents: read
 concurrency:
