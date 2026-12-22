@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-21T12:54:09.603048+00:00",
+  "updated": "2026-12-22T12:37:22.275675+00:00",
   "mortgages": {
     "status": "error",
     "fetched": "2026-12-20T10:45:34.629356+00:00",
@@ -58,8 +58,15 @@
   "feeds": {
     "economia": {
       "status": "ok",
-      "fetched": "2026-12-21T12:54:09.603048+00:00",
+      "fetched": "2026-12-22T12:37:22.275675+00:00",
       "items": [
+        {
+          "title": "Prezzi alla produzione dell’industria e delle costruzioni – Novembre 2026",
+          "url": "https://www.istat.it/comunicato-stampa/prezzi-alla-produzione-dellindustria-e-delle-costruzioni-novembre-2026/",
+          "date": "2026-12-22T09:00:00+00:00",
+          "category": "economia",
+          "source": "Istat"
+        },
         {
           "title": "Nonni e nipoti in una società più longeva – Anno 2024",
           "url": "https://www.istat.it/comunicato-stampa/nonni-e-nipoti-in-una-societa-piu-longeva/",
@@ -87,29 +94,29 @@
           "date": "2026-12-18T09:00:00+00:00",
           "category": "economia",
           "source": "Istat"
-        },
-        {
-          "title": "Matrimoni, unioni civili, separazioni e divorzi – Anno 2025",
-          "url": "https://www.istat.it/comunicato-stampa/matrimoni-unioni-civili-separazioni-e-divorzi-anno-2025/",
-          "date": "2026-12-17T11:00:00+00:00",
-          "category": "economia",
-          "source": "Istat"
         }
       ]
     },
     "politica": {
       "status": "ok",
-      "fetched": "2026-12-21T12:54:09.603048+00:00",
+      "fetched": "2026-12-22T12:37:22.275675+00:00",
       "items": [
         {
-          "title": "Council approves EU-UK fishing deal for 2027",
+          "title": "Statement by President Costa on the adoption by the US Congress of the MATCH Act",
+          "url": "https://www.consilium.europa.eu/it/press/press-releases/2026/12/21/statement-by-president-costa-on-the-adoption-by-the-us-congress-of-the-match-act/",
+          "date": "2026-12-21T21:49:00+00:00",
+          "category": "politica",
+          "source": "Consiglio UE"
+        },
+        {
+          "title": "Il Consiglio approva l'accordo UE-Regno Unito sulla pesca per il 2027",
           "url": "https://www.consilium.europa.eu/it/press/press-releases/2026/12/18/council-approves-eu-uk-fishing-deal-for-2027/",
           "date": "2026-12-18T15:35:00+00:00",
           "category": "politica",
           "source": "Consiglio UE"
         },
         {
-          "title": "Enlargement: EU and Albania provisionally close negotiations on trans-European networks",
+          "title": "Allargamento: UE e Albania chiudono provvisoriamente i negoziati sulle reti transeuropee",
           "url": "https://www.consilium.europa.eu/it/press/press-releases/2026/12/18/enlargement-eu-and-albania-provisionally-close-negotiations-on-trans-european-networks/",
           "date": "2026-12-18T12:25:00+00:00",
           "category": "politica",
@@ -128,13 +135,6 @@
           "date": "2026-12-18T11:20:00+00:00",
           "category": "politica",
           "source": "Consiglio UE"
-        },
-        {
-          "title": "Enlargement: EU and Moldova open negotiations on two remaining clusters",
-          "url": "https://www.consilium.europa.eu/it/press/press-releases/2026/12/18/enlargement-eu-and-moldova-open-negotiations-on-two-remaining-clusters/",
-          "date": "2026-12-18T11:15:00+00:00",
-          "category": "politica",
-          "source": "Consiglio UE"
         }
       ]
     },
@@ -143,12 +143,33 @@
     },
     "attualita": {
       "status": "ok",
-      "fetched": "2026-12-21T12:54:09.603048+00:00",
+      "fetched": "2026-12-22T12:37:22.275675+00:00",
       "items": [
         {
-          "title": "Forze di Lavoro - dati longitudinali a 12 mesi",
-          "url": "https://www.istat.it/microdati/rilevazione-continua-sulle-forze-di-lavoro-dati-longitudinali-a-12-mesi-di-distanza/",
-          "date": "2026-12-21T12:50:23+00:00",
+          "title": "Prezzi alla produzione dell’industria e delle costruzioni – Novembre 2026",
+          "url": "https://www.istat.it/comunicato-stampa/prezzi-alla-produzione-dellindustria-e-delle-costruzioni-novembre-2026/",
+          "date": "2026-12-22T09:00:00+00:00",
+          "category": "attualita",
+          "source": "Istat"
+        },
+        {
+          "title": "Concorso pubblico a 54 posti di ricercatore di III livello professionale a tempo indeterminato (cod",
+          "url": "https://www.istat.it/concorso-o-selezione/concorso-pubblico-a-54-posti-di-ricercatore-di-iii-livello-professionale-a-tempo-indeterminato-cod-ric-iii-2025/",
+          "date": "2026-12-22T08:31:30+00:00",
+          "category": "attualita",
+          "source": "Istat"
+        },
+        {
+          "title": "Concorso pubblico a 46 posti di tecnologo di III livello professionale a tempo indeterminato (cod",
+          "url": "https://www.istat.it/concorso-o-selezione/concorso-pubblico-a-46-posti-di-tecnologo-di-iii-livello-professionale-a-tempo-indeterminato-cod-tec-iii-2025/",
+          "date": "2026-12-22T08:18:03+00:00",
+          "category": "attualita",
+          "source": "Istat"
+        },
+        {
+          "title": "CIG BBB3DD1E38 – Servizio di vigilanza armata fissa sedi Istat di Roma",
+          "url": "https://www.istat.it/bando-di-gara/cig-bbb3dd1e38-avviso-di-indizione-gara-servizio-di-vigilanza-armata-fissa-da-remoto-delle-sedi-istat-situate-nel-territorio-di-roma/",
+          "date": "2026-12-22T08:08:56+00:00",
           "category": "attualita",
           "source": "Istat"
         },
@@ -156,27 +177,6 @@
           "title": "Forze di Lavoro - dati longitudinali a 3 mesi",
           "url": "https://www.istat.it/microdati/rilevazione-sulle-forze-di-lavoro-dati-longitudinali-a-3-mesi-di-distanza/",
           "date": "2026-12-21T12:07:03+00:00",
-          "category": "attualita",
-          "source": "Istat"
-        },
-        {
-          "title": "Licenze d’uso della piattaforma Deque Systems",
-          "url": "https://www.istat.it/bando-di-gara/licenze-duso-della-piattaforma-deque-systems/",
-          "date": "2026-12-21T11:38:01+00:00",
-          "category": "attualita",
-          "source": "Istat"
-        },
-        {
-          "title": "Rilevazione sulle forze di lavoro – dati trasversali trimestrali: file per la ricerca",
-          "url": "https://www.istat.it/microdati/rilevazione-sulle-forze-di-lavoro-dati-trasversali-trimestrali-file-per-la-ricerca/",
-          "date": "2026-12-21T11:25:35+00:00",
-          "category": "attualita",
-          "source": "Istat"
-        },
-        {
-          "title": "Indicatori territoriali per le politiche di sviluppo",
-          "url": "https://www.istat.it/sistema-informativo-6/banca-dati-territoriale-per-le-politiche-di-sviluppo/",
-          "date": "2026-12-21T11:14:00+00:00",
           "category": "attualita",
           "source": "Istat"
         }
