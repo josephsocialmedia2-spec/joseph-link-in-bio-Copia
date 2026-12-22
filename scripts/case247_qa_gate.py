@@ -6,7 +6,7 @@ import subprocess
 from pathlib import Path
 from urllib.parse import urlsplit
 
-SIZES={"reel":{(1080,1920)},"story":{(1080,1920)},"personal_video":{(1080,1920)},"static":{(1080,1350),(1080,1080)},"carousel":{(1080,1350),(1080,1080)}}
+SIZES={"reel_cover":{(1080,1920)},"reel":{(1080,1920)},"story":{(1080,1920)},"personal_video":{(1080,1920)},"static":{(1080,1350),(1080,1080)},"carousel":{(1080,1350),(1080,1080)}}
 PALETTE={"#0A3678","#0072CE","#E30613","#FFFFFF"}
 def luminance(color):
     rgb=[int(color[i:i+2],16)/255 for i in (1,3,5)]
