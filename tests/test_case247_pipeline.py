@@ -75,3 +75,32 @@ def test_nine_slot_retry():
     assert len(result["slots"])==9
     assert result["publication_allowed"] is False
     assert all(r["status"]=="EXECUTED" for r in result["slots"])
+
+
+def test_operational_dry_dispatch(tmp_path,monkeypatch):
+    import datetime as dt
+    import socket
+    from PIL import Image
+    from case247_dry_schedule import operational_handlers,dispatch_day
+    def forbidden(*args,**kwargs):
+        pytest.fail("External network access attempted")
+    monkeypatch.setattr(socket.socket,"connect",forbidden)
+    monkeypatch.setattr(socket.socket,"connect_ex",forbidden)
+    monkeypatch.chdir(ROOT)
+    Image.new("RGB",(1080,1350),"white").save(tmp_path/"card.png")
+    asset={"file":"card.png","format":"static","url":"https://lasacraimmobiliare.it","whatsapp":"https://wa.me/393713708294","phone":"371 370 8294","town_id":"avigliana","source_town_id":"avigliana","text_boxes":[{"bounds":[100,100,800,80],"foreground":"#0A3678","background":"#FFFFFF"}]}
+    manifest=tmp_path/"manifest.json"
+    manifest.write_text(json.dumps({"assets":[asset]}))
+    weekly=tmp_path/"weekly.json"
+    weekly.write_text(json.dumps([{"kind":"organic_post","channel":"linkedin","title":"Dry test"}]))
+    receipt={"test_mode":True,"dry_run":True,"crm_written":False,"email_sent":False,"event_id":"test-event-123","test_marker":"[TEST_CASE247_IGNORE]"}
+    handlers=operational_handlers(tmp_path,manifest,weekly,receipt)
+    result=dispatch_day(dt.datetime(2026,12,22,tzinfo=dt.timezone.utc),handlers)
+    rows={r["task"]:r["result"] for r in result["slots"]}
+    assert len(rows)==9
+    assert all(r["publication_allowed"] is False for r in rows.values())
+    assert rows["qa"]["result"][0]["status"]=="PASS"
+    assert rows["multichannel_hitl"]["result"][0]["status"]=="SIMULATED"
+    assert rows["receipts_crm"]["result"]["sheets_writes"]==0
+    assert rows["receipts_crm"]["result"]["email_sent"] is False
+    assert rows["kpi"]["result"]==[]
