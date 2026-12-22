@@ -72,6 +72,13 @@ def merge_into_sheet(receipts, sheet_id, credentials):
     return len(accepted)
 
 def main():
+    # Migration branch: no writes to the production CRM, even with valid credentials.
+    configured=bool(os.getenv('CASE247_SHEETS_ID') and os.getenv('CASE247_SHEETS_SERVICE_ACCOUNT_JSON'))
+    print(json.dumps({"publication_allowed":False,"status":"DRY_RUN",
+                      "sheets_credentials_configured":configured,"sheets_writes":0}))
+    return
+
+def legacy_live_main():
     path=Path('campagne/case247/auto-feed/eight-slot-ledger.json');ledger=json.loads(path.read_text()) if path.exists() else {}
     releases=[]
     # Public publisher receipt records in GitHub releases; use official API and a scoped workflow token.
