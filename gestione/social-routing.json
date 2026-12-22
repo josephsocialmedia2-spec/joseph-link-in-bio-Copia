@@ -106,7 +106,8 @@
       "PAESE-COLLEGNO": "territorial",
       "PAESE-PIANEZZA": "territorial",
       "PAESE-BORGARO-TORINESE": "territorial",
-      "PAESE-VALGIOIE": "territorial"
+      "PAESE-VALGIOIE": "territorial",
+      "PAESE-BEINASCO": "territorial"
     },
     "internal_only": [
       "REGIA",
@@ -198,330 +199,464 @@
       "avigliana": {
         "landing_id": "PAESE-AVIGLIANA",
         "landing_url": "https://josephsocialmedia2-spec.github.io/joseph-link-in-bio-Copia/paesi/avigliana/",
-        "facebook_url": "",
-        "instagram_url": "",
-        "status": "DA_VERIFICARE",
-        "contents": "../campagne/case247/territorio/bozze.json"
+        "facebook_url": "https://www.facebook.com/1369886826218533",
+        "instagram_url": "https://www.instagram.com/caseinvenditavalledisusa/",
+        "status": "verified",
+        "contents": "../campagne/case247/territorio/bozze.json",
+        "facebook_id": "1369886826218533",
+        "instagram_id": "17841415827906266",
+        "publishing_enabled": false
       },
       "almese": {
         "landing_id": "PAESE-ALMESE",
         "landing_url": "https://josephsocialmedia2-spec.github.io/joseph-link-in-bio-Copia/paesi/almese/",
-        "facebook_url": "",
-        "instagram_url": "",
-        "status": "DA_VERIFICARE",
-        "contents": "../campagne/case247/territorio/bozze.json"
+        "facebook_url": "https://www.facebook.com/1382063551667161",
+        "instagram_url": "https://www.instagram.com/caseinvenditavalledisusa/",
+        "status": "verified",
+        "contents": "../campagne/case247/territorio/bozze.json",
+        "facebook_id": "1382063551667161",
+        "instagram_id": "17841415827906266",
+        "publishing_enabled": false
       },
       "rubiana": {
         "landing_id": "PAESE-RUBIANA",
         "landing_url": "https://josephsocialmedia2-spec.github.io/joseph-link-in-bio-Copia/paesi/rubiana/",
         "facebook_url": "",
-        "instagram_url": "",
-        "status": "DA_VERIFICARE",
-        "contents": "../campagne/case247/territorio/bozze.json"
+        "instagram_url": "https://www.instagram.com/caseinvenditavalledisusa/",
+        "status": "pending_creation",
+        "contents": "../campagne/case247/territorio/bozze.json",
+        "facebook_id": null,
+        "instagram_id": "17841415827906266",
+        "publishing_enabled": false
       },
       "villar-dora": {
         "landing_id": "PAESE-VILLAR-DORA",
         "landing_url": "https://josephsocialmedia2-spec.github.io/joseph-link-in-bio-Copia/paesi/villar-dora/",
-        "facebook_url": "",
-        "instagram_url": "",
-        "status": "DA_VERIFICARE",
-        "contents": "../campagne/case247/territorio/bozze.json"
+        "facebook_url": "https://www.facebook.com/1501277173066343",
+        "instagram_url": "https://www.instagram.com/caseinvenditavalledisusa/",
+        "status": "verified",
+        "contents": "../campagne/case247/territorio/bozze.json",
+        "facebook_id": "1501277173066343",
+        "instagram_id": "17841415827906266",
+        "publishing_enabled": false
       },
       "caprie": {
         "landing_id": "PAESE-CAPRIE",
         "landing_url": "https://josephsocialmedia2-spec.github.io/joseph-link-in-bio-Copia/paesi/caprie/",
         "facebook_url": "",
-        "instagram_url": "",
-        "status": "DA_VERIFICARE",
-        "contents": "../campagne/case247/territorio/bozze.json"
+        "instagram_url": "https://www.instagram.com/caseinvenditavalledisusa/",
+        "status": "pending_creation",
+        "contents": "../campagne/case247/territorio/bozze.json",
+        "facebook_id": null,
+        "instagram_id": "17841415827906266",
+        "publishing_enabled": false
       },
       "condove": {
         "landing_id": "PAESE-CONDOVE",
         "landing_url": "https://josephsocialmedia2-spec.github.io/joseph-link-in-bio-Copia/paesi/condove/",
         "facebook_url": "",
-        "instagram_url": "",
-        "status": "DA_VERIFICARE",
-        "contents": "../campagne/case247/territorio/bozze.json"
+        "instagram_url": "https://www.instagram.com/caseinvenditavalledisusa/",
+        "status": "pending_creation",
+        "contents": "../campagne/case247/territorio/bozze.json",
+        "facebook_id": null,
+        "instagram_id": "17841415827906266",
+        "publishing_enabled": false
       },
       "sant-ambrogio-di-torino": {
         "landing_id": "PAESE-SANT-AMBROGIO-DI-TORINO",
         "landing_url": "https://josephsocialmedia2-spec.github.io/joseph-link-in-bio-Copia/paesi/sant-ambrogio-di-torino/",
         "facebook_url": "",
-        "instagram_url": "",
-        "status": "DA_VERIFICARE",
-        "contents": "../campagne/case247/territorio/bozze.json"
+        "instagram_url": "https://www.instagram.com/caseinvenditavalledisusa/",
+        "status": "pending_creation",
+        "contents": "../campagne/case247/territorio/bozze.json",
+        "facebook_id": null,
+        "instagram_id": "17841415827906266",
+        "publishing_enabled": false
       },
       "chiusa-di-san-michele": {
         "landing_id": "PAESE-CHIUSA-DI-SAN-MICHELE",
         "landing_url": "https://josephsocialmedia2-spec.github.io/joseph-link-in-bio-Copia/paesi/chiusa-di-san-michele/",
         "facebook_url": "",
-        "instagram_url": "",
-        "status": "DA_VERIFICARE",
-        "contents": "../campagne/case247/territorio/bozze.json"
+        "instagram_url": "https://www.instagram.com/caseinvenditavalledisusa/",
+        "status": "pending_creation",
+        "contents": "../campagne/case247/territorio/bozze.json",
+        "facebook_id": null,
+        "instagram_id": "17841415827906266",
+        "publishing_enabled": false
       },
       "vaie": {
         "landing_id": "PAESE-VAIE",
         "landing_url": "https://josephsocialmedia2-spec.github.io/joseph-link-in-bio-Copia/paesi/vaie/",
         "facebook_url": "",
-        "instagram_url": "",
-        "status": "DA_VERIFICARE",
-        "contents": "../campagne/case247/territorio/bozze.json"
+        "instagram_url": "https://www.instagram.com/caseinvenditavalledisusa/",
+        "status": "pending_creation",
+        "contents": "../campagne/case247/territorio/bozze.json",
+        "facebook_id": null,
+        "instagram_id": "17841415827906266",
+        "publishing_enabled": false
       },
       "san-didero": {
         "landing_id": "PAESE-SAN-DIDERO",
         "landing_url": "https://josephsocialmedia2-spec.github.io/joseph-link-in-bio-Copia/paesi/san-didero/",
         "facebook_url": "",
-        "instagram_url": "",
-        "status": "DA_VERIFICARE",
-        "contents": "../campagne/case247/territorio/bozze.json"
+        "instagram_url": "https://www.instagram.com/caseinvenditavalledisusa/",
+        "status": "pending_creation",
+        "contents": "../campagne/case247/territorio/bozze.json",
+        "facebook_id": null,
+        "instagram_id": "17841415827906266",
+        "publishing_enabled": false
       },
       "borgone-susa": {
         "landing_id": "PAESE-BORGONE-SUSA",
         "landing_url": "https://josephsocialmedia2-spec.github.io/joseph-link-in-bio-Copia/paesi/borgone-susa/",
         "facebook_url": "",
-        "instagram_url": "",
-        "status": "DA_VERIFICARE",
-        "contents": "../campagne/case247/territorio/bozze.json"
+        "instagram_url": "https://www.instagram.com/caseinvenditavalledisusa/",
+        "status": "pending_creation",
+        "contents": "../campagne/case247/territorio/bozze.json",
+        "facebook_id": null,
+        "instagram_id": "17841415827906266",
+        "publishing_enabled": false
       },
       "bussoleno": {
         "landing_id": "PAESE-BUSSOLENO",
         "landing_url": "https://josephsocialmedia2-spec.github.io/joseph-link-in-bio-Copia/paesi/bussoleno/",
         "facebook_url": "",
-        "instagram_url": "",
-        "status": "DA_VERIFICARE",
-        "contents": "../campagne/case247/territorio/bozze.json"
+        "instagram_url": "https://www.instagram.com/caseinvenditavalledisusa/",
+        "status": "pending_creation",
+        "contents": "../campagne/case247/territorio/bozze.json",
+        "facebook_id": null,
+        "instagram_id": "17841415827906266",
+        "publishing_enabled": false
       },
       "chianocco": {
         "landing_id": "PAESE-CHIANOCCO",
         "landing_url": "https://josephsocialmedia2-spec.github.io/joseph-link-in-bio-Copia/paesi/chianocco/",
         "facebook_url": "",
-        "instagram_url": "",
-        "status": "DA_VERIFICARE",
-        "contents": "../campagne/case247/territorio/bozze.json"
+        "instagram_url": "https://www.instagram.com/caseinvenditavalledisusa/",
+        "status": "pending_creation",
+        "contents": "../campagne/case247/territorio/bozze.json",
+        "facebook_id": null,
+        "instagram_id": "17841415827906266",
+        "publishing_enabled": false
       },
       "susa": {
         "landing_id": "PAESE-SUSA",
         "landing_url": "https://josephsocialmedia2-spec.github.io/joseph-link-in-bio-Copia/paesi/susa/",
         "facebook_url": "",
-        "instagram_url": "",
-        "status": "DA_VERIFICARE",
-        "contents": "../campagne/case247/territorio/bozze.json"
+        "instagram_url": "https://www.instagram.com/caseinvenditavalledisusa/",
+        "status": "pending_creation",
+        "contents": "../campagne/case247/territorio/bozze.json",
+        "facebook_id": null,
+        "instagram_id": "17841415827906266",
+        "publishing_enabled": false
       },
       "mompantero": {
         "landing_id": "PAESE-MOMPANTERO",
         "landing_url": "https://josephsocialmedia2-spec.github.io/joseph-link-in-bio-Copia/paesi/mompantero/",
         "facebook_url": "",
-        "instagram_url": "",
-        "status": "DA_VERIFICARE",
-        "contents": "../campagne/case247/territorio/bozze.json"
+        "instagram_url": "https://www.instagram.com/caseinvenditavalledisusa/",
+        "status": "pending_creation",
+        "contents": "../campagne/case247/territorio/bozze.json",
+        "facebook_id": null,
+        "instagram_id": "17841415827906266",
+        "publishing_enabled": false
       },
       "san-giorio-di-susa": {
         "landing_id": "PAESE-SAN-GIORIO-DI-SUSA",
         "landing_url": "https://josephsocialmedia2-spec.github.io/joseph-link-in-bio-Copia/paesi/san-giorio-di-susa/",
         "facebook_url": "",
-        "instagram_url": "",
-        "status": "DA_VERIFICARE",
-        "contents": "../campagne/case247/territorio/bozze.json"
+        "instagram_url": "https://www.instagram.com/caseinvenditavalledisusa/",
+        "status": "pending_creation",
+        "contents": "../campagne/case247/territorio/bozze.json",
+        "facebook_id": null,
+        "instagram_id": "17841415827906266",
+        "publishing_enabled": false
       },
       "villar-focchiardo": {
         "landing_id": "PAESE-VILLAR-FOCCHIARDO",
         "landing_url": "https://josephsocialmedia2-spec.github.io/joseph-link-in-bio-Copia/paesi/villar-focchiardo/",
         "facebook_url": "",
-        "instagram_url": "",
-        "status": "DA_VERIFICARE",
-        "contents": "../campagne/case247/territorio/bozze.json"
+        "instagram_url": "https://www.instagram.com/caseinvenditavalledisusa/",
+        "status": "pending_creation",
+        "contents": "../campagne/case247/territorio/bozze.json",
+        "facebook_id": null,
+        "instagram_id": "17841415827906266",
+        "publishing_enabled": false
       },
       "venaus": {
         "landing_id": "PAESE-VENAUS",
         "landing_url": "https://josephsocialmedia2-spec.github.io/joseph-link-in-bio-Copia/paesi/venaus/",
         "facebook_url": "",
-        "instagram_url": "",
-        "status": "DA_VERIFICARE",
-        "contents": "../campagne/case247/territorio/bozze.json"
+        "instagram_url": "https://www.instagram.com/caseinvenditavalledisusa/",
+        "status": "pending_creation",
+        "contents": "../campagne/case247/territorio/bozze.json",
+        "facebook_id": null,
+        "instagram_id": "17841415827906266",
+        "publishing_enabled": false
       },
       "giaglione": {
         "landing_id": "PAESE-GIAGLIONE",
         "landing_url": "https://josephsocialmedia2-spec.github.io/joseph-link-in-bio-Copia/paesi/giaglione/",
         "facebook_url": "",
-        "instagram_url": "",
-        "status": "DA_VERIFICARE",
-        "contents": "../campagne/case247/territorio/bozze.json"
+        "instagram_url": "https://www.instagram.com/caseinvenditavalledisusa/",
+        "status": "pending_creation",
+        "contents": "../campagne/case247/territorio/bozze.json",
+        "facebook_id": null,
+        "instagram_id": "17841415827906266",
+        "publishing_enabled": false
       },
       "gravere": {
         "landing_id": "PAESE-GRAVERE",
         "landing_url": "https://josephsocialmedia2-spec.github.io/joseph-link-in-bio-Copia/paesi/gravere/",
         "facebook_url": "",
-        "instagram_url": "",
-        "status": "DA_VERIFICARE",
-        "contents": "../campagne/case247/territorio/bozze.json"
+        "instagram_url": "https://www.instagram.com/caseinvenditavalledisusa/",
+        "status": "pending_creation",
+        "contents": "../campagne/case247/territorio/bozze.json",
+        "facebook_id": null,
+        "instagram_id": "17841415827906266",
+        "publishing_enabled": false
       },
       "exilles": {
         "landing_id": "PAESE-EXILLES",
         "landing_url": "https://josephsocialmedia2-spec.github.io/joseph-link-in-bio-Copia/paesi/exilles/",
         "facebook_url": "",
-        "instagram_url": "",
-        "status": "DA_VERIFICARE",
-        "contents": "../campagne/case247/territorio/bozze.json"
+        "instagram_url": "https://www.instagram.com/caseinvenditavalledisusa/",
+        "status": "pending_creation",
+        "contents": "../campagne/case247/territorio/bozze.json",
+        "facebook_id": null,
+        "instagram_id": "17841415827906266",
+        "publishing_enabled": false
       },
       "salbertrand": {
         "landing_id": "PAESE-SALBERTRAND",
         "landing_url": "https://josephsocialmedia2-spec.github.io/joseph-link-in-bio-Copia/paesi/salbertrand/",
         "facebook_url": "",
-        "instagram_url": "",
-        "status": "DA_VERIFICARE",
-        "contents": "../campagne/case247/territorio/bozze.json"
+        "instagram_url": "https://www.instagram.com/caseinvenditavalledisusa/",
+        "status": "pending_creation",
+        "contents": "../campagne/case247/territorio/bozze.json",
+        "facebook_id": null,
+        "instagram_id": "17841415827906266",
+        "publishing_enabled": false
       },
       "oulx": {
         "landing_id": "PAESE-OULX",
         "landing_url": "https://josephsocialmedia2-spec.github.io/joseph-link-in-bio-Copia/paesi/oulx/",
         "facebook_url": "",
-        "instagram_url": "",
-        "status": "DA_VERIFICARE",
-        "contents": "../campagne/case247/territorio/bozze.json"
+        "instagram_url": "https://www.instagram.com/caseinvenditavalledisusa/",
+        "status": "pending_creation",
+        "contents": "../campagne/case247/territorio/bozze.json",
+        "facebook_id": null,
+        "instagram_id": "17841415827906266",
+        "publishing_enabled": false
       },
       "sauze-d-oulx": {
         "landing_id": "PAESE-SAUZE-D-OULX",
         "landing_url": "https://josephsocialmedia2-spec.github.io/joseph-link-in-bio-Copia/paesi/sauze-d-oulx/",
         "facebook_url": "",
-        "instagram_url": "",
-        "status": "DA_VERIFICARE",
-        "contents": "../campagne/case247/territorio/bozze.json"
+        "instagram_url": "https://www.instagram.com/caseinvenditavalledisusa/",
+        "status": "pending_creation",
+        "contents": "../campagne/case247/territorio/bozze.json",
+        "facebook_id": null,
+        "instagram_id": "17841415827906266",
+        "publishing_enabled": false
       },
       "cesana-torinese": {
         "landing_id": "PAESE-CESANA-TORINESE",
         "landing_url": "https://josephsocialmedia2-spec.github.io/joseph-link-in-bio-Copia/paesi/cesana-torinese/",
         "facebook_url": "",
-        "instagram_url": "",
-        "status": "DA_VERIFICARE",
-        "contents": "../campagne/case247/territorio/bozze.json"
+        "instagram_url": "https://www.instagram.com/caseinvenditavalledisusa/",
+        "status": "pending_creation",
+        "contents": "../campagne/case247/territorio/bozze.json",
+        "facebook_id": null,
+        "instagram_id": "17841415827906266",
+        "publishing_enabled": false
       },
       "claviere": {
         "landing_id": "PAESE-CLAVIERE",
         "landing_url": "https://josephsocialmedia2-spec.github.io/joseph-link-in-bio-Copia/paesi/claviere/",
         "facebook_url": "",
-        "instagram_url": "",
-        "status": "DA_VERIFICARE",
-        "contents": "../campagne/case247/territorio/bozze.json"
+        "instagram_url": "https://www.instagram.com/caseinvenditavalledisusa/",
+        "status": "pending_creation",
+        "contents": "../campagne/case247/territorio/bozze.json",
+        "facebook_id": null,
+        "instagram_id": "17841415827906266",
+        "publishing_enabled": false
       },
       "novalesa": {
         "landing_id": "PAESE-NOVALESA",
         "landing_url": "https://josephsocialmedia2-spec.github.io/joseph-link-in-bio-Copia/paesi/novalesa/",
         "facebook_url": "",
-        "instagram_url": "",
-        "status": "DA_VERIFICARE",
-        "contents": "../campagne/case247/territorio/bozze.json"
+        "instagram_url": "https://www.instagram.com/caseinvenditavalledisusa/",
+        "status": "pending_creation",
+        "contents": "../campagne/case247/territorio/bozze.json",
+        "facebook_id": null,
+        "instagram_id": "17841415827906266",
+        "publishing_enabled": false
       },
       "moncenisio": {
         "landing_id": "PAESE-MONCENISIO",
         "landing_url": "https://josephsocialmedia2-spec.github.io/joseph-link-in-bio-Copia/paesi/moncenisio/",
         "facebook_url": "",
-        "instagram_url": "",
-        "status": "DA_VERIFICARE",
-        "contents": "../campagne/case247/territorio/bozze.json"
+        "instagram_url": "https://www.instagram.com/caseinvenditavalledisusa/",
+        "status": "pending_creation",
+        "contents": "../campagne/case247/territorio/bozze.json",
+        "facebook_id": null,
+        "instagram_id": "17841415827906266",
+        "publishing_enabled": false
       },
       "pragelato": {
         "landing_id": "PAESE-PRAGELATO",
         "landing_url": "https://josephsocialmedia2-spec.github.io/joseph-link-in-bio-Copia/paesi/pragelato/",
         "facebook_url": "",
-        "instagram_url": "",
-        "status": "DA_VERIFICARE",
-        "contents": "../campagne/case247/territorio/bozze.json"
+        "instagram_url": "https://www.instagram.com/caseinvenditavalledisusa/",
+        "status": "pending_creation",
+        "contents": "../campagne/case247/territorio/bozze.json",
+        "facebook_id": null,
+        "instagram_id": "17841415827906266",
+        "publishing_enabled": false
       },
       "bardonecchia": {
         "landing_id": "PAESE-BARDONECCHIA",
         "landing_url": "https://josephsocialmedia2-spec.github.io/joseph-link-in-bio-Copia/paesi/bardonecchia/",
         "facebook_url": "",
-        "instagram_url": "",
-        "status": "DA_VERIFICARE",
-        "contents": "../campagne/case247/territorio/bozze.json"
+        "instagram_url": "https://www.instagram.com/caseinvenditavalledisusa/",
+        "status": "pending_creation",
+        "contents": "../campagne/case247/territorio/bozze.json",
+        "facebook_id": null,
+        "instagram_id": "17841415827906266",
+        "publishing_enabled": false
       },
       "chiomonte": {
         "landing_id": "PAESE-CHIOMONTE",
         "landing_url": "https://josephsocialmedia2-spec.github.io/joseph-link-in-bio-Copia/paesi/chiomonte/",
         "facebook_url": "",
-        "instagram_url": "",
-        "status": "DA_VERIFICARE",
-        "contents": "../campagne/case247/territorio/bozze.json"
+        "instagram_url": "https://www.instagram.com/caseinvenditavalledisusa/",
+        "status": "pending_creation",
+        "contents": "../campagne/case247/territorio/bozze.json",
+        "facebook_id": null,
+        "instagram_id": "17841415827906266",
+        "publishing_enabled": false
       },
       "sant-antonino-di-susa": {
         "landing_id": "PAESE-SANT-ANTONINO-DI-SUSA",
         "landing_url": "https://josephsocialmedia2-spec.github.io/joseph-link-in-bio-Copia/paesi/sant-antonino-di-susa/",
         "facebook_url": "",
-        "instagram_url": "",
-        "status": "DA_VERIFICARE",
-        "contents": "../campagne/case247/territorio/bozze.json"
+        "instagram_url": "https://www.instagram.com/caseinvenditavalledisusa/",
+        "status": "pending_creation",
+        "contents": "../campagne/case247/territorio/bozze.json",
+        "facebook_id": null,
+        "instagram_id": "17841415827906266",
+        "publishing_enabled": false
       },
       "rivoli": {
         "landing_id": "PAESE-RIVOLI",
         "landing_url": "https://josephsocialmedia2-spec.github.io/joseph-link-in-bio-Copia/paesi/rivoli/",
         "facebook_url": "",
-        "instagram_url": "",
-        "status": "DA_VERIFICARE",
-        "contents": "../campagne/case247/territorio/bozze.json"
+        "instagram_url": "https://www.instagram.com/caseinvenditavalledisusa/",
+        "status": "pending_creation",
+        "contents": "../campagne/case247/territorio/bozze.json",
+        "facebook_id": null,
+        "instagram_id": "17841415827906266",
+        "publishing_enabled": false
       },
       "giaveno": {
         "landing_id": "PAESE-GIAVENO",
         "landing_url": "https://josephsocialmedia2-spec.github.io/joseph-link-in-bio-Copia/paesi/giaveno/",
         "facebook_url": "",
-        "instagram_url": "",
-        "status": "DA_VERIFICARE",
-        "contents": "../campagne/case247/territorio/bozze.json"
+        "instagram_url": "https://www.instagram.com/caseinvenditavalledisusa/",
+        "status": "pending_creation",
+        "contents": "../campagne/case247/territorio/bozze.json",
+        "facebook_id": null,
+        "instagram_id": "17841415827906266",
+        "publishing_enabled": false
       },
       "grugliasco": {
         "landing_id": "PAESE-GRUGLIASCO",
         "landing_url": "https://josephsocialmedia2-spec.github.io/joseph-link-in-bio-Copia/paesi/grugliasco/",
         "facebook_url": "",
-        "instagram_url": "",
-        "status": "DA_VERIFICARE",
-        "contents": "../campagne/case247/territorio/bozze.json"
+        "instagram_url": "https://www.instagram.com/caseinvenditavalledisusa/",
+        "status": "pending_creation",
+        "contents": "../campagne/case247/territorio/bozze.json",
+        "facebook_id": null,
+        "instagram_id": "17841415827906266",
+        "publishing_enabled": false
       },
       "torino": {
         "landing_id": "PAESE-TORINO",
         "landing_url": "https://josephsocialmedia2-spec.github.io/joseph-link-in-bio-Copia/paesi/torino/",
         "facebook_url": "",
-        "instagram_url": "",
-        "status": "DA_VERIFICARE",
-        "contents": "../campagne/case247/territorio/bozze.json"
+        "instagram_url": "https://www.instagram.com/caseinvenditavalledisusa/",
+        "status": "pending_creation",
+        "contents": "../campagne/case247/territorio/bozze.json",
+        "facebook_id": null,
+        "instagram_id": "17841415827906266",
+        "publishing_enabled": false
       },
       "moncalieri": {
         "landing_id": "PAESE-MONCALIERI",
         "landing_url": "https://josephsocialmedia2-spec.github.io/joseph-link-in-bio-Copia/paesi/moncalieri/",
         "facebook_url": "",
-        "instagram_url": "",
-        "status": "DA_VERIFICARE",
-        "contents": "../campagne/case247/territorio/bozze.json"
+        "instagram_url": "https://www.instagram.com/caseinvenditavalledisusa/",
+        "status": "pending_creation",
+        "contents": "../campagne/case247/territorio/bozze.json",
+        "facebook_id": null,
+        "instagram_id": "17841415827906266",
+        "publishing_enabled": false
       },
       "collegno": {
         "landing_id": "PAESE-COLLEGNO",
         "landing_url": "https://josephsocialmedia2-spec.github.io/joseph-link-in-bio-Copia/paesi/collegno/",
         "facebook_url": "",
-        "instagram_url": "",
-        "status": "DA_VERIFICARE",
-        "contents": "../campagne/case247/territorio/bozze.json"
+        "instagram_url": "https://www.instagram.com/caseinvenditavalledisusa/",
+        "status": "pending_creation",
+        "contents": "../campagne/case247/territorio/bozze.json",
+        "facebook_id": null,
+        "instagram_id": "17841415827906266",
+        "publishing_enabled": false
       },
       "pianezza": {
         "landing_id": "PAESE-PIANEZZA",
         "landing_url": "https://josephsocialmedia2-spec.github.io/joseph-link-in-bio-Copia/paesi/pianezza/",
         "facebook_url": "",
-        "instagram_url": "",
-        "status": "DA_VERIFICARE",
-        "contents": "../campagne/case247/territorio/bozze.json"
+        "instagram_url": "https://www.instagram.com/caseinvenditavalledisusa/",
+        "status": "pending_creation",
+        "contents": "../campagne/case247/territorio/bozze.json",
+        "facebook_id": null,
+        "instagram_id": "17841415827906266",
+        "publishing_enabled": false
       },
       "borgaro-torinese": {
         "landing_id": "PAESE-BORGARO-TORINESE",
         "landing_url": "https://josephsocialmedia2-spec.github.io/joseph-link-in-bio-Copia/paesi/borgaro-torinese/",
         "facebook_url": "",
-        "instagram_url": "",
-        "status": "DA_VERIFICARE",
-        "contents": "../campagne/case247/territorio/bozze.json"
+        "instagram_url": "https://www.instagram.com/caseinvenditavalledisusa/",
+        "status": "pending_creation",
+        "contents": "../campagne/case247/territorio/bozze.json",
+        "facebook_id": null,
+        "instagram_id": "17841415827906266",
+        "publishing_enabled": false
       },
       "valgioie": {
         "landing_id": "PAESE-VALGIOIE",
         "landing_url": "https://josephsocialmedia2-spec.github.io/joseph-link-in-bio-Copia/paesi/valgioie/",
         "facebook_url": "",
-        "instagram_url": "",
-        "status": "DA_VERIFICARE",
-        "contents": "../campagne/case247/territorio/bozze.json"
+        "instagram_url": "https://www.instagram.com/caseinvenditavalledisusa/",
+        "status": "pending_creation",
+        "contents": "../campagne/case247/territorio/bozze.json",
+        "facebook_id": null,
+        "instagram_id": "17841415827906266",
+        "publishing_enabled": false
+      },
+      "beinasco": {
+        "landing_id": "PAESE-BEINASCO",
+        "landing_url": "https://josephsocialmedia2-spec.github.io/joseph-link-in-bio-Copia/paesi/beinasco/",
+        "contents": "../campagne/case247/territorio/bozze.json",
+        "facebook_url": "",
+        "facebook_id": null,
+        "instagram_url": "https://www.instagram.com/caseinvenditavalledisusa/",
+        "instagram_id": "17841415827906266",
+        "status": "pending_creation",
+        "publishing_enabled": false
       }
     },
     "registry": "config/case247-territorial-social-setup.json",
