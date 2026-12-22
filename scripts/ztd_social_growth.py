@@ -4,7 +4,6 @@ from pathlib import Path
 from zoneinfo import ZoneInfo
 from urllib.parse import urlencode
 import case247_cloud as c
-import case247_b2b_publish as old
 CFG=Path('config/ztd-social-growth.json')
 OUT='gestione/ztd/social-growth/metrics.json'
 def measure(d,token):
@@ -52,6 +51,7 @@ def weekly_tasks(path):
     return out
 
 def main():
+    import case247_b2b_publish as old
     c.need(os.getenv('GITHUB_ACTIONS')=='true' and os.getenv('GITHUB_REPOSITORY')==c.REPO and os.getenv('GITHUB_REF')=='refs/heads/case247/migration-dry-run-20261222','CLOUD_ONLY')
     cfg=json.loads(CFG.read_text())
     channels=cfg['channels']
