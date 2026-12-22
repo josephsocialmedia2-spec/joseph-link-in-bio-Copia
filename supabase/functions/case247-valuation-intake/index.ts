@@ -28,7 +28,7 @@ Deno.serve(async(req)=>{
  const duplicate=seen.has(fingerprint)||seen.has(eventHash);
  seen.set(fingerprint,now+900000);seen.set(eventHash,now+900000);
  return reply(duplicate?200:201,{ok:true,duplicate,event_id:event,test_mode:true,dry_run:true,publication_allowed:false,crm_written:false,email_sent:false,
- lead_preview:{external_event_key:event,page_source_path:"/valutazione/",campaign_key:text(p.utm_campaign||p.campaign,120),inquiry_type:"VALUATION",stated_intent:"Richiesta analisi comparativa",preferred_channel:"email",sell_timeline:text(p.timeline,80),stage:"NEW",marketing_consent_inferred:false},
+ lead_preview:{id:null,organization_id:null,contact_id:null,property_id:null,created_at:null,updated_at:null,external_event_key:event,page_source_path:"/valutazione/",campaign_key:text(p.utm_campaign||p.campaign,120),inquiry_type:"VALUATION",stated_intent:"Richiesta analisi comparativa",preferred_channel:"email",sell_timeline:text(p.timeline,80),stage:"NEW",marketing_consent_inferred:false},
  owner_reply:"Gentile Cliente, La ringraziamo per la Sua richiesta. Predisporremo un'analisi comparativa basata su dati verificabili. Cordiali saluti, Immobiliare La Sacra — Joseph Malafronte e Geom. Christian Raimondi, tel. 371 370 8294.",
  internal_notification:"[TEST_CASE247_IGNORE] Richiesta valutazione simulata; nessun invio esterno."});
 });
