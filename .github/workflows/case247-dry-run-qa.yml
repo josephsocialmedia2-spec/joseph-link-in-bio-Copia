@@ -33,11 +33,21 @@ jobs:
         run: |
           mkdir -p evidence
           python -m pytest -v tests/test_case247_pipeline.py --junitxml=evidence/pytest.xml
+      - uses: denoland/setup-deno@v2
+        if: always()
+        with:
+          deno-version: v2.x
+      - name: E2E isolated Edge HTTP
+        if: always()
+        run: python scripts/case247_phase4_e2e.py
+      - name: Real listing previews and QA
+        if: always()
+        run: python scripts/case247_phase4_previews.py
       - name: Record outstanding integration gates
         if: always()
         run: |
           mkdir -p evidence
-          printf '%s\n' '{"publication_allowed":false,"e2e":"NOT_RUN","creative_preview":"NOT_RUN","reason":"isolated endpoint and renderer integration require verification"}' > evidence/integration-status.json
+          printf '%s\n' '{"publication_allowed":false,"production_persistence":"NOT_RUN","sheets_sync":"NOT_RUN","reason":"local HTTP and preview evidence do not certify production"}' > evidence/integration-status.json
       - uses: actions/upload-artifact@v4
         if: always()
         with:
