@@ -1,0 +1,28 @@
+name: CASE247 migration dry run
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: case247-migration-dry-run
+  cancel-in-progress: false
+jobs:
+  plan:
+    if: github.ref == 'refs/heads/case247/migration-dry-run-20261222'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      PUBLICATION_ALLOWED: 'false'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: |
+          python scripts/case247_dry_schedule.py > schedule.json
+          python -m compileall -q scripts/case247_qa_gate.py scripts/case247_valuation_sync.py scripts/case247_reel_approved.py scripts/case247_territorial_publisher.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: case247-dry-schedule
+          path: schedule.json
+          retention-days: 7
