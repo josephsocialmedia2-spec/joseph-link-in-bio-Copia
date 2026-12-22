@@ -9,16 +9,21 @@
       "kind": "marketing_immobiliare",
       "profiles": {
         "facebook": {
-          "url": "https://www.facebook.com/profile.php?id=61596180383970",
-          "status": "URL_CENTRALE_FORNITO_DALL_UTENTE"
+          "url": "https://www.facebook.com/JosephPromoCase/",
+          "status": "verified",
+          "provider_id": "1402024242991896",
+          "publishing_enabled": false
         },
         "instagram": {
-          "url": "https://www.instagram.com/caseinpubblicita/",
-          "status": "HANDLE_RILEVATO_IN_METRICOOL"
+          "url": "https://www.instagram.com/caseinvenditavalledisusa/",
+          "status": "verified",
+          "provider_id": "17841415827906266",
+          "publishing_enabled": false
         },
         "linkedin": {
-          "url": "https://www.linkedin.com/in/josephmalafronte/",
-          "status": "PROFILO_PERSONALE_DICHIARATO_NON_VERIFICATO"
+          "url": "https://www.linkedin.com/in/joseph-malafronte-340201445/",
+          "status": "HITL",
+          "publishing_enabled": false
         }
       },
       "goal": "Visibilità degli immobili La Sacra e richieste immobiliari dal territorio"
@@ -30,16 +35,21 @@
       "kind": "marketing_immobiliare",
       "profiles": {
         "facebook": {
-          "url": "https://www.facebook.com/profile.php?id=61596180383970",
-          "status": "URL_CENTRALE_FORNITO_DALL_UTENTE"
+          "url": "https://www.facebook.com/JosephPromoCase/",
+          "status": "verified",
+          "provider_id": "1402024242991896",
+          "publishing_enabled": false
         },
         "instagram": {
-          "url": "https://www.instagram.com/caseinpubblicita/",
-          "status": "HANDLE_RILEVATO_IN_METRICOOL"
+          "url": "https://www.instagram.com/caseinvenditavalledisusa/",
+          "status": "verified",
+          "provider_id": "17841415827906266",
+          "publishing_enabled": false
         },
         "linkedin": {
-          "url": "https://www.linkedin.com/in/josephmalafronte/",
-          "status": "PROFILO_PERSONALE_CONDIVISO_NON_VERIFICATO"
+          "url": "https://www.linkedin.com/in/joseph-malafronte-340201445/",
+          "status": "HITL",
+          "publishing_enabled": false
         }
       },
       "goal": "Visibilità degli immobili La Sacra e richieste immobiliari dal territorio"
@@ -513,6 +523,26 @@
         "status": "DA_VERIFICARE",
         "contents": "../campagne/case247/territorio/bozze.json"
       }
+    },
+    "registry": "config/case247-territorial-social-setup.json",
+    "publication_allowed": false
+  },
+  "publication_allowed": false,
+  "secondary_channels": {
+    "tiktok": {
+      "url": "https://www.tiktok.com/@caseibiosi6",
+      "mode": "HITL"
+    },
+    "linkedin": {
+      "url": "https://www.linkedin.com/in/joseph-malafronte-340201445/",
+      "mode": "HITL"
+    },
+    "youtube": {
+      "url": null,
+      "mode": "HITL"
+    },
+    "facebook_groups": {
+      "mode": "HITL"
     }
   }
 }
