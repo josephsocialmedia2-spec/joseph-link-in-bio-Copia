@@ -1,6 +1,19 @@
 """Branch-only planner; no network writes or publication."""
 import datetime as dt
 import json
+import time
+
+def execute_slot(slot, handlers, *, sleep=time.sleep):
+    if slot not in SLOTS.values() or slot not in handlers:
+        raise ValueError('UNREGISTERED_SLOT')
+    for attempt in range(4):
+        try:
+            return handlers[slot]()
+        except (TimeoutError, ConnectionError):
+            if attempt == 3:
+                raise
+            sleep(2 ** attempt)
+
 from zoneinfo import ZoneInfo
 SLOTS={"03:00":"meta_inventory","04:00":"creative","06:00":"qa","07:00":"benchmark","09:30":"groups_hitl","12:00":"receipts_crm","16:30":"multichannel_hitl","21:00":"health","23:00":"kpi"}
 def plan(now):
