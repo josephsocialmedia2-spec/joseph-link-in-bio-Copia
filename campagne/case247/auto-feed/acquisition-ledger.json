@@ -1023,15 +1023,17 @@
       "original_sha256": "e11d94934334d944d26a4a5410098b01b6eb9c385e92b7dc5b32379d38b47d85",
       "rows": {
         "1402024242991896": {
-          "stato": "DA_VERIFICARE",
+          "stato": "PUBBLICATO",
           "id": "1402024242991896",
           "network": "facebook",
           "intent_at": "2026-12-22T21:00:43.331532+00:00",
           "intent_run_id": "51168531856",
-          "post_id": "1402024242991896_122121536775539346"
+          "post_id": "1402024242991896_122121536775539346",
+          "permalink": "https://www.facebook.com/122095104621539346/posts/122121536775539346",
+          "errore": null
         }
       }
     }
   },
-  "checked_at_utc": "2026-12-22T21:00:48.892322+00:00"
+  "checked_at_utc": "2026-12-22T21:00:50.286517+00:00"
 }
