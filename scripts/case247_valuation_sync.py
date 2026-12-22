@@ -6,6 +6,26 @@ import os
 import sqlite3
 from pathlib import Path
 
+def verify_sheets_connection():
+    """Authenticate against the existing CRM with a read-only OAuth scope."""
+    from google.oauth2.service_account import Credentials
+    from google.auth.transport.requests import AuthorizedSession
+    import re
+    sid=os.environ["CASE247_SHEETS_ID"]
+    if not re.fullmatch(r"[A-Za-z0-9_-]{20,}",sid):
+        raise ValueError("INVALID_SHEET_ID")
+    credentials=Credentials.from_service_account_info(
+        json.loads(os.environ["CASE247_SHEETS_SERVICE_ACCOUNT_JSON"]),
+        scopes=["https://www.googleapis.com/auth/spreadsheets.readonly"])
+    with AuthorizedSession(credentials) as session:
+        response=session.get("https://sheets.googleapis.com/v4/spreadsheets/"+sid,
+            params={"fields":"sheets(properties(title))"},timeout=30)
+        response.raise_for_status()
+        tabs={s["properties"]["title"] for s in response.json()["sheets"]}
+        if not {"Rubrica","Farming","Passaparola","CASE247_Operazioni"}<=tabs:
+            raise RuntimeError("ORIGINAL_CRM_SCHEMA_MISMATCH")
+    return {"connection":"VERIFIED_READ_ONLY","sheets_writes":0,"publication_allowed":False}
+
 def sync_preview(payload, ledger):
     if payload.get("test_mode") is not True or payload.get("dry_run") is not True:
         raise ValueError("TEST_ONLY")
@@ -28,5 +48,8 @@ if __name__=="__main__":
     p=argparse.ArgumentParser()
     p.add_argument("receipt",type=Path)
     p.add_argument("--ledger",type=Path,required=True)
+    p.add_argument("--verify-sheets",action="store_true")
     a=p.parse_args()
-    print(json.dumps(sync_preview(json.loads(a.receipt.read_text(encoding="utf-8")),a.ledger)))
+    result=sync_preview(json.loads(a.receipt.read_text(encoding="utf-8")),a.ledger)
+    if a.verify_sheets:result.update(verify_sheets_connection())
+    print(json.dumps(result))
