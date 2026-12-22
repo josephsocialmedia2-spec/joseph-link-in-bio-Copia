@@ -142,6 +142,7 @@ def main():
     products=list(inventory()); priority=re.compile(r'avigliana|almese|condove|susa|sant.ambrogio',re.I)
     products.sort(key=lambda p:(not bool(re.search(r'\b(vill[ae]|villett[ae]|bifamiliare|casa indipendente)\b',p['title'],re.I)),not bool(priority.search(p['title']))))
     records=[]
+    assets=[]
     for p in products:
         if len(records)>=3:break
         try:
@@ -174,6 +175,13 @@ def main():
             dest=out/('REEL_%02d.mp4'%(len(records)+1));print('Rendering',p['title'],flush=True)
             with tempfile.TemporaryDirectory() as d:render(ff,frames,dest,Path(d),audio)
             records.append({'file':dest.name,'immobile':p['title'],'url':BASE+'/products/'+p['handle'],'foto':urls,'musica':audio.name,'caratteristiche':facts,'prezzo':price,'stato':'BOZZA: verifica visiva scritte VENDUTO e disponibilita'})
+            for file in [dest,*sorted(out.glob(stem+'_*.jpg'))]:
+                kind='reel' if file==dest else 'carousel' if '_carousel_' in file.name else 'story' if '_story' in file.name else 'static'
+                assets.append({'file':file.name,'format':kind,'url':BASE+'/products/'+p['handle'],
+                               'whatsapp':'https://wa.me/393713708294','phone':'371 370 8294',
+                               'town_id':None,'source_town_id':None,'text_boxes':[],
+                               'publication_allowed':False,'review_required':True})
+            (out/'asset-manifest.json').write_text(json.dumps({'publication_allowed':False,'assets':assets},indent=2),encoding='utf-8')
             (out/'FONTI.json').write_text(json.dumps(records,ensure_ascii=False,indent=2),encoding='utf-8')
         except Exception as e:print('Immobile saltato:',e,flush=True)
     print('Reel prodotti:',len(records),'su 3. Nessuna pubblicazione.',flush=True)
