@@ -148,59 +148,16 @@ Deno.serve(async(req:Request)=>{
   if(!(await authorized(req)))return json(401,{error:"BROKER_AUTH_FAILED"});
   if(!env("SUPABASE_URL")||!env("SUPABASE_SERVICE_ROLE_KEY"))return json(503,{error:"BACKEND_UNAVAILABLE"});
   const mode=req.headers.get("x-case247-bridge-mode")||"metadata";
-  if(mode!=="metadata"&&mode!=="credentials")return json(400,{error:"INVALID_BRIDGE_MODE"});
-  try{
-    const service=createClient(BASE,secretKey(),{auth:{persistSession:false,autoRefreshToken:false}});
-    const [saved,rows]=await Promise.all([
-      service.from("case247_meta_credentials").select("encrypted_token,token_expires_at").eq("singleton",true).maybeSingle(),
-      service.from("case247_territorial_meta_accounts").select(
-        "town_id,platform,provider_id,page_id,public_url,handle,verified_at,verified_by,publishing_enabled,status"
-      ).eq("publishing_enabled",true),
-    ]);
-    if(saved.error||rows.error)throw Error("SUPABASE_ACCOUNT_QUERY_FAILED");
-    if(!saved.data?.encrypted_token)return json(409,{ok:false,error:"META_OAUTH_REQUIRED",accounts:{}});
-    const token=await decrypt(saved.data.encrypted_token);
-    const freshness=await refreshIfNeeded(service,saved.data,token);
-    const perms=await graph("me/permissions",freshness.token,"permission,status");
-    const granted=new Set((perms.data||[]).filter((x:any)=>x.status==="granted").map((x:any)=>x.permission));
-    const fbGood=["pages_show_list","pages_manage_posts","pages_read_engagement"].every(x=>granted.has(x));
-    const igGood=["instagram_basic","instagram_content_publish"].every(x=>granted.has(x));
-    if(!fbGood)throw Error("META_REQUIRED_FACEBOOK_SCOPES_MISSING");
-    const livePages=await pages(freshness.token);
-    const byPage=new Map(livePages.map((p:any)=>[String(p.id),p]));
-    const result:Record<string,any>={};
-    let approved=0,ignored=0;
-    for(const row of rows.data||[]){
-      if(!row.verified_by||!row.verified_at||!row.provider_id||!row.page_id
-         ||!String(row.public_url).startsWith("https://")
-         ||!["ACTIVE_VERIFIED","VERIFIED_PENDING_DISPATCH"].includes(row.status)
-         ||!["facebook","instagram"].includes(row.platform)){ignored++;continue;}
-      const page:any=byPage.get(String(row.page_id));
-      if(!page||!page.tasks?.includes("CREATE_CONTENT")||!page.access_token){ignored++;continue;}
-      const isFB=row.platform==="facebook";
-      if(!isFB&&!igGood){ignored++;continue;}
-      if(isFB?String(row.provider_id)!==String(page.id):
-           String(row.provider_id)!==String(page.instagram_business_account?.id)){ignored++;continue;}
-      const pid=String(row.provider_id);
-      const live=await graph(encodeURIComponent(pid),String(page.access_token),"id");
-      if(String(live.id)!==pid){ignored++;continue;}
-      if(!result[row.town_id])result[row.town_id]={};
-      if(result[row.town_id][row.platform]){delete result[row.town_id][row.platform];ignored++;continue;}
-      const acct:any={provider_id:pid,url:row.public_url,
-        status:"ACTIVE_VERIFIED",publishing_enabled:true};
-      if(mode==="credentials"){
-        acct.access_token=String(page.access_token);
-        if(isFB)acct.page_id=pid;
-        else acct.ig_user_id=pid;
-      }
-      result[row.town_id][row.platform]=acct;
-      approved++;
-    }
-    return json(200,{ok:true,accounts:result,approved_channels:approved,ignored_channels:ignored,
-      token_state:freshness.notice,checked_at:new Date().toISOString()});
-  }catch(e){
-    const name=e instanceof Error?e.message:"BROKER_UNAVAILABLE";
-    const safe=/^(META_|SUPABASE_|BACKEND_|TOKEN_)/.test(name)?name:"BROKER_UNAVAILABLE";
-    return json(503,{ok:false,error:safe,accounts:{}});
+  if(mode==="credentials")return json(403,{error:"PUBLICATION_DISABLED",publication_allowed:false});
+  if(mode!=="metadata")return json(400,{error:"INVALID_BRIDGE_MODE"});
+  const service=createClient(BASE,secretKey(),{auth:{persistSession:false,autoRefreshToken:false}});
+  const expected:Record<string,string>={"central":"1402024242991896","avigliana":"1369886826218533","almese":"1382063551667161","villar-dora":"1501277173066343"};
+  const rows=await service.from("case247_territorial_meta_accounts").select("town_id,platform,provider_id,page_id,public_url,verified_at,verified_by,publishing_enabled,status").eq("platform","facebook");
+  if(rows.error)return json(503,{error:"SUPABASE_ACCOUNT_QUERY_FAILED",publication_allowed:false});
+  const accounts:Record<string,unknown>={};
+  for(const row of rows.data||[]){
+    if(expected[row.town_id]!==String(row.provider_id)||String(row.page_id)!==String(row.provider_id)||row.publishing_enabled!==false||!row.verified_by||!row.verified_at)continue;
+    accounts[row.town_id]={facebook:{provider_id:row.provider_id,url:row.public_url,status:row.status,publishing_enabled:false}};
   }
+  return json(200,{ok:true,accounts,publication_allowed:false,registry_only:true,approved_channels:0,inventory_count:Object.keys(accounts).length});
 });
