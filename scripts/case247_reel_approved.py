@@ -68,8 +68,8 @@ def details(p):
 def frame(img,title,caption,portrait=None):
     from PIL import Image,ImageOps,ImageDraw,ImageFont
     res=getattr(Image,'Resampling',Image).LANCZOS
-    bg=Image.new('RGB',(1080,1920),'#fffdf7'); d=ImageDraw.Draw(bg)
-    def block(txt,y,size,maxlines,width=920,x=80,bold=True,color='#20251e'):
+    bg=Image.new('RGB',(1080,1920),'#FFFFFF'); d=ImageDraw.Draw(bg)
+    def block(txt,y,size,maxlines,width=920,x=80,bold=True,color='#0A3678'):
         for n in range(size,23,-2):
             f=font(n,bold); lines=[]; line=''
             for word in txt.split():
@@ -81,22 +81,22 @@ def frame(img,title,caption,portrait=None):
                 for a in lines:d.text((x,y),a,font=f,fill=color);y+=int(n*1.15)
                 return
         raise ValueError('Testo troppo lungo')
-    d.rounded_rectangle((80,170,380,224),radius=24,fill='#d8f34b')
-    block('PROPERTY  /  TOUR',180,27,1,width=290,x=96)
+    d.rounded_rectangle((80,170,380,224),radius=24,fill='#0A3678')
+    block('LA SACRA  /  TOUR',180,27,1,width=290,x=96,color='#FFFFFF')
     block(title.upper(),260,78,3)
     hero=ImageOps.contain(ImageOps.exif_transpose(img).convert('RGB'),(1080,930),method=res)
     # Full original photograph, no blue tint or invented details.
     bg.paste(hero,((1080-hero.width)//2,565+(930-hero.height)//2))
-    d.rectangle((80,1510,1000,1516),fill='#20251e')
-    d.rectangle((80,1510,350,1516),fill='#a5bd26')
+    d.rectangle((80,1495,1000,1501),fill='#0072CE')
+    d.rectangle((80,1495,350,1501),fill='#E30613')
     if portrait is None:
-        block(caption.upper(),1550,96,2)
-        block('SCOPRI LA PROPRIETÀ  /  INFO',1780,32,1)
+        block(caption.upper(),1510,58,2)
+        block('lasacraimmobiliare.it',1690,32,1)
     else:
-        bg=bg.convert('RGBA'); p=portrait.copy();p.thumbnail((300,330),res);bg.alpha_composite(p,(80,1850-p.height));d=ImageDraw.Draw(bg)
-        block(caption.upper(),1540,65,2,width=620,x=390)
-        block('JOSEPH MALAFRONTE',1700,38,1,width=620,x=390)
-        block('WhatsApp +39 371 370 8294',1760,32,1,width=620,x=390)
+        bg=bg.convert('RGBA'); p=portrait.copy();p.thumbnail((300,330),res);bg.alpha_composite(p,(80,1730-p.height));d=ImageDraw.Draw(bg)
+        block(caption.upper(),1520,48,2,width=620,x=390)
+        block('JOSEPH MALAFRONTE',1640,34,1,width=620,x=390)
+        block('WhatsApp +39 371 370 8294',1690,30,1,width=620,x=390)
     return bg.convert('RGB')
 
 def soundtrack(ff):
@@ -158,6 +158,18 @@ def main():
             if len(imgs)<4:continue
             facts,price=details(p)
             title=p['title']; frames=[frame(im,title, ('SCOPRI LA CASA' if i==0 else facts[(i-1)%len(facts)] if facts else 'TOUR FOTOGRAFICO')) for i,im in enumerate(imgs)];frames.append(frame(imgs[0],title,price or 'Richiedi informazioni',portrait))
+            # Additional drafts use only the same authorized listing photos.
+            stem='ASSET_%02d'%(len(records)+1)
+            frames[0].save(out/(stem+'_story.jpg'),quality=95)
+            from PIL import ImageOps
+            for i,im in enumerate(imgs[:7]):
+                if len(imgs)>=5:
+                    slide=ImageOps.contain(im.convert('RGB'),(1080,1000))
+                    from PIL import Image
+                    canvas=Image.new('RGB',(1080,1350),'#FFFFFF')
+                    canvas.paste(slide,((1080-slide.width)//2,150))
+                    canvas.save(out/(stem+'_carousel_%02d.jpg'%(i+1)),quality=95)
+            frames[0].save(out/(stem+'_static.jpg'),quality=95)
             audio=tracks[len(records)%len(tracks)]
             dest=out/('REEL_%02d.mp4'%(len(records)+1));print('Rendering',p['title'],flush=True)
             with tempfile.TemporaryDirectory() as d:render(ff,frames,dest,Path(d),audio)
