@@ -2,5 +2,18 @@
   "generated_at": "2026-11-16",
   "source": "Shopify Immobiliare La Sacra",
   "validation_policy": "only verified public-ready listings; no APE or availability values inferred",
-  "items": []
+  "items": [],
+  "agency_availability_confirmations": [
+    {
+      "id": "10596910858567",
+      "title": "APPARTAMENTO IN VENDITA A VILLAR DORA LIBERO SUBITO CON CORTILE PRIVATO",
+      "town_id": "villar-dora",
+      "url": "https://lasacraimmobiliare.it/products/appartamento-in-vendita-a-villar-dora-libero-subito-con-cortile-privato",
+      "price": 85000,
+      "availability_status": "AVAILABLE",
+      "verified_by_agency": true,
+      "verified_at": "2026-12-23T09:48:00+01:00",
+      "scope": "Disponibilità alla vendita confermata; prezzo e fotografia dal catalogo ufficiale. Nessuna attestazione documentale o APE inferita."
+    }
+  ]
 }
