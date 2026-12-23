@@ -1,5 +1,5 @@
 {
-  "checked_at_utc": "2026-12-21T23:01:46.115781+00:00",
+  "checked_at_utc": "2026-12-23T09:11:41.401478+00:00",
   "approved_jobs": 0,
   "eligible_jobs": 0,
   "missing_configuration": [],
@@ -12,16 +12,17 @@
   "authentication_detail": "System User derived token; read-only identity and scopes verified",
   "queue_source": "auto-feed",
   "cutoff": "2026-12-11",
-  "scanned_daily_files": 6,
+  "scanned_daily_files": 7,
   "excluded_daily_files": {
     "2026-12-11": "EXPLICIT_APPROVAL_REQUIRED",
     "2026-12-16": "EXPLICIT_APPROVAL_REQUIRED",
     "2026-12-18": "EXPLICIT_APPROVAL_REQUIRED",
     "2026-12-19": "EXPLICIT_APPROVAL_REQUIRED",
     "2026-12-20": "EXPLICIT_APPROVAL_REQUIRED",
-    "2026-12-21": "EXPLICIT_APPROVAL_REQUIRED"
+    "2026-12-21": "EXPLICIT_APPROVAL_REQUIRED",
+    "2026-12-22": "EXPLICIT_APPROVAL_REQUIRED"
   },
-  "pending_jobs": 12,
+  "pending_jobs": 14,
   "media_checks": {},
   "meta_write_attempted": false,
   "historical_two_channel_pilot_verified": true,
