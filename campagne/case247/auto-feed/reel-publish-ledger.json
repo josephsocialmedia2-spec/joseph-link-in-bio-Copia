@@ -1,0 +1,701 @@
+{
+  "days": {
+    "2026-12-23": {
+      "queue": {
+        "08:30": {
+          "state": "RENDERED_QA_PASS_NOT_PUBLISHED",
+          "product_id": "10596910858567",
+          "title": "APPARTAMENTO IN VENDITA A VILLAR DORA LIBERO SUBITO CON CORTILE PRIVATO",
+          "editorial_angle": "Le caratteristiche da valutare",
+          "source_image_url": "https://cdn.shopify.com/s/files/1/0940/8662/7655/files/WhatsApp_Image_2026-01-10_at_11.04.27_9.jpg?v=1769588050",
+          "media_url": "https://github.com/josephsocialmedia2-spec/joseph-link-in-bio-Copia/releases/download/case247-autopilot-reel-media/2026-12-23-0830-1e425d0afa0effa2699ad206d96ad21e96c63d6ec85c8141239e9abbdaabe3a7.mp4",
+          "file": "REEL_01.mp4",
+          "qa_asset": {
+            "file": "REEL_01.mp4",
+            "format": "reel",
+            "text_boxes": [
+              {
+                "bounds": [
+                  100,
+                  420,
+                  656,
+                  44
+                ],
+                "foreground": "#0A3678",
+                "background": "#FFFFFF"
+              },
+              {
+                "bounds": [
+                  100,
+                  487,
+                  264,
+                  44
+                ],
+                "foreground": "#0A3678",
+                "background": "#FFFFFF"
+              },
+              {
+                "bounds": [
+                  100,
+                  1456,
+                  766,
+                  26
+                ],
+                "foreground": "#0A3678",
+                "background": "#FFFFFF"
+              },
+              {
+                "bounds": [
+                  100,
+                  1499,
+                  720,
+                  26
+                ],
+                "foreground": "#0A3678",
+                "background": "#FFFFFF"
+              },
+              {
+                "bounds": [
+                  100,
+                  1542,
+                  173,
+                  26
+                ],
+                "foreground": "#0A3678",
+                "background": "#FFFFFF"
+              },
+              {
+                "bounds": [
+                  109,
+                  1628,
+                  797,
+                  36
+                ],
+                "foreground": "#FFFFFF",
+                "background": "#0A3678"
+              },
+              {
+                "bounds": [
+                  100,
+                  420,
+                  624,
+                  56
+                ],
+                "foreground": "#0A3678",
+                "background": "#FFFFFF"
+              },
+              {
+                "bounds": [
+                  100,
+                  1456,
+                  700,
+                  37
+                ],
+                "foreground": "#0A3678",
+                "background": "#FFFFFF"
+              },
+              {
+                "bounds": [
+                  109,
+                  1628,
+                  797,
+                  36
+                ],
+                "foreground": "#FFFFFF",
+                "background": "#0A3678"
+              },
+              {
+                "bounds": [
+                  100,
+                  420,
+                  747,
+                  45
+                ],
+                "foreground": "#0A3678",
+                "background": "#FFFFFF"
+              },
+              {
+                "bounds": [
+                  100,
+                  1456,
+                  838,
+                  37
+                ],
+                "foreground": "#0A3678",
+                "background": "#FFFFFF"
+              },
+              {
+                "bounds": [
+                  109,
+                  1628,
+                  797,
+                  36
+                ],
+                "foreground": "#FFFFFF",
+                "background": "#0A3678"
+              },
+              {
+                "bounds": [
+                  100,
+                  420,
+                  669,
+                  45
+                ],
+                "foreground": "#0A3678",
+                "background": "#FFFFFF"
+              },
+              {
+                "bounds": [
+                  100,
+                  1456,
+                  626,
+                  38
+                ],
+                "foreground": "#0A3678",
+                "background": "#FFFFFF"
+              },
+              {
+                "bounds": [
+                  100,
+                  1501,
+                  302,
+                  37
+                ],
+                "foreground": "#0A3678",
+                "background": "#FFFFFF"
+              },
+              {
+                "bounds": [
+                  109,
+                  1628,
+                  797,
+                  36
+                ],
+                "foreground": "#FFFFFF",
+                "background": "#0A3678"
+              }
+            ],
+            "town_id": "villar-dora",
+            "source_town_id": "villar-dora",
+            "url": "https://lasacraimmobiliare.it/products/appartamento-in-vendita-a-villar-dora-libero-subito-con-cortile-privato",
+            "source_image_url": "https://cdn.shopify.com/s/files/1/0940/8662/7655/files/WhatsApp_Image_2026-01-10_at_11.04.27_9.jpg?v=1769588050",
+            "phone": "371 370 8294",
+            "whatsapp": "https://wa.me/393713708294",
+            "status": "PASS",
+            "sha256": "1e425d0afa0effa2699ad206d96ad21e96c63d6ec85c8141239e9abbdaabe3a7",
+            "size_bytes": 1788083,
+            "approved_music": "atlasaudio-commercial-630770.mp3",
+            "photo_urls": [
+              "https://cdn.shopify.com/s/files/1/0940/8662/7655/files/WhatsApp_Image_2026-01-10_at_11.04.27_9.jpg?v=1769588050",
+              "https://cdn.shopify.com/s/files/1/0940/8662/7655/files/Stanza_luminosa_con_dettagli_in_legno.png?v=1769588050",
+              "https://cdn.shopify.com/s/files/1/0940/8662/7655/files/Camera_da_letto_elegante_e_luminosa_8a8c8083-ae5e-407b-95ef-9cf4dd976954.png?v=1769588050",
+              "https://cdn.shopify.com/s/files/1/0940/8662/7655/files/Bagno_vintage_con_piastrelle_solari.png?v=1769588050"
+            ]
+          },
+          "sha256": "1e425d0afa0effa2699ad206d96ad21e96c63d6ec85c8141239e9abbdaabe3a7",
+          "slot_local": "08:30",
+          "rows": {
+            "1402024242991896": {
+              "id": "1402024242991896",
+              "network": "facebook",
+              "stato": "PRONTO",
+              "post_id": null,
+              "sha256": "1e425d0afa0effa2699ad206d96ad21e96c63d6ec85c8141239e9abbdaabe3a7"
+            },
+            "17841415827906266": {
+              "id": "17841415827906266",
+              "network": "instagram",
+              "stato": "PRONTO",
+              "post_id": null,
+              "sha256": "1e425d0afa0effa2699ad206d96ad21e96c63d6ec85c8141239e9abbdaabe3a7"
+            },
+            "1369886826218533": {
+              "id": "1369886826218533",
+              "network": "facebook",
+              "stato": "PRONTO",
+              "post_id": null,
+              "sha256": "1e425d0afa0effa2699ad206d96ad21e96c63d6ec85c8141239e9abbdaabe3a7"
+            },
+            "1382063551667161": {
+              "id": "1382063551667161",
+              "network": "facebook",
+              "stato": "PRONTO",
+              "post_id": null,
+              "sha256": "1e425d0afa0effa2699ad206d96ad21e96c63d6ec85c8141239e9abbdaabe3a7"
+            },
+            "1501277173066343": {
+              "id": "1501277173066343",
+              "network": "facebook",
+              "stato": "PRONTO",
+              "post_id": null,
+              "sha256": "1e425d0afa0effa2699ad206d96ad21e96c63d6ec85c8141239e9abbdaabe3a7"
+            }
+          }
+        },
+        "13:30": {
+          "state": "RENDERED_QA_PASS_NOT_PUBLISHED",
+          "product_id": "10552805753159",
+          "title": "APPARTAMENTO IN VENDITA A SANT’AMBROGIO DI TORINO APPENA RIBASSATO",
+          "editorial_angle": "Le caratteristiche da valutare",
+          "source_image_url": "https://cdn.shopify.com/s/files/1/0940/8662/7655/files/IMG-20250816-WA0037.jpg?v=1766504474",
+          "media_url": "https://github.com/josephsocialmedia2-spec/joseph-link-in-bio-Copia/releases/download/case247-autopilot-reel-media/2026-12-23-1330-4912f21384a26852d287e572e822d062529a3a27730524007d72be1106ea4a81.mp4",
+          "file": "REEL_02.mp4",
+          "qa_asset": {
+            "file": "REEL_02.mp4",
+            "format": "reel",
+            "text_boxes": [
+              {
+                "bounds": [
+                  100,
+                  420,
+                  656,
+                  44
+                ],
+                "foreground": "#0A3678",
+                "background": "#FFFFFF"
+              },
+              {
+                "bounds": [
+                  100,
+                  487,
+                  264,
+                  44
+                ],
+                "foreground": "#0A3678",
+                "background": "#FFFFFF"
+              },
+              {
+                "bounds": [
+                  100,
+                  1456,
+                  611,
+                  26
+                ],
+                "foreground": "#0A3678",
+                "background": "#FFFFFF"
+              },
+              {
+                "bounds": [
+                  100,
+                  1499,
+                  746,
+                  26
+                ],
+                "foreground": "#0A3678",
+                "background": "#FFFFFF"
+              },
+              {
+                "bounds": [
+                  100,
+                  1542,
+                  227,
+                  26
+                ],
+                "foreground": "#0A3678",
+                "background": "#FFFFFF"
+              },
+              {
+                "bounds": [
+                  109,
+                  1628,
+                  797,
+                  36
+                ],
+                "foreground": "#FFFFFF",
+                "background": "#0A3678"
+              },
+              {
+                "bounds": [
+                  100,
+                  420,
+                  624,
+                  56
+                ],
+                "foreground": "#0A3678",
+                "background": "#FFFFFF"
+              },
+              {
+                "bounds": [
+                  100,
+                  1456,
+                  159,
+                  37
+                ],
+                "foreground": "#0A3678",
+                "background": "#FFFFFF"
+              },
+              {
+                "bounds": [
+                  109,
+                  1628,
+                  797,
+                  36
+                ],
+                "foreground": "#FFFFFF",
+                "background": "#0A3678"
+              },
+              {
+                "bounds": [
+                  100,
+                  420,
+                  747,
+                  45
+                ],
+                "foreground": "#0A3678",
+                "background": "#FFFFFF"
+              },
+              {
+                "bounds": [
+                  100,
+                  1456,
+                  188,
+                  29
+                ],
+                "foreground": "#0A3678",
+                "background": "#FFFFFF"
+              },
+              {
+                "bounds": [
+                  109,
+                  1628,
+                  797,
+                  36
+                ],
+                "foreground": "#FFFFFF",
+                "background": "#0A3678"
+              },
+              {
+                "bounds": [
+                  100,
+                  420,
+                  669,
+                  45
+                ],
+                "foreground": "#0A3678",
+                "background": "#FFFFFF"
+              },
+              {
+                "bounds": [
+                  100,
+                  1456,
+                  626,
+                  38
+                ],
+                "foreground": "#0A3678",
+                "background": "#FFFFFF"
+              },
+              {
+                "bounds": [
+                  100,
+                  1501,
+                  302,
+                  37
+                ],
+                "foreground": "#0A3678",
+                "background": "#FFFFFF"
+              },
+              {
+                "bounds": [
+                  109,
+                  1628,
+                  797,
+                  36
+                ],
+                "foreground": "#FFFFFF",
+                "background": "#0A3678"
+              }
+            ],
+            "town_id": "sant-ambrogio-di-torino",
+            "source_town_id": "sant-ambrogio-di-torino",
+            "url": "https://lasacraimmobiliare.it/products/appartamento-in-vendita-a-sant-ambrogio-di-torino-appena-ribassato",
+            "source_image_url": "https://cdn.shopify.com/s/files/1/0940/8662/7655/files/IMG-20250816-WA0037.jpg?v=1766504474",
+            "phone": "371 370 8294",
+            "whatsapp": "https://wa.me/393713708294",
+            "status": "PASS",
+            "sha256": "4912f21384a26852d287e572e822d062529a3a27730524007d72be1106ea4a81",
+            "size_bytes": 2568678,
+            "approved_music": "atlasaudio-timelapse-647992.mp3",
+            "photo_urls": [
+              "https://cdn.shopify.com/s/files/1/0940/8662/7655/files/IMG-20250816-WA0037.jpg?v=1766504474",
+              "https://cdn.shopify.com/s/files/1/0940/8662/7655/files/IMG-20250816-WA0020-Copia.jpg?v=1766504474",
+              "https://cdn.shopify.com/s/files/1/0940/8662/7655/files/IMG-20250816-WA0021-Copia.jpg?v=1766504474",
+              "https://cdn.shopify.com/s/files/1/0940/8662/7655/files/IMG-20250816-WA0022-Copia.jpg?v=1766504474"
+            ]
+          },
+          "sha256": "4912f21384a26852d287e572e822d062529a3a27730524007d72be1106ea4a81",
+          "slot_local": "13:30",
+          "rows": {
+            "1402024242991896": {
+              "id": "1402024242991896",
+              "network": "facebook",
+              "stato": "PRONTO",
+              "post_id": null,
+              "sha256": "4912f21384a26852d287e572e822d062529a3a27730524007d72be1106ea4a81"
+            },
+            "17841415827906266": {
+              "id": "17841415827906266",
+              "network": "instagram",
+              "stato": "PRONTO",
+              "post_id": null,
+              "sha256": "4912f21384a26852d287e572e822d062529a3a27730524007d72be1106ea4a81"
+            },
+            "1369886826218533": {
+              "id": "1369886826218533",
+              "network": "facebook",
+              "stato": "PRONTO",
+              "post_id": null,
+              "sha256": "4912f21384a26852d287e572e822d062529a3a27730524007d72be1106ea4a81"
+            },
+            "1382063551667161": {
+              "id": "1382063551667161",
+              "network": "facebook",
+              "stato": "PRONTO",
+              "post_id": null,
+              "sha256": "4912f21384a26852d287e572e822d062529a3a27730524007d72be1106ea4a81"
+            },
+            "1501277173066343": {
+              "id": "1501277173066343",
+              "network": "facebook",
+              "stato": "PRONTO",
+              "post_id": null,
+              "sha256": "4912f21384a26852d287e572e822d062529a3a27730524007d72be1106ea4a81"
+            }
+          }
+        },
+        "18:30": {
+          "state": "RENDERED_QA_PASS_NOT_PUBLISHED",
+          "product_id": "10552748212551",
+          "title": "APPARTAMENTO IN VENDITA A SANT’AMBROGIO DI TORINO IN PIAZZA DEL COMUNE",
+          "editorial_angle": "Le caratteristiche da valutare",
+          "source_image_url": "https://cdn.shopify.com/s/files/1/0940/8662/7655/files/WhatsAppImage2026-01-06at12.01.49.jpg?v=1767697400",
+          "media_url": "https://github.com/josephsocialmedia2-spec/joseph-link-in-bio-Copia/releases/download/case247-autopilot-reel-media/2026-12-23-1830-922575428cbbc0346bdf0a3005d739d77fe68417cc1a6d7be5790c3246c316fd.mp4",
+          "file": "REEL_03.mp4",
+          "qa_asset": {
+            "file": "REEL_03.mp4",
+            "format": "reel",
+            "text_boxes": [
+              {
+                "bounds": [
+                  100,
+                  420,
+                  656,
+                  44
+                ],
+                "foreground": "#0A3678",
+                "background": "#FFFFFF"
+              },
+              {
+                "bounds": [
+                  100,
+                  487,
+                  264,
+                  44
+                ],
+                "foreground": "#0A3678",
+                "background": "#FFFFFF"
+              },
+              {
+                "bounds": [
+                  100,
+                  1456,
+                  611,
+                  26
+                ],
+                "foreground": "#0A3678",
+                "background": "#FFFFFF"
+              },
+              {
+                "bounds": [
+                  100,
+                  1499,
+                  787,
+                  26
+                ],
+                "foreground": "#0A3678",
+                "background": "#FFFFFF"
+              },
+              {
+                "bounds": [
+                  100,
+                  1542,
+                  267,
+                  26
+                ],
+                "foreground": "#0A3678",
+                "background": "#FFFFFF"
+              },
+              {
+                "bounds": [
+                  109,
+                  1628,
+                  797,
+                  36
+                ],
+                "foreground": "#FFFFFF",
+                "background": "#0A3678"
+              },
+              {
+                "bounds": [
+                  100,
+                  420,
+                  624,
+                  56
+                ],
+                "foreground": "#0A3678",
+                "background": "#FFFFFF"
+              },
+              {
+                "bounds": [
+                  100,
+                  1456,
+                  133,
+                  37
+                ],
+                "foreground": "#0A3678",
+                "background": "#FFFFFF"
+              },
+              {
+                "bounds": [
+                  109,
+                  1628,
+                  797,
+                  36
+                ],
+                "foreground": "#FFFFFF",
+                "background": "#0A3678"
+              },
+              {
+                "bounds": [
+                  100,
+                  420,
+                  747,
+                  45
+                ],
+                "foreground": "#0A3678",
+                "background": "#FFFFFF"
+              },
+              {
+                "bounds": [
+                  100,
+                  1456,
+                  159,
+                  29
+                ],
+                "foreground": "#0A3678",
+                "background": "#FFFFFF"
+              },
+              {
+                "bounds": [
+                  109,
+                  1628,
+                  797,
+                  36
+                ],
+                "foreground": "#FFFFFF",
+                "background": "#0A3678"
+              },
+              {
+                "bounds": [
+                  100,
+                  420,
+                  669,
+                  45
+                ],
+                "foreground": "#0A3678",
+                "background": "#FFFFFF"
+              },
+              {
+                "bounds": [
+                  100,
+                  1456,
+                  626,
+                  38
+                ],
+                "foreground": "#0A3678",
+                "background": "#FFFFFF"
+              },
+              {
+                "bounds": [
+                  100,
+                  1501,
+                  302,
+                  37
+                ],
+                "foreground": "#0A3678",
+                "background": "#FFFFFF"
+              },
+              {
+                "bounds": [
+                  109,
+                  1628,
+                  797,
+                  36
+                ],
+                "foreground": "#FFFFFF",
+                "background": "#0A3678"
+              }
+            ],
+            "town_id": "sant-ambrogio-di-torino",
+            "source_town_id": "sant-ambrogio-di-torino",
+            "url": "https://lasacraimmobiliare.it/products/appartamento-in-vendita-a-sant-ambrogio-di-torino-in-piazza-del-comune",
+            "source_image_url": "https://cdn.shopify.com/s/files/1/0940/8662/7655/files/WhatsAppImage2026-01-06at12.01.49.jpg?v=1767697400",
+            "phone": "371 370 8294",
+            "whatsapp": "https://wa.me/393713708294",
+            "status": "PASS",
+            "sha256": "922575428cbbc0346bdf0a3005d739d77fe68417cc1a6d7be5790c3246c316fd",
+            "size_bytes": 1937135,
+            "approved_music": "nastelbom-corporate-promo-646774.mp3",
+            "photo_urls": [
+              "https://cdn.shopify.com/s/files/1/0940/8662/7655/files/WhatsAppImage2026-01-06at12.01.49.jpg?v=1767697400",
+              "https://cdn.shopify.com/s/files/1/0940/8662/7655/files/WhatsApp_Image_2026-01-06_at_12.01.49.jpg?v=1767697472",
+              "https://cdn.shopify.com/s/files/1/0940/8662/7655/files/IMG-20251110-WA0015.jpg?v=1767697472",
+              "https://cdn.shopify.com/s/files/1/0940/8662/7655/files/IMG-20251110-WA0016.jpg?v=1767697472"
+            ]
+          },
+          "sha256": "922575428cbbc0346bdf0a3005d739d77fe68417cc1a6d7be5790c3246c316fd",
+          "slot_local": "18:30",
+          "rows": {
+            "1402024242991896": {
+              "id": "1402024242991896",
+              "network": "facebook",
+              "stato": "PRONTO",
+              "post_id": null,
+              "sha256": "922575428cbbc0346bdf0a3005d739d77fe68417cc1a6d7be5790c3246c316fd"
+            },
+            "17841415827906266": {
+              "id": "17841415827906266",
+              "network": "instagram",
+              "stato": "PRONTO",
+              "post_id": null,
+              "sha256": "922575428cbbc0346bdf0a3005d739d77fe68417cc1a6d7be5790c3246c316fd"
+            },
+            "1369886826218533": {
+              "id": "1369886826218533",
+              "network": "facebook",
+              "stato": "PRONTO",
+              "post_id": null,
+              "sha256": "922575428cbbc0346bdf0a3005d739d77fe68417cc1a6d7be5790c3246c316fd"
+            },
+            "1382063551667161": {
+              "id": "1382063551667161",
+              "network": "facebook",
+              "stato": "PRONTO",
+              "post_id": null,
+              "sha256": "922575428cbbc0346bdf0a3005d739d77fe68417cc1a6d7be5790c3246c316fd"
+            },
+            "1501277173066343": {
+              "id": "1501277173066343",
+              "network": "facebook",
+              "stato": "PRONTO",
+              "post_id": null,
+              "sha256": "922575428cbbc0346bdf0a3005d739d77fe68417cc1a6d7be5790c3246c316fd"
+            }
+          }
+        }
+      },
+      "status": "READY_3_QA_MEDIA"
+    }
+  },
+  "checked_at_utc": "2026-12-23T10:09:08.111751+00:00",
+  "run_id": "51305521340"
+}
