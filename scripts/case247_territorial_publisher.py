@@ -25,6 +25,16 @@ from case247_territorial_engine import (
 from case247_legacy_transition import load_reservations, canonical_listing_url
 from case247_supabase_meta_bridge import credentials_for_publisher, BridgeError
 
+from case247_qa_gate import validate
+import hashlib
+
+AUTHORIZED_META_IDS = {"facebook": frozenset({"1402024242991896", "1369886826218533", "1382063551667161", "1501277173066343"}), "instagram": frozenset({"17841415827906266"})}
+CANARY_PAGE_ID = "1402024242991896"
+
+def authorized(network, account, canary=False):
+    pid = str(account.get("page_id" if network == "facebook" else "ig_user_id", ""))
+    return pid in AUTHORIZED_META_IDS.get(network, ()) and (not canary or (network == "facebook" and pid == CANARY_PAGE_ID))
+
 GRAPH = "https://graph.facebook.com/v26.0"
 LEDGER = OUT / "publish-ledger.json"
 CONFIG = ROOT / "config/case247-territorio.json"
@@ -56,6 +66,8 @@ def check_media(url):
         return False
 
 def send_facebook(account, item):
+    if not authorized("facebook", account):
+        raise RuntimeError("Unauthorized Facebook destination")
     result = request(f"{GRAPH}/{urllib.parse.quote(str(account['page_id']))}/photos",
                      {"url":item["media_url"],"message":item["caption"],
                       "published":"true","access_token":account["access_token"]},method="POST")
@@ -65,6 +77,8 @@ def send_facebook(account, item):
     return result_id
 
 def send_instagram(account, item):
+    if not authorized("instagram", account):
+        raise RuntimeError("Unauthorized Instagram destination")
     uid = urllib.parse.quote(str(account["ig_user_id"]))
     created = request(f"{GRAPH}/{uid}/media",
                       {"image_url": item["media_url"], "caption": item["caption"],
@@ -172,7 +186,9 @@ def valid_plan_radius(plan):
             and plan["max_distance_km"] == RADIUS_KM)
 
 
-def run(live=False,max_per_run=10):
+def run(live=False,max_per_run=10,canary=False):
+    if canary:
+        max_per_run = 1
     if live and os.getenv("CASE247_TERRITORIAL_LIVE")!="true":
         raise SystemExit("Live disabled by environment")
     if live and not os.getenv("GITHUB_ACTIONS"):
@@ -254,7 +270,7 @@ def run(live=False,max_per_run=10):
             print(f"BLOCKED_UNKNOWN_CONTENT_TYPE {key}")
             continue
         acct=account_for(item,credentials,by_id) if live else None
-        if live and not acct:
+        if live and (not acct or not authorized(item["network"], acct, canary)):
             print(f"BLOCKED_CHANNEL {item['town_id']}/{item['network']}")
             continue
         if not check_media(item["media_url"]):
@@ -262,6 +278,24 @@ def run(live=False,max_per_run=10):
             continue
         if not live:
             print(f"DRY_RUN {key} => {item['town_id']}/{item['network']}")
+            continue
+        # Fail closed: renderer evidence and exact served bytes must match.
+        asset = item.get("qa_asset")
+        if not isinstance(asset, dict) or asset.get("source_town_id") != item.get("source_town_id"):
+            print(f"BLOCKED_QA_EVIDENCE {key}")
+            continue
+        seen = {v.get("media_sha256") for v in entries.values() if isinstance(v, dict)}
+        qa = validate(asset, ROOT, by_id, seen)
+        if qa["status"] != "PASS":
+            print(f"BLOCKED_QA {key}")
+            continue
+        try:
+            with urllib.request.urlopen(item["media_url"], timeout=25) as response:
+                payload = response.read(20000001)
+            if len(payload) > 20000000 or hashlib.sha256(payload).hexdigest() != qa["sha256"]:
+                raise ValueError("Media mismatch")
+        except Exception:
+            print(f"BLOCKED_QA_MEDIA {key}")
             continue
         account_key=(item["town_id"],item["network"])
         if account_key not in verified_accounts:
@@ -272,7 +306,7 @@ def run(live=False,max_per_run=10):
                 continue
             verified_accounts.add(account_key)
         entries[key]={"status":"INTENT", "town_id":item["town_id"],"network":item["network"],
-                      "time":now.isoformat(),"source_url":item.get("source_url","")}
+                      "time":now.isoformat(),"source_url":item.get("source_url",""),"media_sha256":qa["sha256"]}
         persist_ledger(ledger,commit=True)
         try:
             receipt=(send_facebook(acct,item) if item["network"]=="facebook"
@@ -293,5 +327,6 @@ if __name__=="__main__":
     parser=argparse.ArgumentParser()
     parser.add_argument("--live",action="store_true")
     parser.add_argument("--max-per-run",type=int,default=10)
+    parser.add_argument("--canary",action="store_true")
     a=parser.parse_args()
-    run(live=a.live,max_per_run=a.max_per_run)
+    run(live=a.live,max_per_run=a.max_per_run,canary=a.canary)
