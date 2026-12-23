@@ -99,6 +99,39 @@ def frame(img,title,caption,portrait=None):
         block('WhatsApp +39 371 370 8294',1760,32,1,width=620,x=390)
     return bg.convert('RGB')
 
+
+def static_qa_card(img, title, price, town_id, url, root, dest):
+    """Render a static card and export actual layout evidence."""
+    import hashlib
+    from PIL import Image, ImageOps, ImageDraw
+    root=Path(root).resolve()
+    dest=Path(dest).resolve()
+    relative=str(dest.relative_to(root))
+    bg=Image.new("RGB",(1080,1350),"#0A3678")
+    d=ImageDraw.Draw(bg)
+    boxes=[]
+    def line(value,y,size):
+        while size>=24:
+            f=font(size,True)
+            x0,y0,x1,y1=d.textbbox((90,y),value,font=f)
+            if x1<=990 and y1<=1290:break
+            size-=2
+        else:raise ValueError("Text does not fit")
+        d.text((90,y),value,font=f,fill="#FFFFFF")
+        boxes.append({"bounds":[x0,y0,x1-x0,y1-y0],"foreground":"#FFFFFF","background":"#0A3678"})
+    line("IMMOBILIARE LA SACRA",75,44)
+    line(title,160,48)
+    hero=ImageOps.contain(ImageOps.exif_transpose(img).convert("RGB"),(900,760))
+    bg.paste(hero,((1080-hero.width)//2,260+(760-hero.height)//2))
+    line(price,1050,58)
+    line("WhatsApp 371 370 8294",1150,40)
+    line("lasacraimmobiliare.it",1220,32)
+    dest.parent.mkdir(parents=True,exist_ok=True)
+    bg.save(dest,format="PNG")
+    return {"file":relative,"format":"static","text_boxes":boxes,"town_id":town_id,
+            "source_town_id":town_id,"url":url,"phone":"371 370 8294",
+            "whatsapp":"https://wa.me/393713708294","sha256":hashlib.sha256(dest.read_bytes()).hexdigest()}
+
 def soundtrack(ff):
     home=Path.home()
     folders=[home/'Downloads'/'CASE247_MUSICA',home/'CASE247'/'CASE247_MUSICA',home/'CASE247_MUSICA',Path(__file__).resolve().parent/'CASE247_MUSICA']
