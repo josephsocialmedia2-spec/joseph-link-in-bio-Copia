@@ -10,11 +10,17 @@ on:
     branches: [main]
     paths:
       - 'scripts/case247_reel_approved.py'
+      - 'scripts/case247_autopilot_reel.py'
+      - 'scripts/case247_autopilot_reel_publish.py'
+      - 'scripts/test_case247_autopilot_reel_publish.py'
+      - 'config/case247-trigger.json'
       - 'scripts/case247_territorial_publisher.py'
       - 'scripts/case247_qa_gate.py'
       - '.github/workflows/case247-reel-cloud.yml'
   schedule:
     - cron: '0 3 * * *'
+    - cron: '30 8,13,18 * * *'
+      timezone: Europe/Rome
 permissions:
   contents: read
 concurrency:
@@ -22,7 +28,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   render:
-    if: github.event_name != 'push' && inputs.canary_live_publish != true
+    if: (github.event_name == 'workflow_dispatch' && inputs.canary_live_publish != true) || (github.event_name == 'schedule' && github.event.schedule == '0 3 * * *')
     needs: qa
     runs-on: ubuntu-latest
     timeout-minutes: 60
@@ -87,6 +93,7 @@ jobs:
               assert not authorized(network,{key:"999"})
           print("PASS: renderer payload, hash, duplicate, missing evidence, whitelist, canary isolation")
           PY
+      - run: python scripts/test_case247_autopilot_reel_publish.py
   canary:
     if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' && inputs.canary_live_publish == true
     needs: qa
@@ -119,3 +126,57 @@ jobs:
         with:
           name: case247-live-canary-receipt
           path: canary.log
+
+  autopilot_reels:
+    if: >
+      github.ref == 'refs/heads/main' &&
+      ((github.event_name == 'push' && contains(github.event.head_commit.message, 'CASE247: request verified Reel')) ||
+       (github.event_name == 'schedule' && github.event.schedule == '30 8,13,18 * * *'))
+    needs: qa
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    concurrency:
+      group: case247-b2b-meta-publisher
+      cancel-in-progress: false
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg fonts-dejavu-core
+          python -m pip install Pillow==11.3.0
+      - name: Read-only Reel authorization gate
+        id: reelgate
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python scripts/case247_autopilot_reel_publish.py --check-trigger
+      - name: Load authorized music without publishing the source audio
+        if: steps.reelgate.outputs.authorized == 'true'
+        env:
+          GH_TOKEN: ${{ secrets.CASE247_MUSIC_TOKEN }}
+        run: |
+          test -n "$GH_TOKEN" || { echo 'Missing authorized music archive token'; exit 1; }
+          mkdir -p "$HOME/Downloads/CASE247_MUSICA"
+          gh release download music-v1 -R josephsocialmedia2-spec/case247-musica-privata --pattern CASE247_MUSICA.zip --output "$RUNNER_TEMP/music.zip"
+          python -c 'import zipfile,pathlib,os; z=zipfile.ZipFile(os.environ["RUNNER_TEMP"]+"/music.zip"); d=pathlib.Path.home()/"Downloads"/"CASE247_MUSICA"; [(d/pathlib.Path(i.filename).name).write_bytes(z.read(i)) for i in z.infolist() if pathlib.Path(i.filename).suffix.lower() in (".mp3", ".wav", ".m4a")]'
+      - name: Verify and publish only due approved Reels with durable receipts
+        if: steps.reelgate.outputs.authorized == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          CASE247_META_SYSTEM_USER_TOKEN: ${{ secrets.CASE247_META_SYSTEM_USER_TOKEN }}
+          OTHER_B2B: ${{ vars.CASE247_B2B_SCHEDULE }}
+          OTHER_TERRITORY: ${{ vars.CASE247_TERRITORIAL_LIVE }}
+        run: python scripts/case247_autopilot_reel_publish.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: case247-autopilot-reels-${{ github.run_id }}
+          path: ${{ runner.temp }}/CASE247_AUTOPILOT_REELS/
+          if-no-files-found: warn
+          retention-days: 7

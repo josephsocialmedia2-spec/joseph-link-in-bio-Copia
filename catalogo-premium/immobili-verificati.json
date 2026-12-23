@@ -14,6 +14,28 @@
       "verified_by_agency": true,
       "verified_at": "2026-12-23T09:48:00+01:00",
       "scope": "Disponibilità alla vendita confermata; prezzo e fotografia dal catalogo ufficiale. Nessuna attestazione documentale o APE inferita."
+    },
+    {
+      "id": "10552805753159",
+      "title": "APPARTAMENTO IN VENDITA A SANT’AMBROGIO DI TORINO APPENA RIBASSATO",
+      "town_id": "sant-ambrogio-di-torino",
+      "url": "https://lasacraimmobiliare.it/products/appartamento-in-vendita-a-sant-ambrogio-di-torino-appena-ribassato",
+      "price": 99000,
+      "availability_status": "AVAILABLE",
+      "verified_by_agency": true,
+      "verified_at": "2026-12-23T10:38:19+01:00",
+      "scope": "Disponibilità alla vendita confermata; prezzo e fotografia dal catalogo ufficiale. Nessuna attestazione documentale o APE inferita."
+    },
+    {
+      "id": "10552748212551",
+      "title": "APPARTAMENTO IN VENDITA A SANT’AMBROGIO DI TORINO IN PIAZZA DEL COMUNE",
+      "town_id": "sant-ambrogio-di-torino",
+      "url": "https://lasacraimmobiliare.it/products/appartamento-in-vendita-a-sant-ambrogio-di-torino-in-piazza-del-comune",
+      "price": 80000,
+      "availability_status": "AVAILABLE",
+      "verified_by_agency": true,
+      "verified_at": "2026-12-23T10:38:19+01:00",
+      "scope": "Disponibilità alla vendita confermata; prezzo e fotografia dal catalogo ufficiale. Nessuna attestazione documentale o APE inferita."
     }
   ]
 }

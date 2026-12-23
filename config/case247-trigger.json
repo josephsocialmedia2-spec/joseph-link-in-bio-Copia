@@ -27,5 +27,25 @@
     "issued_at": "2026-12-23T09:27:45Z",
     "expires_local": "2026-12-23T10:22:45Z",
     "scope": "Quattro invii mancanti dello stesso asset già verificato; pagina centrale esclusa da ogni nuova pubblicazione; nessun altro slot."
+  },
+  "autopilot_reels": {
+    "date": "2026-12-23",
+    "target_ids": [
+      "1402024242991896",
+      "17841415827906266",
+      "1369886826218533",
+      "1382063551667161",
+      "1501277173066343"
+    ],
+    "approved_product_ids": [
+      "10596910858567",
+      "10552805753159",
+      "10552748212551"
+    ],
+    "request_id": "CASE247-20261223-REEL-PILOT-001",
+    "issued_at": "2026-12-23T10:06:00Z",
+    "expires_local": "2026-12-23T11:01:00Z",
+    "enable_after_verified": true,
+    "scope": "Tre Reel QA su tre immobili confermati; primo slot dovuto e cinque canali solo dopo conferma centrale; i successivi slot automatici solo dopo cinque ricevute video reali, nessuna ripetizione."
   }
 }

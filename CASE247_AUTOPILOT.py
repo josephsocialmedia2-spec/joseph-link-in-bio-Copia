@@ -15,6 +15,7 @@ API='https://api.github.com/repos/'+REPO
 WORKFLOW='case247-eight-slots.yml'
 LEDGER='campagne/case247/auto-feed/eight-slot-ledger.json'
 REGISTRY='catalogo-premium/immobili-verificati.json'
+REEL_LEDGER='campagne/case247/auto-feed/reel-publish-ledger.json'
 IDS={'1402024242991896':'Facebook Centrale','1369886826218533':'Facebook Avigliana','1382063551667161':'Facebook Almese','1501277173066343':'Facebook Villar Dora','17841415827906266':'Instagram'}
 CENTRAL='1402024242991896'
 ROME=ZoneInfo('Europe/Rome')
@@ -58,6 +59,13 @@ class GitHub:
             require(re.fullmatch('[a-f0-9]{40}',str(obj.get('sha',''))),'Blob GitHub non identificato');obj=self.call('/git/blobs/'+obj['sha'])
         require(obj.get('encoding')=='base64','File GitHub non leggibile')
         return json.loads(base64.b64decode(obj['content']))
+    def public_file(self,path):
+        require(path in (LEDGER,REGISTRY,REEL_LEDGER),'File pubblico non autorizzato')
+        url='https://raw.githubusercontent.com/'+REPO+'/main/'+path
+        try:
+            with build_opener(NoRedirect).open(Request(url,headers={'User-Agent':'CASE247-Autopilot/1.0'}),timeout=30) as r:
+                raw=r.read(30*1024*1024+1);require(len(raw)<=30*1024*1024,'Risposta eccessiva');return json.loads(raw)
+        except (HTTPError,URLError,TimeoutError,ValueError):raise Stop('File pubblico non verificabile: '+path) from None
     def variable(self,name):
         obj=self.call('/actions/variables/'+name,not_found=True);return (obj or {}).get('value','')
     def set_variable(self,name,value):
@@ -97,14 +105,28 @@ def current_verified(registry,now):
             t=dt.datetime.fromisoformat(x['verified_at'].replace('Z','+00:00'))
             if t.tzinfo and dt.timedelta(minutes=-5)<=now-t<=dt.timedelta(hours=36) and x.get('verified_by_agency') is True and x.get('availability_status')=='AVAILABLE' and x.get('id') and x.get('town_id') and x.get('url') and float(x.get('price',0))>0:result.append(x)
         except (ValueError,TypeError,KeyError):continue
-    return result
+    return list({str(x['id']):x for x in result}.values())
 
 def control(gh):
-    now=dt.datetime.now(ROME);ledger=gh.file(LEDGER);registry=gh.file(REGISTRY)
-    workflow=gh.call('/actions/workflows/'+WORKFLOW); last_run=ledger.get('run_id')
-    run=gh.call('/actions/runs/'+str(last_run),not_found=True) if str(last_run).isdigit() else None
+    now=dt.datetime.now(ROME);missing=[]
+    def public(path):
+        try:return gh.file(path)
+        except Stop:return gh.public_file(path)
+    def optional(path):
+        try:return gh.call(path,not_found=True) or {}
+        except Stop:missing.append(path);return {}
+    ledger=public(LEDGER);registry=public(REGISTRY);workflow=optional('/actions/workflows/'+WORKFLOW);last_run=ledger.get('run_id');run=optional('/actions/runs/'+str(last_run)) if str(last_run).isdigit() else None
+    branch=(optional('/git/ref/heads/main').get('object') or {}).get('sha')
+    try:reels=public(REEL_LEDGER)
+    except Stop:reels={};missing.append(REEL_LEDGER)
+    queue=reels.get('days',{}).get(now.date().isoformat(),{}).get('queue',{})
+    real_ids=set();ready=0;complete=0
+    for q in queue.values():
+        if q.get('qa_asset',{}).get('status')=='PASS' and q.get('qa_asset',{}).get('sha256')==q.get('sha256'):ready+=1
+        valid=[x for id,x in q.get('rows',{}).items() if id in IDS and x.get('stato')=='PUBBLICATO' and x.get('format')=='reel' and x.get('post_id') and x.get('permalink')]
+        real_ids.update(str(x['post_id']) for x in valid);complete+=len({x['post_id'] for x in valid})==5
     rows=receipts(ledger,now.date());proof=canary_proof(ledger)
-    return {'checked_at':now.isoformat(),'branch':gh.call('/git/ref/heads/main')['object']['sha'],'mode':'CONTROLLO','receipt_count':len(rows),'channels':{name:sum(r['channel']==name for r in rows) for name in IDS.values()},'receipts':rows,'ledger_last_run':last_run,'ledger_last_check':ledger.get('checked_at_utc'),'run_conclusion':(run or {}).get('conclusion'),'scheduler_state':workflow.get('state'),'strict_canary':proof,'verified_inventory_count':len(current_verified(registry,now)),'reel_publish_certification':'NON_VERIFICATO','note':'Ricevute del registro, non tutte verificate nella bacheca pubblica. Nessuna scrittura.'}
+    return {'checked_at':now.isoformat(),'branch':branch,'mode':'CONTROLLO','receipt_count':len(rows),'channels':{name:sum(r['channel']==name for r in rows) for name in IDS.values()},'receipts':rows,'ledger_last_run':last_run,'ledger_last_check':ledger.get('checked_at_utc'),'run_conclusion':(run or {}).get('conclusion'),'scheduler_state':workflow.get('state'),'strict_canary':proof,'verified_inventory_count':len(current_verified(registry,now)),'reels':{'rendered_qa':ready,'complete_five_channels':complete,'unique_receipts':len(real_ids),'last_run':reels.get('run_id'),'last_check':reels.get('checked_at_utc')},'unavailable_checks':missing,'note':'Ricevute del registro, non tutte verificate nella bacheca pubblica. Nessuna scrittura.'}
 
 def install(repo_dir,patch_path,apply_push=False):
     repo_dir=Path(repo_dir).resolve(); patch_path=Path(patch_path).resolve()
@@ -162,6 +184,7 @@ def run_canary(gh,state_path):
 def activate(gh):
     ledger=gh.file(LEDGER);proof=canary_proof(ledger);require(proof,'Canary Meta reale mancante; non attivo')
     run=gh.call('/actions/runs/'+proof['run_id']);require(run.get('conclusion')=='success' and (run.get('event')=='workflow_dispatch' or (run.get('event')=='push' and proof.get('trigger')=='push' and ledger.get('autopilot_requests',{}).get(proof.get('request_id'),{}).get('status')=='VERIFIED')),'Run del canary non verificato')
+    extension=ledger.get('autopilot_extension') or {};camp=ledger.get('campaigns',{}).get(extension.get('campaign_key'),{});rows=camp.get('rows',{});require(extension.get('status')=='VERIFIED' and extension.get('sha256')==proof.get('sha256') and extension.get('campaign_key')==proof.get('campaign_key') and set(rows)==set(IDS) and all(r.get('stato')=='PUBBLICATO' and r.get('post_id') and r.get('permalink') and not r.get('errore') for r in rows.values()) and len({r.get('post_id') for r in rows.values()})==5,'Estensione a cinque canali non certificata')
     require(len(current_verified(gh.file(REGISTRY),dt.datetime.now(ROME)))>=8,'Servono almeno 8 immobili distinti confermati per il ciclo completo; non interrompo il motore precedente')
     for other in ('CASE247_B2B_SCHEDULE','CASE247_TERRITORIAL_LIVE'):require(gh.variable(other).lower()!='true','Publisher concorrente attivo')
     cfg=gh.file('config/case247-eight-slots.json');require(len(cfg.get('channels',[]))==5 and {x['id'] for x in cfg['channels']}==set(IDS),'Whitelist non esatta')
