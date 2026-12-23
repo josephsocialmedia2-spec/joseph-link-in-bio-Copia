@@ -2,5 +2,14 @@
   "kind": "catchup",
   "date": "2026-12-18",
   "issued_at": "2026-12-18T11:24:21+01:00",
-  "expires_local": "2026-12-18T12:09:21+01:00"
+  "expires_local": "2026-12-18T12:09:21+01:00",
+  "autopilot_canary": {
+    "date": "2026-12-23",
+    "target": "1402024242991896",
+    "product_id": "10596910858567",
+    "request_id": "CASE247-20261223-CANARY-VILLARDORA-001",
+    "issued_at": "2026-12-23T09:22:44Z",
+    "expires_local": "2026-12-23T10:17:44Z",
+    "scope": "Un solo post centrale nel registro degli otto slot, nessuna ripetizione."
+  }
 }
