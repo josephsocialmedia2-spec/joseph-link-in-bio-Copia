@@ -1137,15 +1137,17 @@
       "original_sha256": "e2077a444c68a0bac1dae7bafb1a14753a00eb1e4735e049d9053e19b4386e9f",
       "rows": {
         "1402024242991896": {
-          "stato": "DA_VERIFICARE",
+          "stato": "PUBBLICATO",
           "id": "1402024242991896",
           "network": "facebook",
           "intent_at": "2026-12-23T15:27:35.115082+00:00",
           "intent_run_id": "51368695121",
-          "post_id": "1402024242991896_122121790773539346"
+          "post_id": "1402024242991896_122121790773539346",
+          "permalink": "https://www.facebook.com/122095104621539346/posts/122121790773539346",
+          "errore": null
         }
       }
     }
   },
-  "checked_at_utc": "2026-12-23T15:27:43.133571+00:00"
+  "checked_at_utc": "2026-12-23T15:27:45.928145+00:00"
 }
