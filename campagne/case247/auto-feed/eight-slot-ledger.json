@@ -9682,13 +9682,15 @@
         "17841415827906266": {
           "id": "17841415827906266",
           "network": "instagram",
-          "stato": "DA_VERIFICARE",
+          "stato": "PUBBLICATO",
           "post_id": "18118541117467665",
           "media_sha256": "ae7124e2e8f7f5e7494b2d11191cbf983d161d91d3bfa03a6585118d658d9f97",
           "content_id": "CASE247-SLOT-2026-12-23-08-17841415827906266",
           "intent_at": "2026-12-23T09:35:09.800171+00:00",
           "intent_run_id": "51299199240",
-          "container": "18161995696527597"
+          "container": "18161995696527597",
+          "permalink": "https://www.instagram.com/p/DhSUY_3jeFO/",
+          "errore": null
         },
         "1369886826218533": {
           "id": "1369886826218533",
@@ -9816,7 +9818,7 @@
   "catalog_status": "CATALOG_NOT_CURRENT",
   "verified_channels": 5,
   "live": true,
-  "checked_at_utc": "2026-12-23T09:35:20.965467+00:00",
+  "checked_at_utc": "2026-12-23T09:35:23.089091+00:00",
   "run_id": "51299199240",
   "verified_today": 40,
   "graphics_revision": "LA_SACRA_PREMIUM_V6",
