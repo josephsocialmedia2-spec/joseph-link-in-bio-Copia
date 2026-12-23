@@ -9804,15 +9804,15 @@
         "status": "PASS"
       },
       "media_verified": true,
-      "delivery_url": "https://raw.githubusercontent.com/josephsocialmedia2-spec/joseph-link-in-bio-Copia/main/campagne/case247/auto-feed/eight-assets/2026-12-23-08-ae7124e2e8f7f5e7494b.jpg"
+      "delivery_url": "https://josephsocialmedia2-spec.github.io/joseph-link-in-bio-Copia/campagne/case247/auto-feed/eight-assets/2026-12-23-08-ae7124e2e8f7f5e7494b.jpg"
     }
   },
   "status": "PREFLIGHT_OK",
   "catalog_status": "CATALOG_NOT_CURRENT",
-  "verified_channels": 1,
+  "verified_channels": 5,
   "live": true,
-  "checked_at_utc": "2026-12-23T09:24:41.708585+00:00",
-  "run_id": "51297178694",
+  "checked_at_utc": "2026-12-23T09:35:06.401551+00:00",
+  "run_id": "51299199240",
   "verified_today": 40,
   "graphics_revision": "LA_SACRA_PREMIUM_V6",
   "trigger": "push",
@@ -9830,6 +9830,18 @@
       "date": "2026-12-23",
       "run_id": "51297178694",
       "target": "1402024242991896"
+    },
+    "CASE247-20261223-EXTEND-VILLARDORA-001": {
+      "status": "INTENT",
+      "campaign_key": "2026-12-23-08",
+      "date": "2026-12-23",
+      "run_id": "51299199240",
+      "targets": [
+        "17841415827906266",
+        "1369886826218533",
+        "1382063551667161",
+        "1501277173066343"
+      ]
     }
   },
   "autopilot_canary": {
