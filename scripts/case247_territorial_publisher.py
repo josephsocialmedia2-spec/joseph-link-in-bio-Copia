@@ -255,7 +255,8 @@ def run(live=False,max_per_run=10,canary=False):
                 item, current, all_towns, verified_geo)
             if (not current or not valid_location or not listed_available(current)
                 or not valid_picture(current.get("image"))
-                or current.get("image") != item["media_url"]
+                or current.get("image") != item.get("source_image_url")
+                or item.get("media_url") == item.get("source_image_url")
                 or current.get("price") != item.get("price")
                 or current.get("title") != item.get("title")
                 or current.get("url") != item.get("source_url")):
@@ -273,7 +274,7 @@ def run(live=False,max_per_run=10,canary=False):
         if live and (not acct or not authorized(item["network"], acct, canary)):
             print(f"BLOCKED_CHANNEL {item['town_id']}/{item['network']}")
             continue
-        if not check_media(item["media_url"]):
+        if not item.get("media_url") or not check_media(item["media_url"]):
             print(f"BLOCKED_MEDIA {key}")
             continue
         if not live:
@@ -281,7 +282,7 @@ def run(live=False,max_per_run=10,canary=False):
             continue
         # Fail closed: renderer evidence and exact served bytes must match.
         asset = item.get("qa_asset")
-        if not isinstance(asset, dict) or asset.get("source_town_id") != item.get("source_town_id"):
+        if not isinstance(asset, dict) or asset.get("source_town_id") != item.get("source_town_id") or (item["type"]=="IMMOBILE" and asset.get("source_image_url")!=item.get("source_image_url")):
             print(f"BLOCKED_QA_EVIDENCE {key}")
             continue
         seen = {v.get("media_sha256") for v in entries.values() if isinstance(v, dict)}

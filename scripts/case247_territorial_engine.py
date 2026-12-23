@@ -161,6 +161,18 @@ def normalize_changes(items, old):
         "after": after,
     }
 
+def bind_qa_asset(item, *, source_image_url, media_url, asset):
+    from urllib.parse import urlsplit
+    from case247_autopilot_asset import official_url
+    source=urlsplit(str(source_image_url));delivery=urlsplit(str(media_url))
+    if not (source.scheme=='https' and source.hostname in ('cdn.shopify.com','lasacraimmobiliare.it') and
+            delivery.scheme=='https' and delivery.hostname in ('josephsocialmedia2-spec.github.io','raw.githubusercontent.com') and
+            source_image_url!=media_url and isinstance(asset,dict) and asset.get('status')=='PASS' and
+            re.fullmatch(r'[a-f0-9]{64}',str(asset.get('sha256',''))) and asset.get('source_image_url')==source_image_url and official_url(asset.get('url'))):
+        raise ValueError('QA_ASSET_BINDING_INVALID')
+    return dict(item,source_image_url=source_image_url,media_url=media_url,qa_asset=dict(asset))
+
+
 def make_plan(day, items, towns, geo, graphics, previous=None, reserved_urls=None):
     """Allocate each verified available listing ONCE across all territorial networks."""
     previous = previous or {}
@@ -202,10 +214,10 @@ def make_plan(day, items, towns, geo, graphics, previous=None, reserved_urls=Non
             "network": network, "time": PROPERTY_SLOTS[position],
             "date": day, "distance_upper_bound_km": km,
             "geo_method": "conservative_municipality_bbox",
-            "media_url": p["image"], "source_url": p["url"],
+            "source_image_url": p["image"], "media_url": None, "qa_asset": None, "source_url": p["url"],
             "landing_url": town["landing_url"],
             "price": p.get("price"), "source_updated_at": p.get("source_updated_at"),
-            "status": "READY_TO_SUBMIT" if channel_ready(town, network) else "BLOCKED_CHANNEL_NOT_CONNECTED",
+            "status": "BLOCKED_QA_MEDIA" if channel_ready(town, network) else "BLOCKED_CHANNEL_NOT_CONNECTED",
             "caption": f"{p['title']}\n\n"
                 + (f"Prezzo indicato: {p['price']:,.0f} EUR\n".replace(",", ".") if p.get("price") else "")
                 + f"Dettagli e disponibilità: {p['url']}\n"
@@ -288,11 +300,11 @@ def repair_future_today(day, items, towns, geo, old_plan, now_hour=18):
         if still_eligible:
             refreshed = dict(a)
             new_price, new_media = listing.get("price"), listing.get("image")
-            if (new_price != a.get("price") or new_media != a.get("media_url")
+            if (new_price != a.get("price") or new_media != a.get("source_image_url", a.get("media_url"))
                     or listing.get("title") != a.get("title")):
                 refreshed["title"] = listing["title"]
                 refreshed["price"] = new_price
-                refreshed["media_url"] = new_media
+                refreshed.update(source_image_url=new_media, media_url=None, qa_asset=None,status="BLOCKED_QA_MEDIA" if channel_ready(dest,a["network"]) else "BLOCKED_CHANNEL_NOT_CONNECTED")
                 refreshed["source_url"] = listing["url"]
                 refreshed["caption"] = (
                     listing["title"] + "\n\n"
@@ -319,7 +331,8 @@ def repair_future_today(day, items, towns, geo, old_plan, now_hour=18):
         valid_candidates.remove(substitute)
         updated = dict(a)
         updated.update(listing_id=str(substitute["id"]), title=substitute["title"],
-                       price=substitute.get("price"), media_url=substitute["image"],
+                       price=substitute.get("price"), source_image_url=substitute["image"],media_url=None,qa_asset=None,
+                       status="BLOCKED_QA_MEDIA" if channel_ready(dest,a["network"]) else "BLOCKED_CHANNEL_NOT_CONNECTED",
                        source_url=substitute["url"], source_town_id=substitute["town_id"],
                        caption=substitute["title"] + "\n\n"
                            + f"Dettagli e disponibilità: {substitute['url']}\n"

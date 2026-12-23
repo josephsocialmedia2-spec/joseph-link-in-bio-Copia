@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Approved B2B Meta image publisher. Fail closed and prevent automatic duplicates."""
 # Preflight verification trigger: 2026-11-09 second token validation; push mode is always DRY_RUN=true.
-import os,json,base64,datetime as dt,urllib.request,urllib.parse,urllib.error,time,socket
+import os,json,base64,re,datetime as dt,urllib.request,urllib.parse,urllib.error,time,socket
 from zoneinfo import ZoneInfo
 from pathlib import Path
 from case247_b2b_queue_adapter import adapt, CUTOFF
@@ -36,7 +36,12 @@ def call(url,method="GET",data=None,token=None,gh=False):
 def read(path):
  try:
   r=call(API+urllib.parse.quote(path,safe="/"),token=GH,gh=True)
-  return json.loads(base64.b64decode(r["content"])),r["sha"]
+  sha=r["sha"]
+  if not r.get('content'):
+   if not re.fullmatch(r'[a-f0-9]{40}',sha):raise RuntimeError('INVALID_LEDGER_BLOB')
+   r=call('https://api.github.com/repos/'+os.environ['GITHUB_REPOSITORY']+'/git/blobs/'+sha,token=GH,gh=True)
+  if not r.get('content'):raise RuntimeError('LEDGER_NOT_READABLE')
+  return json.loads(base64.b64decode(r["content"])),sha
  except RuntimeError as e:
   if str(e)=="GitHub API HTTP 404":return {},None
   raise

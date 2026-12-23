@@ -5,6 +5,10 @@ on:
     paths:
       - '.github/workflows/case247-eight-slots.yml'
       - 'scripts/case247_eight_slots.py'
+      - 'scripts/case247_autopilot_asset.py'
+      - 'scripts/test_case247_autopilot_asset.py'
+      - 'scripts/case247_territorial_engine.py'
+      - 'scripts/case247_qa_gate.py'
       - 'scripts/case247_five_live.py'
       - 'scripts/test_case247_five_live.py'
       - 'scripts/case247_sacra_graphics.py'
@@ -20,7 +24,12 @@ on:
       live:
         description: 'Publish missing due slots (false = previews only)'
         type: boolean
-        default: true
+        default: false
+      autopilot_mode:
+        description: 'legacy = existing campaign; canary = central only; full = requires verified canary'
+        type: choice
+        options: [legacy, canary, full]
+        default: legacy
 permissions:
   contents: write
 concurrency:
@@ -43,9 +52,12 @@ jobs:
           python3 scripts/test_case247_b2b_publish.py
           python3 scripts/test_case247_five_live.py
           python3 scripts/test_case247_eight_slots.py
+          python3 scripts/test_case247_autopilot_asset.py
       - name: Prepare or publish authorized slot(s)
         env:
           CASE247_DISPATCH_LIVE: ${{ inputs.live }}
+          CASE247_AUTOPILOT_MODE: ${{ inputs.autopilot_mode }}
+          CASE247_AUTOPILOT_LIVE: ${{ vars.CASE247_AUTOPILOT_LIVE }}
           GH_TOKEN: ${{ github.token }}
           CASE247_META_SYSTEM_USER_TOKEN: ${{ secrets.CASE247_META_SYSTEM_USER_TOKEN }}
           OTHER_B2B: ${{ vars.CASE247_B2B_SCHEDULE }}

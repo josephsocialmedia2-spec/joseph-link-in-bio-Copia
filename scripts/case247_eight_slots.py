@@ -8,6 +8,8 @@ import case247_five_live as f
 import case247_cloud as c
 import case247_b2b_publish as old
 import case247_sacra_graphics as design
+import case247_autopilot_asset as auto
+from case247_territorial_engine import bind_qa_asset
 
 CFG=Path('config/case247-eight-slots.json')
 LEDGER='campagne/case247/auto-feed/eight-slot-ledger.json'
@@ -138,6 +140,27 @@ def delivery_url(url,graphic):
 
 def count(rows):
     return sum(x.get('stato')=='PUBBLICATO' and bool(x.get('post_id')) and bool(x.get('permalink')) for x in rows.values())
+def canary_request(marker,now,event):
+    if event!='push' or not isinstance(marker,dict):return None
+    plan=marker.get('autopilot_canary')
+    if not isinstance(plan,dict):return None
+    try:
+        issued=dt.datetime.fromisoformat(plan['issued_at']);expires=dt.datetime.fromisoformat(plan['expires_local'])
+        if plan['date']!=now.date().isoformat() or plan['target']!=c.FB or not re.fullmatch(r'[a-zA-Z0-9-]{12,100}',plan['request_id']) or not c.number(plan['product_id']):return None
+        if not (issued.tzinfo and expires.tzinfo and issued<=now<expires and expires-issued<=dt.timedelta(hours=1)):return None
+        return plan
+    except (ValueError,TypeError,KeyError):return None
+
+def autopilot_mode(event, explicit, enabled, ledger, request=None):
+    if (event=='workflow_dispatch' and explicit=='canary') or request:return 'canary'
+    if (event=='workflow_dispatch' and explicit=='full') or enabled:
+        c.need(auto.canary_receipt(ledger),'AUTOPILOT_CANARY_NOT_VERIFIED')
+        return 'full'
+    return 'legacy'
+
+def canary_slots(cfg,now,campaigns):
+    return [s for s in due_slots(cfg,now,campaigns) if (not campaigns.get(now.date().isoformat()+'-'+str(s['hour']).zfill(2)) or replaceable(campaigns[now.date().isoformat()+'-'+str(s['hour']).zfill(2)]))][:1]
+
 def main():
     c.need(os.getenv('GITHUB_ACTIONS')=='true' and os.getenv('GITHUB_REPOSITORY')==c.REPO and os.getenv('GITHUB_REF')=='refs/heads/main','CLOUD_ONLY')
     cfg=json.loads(CFG.read_text());validate(cfg)
@@ -149,7 +172,24 @@ def main():
     state_live=event=='schedule' or (event=='workflow_dispatch' and os.getenv('CASE247_DISPATCH_LIVE','false')=='true') or catchup_marker(now,event,marker)
     live=state_live or bool(external) or recovery is not None
     ledger,sha=old.read(LEDGER);campaigns=ledger.setdefault('campaigns',{})
-    if state_live:
+    request=canary_request(marker,now,event)
+    mode=autopilot_mode(event,os.getenv('CASE247_AUTOPILOT_MODE','legacy'),os.getenv('CASE247_AUTOPILOT_LIVE','false')=='true',ledger,request)
+    strict=mode in ('canary','full')
+    if event=='push' and not request and not state_live and not external and recovery is None:
+        print('NO_AUTHORIZED_PUSH_ACTION');return
+    if mode=='canary':
+        c.need(request or os.getenv('CASE247_DISPATCH_LIVE')=='true','CANARY_REQUIRES_EXPLICIT_LIVE')
+        c.need(not request or request['request_id'] not in ledger.get('autopilot_requests',{}),'CANARY_REQUEST_ALREADY_ATTEMPTED')
+        c.need(not any(v.get('autopilot_candidate') and v.get('rows',{}).get(c.FB,{}).get('stato') not in ('PRONTO',None) for k,v in campaigns.items() if k.startswith(day.isoformat()+'-')),'CANARY_PREVIOUS_ATTEMPT_REQUIRES_RECONCILIATION')
+        c.need(not auto.canary_receipt(ledger,day),'CANARY_ALREADY_VERIFIED_TODAY')
+        selected=canary_slots(cfg,now,campaigns)
+        c.need(bool(selected),'NO_UNATTEMPTED_DUE_SLOT')
+        live=True;state_live=True
+    elif mode=='full' and event=='workflow_dispatch':
+        c.need(os.getenv('CASE247_DISPATCH_LIVE')=='true','FULL_REQUIRES_EXPLICIT_LIVE')
+        selected=due_slots(cfg,now,campaigns);live=True;state_live=True
+        if not selected:return
+    elif state_live:
         selected=due_slots(cfg,now,campaigns)
         if not selected:
             print('NO_DUE_PENDING_SLOTS');return
@@ -166,9 +206,15 @@ def main():
     try:index(cfg,day)
     except c.Block as e:
         ledger['status']=str(e);save();print('BLOCKED',str(e));return
-    tokens=c.system_page_tokens(os.getenv('CASE247_META_SYSTEM_USER_TOKEN'),{d['page_id'] for d in cfg['channels']})
-    for d in cfg['channels']:c.identity(tokens[d['page_id']],d['page_id'],d['id'] if d['network']=='instagram' else None)
-    ledger.update(status='PREFLIGHT_OK',graphics_revision=design.REV,catalog_status=catalog_state(day),verified_channels=5,live=live,trigger=event,recovery_slot=recovery['hour'] if recovery else None,external_slots=[s['hour'] for s in external],state_driven=state_live,selected_slots=[s['hour'] for s in selected])
+    if strict:
+        registry=json.loads(VERIFIED.read_text());catalog=json.loads(CAT.read_text())
+        geography=json.loads(Path('config/case247-geo-verified.json').read_text()).get('towns',{})
+        towns=json.loads(Path('config/case247-territorio.json').read_text()).get('towns',[])
+        c.need(bool(registry.get('items') or registry.get('agency_availability_confirmations')),'NO_AGENCY_VERIFIED_LISTINGS')
+    destinations=[d for d in cfg['channels'] if mode!='canary' or d['id']==c.FB]
+    tokens=c.system_page_tokens(os.getenv('CASE247_META_SYSTEM_USER_TOKEN'),{d['page_id'] for d in destinations})
+    for d in destinations:c.identity(tokens[d['page_id']],d['page_id'],d['id'] if d['network']=='instagram' else None)
+    ledger.update(status='PREFLIGHT_OK',graphics_revision=design.REV,catalog_status=catalog_state(day),verified_channels=len(destinations),live=live,trigger=event,recovery_slot=recovery['hour'] if recovery else None,external_slots=[s['hour'] for s in external],state_driven=state_live,selected_slots=[s['hour'] for s in selected])
     for slot in selected:
         key=day.isoformat()+'-'+str(slot['hour']).zfill(2)
         # Today's already verified pilot is the educational slot, not a ninth daily post.
@@ -180,28 +226,47 @@ def main():
                 save();continue
         existing=campaigns.get(key)
         if existing and count(existing.get('rows',{}))==5:continue
-        if existing and existing.get('graphics_revision')!=design.REV and not replaceable(existing):
+        if existing and existing.get('autopilot_candidate') and not strict:
+            print('AUTOPILOT_SLOT_AWAITS_ACTIVATION',key);continue
+        revision='CASE247_AUTOPILOT_V1' if strict else design.REV
+        if existing and existing.get('graphics_revision')!=revision and not replaceable(existing):
             existing['status']='LEGACY_ATTEMPT_REVIEW_REQUIRED';save();continue
-        exclude={v.get('source_product_id') for k,v in campaigns.items() if k.startswith(day.isoformat()+'-') and k!=key and v.get('graphics_revision')==design.REV}
+        exclude={v.get('source_product_id') for k,v in campaigns.items() if k.startswith(day.isoformat()+'-') and k!=key and v.get('source_product_id')}
         preferred=(existing.get('source_product_id'),existing.get('source_image_url')) if existing else None
         try:
-            photo_info,photo=design.choose_available_photo(slot['hour'],day,exclude,preferred,live)
+            if strict:
+                photo_info,photo=auto.choose_verified(catalog,registry,towns,geography,dt.datetime.now(dt.timezone.utc),exclude,preferred,only_id=request['product_id'] if request else None)
+                if existing and not replaceable(existing):c.need((photo_info['product_id'],photo_info['url'])==preferred,'FROZEN_SOURCE_CHANGED')
+            else:photo_info,photo=design.choose_available_photo(slot['hour'],day,exclude,preferred,live)
         except c.Block as e:
             if str(e) not in ('OFFICIAL_CATALOG_UNAVAILABLE','OFFICIAL_FIRST_PHOTOS_INSUFFICIENT','NO_ACCESSIBLE_OFFICIAL_FIRST_PHOTO'):raise
             ledger['status']='OFFICIAL_SOURCE_BLOCKED'
+            if mode=='canary':raise
             ledger.setdefault('blocked_slots',{})[key]=str(e);save()
             print('BLOCKED',key,str(e));continue
         ledger.get('blocked_slots',{}).pop(key,None)
         key,title,body,angle,plan=build(cfg,slot,day,photo_info)
-        graphic=render(title,body,angle,slot['label'],cfg['graphics_cta'][str(slot['hour'])],photo,photo_info)
+        qa=None
+        if strict:
+            graphic,qa=auto.render_checked(title,body,cfg['graphics_cta'][str(slot['hour'])],photo,photo_info)
+            c.need(auto.sha_ok(graphic,qa),'QA_SHA_MISMATCH')
+            c.need(not any(v.get('qa_asset',{}).get('sha256')==qa['sha256'] for k,v in campaigns.items() if k!=key),'DUPLICATE_MEDIA_SHA256')
+        else:graphic=render(title,body,angle,slot['label'],cfg['graphics_cta'][str(slot['hour'])],photo,photo_info)
         url=asset_url(key,graphic)
+        if strict:
+            plan=[bind_qa_asset(d,source_image_url=photo_info['url'],media_url=url,asset=qa) for d in plan]
+        plan_storage=[dict(d,qa_asset={'status':qa['status'],'sha256':qa['sha256']}) for d in plan] if strict else plan
         existing=campaigns.get(key)
-        if existing and existing.get('graphics_revision')==design.REV and not replaceable(existing):
-            c.need(existing.get('plan')==plan and existing.get('image_url')==url,'FROZEN_PLAN_CHANGED')
+        if existing and existing.get('graphics_revision')==revision and not replaceable(existing):
+            c.need(existing.get('plan')==plan_storage and existing.get('image_url')==url,'FROZEN_PLAN_CHANGED')
             campaign=existing
         else:
             c.need(not existing or replaceable(existing),'CANNOT_REPLACE_ATTEMPTED_QUEUE')
-            campaign=campaigns[key]={'plan':plan,'image_url':url,'status':'PREPARED','graphics_revision':design.REV,'photo_source':photo_info['origin'],'source_image_url':photo_info['url'],'source_image_position':1,'source_verification':photo_info.get('verification','LIVE_OFFICIAL_CATALOG'),'source_product_id':photo_info['product_id'],'source_product_title':photo_info['title'],'source_product_price':photo_info['price'],'superseded_image_url':existing.get('image_url') if existing else None,'rows':{d['id']:{'id':d['id'],'network':d['network'],'stato':'PRONTO','post_id':None} for d in plan}}
+            campaign=campaigns[key]={'plan':plan_storage,'image_url':url,'status':'PREPARED','graphics_revision':revision,'photo_source':photo_info['origin'],'source_image_url':photo_info['url'],'source_image_position':1,'source_verification':photo_info.get('verification','LIVE_OFFICIAL_CATALOG'),'source_product_id':photo_info['product_id'],'source_product_title':photo_info['title'],'source_product_price':photo_info['price'],'superseded_image_url':existing.get('image_url') if existing else None,'rows':{d['id']:{'id':d['id'],'network':d['network'],'stato':'PRONTO','post_id':None} for d in plan}}
+        if strict:
+            if campaign.get('qa_asset'):
+                c.need(campaign['qa_asset'].get('sha256')==qa['sha256'],'FROZEN_QA_CHANGED')
+            campaign.update(autopilot_candidate=True,media_url=url,qa_asset=qa,source_image_url=photo_info['url'])
         rows=campaign['rows']
         delivered=delivery_url(url,graphic)
         campaign['media_verified']=bool(delivered)
@@ -212,7 +277,13 @@ def main():
         if not delivered:
             campaign['status']='WAITING_PUBLIC_MEDIA';save();continue
         for d in plan:
+            if mode=='canary' and d['id']!=c.FB:continue
             if rows[d['id']]['stato']=='PUBBLICATO':continue
+            if mode=='canary' and request:
+                ledger.setdefault('autopilot_requests',{})[request['request_id']]={'status':'INTENT','campaign_key':key,'date':day.isoformat(),'run_id':os.getenv('GITHUB_RUN_ID'),'target':c.FB};save()
+            if strict:
+                c.need(auto.sha_ok(graphic,qa) and campaign['media_verified'],'UNCERTIFIED_MEDIA')
+                rows[d['id']].update(media_sha256=qa['sha256'],content_id=d['content_id'])
             local=dt.datetime.now(ROME)
             c.need(local.date()==day and ((state_live and (local.hour,local.minute)>=(effective_hour(slot,local.date()),7)) or local.hour==effective_hour(slot,local.date()) or (recovery is not None and recovery_slot(cfg,local,event)==slot) or slot in marker_slots(cfg,local,event,marker)),'SLOT_EXPIRED')
             try:f.publish(d,rows[d['id']],tokens[d['page_id']],[delivered],save)
@@ -221,9 +292,17 @@ def main():
                 rows[d['id']]['errore']=str(e);save()
             time.sleep(5)
         campaign['status']='COMPLETATO' if count(rows)==5 else 'PARZIALE'
+        if mode=='canary':
+            central=rows[c.FB]
+            c.need(central.get('stato')=='PUBBLICATO' and bool(central.get('post_id')) and bool(central.get('permalink')),'CANARY_REAL_RECEIPT_MISSING')
+            ledger['autopilot_canary']={'status':'VERIFIED','date':day.isoformat(),'campaign_key':key,'run_id':os.getenv('GITHUB_RUN_ID'),'post_id':central['post_id'],'permalink':central['permalink'],'sha256':qa['sha256'],'trigger':event,'request_id':request['request_id'] if request else None}
+            if request:ledger['autopilot_requests'][request['request_id']]['status']='VERIFIED'
+            c.need(auto.canary_receipt(ledger,day),'CANARY_PROOF_INVALID')
+            save();print('AUTOPILOT_CANARY_VERIFIED');return
         save()
         if live and slot!=selected[-1]:
             time.sleep(45)
+    c.need(mode!='canary','CANARY_REAL_RECEIPT_MISSING')
     ledger['verified_today']=sum(count(v.get('rows',{})) for k,v in campaigns.items() if k.startswith(day.isoformat()+'-'))
     ledger['pending_due_slots']=[s['hour'] for s in due_slots(cfg,dt.datetime.now(ROME),campaigns)] if dt.datetime.now(ROME).date()==day else []
     ledger['status']='OFFICIAL_SOURCE_BLOCKED' if any(k.startswith(day.isoformat()+'-') for k in ledger.get('blocked_slots',{})) else (('LIVE_PARTIAL' if ledger['pending_due_slots'] else 'LIVE_CYCLE_DONE') if live else 'PREVIEWS_PREPARED')

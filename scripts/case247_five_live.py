@@ -80,6 +80,10 @@ def publish(d,row,token,urls,save):
         c.verify(row,d,token);save();return
     if row.get('stato') in ('INTENT','ESITO_INCERTO','ERRORE','REMOTE_MATCH_REQUIRES_REVIEW'):
         return
+    if 'qa_asset' in d:
+        from case247_autopilot_asset import verified_delivery
+        qa=d['qa_asset']
+        c.need(len(urls)==1 and row.get('media_sha256')==qa.get('sha256') and verified_delivery(urls[0],qa),'AUTOPILOT_DELIVERY_QA_FAILED')
     if c.remote_match(token,d):
         row['stato']='REMOTE_MATCH_REQUIRES_REVIEW';save();return
     row.update(stato='INTENT',intent_at=dt.datetime.now(dt.timezone.utc).isoformat(),intent_run_id=os.getenv('GITHUB_RUN_ID'));save()  # durable before any provider mutation; never expire ambiguous intent

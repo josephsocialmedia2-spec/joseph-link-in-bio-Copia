@@ -91,6 +91,9 @@ jobs:
     if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' && inputs.canary_live_publish == true
     needs: qa
     runs-on: ubuntu-latest
+    concurrency:
+      group: case247-b2b-meta-publisher
+      cancel-in-progress: false
     permissions:
       contents: write
     steps:
@@ -101,12 +104,16 @@ jobs:
       - run: python -m pip install Pillow
       - name: Guarded central canary
         env:
-          CASE247_TERRITORIAL_LIVE: 'true'
-          CASE247_REGIA_BRIDGE_KEY: ${{ secrets.CASE247_REGIA_BRIDGE_KEY }}
+          CASE247_DISPATCH_LIVE: 'true'
+          CASE247_AUTOPILOT_MODE: 'canary'
+          GH_TOKEN: ${{ github.token }}
+          CASE247_META_SYSTEM_USER_TOKEN: ${{ secrets.CASE247_META_SYSTEM_USER_TOKEN }}
+          OTHER_B2B: ${{ vars.CASE247_B2B_SCHEDULE }}
+          OTHER_TERRITORY: ${{ vars.CASE247_TERRITORIAL_LIVE }}
         run: |
           set -o pipefail
-          python scripts/case247_territorial_publisher.py --live --canary --max-per-run 1 | tee canary.log
-          grep -q '^PUBLISHED .* receipt=' canary.log
+          python scripts/case247_eight_slots.py | tee canary.log
+          grep -q '^AUTOPILOT_CANARY_VERIFIED$' canary.log
       - uses: actions/upload-artifact@v4
         if: always()
         with:
