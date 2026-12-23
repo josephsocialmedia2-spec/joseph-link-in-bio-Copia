@@ -14,9 +14,9 @@ URL='https://lasacraimmobiliare.it/products/casa-test'
 MEDIA='https://josephsocialmedia2-spec.github.io/joseph-link-in-bio-Copia/campagne/case247/auto-feed/eight-assets/test.jpg'
 
 def fixture():
-    p={'id':1,'handle':'casa-test','title':'Casa test','variants':[{'available':True,'price':'125000.00'}],'images':[{'position':1,'src':SRC}]}
-    q={'id':'1','town_id':'avigliana','url':URL,'price':125000,'location_status':'VERIFICATO_FONTE','availability_status':'AVAILABLE'}
-    r={'id':'1','town_id':'avigliana','url':URL,'price':125000,'availability_status':'AVAILABLE','verified_by_agency':True,'verified_at':NOW.isoformat()}
+    p={'id':123,'handle':'casa-test','title':'Casa test','variants':[{'available':True,'price':'125000.00'}],'images':[{'position':1,'src':SRC}]}
+    q={'id':'123','town_id':'avigliana','url':URL,'price':125000,'location_status':'VERIFICATO_FONTE','availability_status':'AVAILABLE'}
+    r={'id':'123','town_id':'avigliana','url':URL,'price':125000,'availability_status':'AVAILABLE','verified_by_agency':True,'verified_at':NOW.isoformat()}
     geo={i:{'lat':45.1,'lon':7.3,'bbox':[45.09,45.11,7.29,7.31]} for i in ('avigliana','almese','villar-dora')}
     towns=[{'id':i} for i in geo]
     return p,q,r,geo,towns
@@ -86,12 +86,18 @@ class AutopilotTests(unittest.TestCase):
         def write(path,data,sha):saved.append(copy.deepcopy(data));return 'new-sha'
         def publish(d,row,token,urls,save):
             # Provider fake ONLY for offline test; production uses f.publish and c.verify.
-            calls.append(d['id']);row.update(stato='INTENT',intent_run_id='123');save()
-            row.update(stato='PUBBLICATO',post_id=c.FB+'_123',permalink='https://www.facebook.com/1/posts/2',errore=None);save()
+            calls.append(d['id']);row.update(stato='INTENT',intent_run_id=os.environ['GITHUB_RUN_ID']);save()
+            row.update(stato='PUBBLICATO',post_id=(d['id']+'_123' if d['network']=='facebook' else '18123456789'),permalink=('https://www.facebook.com/'+d['id']+'/posts/123' if d['network']=='facebook' else 'https://www.instagram.com/p/TEST123/'),errore=None);save()
         with contextlib.ExitStack() as stack:
             stack.enter_context(patch.dict(os.environ,{'GITHUB_ACTIONS':'true','GITHUB_REPOSITORY':c.REPO,'GITHUB_REF':'refs/heads/main','GITHUB_EVENT_NAME':'workflow_dispatch','GITHUB_RUN_ID':'123','CASE247_DISPATCH_LIVE':'true','CASE247_AUTOPILOT_MODE':'canary','CASE247_AUTOPILOT_LIVE':'false','OTHER_B2B':'false','OTHER_TERRITORY':'false'},clear=False))
-            stack.enter_context(patch.object(e.dt,'datetime',Frozen));stack.enter_context(patch.object(e.Path,'read_text',read));stack.enter_context(patch.object(e.old,'read',return_value=(state,'base-sha')));stack.enter_context(patch.object(e.old,'write',side_effect=write));stack.enter_context(patch.object(e.auto,'choose_verified',return_value=(ph,Image.new('RGB',(800,600),'white'))));stack.enter_context(patch.object(e.c,'system_page_tokens',return_value={c.FB:'test-token'}));stack.enter_context(patch.object(e.c,'identity'));stack.enter_context(patch.object(e,'asset_url',return_value=MEDIA));stack.enter_context(patch.object(e,'delivery_url',return_value=MEDIA));stack.enter_context(patch.object(e.f,'publish',side_effect=publish));stack.enter_context(patch.object(e.time,'sleep'));stack.enter_context(patch('builtins.print'));e.main()
+            stack.enter_context(patch.object(e.dt,'datetime',Frozen));stack.enter_context(patch.object(e.Path,'read_text',read));stack.enter_context(patch.object(e.old,'read',return_value=(state,'base-sha')));stack.enter_context(patch.object(e.old,'write',side_effect=write));stack.enter_context(patch.object(e.auto,'choose_verified',return_value=(ph,Image.new('RGB',(800,600),'white'))));stack.enter_context(patch.object(e.c,'system_page_tokens',return_value={id:'test-token' for id in (c.FB,'1369886826218533','1382063551667161','1501277173066343')}));stack.enter_context(patch.object(e.c,'identity'));stack.enter_context(patch.object(e,'asset_url',return_value=MEDIA));stack.enter_context(patch.object(e,'delivery_url',return_value=MEDIA));stack.enter_context(patch.object(e.f,'publish',side_effect=publish));stack.enter_context(patch.object(e.time,'sleep'));stack.enter_context(patch('builtins.print'));e.main()
         self.assertEqual(calls,[c.FB]);self.assertTrue(a.canary_receipt(state));self.assertTrue(any(x.get('campaigns',{}).get('2026-12-23-08',{}).get('rows',{}).get(c.FB,{}).get('stato')=='INTENT' for x in saved));self.assertEqual(sum(r.get('stato')=='PUBBLICATO' for r in state['campaigns']['2026-12-23-08']['rows'].values()),1)
+        # Actual main in second invocation, same frozen campaign and verified receipt; no new slot/central write.
+        state['autopilot_canary']['request_id']='test-canary-request-001'
+        marker={'autopilot_extend':{'date':'2026-12-23','target_ids':list(set(a.CHANNELS)-{c.FB}),'campaign_key':'2026-12-23-08','canary_request_id':'test-canary-request-001','product_id':'123','request_id':'test-extension-request-001','issued_at':'2026-12-23T11:00:00+01:00','expires_local':'2026-12-23T11:45:00+01:00'}}
+        with contextlib.ExitStack() as stack:
+            stack.enter_context(patch.dict(os.environ,{'GITHUB_ACTIONS':'true','GITHUB_REPOSITORY':c.REPO,'GITHUB_REF':'refs/heads/main','GITHUB_EVENT_NAME':'push','GITHUB_RUN_ID':'124','CASE247_DISPATCH_LIVE':'false','CASE247_AUTOPILOT_MODE':'legacy','CASE247_AUTOPILOT_LIVE':'false','OTHER_B2B':'false','OTHER_TERRITORY':'false'},clear=False));stack.enter_context(patch.object(e.dt,'datetime',Frozen));stack.enter_context(patch.object(e.Path,'read_text',read));stack.enter_context(patch.object(e,'read_marker',return_value=marker));stack.enter_context(patch.object(e.old,'read',return_value=(state,'base-sha')));stack.enter_context(patch.object(e.old,'write',side_effect=write));stack.enter_context(patch.object(e.auto,'choose_verified',return_value=(ph,Image.new('RGB',(800,600),'white'))));stack.enter_context(patch.object(e.c,'system_page_tokens',return_value={id:'test-token' for id in (c.FB,'1369886826218533','1382063551667161','1501277173066343')}));stack.enter_context(patch.object(e.c,'identity'));stack.enter_context(patch.object(e,'asset_url',return_value=MEDIA));stack.enter_context(patch.object(e,'delivery_url',return_value=MEDIA));stack.enter_context(patch.object(e.f,'publish',side_effect=publish));stack.enter_context(patch.object(e.time,'sleep'));stack.enter_context(patch('builtins.print'));e.main()
+        self.assertEqual(len(calls),5);self.assertEqual(calls.count(c.FB),1);self.assertEqual(len(state['campaigns']),1);self.assertEqual(state['autopilot_extension']['verified_channels'],5)
 
     def test_dated_marker_canary_is_only_push_current_day_and_target(self):
         now=dt.datetime.fromisoformat('2026-12-23T09:49:00+01:00')

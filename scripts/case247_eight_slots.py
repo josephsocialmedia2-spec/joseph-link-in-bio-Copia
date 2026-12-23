@@ -151,7 +151,19 @@ def canary_request(marker,now,event):
         return plan
     except (ValueError,TypeError,KeyError):return None
 
-def autopilot_mode(event, explicit, enabled, ledger, request=None):
+def extension_request(marker,now,event,ledger):
+    if event!='push' or not isinstance(marker,dict) or not auto.canary_receipt(ledger,now.date()):return None
+    plan=marker.get('autopilot_extend');proof=ledger['autopilot_canary']
+    if not isinstance(plan,dict):return None
+    try:
+        issued=dt.datetime.fromisoformat(plan['issued_at']);expires=dt.datetime.fromisoformat(plan['expires_local'])
+        if plan['date']!=now.date().isoformat() or set(plan['target_ids'])!=set(auto.CHANNELS)-{c.FB} or len(plan['target_ids'])!=4 or plan['canary_request_id']!=proof.get('request_id') or plan['campaign_key']!=proof['campaign_key'] or not re.fullmatch(r'[a-zA-Z0-9-]{12,100}',plan['request_id']) or not c.number(plan['product_id']):return None
+        if not (issued.tzinfo and expires.tzinfo and issued<=now<expires and expires-issued<=dt.timedelta(hours=1)):return None
+        return plan
+    except (ValueError,TypeError,KeyError):return None
+
+def autopilot_mode(event, explicit, enabled, ledger, request=None, extension=None):
+    if extension:return 'extend'
     if (event=='workflow_dispatch' and explicit=='canary') or request:return 'canary'
     if (event=='workflow_dispatch' and explicit=='full') or enabled:
         c.need(auto.canary_receipt(ledger),'AUTOPILOT_CANARY_NOT_VERIFIED')
@@ -172,12 +184,24 @@ def main():
     state_live=event=='schedule' or (event=='workflow_dispatch' and os.getenv('CASE247_DISPATCH_LIVE','false')=='true') or catchup_marker(now,event,marker)
     live=state_live or bool(external) or recovery is not None
     ledger,sha=old.read(LEDGER);campaigns=ledger.setdefault('campaigns',{})
-    request=canary_request(marker,now,event)
-    mode=autopilot_mode(event,os.getenv('CASE247_AUTOPILOT_MODE','legacy'),os.getenv('CASE247_AUTOPILOT_LIVE','false')=='true',ledger,request)
-    strict=mode in ('canary','full')
+    request=canary_request(marker,now,event);extension=extension_request(marker,now,event,ledger)
+    if request and not extension and auto.canary_receipt(ledger,day) and ledger['autopilot_canary'].get('request_id')==request['request_id']:
+        print('CANARY_ALREADY_VERIFIED');return
+    mode=autopilot_mode(event,os.getenv('CASE247_AUTOPILOT_MODE','legacy'),os.getenv('CASE247_AUTOPILOT_LIVE','false')=='true',ledger,request,extension)
+    if extension:request=extension
+    strict=mode in ('canary','extend','full')
     if event=='push' and not request and not state_live and not external and recovery is None:
         print('NO_AUTHORIZED_PUSH_ACTION');return
-    if mode=='canary':
+    if mode=='extend':
+        proof=ledger['autopilot_canary']; key=proof['campaign_key']; campaign=campaigns[key]
+        if count(campaign.get('rows',{}))==5:print('AUTOPILOT_EXTENSION_ALREADY_VERIFIED');return
+        c.need(request and key.startswith(day.isoformat()+'-') and proof.get('request_id')==request['canary_request_id'] and request['product_id']==campaign.get('source_product_id'),'EXTENSION_NOT_AUTHORIZED')
+        extid=request['request_id']
+        c.need(extid not in ledger.get('autopilot_requests',{}),'EXTENSION_ALREADY_ATTEMPTED_RECONCILE')
+        c.need(all(r.get('stato')=='PRONTO' for id,r in campaign['rows'].items() if id!=c.FB),'EXTENSION_PREVIOUS_ATTEMPT_RECONCILE')
+        selected=[s for s in cfg['slots'] if key.endswith('-'+str(s['hour']).zfill(2))]
+        c.need(len(selected)==1,'EXTENSION_SLOT_MISSING');live=True;state_live=True
+    elif mode=='canary':
         c.need(request or os.getenv('CASE247_DISPATCH_LIVE')=='true','CANARY_REQUIRES_EXPLICIT_LIVE')
         c.need(not request or request['request_id'] not in ledger.get('autopilot_requests',{}),'CANARY_REQUEST_ALREADY_ATTEMPTED')
         c.need(not any(v.get('autopilot_candidate') and v.get('rows',{}).get(c.FB,{}).get('stato') not in ('PRONTO',None) for k,v in campaigns.items() if k.startswith(day.isoformat()+'-')),'CANARY_PREVIOUS_ATTEMPT_REQUIRES_RECONCILIATION')
@@ -276,6 +300,9 @@ def main():
             save();continue
         if not delivered:
             campaign['status']='WAITING_PUBLIC_MEDIA';save();continue
+        if mode=='extend':
+            c.need(qa['sha256']==ledger['autopilot_canary']['sha256'],'EXTENSION_CONTENT_CHANGED')
+            ledger.setdefault('autopilot_requests',{})[extid]={'status':'INTENT','campaign_key':key,'date':day.isoformat(),'run_id':os.getenv('GITHUB_RUN_ID'),'targets':[d['id'] for d in plan if d['id']!=c.FB]};save()
         for d in plan:
             if mode=='canary' and d['id']!=c.FB:continue
             if rows[d['id']]['stato']=='PUBBLICATO':continue
@@ -299,10 +326,14 @@ def main():
             if request:ledger['autopilot_requests'][request['request_id']]['status']='VERIFIED'
             c.need(auto.canary_receipt(ledger,day),'CANARY_PROOF_INVALID')
             save();print('AUTOPILOT_CANARY_VERIFIED');return
+        if mode=='extend':
+            c.need(count(rows)==5,'EXTENSION_FIVE_RECEIPTS_MISSING')
+            ledger['autopilot_requests'][extid]['status']='VERIFIED';ledger['autopilot_extension']={'status':'VERIFIED','campaign_key':key,'run_id':os.getenv('GITHUB_RUN_ID'),'sha256':qa['sha256'],'verified_channels':5,'date':day.isoformat()}
+            ledger['verified_today']=sum(count(v.get('rows',{})) for k,v in campaigns.items() if k.startswith(day.isoformat()+'-'));ledger['status']='AUTOPILOT_FIVE_CHANNELS_VERIFIED';save();print('AUTOPILOT_FIVE_CHANNELS_VERIFIED');return
         save()
         if live and slot!=selected[-1]:
             time.sleep(45)
-    c.need(mode!='canary','CANARY_REAL_RECEIPT_MISSING')
+    c.need(mode not in ('canary','extend'),'AUTOPILOT_REAL_RECEIPT_MISSING')
     ledger['verified_today']=sum(count(v.get('rows',{})) for k,v in campaigns.items() if k.startswith(day.isoformat()+'-'))
     ledger['pending_due_slots']=[s['hour'] for s in due_slots(cfg,dt.datetime.now(ROME),campaigns)] if dt.datetime.now(ROME).date()==day else []
     ledger['status']='OFFICIAL_SOURCE_BLOCKED' if any(k.startswith(day.isoformat()+'-') for k in ledger.get('blocked_slots',{})) else (('LIVE_PARTIAL' if ledger['pending_due_slots'] else 'LIVE_CYCLE_DONE') if live else 'PREVIEWS_PREPARED')
