@@ -1,6 +1,18 @@
 name: CASE247 Reel Cloud (collaudo)
 on:
   workflow_dispatch:
+    inputs:
+      canary_live_publish:
+        description: 'JosephPromoCase only (requires verified QA)'
+        type: boolean
+        default: false
+  push:
+    branches: [main]
+    paths:
+      - 'scripts/case247_reel_approved.py'
+      - 'scripts/case247_territorial_publisher.py'
+      - 'scripts/case247_qa_gate.py'
+      - '.github/workflows/case247-reel-cloud.yml'
   schedule:
     - cron: '0 3 * * *'
 permissions:
@@ -10,6 +22,8 @@ concurrency:
   cancel-in-progress: false
 jobs:
   render:
+    if: github.event_name != 'push' && inputs.canary_live_publish != true
+    needs: qa
     runs-on: ubuntu-latest
     timeout-minutes: 60
     steps:
@@ -38,3 +52,63 @@ jobs:
           path: ~/Downloads/CASE247_REEL_V3/
           if-no-files-found: warn
           retention-days: 7
+  qa:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install Pillow
+      - name: Functional QA and allowlist tests
+        run: |
+          python -m compileall -q scripts/case247_qa_gate.py scripts/case247_territorial_publisher.py scripts/case247_reel_approved.py
+          PYTHONPATH=scripts python - <<'PY'
+          import tempfile
+          from pathlib import Path
+          from PIL import Image
+          from case247_reel_approved import static_qa_card
+          from case247_qa_gate import validate
+          from case247_territorial_publisher import authorized, AUTHORIZED_META_IDS
+          with tempfile.TemporaryDirectory() as tmp:
+              root=Path(tmp)
+              asset=static_qa_card(Image.new("RGB",(900,600)), "TEST", "EUR 100", "test", "https://lasacraimmobiliare.it/products/test", root, root/"card.png")
+              seen=set()
+              result=validate(asset,root,{"test"},seen)
+              assert result["status"]=="PASS",result
+              assert result["sha256"]==asset["sha256"]
+              assert validate(asset,root,{"test"},seen)["status"]=="BLOCKED"
+              assert validate(dict(asset,text_boxes=[]),root,{"test"},set())["status"]=="BLOCKED"
+          for network, ids in AUTHORIZED_META_IDS.items():
+              key="page_id" if network=="facebook" else "ig_user_id"
+              for pid in ids:
+                  assert authorized(network,{key:pid})
+                  assert authorized(network,{key:pid},True)==(network=="facebook" and pid=="1402024242991896")
+              assert not authorized(network,{key:"999"})
+          print("PASS: renderer payload, hash, duplicate, missing evidence, whitelist, canary isolation")
+          PY
+  canary:
+    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' && inputs.canary_live_publish == true
+    needs: qa
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install Pillow
+      - name: Guarded central canary
+        env:
+          CASE247_TERRITORIAL_LIVE: 'true'
+          CASE247_REGIA_BRIDGE_KEY: ${{ secrets.CASE247_REGIA_BRIDGE_KEY }}
+        run: |
+          set -o pipefail
+          python scripts/case247_territorial_publisher.py --live --canary --max-per-run 1 | tee canary.log
+          grep -q '^PUBLISHED .* receipt=' canary.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: case247-live-canary-receipt
+          path: canary.log
