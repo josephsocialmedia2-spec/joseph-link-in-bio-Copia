@@ -9581,25 +9581,249 @@
       },
       "media_verified": true,
       "delivery_url": "https://raw.githubusercontent.com/josephsocialmedia2-spec/joseph-link-in-bio-Copia/main/campagne/case247/auto-feed/eight-assets/2026-12-22-21-896d9745e4b8111a846c.jpg"
+    },
+    "2026-12-23-08": {
+      "plan": [
+        {
+          "id": "1402024242991896",
+          "page_id": "1402024242991896",
+          "network": "facebook",
+          "locality": "Valle di Susa",
+          "content_id": "CASE247-SLOT-2026-12-23-08-1402024242991896",
+          "caption": "Valle di Susa | Balcone, terrazzo o giardino\n\nDefinisci quanto spazio esterno ti serve davvero e come lo useresti.\n\nConsulta il catalogo ufficiale; disponibilità e condizioni sono da confermare con l’agenzia: https://josephsocialmedia2-spec.github.io/joseph-link-in-bio-Copia/immobili/\n\nScopri le proposte. Quale aspetto vuoi approfondire? Scrivici: https://wa.me/393713708294\nhttps://www.josephdigitalstrategist.com/\n\nCASE IN PUBBLICITÀ 24/7 · Marketing e comunicazione immobiliare. Mediazione riservata ai professionisti abilitati.\n\nAPPARTAMENTO IN VENDITA A VILLAR DORA LIBERO SUBITO CON CORTILE PRIVATO — € 85.000,00. Prima foto della scheda ufficiale: https://lasacraimmobiliare.it/products/appartamento-in-vendita-a-villar-dora-libero-subito-con-cortile-privato. Disponibilità e condizioni da confermare con l’agenzia.",
+          "source_image_url": "https://cdn.shopify.com/s/files/1/0940/8662/7655/files/WhatsApp_Image_2026-01-10_at_11.04.27_9.jpg?v=1769588050",
+          "media_url": "https://josephsocialmedia2-spec.github.io/joseph-link-in-bio-Copia/campagne/case247/auto-feed/eight-assets/2026-12-23-08-ae7124e2e8f7f5e7494b.jpg",
+          "qa_asset": {
+            "status": "PASS",
+            "sha256": "ae7124e2e8f7f5e7494b2d11191cbf983d161d91d3bfa03a6585118d658d9f97"
+          }
+        },
+        {
+          "id": "17841415827906266",
+          "page_id": "1402024242991896",
+          "network": "instagram",
+          "locality": "Valle di Susa",
+          "content_id": "CASE247-SLOT-2026-12-23-08-17841415827906266",
+          "caption": "Valle di Susa | Balcone, terrazzo o giardino\n\nDefinisci quanto spazio esterno ti serve davvero e come lo useresti.\n\nConsulta il catalogo ufficiale; disponibilità e condizioni sono da confermare con l’agenzia: https://josephsocialmedia2-spec.github.io/joseph-link-in-bio-Copia/immobili/\n\nScopri le proposte. Quale aspetto vuoi approfondire? Scrivici: https://wa.me/393713708294\nhttps://www.josephdigitalstrategist.com/\n\nCASE IN PUBBLICITÀ 24/7 · Marketing e comunicazione immobiliare. Mediazione riservata ai professionisti abilitati.\n\nAPPARTAMENTO IN VENDITA A VILLAR DORA LIBERO SUBITO CON CORTILE PRIVATO — € 85.000,00. Prima foto della scheda ufficiale: https://lasacraimmobiliare.it/products/appartamento-in-vendita-a-villar-dora-libero-subito-con-cortile-privato. Disponibilità e condizioni da confermare con l’agenzia.",
+          "source_image_url": "https://cdn.shopify.com/s/files/1/0940/8662/7655/files/WhatsApp_Image_2026-01-10_at_11.04.27_9.jpg?v=1769588050",
+          "media_url": "https://josephsocialmedia2-spec.github.io/joseph-link-in-bio-Copia/campagne/case247/auto-feed/eight-assets/2026-12-23-08-ae7124e2e8f7f5e7494b.jpg",
+          "qa_asset": {
+            "status": "PASS",
+            "sha256": "ae7124e2e8f7f5e7494b2d11191cbf983d161d91d3bfa03a6585118d658d9f97"
+          }
+        },
+        {
+          "id": "1369886826218533",
+          "page_id": "1369886826218533",
+          "network": "facebook",
+          "locality": "Avigliana",
+          "content_id": "CASE247-SLOT-2026-12-23-08-1369886826218533",
+          "caption": "Avigliana | Balcone, terrazzo o giardino\n\nDefinisci quanto spazio esterno ti serve davvero e come lo useresti.\n\nConsulta il catalogo ufficiale; disponibilità e condizioni sono da confermare con l’agenzia: https://josephsocialmedia2-spec.github.io/joseph-link-in-bio-Copia/immobili/\n\nScopri le proposte. Quale aspetto vuoi approfondire? Scrivici: https://wa.me/393713708294\nhttps://www.josephdigitalstrategist.com/\n\nCASE IN PUBBLICITÀ 24/7 · Marketing e comunicazione immobiliare. Mediazione riservata ai professionisti abilitati.\n\nAPPARTAMENTO IN VENDITA A VILLAR DORA LIBERO SUBITO CON CORTILE PRIVATO — € 85.000,00. Prima foto della scheda ufficiale: https://lasacraimmobiliare.it/products/appartamento-in-vendita-a-villar-dora-libero-subito-con-cortile-privato. Disponibilità e condizioni da confermare con l’agenzia.",
+          "source_image_url": "https://cdn.shopify.com/s/files/1/0940/8662/7655/files/WhatsApp_Image_2026-01-10_at_11.04.27_9.jpg?v=1769588050",
+          "media_url": "https://josephsocialmedia2-spec.github.io/joseph-link-in-bio-Copia/campagne/case247/auto-feed/eight-assets/2026-12-23-08-ae7124e2e8f7f5e7494b.jpg",
+          "qa_asset": {
+            "status": "PASS",
+            "sha256": "ae7124e2e8f7f5e7494b2d11191cbf983d161d91d3bfa03a6585118d658d9f97"
+          }
+        },
+        {
+          "id": "1382063551667161",
+          "page_id": "1382063551667161",
+          "network": "facebook",
+          "locality": "Almese",
+          "content_id": "CASE247-SLOT-2026-12-23-08-1382063551667161",
+          "caption": "Almese | Balcone, terrazzo o giardino\n\nDefinisci quanto spazio esterno ti serve davvero e come lo useresti.\n\nConsulta il catalogo ufficiale; disponibilità e condizioni sono da confermare con l’agenzia: https://josephsocialmedia2-spec.github.io/joseph-link-in-bio-Copia/immobili/\n\nScopri le proposte. Quale aspetto vuoi approfondire? Scrivici: https://wa.me/393713708294\nhttps://www.josephdigitalstrategist.com/\n\nCASE IN PUBBLICITÀ 24/7 · Marketing e comunicazione immobiliare. Mediazione riservata ai professionisti abilitati.\n\nAPPARTAMENTO IN VENDITA A VILLAR DORA LIBERO SUBITO CON CORTILE PRIVATO — € 85.000,00. Prima foto della scheda ufficiale: https://lasacraimmobiliare.it/products/appartamento-in-vendita-a-villar-dora-libero-subito-con-cortile-privato. Disponibilità e condizioni da confermare con l’agenzia.",
+          "source_image_url": "https://cdn.shopify.com/s/files/1/0940/8662/7655/files/WhatsApp_Image_2026-01-10_at_11.04.27_9.jpg?v=1769588050",
+          "media_url": "https://josephsocialmedia2-spec.github.io/joseph-link-in-bio-Copia/campagne/case247/auto-feed/eight-assets/2026-12-23-08-ae7124e2e8f7f5e7494b.jpg",
+          "qa_asset": {
+            "status": "PASS",
+            "sha256": "ae7124e2e8f7f5e7494b2d11191cbf983d161d91d3bfa03a6585118d658d9f97"
+          }
+        },
+        {
+          "id": "1501277173066343",
+          "page_id": "1501277173066343",
+          "network": "facebook",
+          "locality": "Villar Dora",
+          "content_id": "CASE247-SLOT-2026-12-23-08-1501277173066343",
+          "caption": "Villar Dora | Balcone, terrazzo o giardino\n\nDefinisci quanto spazio esterno ti serve davvero e come lo useresti.\n\nConsulta il catalogo ufficiale; disponibilità e condizioni sono da confermare con l’agenzia: https://josephsocialmedia2-spec.github.io/joseph-link-in-bio-Copia/immobili/\n\nScopri le proposte. Quale aspetto vuoi approfondire? Scrivici: https://wa.me/393713708294\nhttps://www.josephdigitalstrategist.com/\n\nCASE IN PUBBLICITÀ 24/7 · Marketing e comunicazione immobiliare. Mediazione riservata ai professionisti abilitati.\n\nAPPARTAMENTO IN VENDITA A VILLAR DORA LIBERO SUBITO CON CORTILE PRIVATO — € 85.000,00. Prima foto della scheda ufficiale: https://lasacraimmobiliare.it/products/appartamento-in-vendita-a-villar-dora-libero-subito-con-cortile-privato. Disponibilità e condizioni da confermare con l’agenzia.",
+          "source_image_url": "https://cdn.shopify.com/s/files/1/0940/8662/7655/files/WhatsApp_Image_2026-01-10_at_11.04.27_9.jpg?v=1769588050",
+          "media_url": "https://josephsocialmedia2-spec.github.io/joseph-link-in-bio-Copia/campagne/case247/auto-feed/eight-assets/2026-12-23-08-ae7124e2e8f7f5e7494b.jpg",
+          "qa_asset": {
+            "status": "PASS",
+            "sha256": "ae7124e2e8f7f5e7494b2d11191cbf983d161d91d3bfa03a6585118d658d9f97"
+          }
+        }
+      ],
+      "image_url": "https://josephsocialmedia2-spec.github.io/joseph-link-in-bio-Copia/campagne/case247/auto-feed/eight-assets/2026-12-23-08-ae7124e2e8f7f5e7494b.jpg",
+      "status": "PREPARED",
+      "graphics_revision": "CASE247_AUTOPILOT_V1",
+      "photo_source": "https://lasacraimmobiliare.it/products/appartamento-in-vendita-a-villar-dora-libero-subito-con-cortile-privato",
+      "source_image_url": "https://cdn.shopify.com/s/files/1/0940/8662/7655/files/WhatsApp_Image_2026-01-10_at_11.04.27_9.jpg?v=1769588050",
+      "source_image_position": 1,
+      "source_verification": "AGENCY_VERIFIED_CURRENT",
+      "source_product_id": "10596910858567",
+      "source_product_title": "APPARTAMENTO IN VENDITA A VILLAR DORA LIBERO SUBITO CON CORTILE PRIVATO",
+      "source_product_price": "85000.00",
+      "superseded_image_url": null,
+      "rows": {
+        "1402024242991896": {
+          "id": "1402024242991896",
+          "network": "facebook",
+          "stato": "PRONTO",
+          "post_id": null
+        },
+        "17841415827906266": {
+          "id": "17841415827906266",
+          "network": "instagram",
+          "stato": "PRONTO",
+          "post_id": null
+        },
+        "1369886826218533": {
+          "id": "1369886826218533",
+          "network": "facebook",
+          "stato": "PRONTO",
+          "post_id": null
+        },
+        "1382063551667161": {
+          "id": "1382063551667161",
+          "network": "facebook",
+          "stato": "PRONTO",
+          "post_id": null
+        },
+        "1501277173066343": {
+          "id": "1501277173066343",
+          "network": "facebook",
+          "stato": "PRONTO",
+          "post_id": null
+        }
+      },
+      "autopilot_candidate": true,
+      "media_url": "https://josephsocialmedia2-spec.github.io/joseph-link-in-bio-Copia/campagne/case247/auto-feed/eight-assets/2026-12-23-08-ae7124e2e8f7f5e7494b.jpg",
+      "qa_asset": {
+        "format": "static",
+        "text_boxes": [
+          {
+            "bounds": [
+              90,
+              242,
+              891,
+              55
+            ],
+            "foreground": "#0A3678",
+            "background": "#FFFFFF"
+          },
+          {
+            "bounds": [
+              90,
+              374,
+              802,
+              31
+            ],
+            "foreground": "#0A3678",
+            "background": "#FFFFFF"
+          },
+          {
+            "bounds": [
+              90,
+              412,
+              274,
+              24
+            ],
+            "foreground": "#0A3678",
+            "background": "#FFFFFF"
+          },
+          {
+            "bounds": [
+              90,
+              985,
+              771,
+              23
+            ],
+            "foreground": "#0A3678",
+            "background": "#FFFFFF"
+          },
+          {
+            "bounds": [
+              90,
+              1022,
+              669,
+              23
+            ],
+            "foreground": "#0A3678",
+            "background": "#FFFFFF"
+          },
+          {
+            "bounds": [
+              99,
+              1080,
+              281,
+              38
+            ],
+            "foreground": "#FFFFFF",
+            "background": "#0A3678"
+          },
+          {
+            "bounds": [
+              90,
+              1150,
+              351,
+              33
+            ],
+            "foreground": "#0A3678",
+            "background": "#FFFFFF"
+          },
+          {
+            "bounds": [
+              90,
+              1221,
+              496,
+              35
+            ],
+            "foreground": "#0A3678",
+            "background": "#FFFFFF"
+          }
+        ],
+        "town_id": "villar-dora",
+        "source_town_id": "villar-dora",
+        "url": "https://lasacraimmobiliare.it/products/appartamento-in-vendita-a-villar-dora-libero-subito-con-cortile-privato",
+        "source_image_url": "https://cdn.shopify.com/s/files/1/0940/8662/7655/files/WhatsApp_Image_2026-01-10_at_11.04.27_9.jpg?v=1769588050",
+        "phone": "371 370 8294",
+        "whatsapp": "https://wa.me/393713708294",
+        "sha256": "ae7124e2e8f7f5e7494b2d11191cbf983d161d91d3bfa03a6585118d658d9f97",
+        "size_bytes": 366687,
+        "product_id": "10596910858567",
+        "availability_verified_at": "2026-12-23T09:48:00+01:00",
+        "version": "CASE247_AUTOPILOT_V1",
+        "status": "PASS"
+      },
+      "media_verified": true,
+      "delivery_url": "https://raw.githubusercontent.com/josephsocialmedia2-spec/joseph-link-in-bio-Copia/main/campagne/case247/auto-feed/eight-assets/2026-12-23-08-ae7124e2e8f7f5e7494b.jpg"
     }
   },
-  "status": "LIVE_CYCLE_DONE",
-  "catalog_status": "NO_VERIFIED_LISTINGS",
-  "verified_channels": 5,
+  "status": "PREFLIGHT_OK",
+  "catalog_status": "CATALOG_NOT_CURRENT",
+  "verified_channels": 1,
   "live": true,
-  "checked_at_utc": "2026-12-22T20:28:07.660491+00:00",
-  "run_id": "51160047799",
+  "checked_at_utc": "2026-12-23T09:24:24.679894+00:00",
+  "run_id": "51297178694",
   "verified_today": 40,
   "graphics_revision": "LA_SACRA_PREMIUM_V6",
-  "trigger": "schedule",
+  "trigger": "push",
   "recovery_slot": null,
   "external_slots": [],
   "state_driven": true,
   "selected_slots": [
-    16,
-    18,
-    20,
-    21
+    8
   ],
-  "pending_due_slots": []
+  "pending_due_slots": [],
+  "autopilot_requests": {
+    "CASE247-20261223-CANARY-VILLARDORA-001": {
+      "status": "INTENT",
+      "campaign_key": "2026-12-23-08",
+      "date": "2026-12-23",
+      "run_id": "51297178694",
+      "target": "1402024242991896"
+    }
+  }
 }
