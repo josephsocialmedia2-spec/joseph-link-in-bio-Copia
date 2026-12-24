@@ -1258,10 +1258,12 @@
           "intent_run_id": "51613569595",
           "post_id": "1402024242991896_122122037673539346",
           "permalink": "https://www.facebook.com/122095104621539346/posts/122122037673539346",
-          "errore": null
+          "errore": null,
+          "media_verified": false,
+          "media_status": "MEDIA_NON_VERIFICATO"
         }
       }
     }
   },
-  "checked_at_utc": "2026-12-24T15:21:25.554072+00:00"
+  "checked_at_utc": "2026-12-24T15:21:27.061504+00:00"
 }
