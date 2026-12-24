@@ -1273,11 +1273,12 @@
           "post_id": "18126884447066347",
           "permalink": "https://www.instagram.com/p/DhVg1VtjWJE/",
           "errore": null,
-          "media_verified": false,
-          "media_status": "MEDIA_NON_VERIFICATO"
+          "media_verified": true,
+          "media_status": "VERIFIED",
+          "media_verified_at": "2026-12-24T15:21:53.332554+00:00"
         }
       }
     }
   },
-  "checked_at_utc": "2026-12-24T15:21:50.866892+00:00"
+  "checked_at_utc": "2026-12-24T15:21:53.332576+00:00"
 }
