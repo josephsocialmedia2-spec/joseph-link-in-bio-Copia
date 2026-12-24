@@ -1299,11 +1299,12 @@
           "post_id": "1382063551667161_122113612989570019",
           "permalink": "https://www.facebook.com/122107689675570019/posts/122113612989570019",
           "errore": null,
-          "media_verified": false,
-          "media_status": "MEDIA_NON_VERIFICATO"
+          "media_verified": true,
+          "media_status": "VERIFIED",
+          "media_verified_at": "2026-12-24T15:22:32.238576+00:00"
         }
       }
     }
   },
-  "checked_at_utc": "2026-12-24T15:22:30.314500+00:00"
+  "checked_at_utc": "2026-12-24T15:22:32.238595+00:00"
 }
