@@ -1,8 +1,8 @@
 {
   "version": 1,
-  "updated": "2026-12-23T12:13:50.428982+00:00",
+  "updated": "2026-12-24T12:21:49.182530+00:00",
   "mortgages": {
-    "status": "ok",
+    "status": "error",
     "fetched": "2026-12-23T12:13:50.428982+00:00",
     "points": [
       {
@@ -99,40 +99,40 @@
     },
     "politica": {
       "status": "ok",
-      "fetched": "2026-12-23T12:13:50.428982+00:00",
+      "fetched": "2026-12-24T12:21:49.182530+00:00",
       "items": [
         {
-          "title": "Statement by the High Representative on behalf of the EU on the alignment of certain countries concerning restrictive measures in view of Russia’s destabilising activities",
+          "title": "Statement by the Leaders of the European Council, the European Commission, France, Germany, Italy, Poland and the United Kingdom",
+          "url": "https://www.consilium.europa.eu/it/press/press-releases/2026/12/24/statement-by-the-leaders-of-the-european-council-the-european-commission-france-germany-italy-poland-and-the-united-kingdom/",
+          "date": "2026-12-24T07:55:00+00:00",
+          "category": "politica",
+          "source": "Consiglio UE"
+        },
+        {
+          "title": "Dichiarazione dell'alta rappresentante, a nome dell'UE, sull'adesione di taluni paesi in relazione alle misure restrittive in considerazione delle attività destabilizzanti della Russia",
           "url": "https://www.consilium.europa.eu/it/press/press-releases/2026/12/23/statement-by-the-high-representative-on-behalf-of-the-eu-on-the-alignment-of-certain-countries-concerning-restrictive-measures-in-view-of-russia-s-destabilising-activities/",
           "date": "2026-12-23T11:58:00+00:00",
           "category": "politica",
           "source": "Consiglio UE"
         },
         {
-          "title": "Statement by the High Representative on behalf of the EU on the alignment of certain countries concerning restrictive measures against cyber-attacks threatening the Union or its Member States",
+          "title": "Dichiarazione dell'alta rappresentante, a nome dell'UE, sull'adesione di taluni paesi in relazione alle misure restrittive contro gli attacchi informatici che minacciano l'Unione o i suoi Stati membri",
           "url": "https://www.consilium.europa.eu/it/press/press-releases/2026/12/23/statement-by-the-high-representative-on-behalf-of-the-eu-on-the-alignment-of-certain-countries-concerning-restrictive-measures-against-cyber-attacks-threatening-the-union-or-its-member-states/",
           "date": "2026-12-23T11:53:00+00:00",
           "category": "politica",
           "source": "Consiglio UE"
         },
         {
-          "title": "Statement by the High Representative on behalf of the EU on the alignment of certain countries concerning restrictive measures in view of the situation in the Democratic Republic of the Congo",
+          "title": "Dichiarazione dell'alta rappresentante, a nome dell'UE, sull'adesione di taluni paesi in relazione alle misure restrittive in considerazione della situazione nella Repubblica democratica del Congo",
           "url": "https://www.consilium.europa.eu/it/press/press-releases/2026/12/23/statement-by-the-high-representative-on-behalf-of-the-eu-on-the-alignment-of-certain-countries-concerning-restrictive-measures-in-view-of-the-situation-in-the-democratic-republic-of-the-congo/",
           "date": "2026-12-23T11:46:00+00:00",
           "category": "politica",
           "source": "Consiglio UE"
         },
         {
-          "title": "Yemen: EU 27 statement on the humanitarian situation",
+          "title": "Yemen: dichiarazione dell'UE a 27 sulla situazione umanitaria",
           "url": "https://www.consilium.europa.eu/it/press/press-releases/2026/12/22/yemen-eu-27-statement-on-the-humanitarian-situation/",
           "date": "2026-12-22T18:35:00+00:00",
-          "category": "politica",
-          "source": "Consiglio UE"
-        },
-        {
-          "title": "Statement by President Costa on the adoption by the US Congress of the MATCH Act",
-          "url": "https://www.consilium.europa.eu/it/press/press-releases/2026/12/21/statement-by-president-costa-on-the-adoption-by-the-us-congress-of-the-match-act/",
-          "date": "2026-12-21T21:49:00+00:00",
           "category": "politica",
           "source": "Consiglio UE"
         }
