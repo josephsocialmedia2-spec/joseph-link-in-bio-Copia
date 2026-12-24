@@ -1264,16 +1264,18 @@
           "media_verified_at": "2026-12-24T15:21:28.907671+00:00"
         },
         "17841415827906266": {
-          "stato": "DA_VERIFICARE",
+          "stato": "PUBBLICATO",
           "id": "17841415827906266",
           "network": "instagram",
           "intent_at": "2026-12-24T15:21:37.013469+00:00",
           "intent_run_id": "51613569595",
           "container": "18162232885527597",
-          "post_id": "18126884447066347"
+          "post_id": "18126884447066347",
+          "permalink": "https://www.instagram.com/p/DhVg1VtjWJE/",
+          "errore": null
         }
       }
     }
   },
-  "checked_at_utc": "2026-12-24T15:21:47.822615+00:00"
+  "checked_at_utc": "2026-12-24T15:21:49.552366+00:00"
 }
