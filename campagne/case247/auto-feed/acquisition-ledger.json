@@ -1365,14 +1365,15 @@
       "original_sha256": "e2077a444c68a0bac1dae7bafb1a14753a00eb1e4735e049d9053e19b4386e9f",
       "rows": {
         "1402024242991896": {
-          "stato": "INTENT",
+          "stato": "DA_VERIFICARE",
           "id": "1402024242991896",
           "network": "facebook",
           "intent_at": "2026-12-25T15:25:27.777759+00:00",
-          "intent_run_id": "51806740882"
+          "intent_run_id": "51806740882",
+          "post_id": "1402024242991896_122122260747539346"
         }
       }
     }
   },
-  "checked_at_utc": "2026-12-25T15:25:27.777783+00:00"
+  "checked_at_utc": "2026-12-25T15:25:34.095301+00:00"
 }
