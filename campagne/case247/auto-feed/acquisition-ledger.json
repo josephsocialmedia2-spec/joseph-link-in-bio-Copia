@@ -1387,11 +1387,12 @@
           "post_id": "17946001641408650",
           "permalink": "https://www.instagram.com/p/DhYGGjwmzh4/",
           "errore": null,
-          "media_verified": false,
-          "media_status": "MEDIA_NON_VERIFICATO"
+          "media_verified": true,
+          "media_status": "VERIFIED",
+          "media_verified_at": "2026-12-25T15:26:00.829447+00:00"
         }
       }
     }
   },
-  "checked_at_utc": "2026-12-25T15:25:58.996687+00:00"
+  "checked_at_utc": "2026-12-25T15:26:00.829466+00:00"
 }
