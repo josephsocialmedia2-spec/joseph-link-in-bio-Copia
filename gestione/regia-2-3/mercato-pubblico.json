@@ -1,9 +1,9 @@
 {
   "version": 1,
-  "updated": "2026-12-24T12:21:49.182530+00:00",
+  "updated": "2026-12-25T12:07:56.238977+00:00",
   "mortgages": {
-    "status": "error",
-    "fetched": "2026-12-23T12:13:50.428982+00:00",
+    "status": "ok",
+    "fetched": "2026-12-25T12:07:56.238977+00:00",
     "points": [
       {
         "month": "2025-11",
@@ -57,9 +57,16 @@
   },
   "feeds": {
     "economia": {
-      "status": "error",
-      "fetched": "2026-12-22T12:37:22.275675+00:00",
+      "status": "ok",
+      "fetched": "2026-12-25T12:07:56.238977+00:00",
       "items": [
+        {
+          "title": "Commercio estero extra UE – Novembre 2026",
+          "url": "https://www.istat.it/comunicato-stampa/commercio-estero-extra-ue-novembre-2026/",
+          "date": "2026-12-23T09:01:00+00:00",
+          "category": "economia",
+          "source": "Istat"
+        },
         {
           "title": "Prezzi alla produzione dell’industria e delle costruzioni – Novembre 2026",
           "url": "https://www.istat.it/comunicato-stampa/prezzi-alla-produzione-dellindustria-e-delle-costruzioni-novembre-2026/",
@@ -87,19 +94,12 @@
           "date": "2026-12-18T10:00:56+00:00",
           "category": "economia",
           "source": "Istat"
-        },
-        {
-          "title": "Fatturato dell’industria e dei servizi – Ottobre 2026",
-          "url": "https://www.istat.it/comunicato-stampa/fatturato-dellindustria-e-dei-servizi-ottobre-2026/",
-          "date": "2026-12-18T09:00:00+00:00",
-          "category": "economia",
-          "source": "Istat"
         }
       ]
     },
     "politica": {
       "status": "ok",
-      "fetched": "2026-12-24T12:21:49.182530+00:00",
+      "fetched": "2026-12-25T12:07:56.238977+00:00",
       "items": [
         {
           "title": "Statement by the Leaders of the European Council, the European Commission, France, Germany, Italy, Poland and the United Kingdom",
@@ -142,9 +142,23 @@
       "status": "error"
     },
     "attualita": {
-      "status": "error",
-      "fetched": "2026-12-22T12:37:22.275675+00:00",
+      "status": "ok",
+      "fetched": "2026-12-25T12:07:56.238977+00:00",
       "items": [
+        {
+          "title": "Concorso internazionale ISLP per poster statistici – 2026-2027",
+          "url": "https://www.istat.it/notizia/concorso-internazionale-islp-per-poster-statistici-2026-2027/",
+          "date": "2026-12-23T10:39:00+00:00",
+          "category": "attualita",
+          "source": "Istat"
+        },
+        {
+          "title": "Commercio estero extra UE – Novembre 2026",
+          "url": "https://www.istat.it/comunicato-stampa/commercio-estero-extra-ue-novembre-2026/",
+          "date": "2026-12-23T09:01:00+00:00",
+          "category": "attualita",
+          "source": "Istat"
+        },
         {
           "title": "Prezzi alla produzione dell’industria e delle costruzioni – Novembre 2026",
           "url": "https://www.istat.it/comunicato-stampa/prezzi-alla-produzione-dellindustria-e-delle-costruzioni-novembre-2026/",
@@ -163,20 +177,6 @@
           "title": "Concorso pubblico a 46 posti di tecnologo di III livello professionale a tempo indeterminato (cod",
           "url": "https://www.istat.it/concorso-o-selezione/concorso-pubblico-a-46-posti-di-tecnologo-di-iii-livello-professionale-a-tempo-indeterminato-cod-tec-iii-2025/",
           "date": "2026-12-22T08:18:03+00:00",
-          "category": "attualita",
-          "source": "Istat"
-        },
-        {
-          "title": "CIG BBB3DD1E38 – Servizio di vigilanza armata fissa sedi Istat di Roma",
-          "url": "https://www.istat.it/bando-di-gara/cig-bbb3dd1e38-avviso-di-indizione-gara-servizio-di-vigilanza-armata-fissa-da-remoto-delle-sedi-istat-situate-nel-territorio-di-roma/",
-          "date": "2026-12-22T08:08:56+00:00",
-          "category": "attualita",
-          "source": "Istat"
-        },
-        {
-          "title": "Forze di Lavoro - dati longitudinali a 3 mesi",
-          "url": "https://www.istat.it/microdati/rilevazione-sulle-forze-di-lavoro-dati-longitudinali-a-3-mesi-di-distanza/",
-          "date": "2026-12-21T12:07:03+00:00",
           "category": "attualita",
           "source": "Istat"
         }
