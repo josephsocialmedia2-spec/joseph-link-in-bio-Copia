@@ -12608,7 +12608,7 @@
   "catalog_status": "NO_VERIFIED_LISTINGS",
   "verified_channels": 5,
   "live": true,
-  "checked_at_utc": "2026-12-26T21:39:35.727854+00:00",
+  "checked_at_utc": "2026-12-26T21:39:37.073423+00:00",
   "run_id": "52012453189",
   "verified_today": 25,
   "graphics_revision": "LA_SACRA_PREMIUM_V6",
@@ -12622,7 +12622,9 @@
     21
   ],
   "pending_due_slots": [
-    16
+    16,
+    20,
+    21
   ],
   "autopilot_requests": {
     "CASE247-20261223-CANARY-VILLARDORA-001": {
