@@ -12296,13 +12296,13 @@
       "delivery_url": "https://raw.githubusercontent.com/josephsocialmedia2-spec/joseph-link-in-bio-Copia/main/campagne/case247/auto-feed/eight-assets/2026-12-26-12-28e44655a95fdb8d07d8.jpg"
     }
   },
-  "status": "PREFLIGHT_OK",
+  "status": "LIVE_CYCLE_DONE",
   "catalog_status": "NO_VERIFIED_LISTINGS",
   "verified_channels": 5,
   "live": true,
-  "checked_at_utc": "2026-12-26T12:56:29.505596+00:00",
+  "checked_at_utc": "2026-12-26T12:56:30.814582+00:00",
   "run_id": "51950104279",
-  "verified_today": 20,
+  "verified_today": 15,
   "graphics_revision": "LA_SACRA_PREMIUM_V6",
   "trigger": "schedule",
   "recovery_slot": null,
@@ -12313,11 +12313,7 @@
     10,
     12
   ],
-  "pending_due_slots": [
-    16,
-    18,
-    20
-  ],
+  "pending_due_slots": [],
   "autopilot_requests": {
     "CASE247-20261223-CANARY-VILLARDORA-001": {
       "status": "VERIFIED",
