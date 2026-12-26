@@ -1500,10 +1500,12 @@
           "container": "18162651325527597",
           "post_id": "18090023006730027",
           "permalink": "https://www.instagram.com/p/DhalffyJVTw/",
-          "errore": null
+          "errore": null,
+          "media_verified": false,
+          "media_status": "MEDIA_NON_VERIFICATO"
         }
       }
     }
   },
-  "checked_at_utc": "2026-12-26T14:38:43.326468+00:00"
+  "checked_at_utc": "2026-12-26T14:38:44.580294+00:00"
 }
