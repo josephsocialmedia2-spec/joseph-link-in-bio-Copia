@@ -12608,7 +12608,7 @@
   "catalog_status": "NO_VERIFIED_LISTINGS",
   "verified_channels": 5,
   "live": true,
-  "checked_at_utc": "2026-12-26T21:39:32.349915+00:00",
+  "checked_at_utc": "2026-12-26T21:39:34.190304+00:00",
   "run_id": "52012453189",
   "verified_today": 25,
   "graphics_revision": "LA_SACRA_PREMIUM_V6",
@@ -12665,6 +12665,7 @@
     "date": "2026-12-23"
   },
   "blocked_slots": {
-    "2026-12-26-16": "OFFICIAL_CATALOG_UNAVAILABLE"
+    "2026-12-26-16": "OFFICIAL_CATALOG_UNAVAILABLE",
+    "2026-12-26-20": "OFFICIAL_CATALOG_UNAVAILABLE"
   }
 }
