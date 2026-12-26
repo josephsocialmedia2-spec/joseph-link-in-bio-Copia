@@ -1487,11 +1487,12 @@
           "post_id": "1402024242991896_122122566405539346",
           "permalink": "https://www.facebook.com/122095104621539346/posts/122122566405539346",
           "errore": null,
-          "media_verified": false,
-          "media_status": "MEDIA_NON_VERIFICATO"
+          "media_verified": true,
+          "media_status": "VERIFIED",
+          "media_verified_at": "2026-12-26T14:38:23.926613+00:00"
         }
       }
     }
   },
-  "checked_at_utc": "2026-12-26T14:38:21.995990+00:00"
+  "checked_at_utc": "2026-12-26T14:38:23.926637+00:00"
 }
