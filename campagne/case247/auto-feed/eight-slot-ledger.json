@@ -12608,8 +12608,8 @@
   "catalog_status": "NO_VERIFIED_LISTINGS",
   "verified_channels": 5,
   "live": true,
-  "checked_at_utc": "2026-12-27T13:00:33.699490+00:00",
-  "run_id": "52112174716",
+  "checked_at_utc": "2026-12-27T18:26:13.178816+00:00",
+  "run_id": "52152145959",
   "verified_today": 0,
   "graphics_revision": "LA_SACRA_PREMIUM_V6",
   "trigger": "schedule",
@@ -12619,7 +12619,10 @@
   "selected_slots": [
     8,
     10,
-    12
+    12,
+    14,
+    16,
+    18
   ],
   "pending_due_slots": [
     8,
