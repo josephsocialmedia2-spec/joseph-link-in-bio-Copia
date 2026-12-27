@@ -1615,11 +1615,12 @@
           "post_id": "18104510645460238",
           "permalink": "https://www.instagram.com/p/DhdMxxMDxCJ/",
           "errore": null,
-          "media_verified": false,
-          "media_status": "MEDIA_NON_VERIFICATO"
+          "media_verified": true,
+          "media_status": "VERIFIED",
+          "media_verified_at": "2026-12-27T15:00:34.305710+00:00"
         }
       }
     }
   },
-  "checked_at_utc": "2026-12-27T15:00:32.688147+00:00"
+  "checked_at_utc": "2026-12-27T15:00:34.305737+00:00"
 }
