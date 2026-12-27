@@ -12608,7 +12608,7 @@
   "catalog_status": "NO_VERIFIED_LISTINGS",
   "verified_channels": 5,
   "live": true,
-  "checked_at_utc": "2026-12-27T18:26:16.222245+00:00",
+  "checked_at_utc": "2026-12-27T18:26:17.785713+00:00",
   "run_id": "52152145959",
   "verified_today": 0,
   "graphics_revision": "LA_SACRA_PREMIUM_V6",
@@ -12675,6 +12675,7 @@
     "2026-12-26-21": "OFFICIAL_CATALOG_UNAVAILABLE",
     "2026-12-27-08": "OFFICIAL_CATALOG_UNAVAILABLE",
     "2026-12-27-10": "OFFICIAL_CATALOG_UNAVAILABLE",
-    "2026-12-27-12": "OFFICIAL_CATALOG_UNAVAILABLE"
+    "2026-12-27-12": "OFFICIAL_CATALOG_UNAVAILABLE",
+    "2026-12-27-14": "OFFICIAL_CATALOG_UNAVAILABLE"
   }
 }
