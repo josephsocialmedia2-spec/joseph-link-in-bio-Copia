@@ -12608,8 +12608,8 @@
   "catalog_status": "NO_VERIFIED_LISTINGS",
   "verified_channels": 5,
   "live": true,
-  "checked_at_utc": "2026-12-26T21:39:37.073423+00:00",
-  "run_id": "52012453189",
+  "checked_at_utc": "2026-12-27T13:00:28.110924+00:00",
+  "run_id": "52112174716",
   "verified_today": 25,
   "graphics_revision": "LA_SACRA_PREMIUM_V6",
   "trigger": "schedule",
@@ -12617,9 +12617,9 @@
   "external_slots": [],
   "state_driven": true,
   "selected_slots": [
-    16,
-    20,
-    21
+    8,
+    10,
+    12
   ],
   "pending_due_slots": [
     16,
@@ -12669,6 +12669,7 @@
   "blocked_slots": {
     "2026-12-26-16": "OFFICIAL_CATALOG_UNAVAILABLE",
     "2026-12-26-20": "OFFICIAL_CATALOG_UNAVAILABLE",
-    "2026-12-26-21": "OFFICIAL_CATALOG_UNAVAILABLE"
+    "2026-12-26-21": "OFFICIAL_CATALOG_UNAVAILABLE",
+    "2026-12-27-08": "OFFICIAL_CATALOG_UNAVAILABLE"
   }
 }
