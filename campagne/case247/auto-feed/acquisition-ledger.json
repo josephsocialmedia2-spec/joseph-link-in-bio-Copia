@@ -1729,11 +1729,12 @@
           "post_id": "18104065700424768",
           "permalink": "https://www.instagram.com/p/DhgJPJziagO/",
           "errore": null,
-          "media_verified": false,
-          "media_status": "MEDIA_NON_VERIFICATO"
+          "media_verified": true,
+          "media_status": "VERIFIED",
+          "media_verified_at": "2026-12-28T18:27:20.549609+00:00"
         }
       }
     }
   },
-  "checked_at_utc": "2026-12-28T18:27:18.334813+00:00"
+  "checked_at_utc": "2026-12-28T18:27:20.549635+00:00"
 }
