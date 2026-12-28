@@ -1,8 +1,8 @@
 {
   "version": 1,
-  "updated": "2026-12-27T11:44:17.228077+00:00",
+  "updated": "2026-12-28T14:08:20.539926+00:00",
   "mortgages": {
-    "status": "ok",
+    "status": "error",
     "fetched": "2026-12-27T11:44:17.228077+00:00",
     "points": [
       {
@@ -58,8 +58,15 @@
   "feeds": {
     "economia": {
       "status": "ok",
-      "fetched": "2026-12-27T11:44:17.228077+00:00",
+      "fetched": "2026-12-28T14:08:20.539926+00:00",
       "items": [
+        {
+          "title": "La struttura del costo del lavoro in Italia",
+          "url": "https://www.istat.it/comunicato-stampa/la-struttura-del-costo-del-lavoro-in-italia-anno-2024/",
+          "date": "2026-12-28T10:00:00+00:00",
+          "category": "economia",
+          "source": "Istat"
+        },
         {
           "title": "Commercio estero extra UE – Novembre 2026",
           "url": "https://www.istat.it/comunicato-stampa/commercio-estero-extra-ue-novembre-2026/",
@@ -87,19 +94,12 @@
           "date": "2026-12-18T11:02:25+00:00",
           "category": "economia",
           "source": "Istat"
-        },
-        {
-          "title": "Produzione nelle costruzioni – Ottobre 2026",
-          "url": "https://www.istat.it/comunicato-stampa/produzione-nelle-costruzioni-ottobre-2026/",
-          "date": "2026-12-18T10:00:56+00:00",
-          "category": "economia",
-          "source": "Istat"
         }
       ]
     },
     "politica": {
       "status": "ok",
-      "fetched": "2026-12-27T11:44:17.228077+00:00",
+      "fetched": "2026-12-28T14:08:20.539926+00:00",
       "items": [
         {
           "title": "Statement by the Leaders of the European Council, the European Commission, France, Germany, Italy, Poland and the United Kingdom",
@@ -143,40 +143,40 @@
     },
     "attualita": {
       "status": "ok",
-      "fetched": "2026-12-27T11:44:17.228077+00:00",
+      "fetched": "2026-12-28T14:08:20.539926+00:00",
       "items": [
         {
-          "title": "Concorso internazionale ISLP per poster statistici – 2026-2027",
-          "url": "https://www.istat.it/notizia/concorso-internazionale-islp-per-poster-statistici-2026-2027/",
-          "date": "2026-12-23T10:39:00+00:00",
+          "title": "Procedura negoziata sotto soglia- Licenze sistema integrato di Cyber Security con funzionalità EDR e XDR basato sul prodotto ACSIA SOS",
+          "url": "https://www.istat.it/bando-di-gara/procedura-negoziata-sotto-soglia-licenze-sistema-integrato-di-cyber-security-con-funzionalita-edr-e-xdr-basato-sul-prodotto-acsia-sos/",
+          "date": "2026-12-28T11:10:11+00:00",
           "category": "attualita",
           "source": "Istat"
         },
         {
-          "title": "Commercio estero extra UE – Novembre 2026",
-          "url": "https://www.istat.it/comunicato-stampa/commercio-estero-extra-ue-novembre-2026/",
-          "date": "2026-12-23T09:01:00+00:00",
+          "title": "#IstatNewsletter",
+          "url": "https://www.istat.it/newsletter/online-istatnewsletter-la-newsletter-dellistat/",
+          "date": "2026-12-28T10:51:45+00:00",
           "category": "attualita",
           "source": "Istat"
         },
         {
-          "title": "Prezzi alla produzione dell’industria e delle costruzioni – Novembre 2026",
-          "url": "https://www.istat.it/comunicato-stampa/prezzi-alla-produzione-dellindustria-e-delle-costruzioni-novembre-2026/",
-          "date": "2026-12-22T09:00:00+00:00",
+          "title": "La struttura del costo del lavoro in Italia",
+          "url": "https://www.istat.it/comunicato-stampa/la-struttura-del-costo-del-lavoro-in-italia-anno-2024/",
+          "date": "2026-12-28T10:00:00+00:00",
           "category": "attualita",
           "source": "Istat"
         },
         {
           "title": "Concorso pubblico a 54 posti di ricercatore di III livello professionale a tempo indeterminato (cod",
           "url": "https://www.istat.it/concorso-o-selezione/concorso-pubblico-a-54-posti-di-ricercatore-di-iii-livello-professionale-a-tempo-indeterminato-cod-ric-iii-2025/",
-          "date": "2026-12-22T08:31:30+00:00",
+          "date": "2026-12-28T07:31:00+00:00",
           "category": "attualita",
           "source": "Istat"
         },
         {
-          "title": "Concorso pubblico a 46 posti di tecnologo di III livello professionale a tempo indeterminato (cod",
-          "url": "https://www.istat.it/concorso-o-selezione/concorso-pubblico-a-46-posti-di-tecnologo-di-iii-livello-professionale-a-tempo-indeterminato-cod-tec-iii-2025/",
-          "date": "2026-12-22T08:18:03+00:00",
+          "title": "Concorso internazionale ISLP per poster statistici – 2026-2027",
+          "url": "https://www.istat.it/notizia/concorso-internazionale-islp-per-poster-statistici-2026-2027/",
+          "date": "2026-12-23T10:39:00+00:00",
           "category": "attualita",
           "source": "Istat"
         }
