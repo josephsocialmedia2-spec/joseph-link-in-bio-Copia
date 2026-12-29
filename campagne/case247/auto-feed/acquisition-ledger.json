@@ -1829,11 +1829,12 @@
           "post_id": "1402024242991896_122123298855539346",
           "permalink": "https://www.facebook.com/122095104621539346/posts/122123298855539346",
           "errore": null,
-          "media_verified": false,
-          "media_status": "MEDIA_NON_VERIFICATO"
+          "media_verified": true,
+          "media_status": "VERIFIED",
+          "media_verified_at": "2026-12-29T16:10:20.985690+00:00"
         }
       }
     }
   },
-  "checked_at_utc": "2026-12-29T16:10:19.239000+00:00"
+  "checked_at_utc": "2026-12-29T16:10:20.985712+00:00"
 }
