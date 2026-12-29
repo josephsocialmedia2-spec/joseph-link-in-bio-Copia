@@ -14145,11 +14145,13 @@
         "17841415827906266": {
           "id": "17841415827906266",
           "network": "instagram",
-          "stato": "DA_VERIFICARE",
+          "stato": "PUBBLICATO",
           "post_id": "18655923073001882",
           "intent_at": "2026-12-29T14:55:49.343115+00:00",
           "intent_run_id": "52545855376",
-          "container": "18163193104527597"
+          "container": "18163193104527597",
+          "permalink": "https://www.instagram.com/p/DhiV23dDdVg/",
+          "errore": null
         },
         "1369886826218533": {
           "id": "1369886826218533",
@@ -14178,7 +14180,7 @@
   "catalog_status": "NO_VERIFIED_LISTINGS",
   "verified_channels": 5,
   "live": true,
-  "checked_at_utc": "2026-12-29T14:56:00.403151+00:00",
+  "checked_at_utc": "2026-12-29T14:56:02.761942+00:00",
   "run_id": "52545855376",
   "verified_today": 25,
   "graphics_revision": "LA_SACRA_PREMIUM_V6",
