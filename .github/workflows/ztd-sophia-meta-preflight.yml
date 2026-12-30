@@ -1,0 +1,92 @@
+name: ZTD SOPHIA Meta preflight only
+on:
+  push:
+    branches: [ztd-sophia-meta-preflight-20261230]
+    paths: ['.github/workflows/ztd-sophia-meta-preflight.yml']
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Check existing assigned pages, identity and permissions without writes
+        env:
+          SYSTEM_TOKEN: ${{ secrets.CASE247_META_SYSTEM_USER_TOKEN }}
+        run: |
+          python3 - <<'PY'
+          import json, os, urllib.request as u, urllib.error as e
+          from urllib.parse import urlencode
+          class NoRedirect(u.HTTPRedirectHandler):
+              def redirect_request(self,*args): return None
+          opener=u.build_opener(NoRedirect)
+          def ask(t,path,params):
+              try:
+                  request=u.Request('https://graph.facebook.com/v26.0/'+path+'?'+urlencode(params),headers={'Authorization':'Bearer '+t},method='GET')
+                  with opener.open(request,timeout=20) as f:
+                      result=json.load(f)
+                  if not isinstance(result,dict): return {},'INVALID_RESPONSE'
+                  return result,'OK'
+              except e.HTTPError as ex:
+                  try: detail=json.load(ex).get('error',{})
+                  except Exception: detail={}
+                  c=detail.get('code'); s=detail.get('error_subcode')
+                  return {},'HTTP_%d_META_%d_%d'%(ex.code,c if type(c)==int else 0,s if type(s)==int else 0)
+              except Exception: return {},'NETWORK_OR_INVALID_RESPONSE'
+          system=os.environ.get('SYSTEM_TOKEN','')
+          if not system:
+              print('PREFLIGHT_SYSTEM_TOKEN_MISSING'); raise SystemExit(0)
+          targets=[
+              ('AVIGLIANA','122109280455566690','1369886826218533','122115506907566690'),
+              ('ALMESE','122107689675570019','1382063551667161','122115254121570019'),
+              ('VILLAR_DORA','122109265275567896','1501277173066343','122115278997567896'),
+              ('CENTRALE','122095104621539346','1402024242991896','122123286213539346'),
+              ('CAPRIE','61597755816914',None,None),
+              ('RUBIANA','61597787795686',None,None)]
+          relevant={v for _,p,l,_ in targets for v in (p,l) if v}
+          records={}; params={'fields':'id,name,access_token,tasks','limit':100}; seen=set()
+          complete=False
+          for _ in range(20):
+              obj,status=ask(system,'me/accounts',params)
+              if status!='OK':
+                  print('PREFLIGHT_INVENTORY_'+status); raise SystemExit(0)
+              if not isinstance(obj.get('data'),list):
+                  print('PREFLIGHT_INVENTORY_INCOMPLETE'); raise SystemExit(0)
+              for item in obj['data']:
+                  if item.get('id') in relevant: records[item['id']]=item
+              paging=obj.get('paging') or {}
+              if not paging.get('next'):
+                  complete=True; break
+              after=(paging.get('cursors') or {}).get('after')
+              if not after or after in seen: break
+              seen.add(after); params['after']=after
+          if not complete:
+              print('PREFLIGHT_INVENTORY_INCOMPLETE'); raise SystemExit(0)
+          print('PREFLIGHT_INVENTORY_COMPLETE')
+          for label,expected,legacy,post in targets:
+              matched=records.get(expected) or records.get(legacy)
+              result={'territory':label,'expected_id':expected,'exact_assigned':expected in records,'legacy_assigned':legacy in records,'identity_match':False,'canonical_alias':False,'post_owner_match':False,'content_task':False,'manage_posts_scope':False,'read_engagement_scope':False}
+              if not matched or not matched.get('access_token'):
+                  print('PREFLIGHT_RESULT '+json.dumps(result,sort_keys=True)); continue
+              token=matched['access_token']; actual=matched['id']
+              identity,st=ask(token,'me',{'fields':'id,name'})
+              result['identity_match']=st=='OK' and identity.get('id')==actual
+              result['content_task']=bool(set(matched.get('tasks') or []) & {'CREATE_CONTENT','MANAGE','PROFILE_PLUS_FULL_CONTROL','PROFILE_PLUS_CREATE_CONTENT'})
+              scopes,ss=ask(token,'me/permissions',{})
+              if ss=='OK':
+                  granted={x.get('permission') for x in scopes.get('data',[]) if x.get('status')=='granted'}
+              else:
+                  debug,ds=ask(system,'debug_token',{'input_token':token})
+                  info=debug.get('data',{}) if ds=='OK' else {}
+                  granted=set(info.get('scopes') or []) if info.get('is_valid') is True else set()
+              result['manage_posts_scope']='pages_manage_posts' in granted
+              result['read_engagement_scope']='pages_read_engagement' in granted
+              if actual!=expected:
+                  alias,ast=ask(token,expected,{'fields':'id'})
+                  result['canonical_alias']=ast=='OK' and alias.get('id')==actual
+              if post:
+                  proof,pst=ask(token,expected+'_'+post,{'fields':'id,from{id}'})
+                  result['post_owner_match']=pst=='OK' and (proof.get('from') or {}).get('id')==actual
+              print('PREFLIGHT_RESULT '+json.dumps(result,sort_keys=True),flush=True)
+          print('PREFLIGHT_COMPLETE_NO_MUTATIONS')
+          PY
