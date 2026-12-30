@@ -1996,11 +1996,12 @@
           "post_id": "1501277173066343_122115570255567896",
           "permalink": "https://www.facebook.com/122109265275567896/posts/122115570255567896",
           "errore": null,
-          "media_verified": false,
-          "media_status": "MEDIA_NON_VERIFICATO"
+          "media_verified": true,
+          "media_status": "VERIFIED",
+          "media_verified_at": "2026-12-30T15:45:31.128982+00:00"
         }
       }
     }
   },
-  "checked_at_utc": "2026-12-30T15:45:28.927544+00:00"
+  "checked_at_utc": "2026-12-30T15:45:31.129007+00:00"
 }
