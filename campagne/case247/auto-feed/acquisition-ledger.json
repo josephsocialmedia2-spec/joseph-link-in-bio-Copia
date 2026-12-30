@@ -1957,11 +1957,12 @@
           "post_id": "18388687855243312",
           "permalink": "https://www.instagram.com/p/DhlAMaKmWfE/",
           "errore": null,
-          "media_verified": false,
-          "media_status": "MEDIA_NON_VERIFICATO"
+          "media_verified": true,
+          "media_status": "VERIFIED",
+          "media_verified_at": "2026-12-30T15:44:34.358748+00:00"
         }
       }
     }
   },
-  "checked_at_utc": "2026-12-30T15:44:31.524788+00:00"
+  "checked_at_utc": "2026-12-30T15:44:34.358775+00:00"
 }
