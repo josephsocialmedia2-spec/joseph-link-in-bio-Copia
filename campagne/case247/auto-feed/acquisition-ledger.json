@@ -1956,10 +1956,12 @@
           "container": "18163378510527597",
           "post_id": "18388687855243312",
           "permalink": "https://www.instagram.com/p/DhlAMaKmWfE/",
-          "errore": null
+          "errore": null,
+          "media_verified": false,
+          "media_status": "MEDIA_NON_VERIFICATO"
         }
       }
     }
   },
-  "checked_at_utc": "2026-12-30T15:44:29.996638+00:00"
+  "checked_at_utc": "2026-12-30T15:44:31.524788+00:00"
 }
