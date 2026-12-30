@@ -1,7 +1,7 @@
 name: ZTD SOPHIA engine - production queue and guarded receipts
 on:
   push:
-    branches: [main, 'ztd-sophia-*']
+    branches: [main, ztd-sophia-engine, ztd-sophia-meta-connect-20261230]
     paths:
       - 'campagne/sophia-engine/**'
       - '.github/workflows/ztd-sophia-engine.yml'
@@ -39,6 +39,7 @@ jobs:
       ZTD_SOPHIA_SHEET_ID: ${{ secrets.ZTD_SOPHIA_SHEET_ID }}
       ZTD_SOPHIA_SERVICE_ACCOUNT_JSON: ${{ secrets.ZTD_SOPHIA_SERVICE_ACCOUNT_JSON }}
       ZTD_SOPHIA_FB_PAGE_TOKENS_JSON: ${{ secrets.ZTD_SOPHIA_FB_PAGE_TOKENS_JSON }}
+      CASE247_META_SYSTEM_USER_TOKEN: ${{ secrets.CASE247_META_SYSTEM_USER_TOKEN }}
       ZTD_SOPHIA_META_VERSION: ${{ vars.ZTD_SOPHIA_META_VERSION }}
       ZTD_SOPHIA_LIVE_FB: ${{ vars.ZTD_SOPHIA_LIVE_FB }}
     steps:
@@ -66,7 +67,7 @@ jobs:
         if: steps.configure.outputs.ready == 'true' && github.event_name == 'schedule' && vars.ZTD_SOPHIA_LIVE_FB == 'true'
         working-directory: campagne/sophia-engine
         run: |
-          test -n "$ZTD_SOPHIA_FB_PAGE_TOKENS_JSON" && test -n "$ZTD_SOPHIA_META_VERSION"
+          test -n "$ZTD_SOPHIA_FB_PAGE_TOKENS_JSON" || test -n "$CASE247_META_SYSTEM_USER_TOKEN"
           sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
           python ztd_sophia_dispatch.py
           python ztd_sophia_engine.py --write-projection
