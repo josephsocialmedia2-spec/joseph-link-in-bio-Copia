@@ -1,7 +1,7 @@
 name: ZTD SOPHIA engine - production queue and guarded receipts
 on:
   push:
-    branches: [main, ztd-sophia-engine]
+    branches: [main, 'ztd-sophia-*']
     paths:
       - 'campagne/sophia-engine/**'
       - '.github/workflows/ztd-sophia-engine.yml'
