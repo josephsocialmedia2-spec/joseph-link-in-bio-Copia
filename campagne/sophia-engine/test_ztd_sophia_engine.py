@@ -1,0 +1,44 @@
+import datetime as dt, json, unittest, copy
+from pathlib import Path
+from ztd_sophia_engine import plan, due_date, receipt_state, ROME, CHANNELS
+NOW=dt.datetime(2026,12,30,5,48,tzinfo=ROME)
+
+def fixture():
+    E=['LEG-%d-%d'%(a,b) for a in range(1,7) for b in range(1,7)]
+    eps=[['header']];launch=[['header']];receipts=[['header']]
+    for i,code in enumerate(E):
+        av=['SOPHIA','ALICE','MARCO','ELENA','ANDREA','LAURA'][i%6];cy='C%02d'%(i//6+1);r=['']*17
+        r[0:9]=[code,av,cy,'Domanda','Testo italiano originale','Norma','https://www.notariato.it/it/famiglia','', 'Verifica'];r[11]='COPIONE PRONTO / NON RENDERIZZATO';r[13]='DA VISIONARE'
+        l=['']*15;l[:8]=[code,av,cy,str(i//3+1),['08:30','13:30','18:30'][i%3],'Case in vendita Avigliana','', 'NON RENDERIZZATO']
+        if i<6:r[13]='APPROVATO DAL TITOLARE – TEST';r[11]='MP4 VERIFICATO';l[7]='MP4 VERIFICATO E APPROVATO';l[9]='https://drive.google.com/file/d/test/view'
+        eps.append(r);launch.append(l)
+    for code in E[:6]:
+        for network,destination in CHANNELS:
+            if network=='FACEBOOK':continue
+            if network=='LINKEDIN' and code=='LEG-1-2':receipts.append([code,'',network,destination,'','NON PROGRAMMATO – LIMITE GIORNALIERO']);continue
+            receipts.append([code,'',network,destination,'30/12/2026 08:30','PROGRAMMATO DA STUDIO','id-123'])
+    return {'episodes':eps,'launch':launch,'receipts':receipts}
+
+class Motor(unittest.TestCase):
+    def test_exact_counts(self):
+        p=plan(fixture(),NOW);self.assertEqual(len(p['queue']),216);self.assertEqual(p['counts'],{'ATTESA_API_VIDEO_ID_VERIFICATA':6,'PROGRAMMATO_NATIVO':29,'BLOCCO_CANALE':1,'ATTESA_VIDEO_APPROVATO':180});self.assertEqual(len(p['next_production']),3)
+    def test_no_sunday(self):self.assertNotIn(6,[due_date(n).weekday() for n in range(1,13)])
+    def test_past_native_not_requeued(self):self.assertEqual(plan(fixture(),NOW+dt.timedelta(days=2))['counts']['DA_VERIFICARE_USCITA_NATIVA'],29)
+    def test_unapproved_never_ready(self):
+        data=fixture();data['episodes'][1][13]='NON APPROVATO DAL TITOLARE';self.assertEqual(plan(data,NOW)['episode_counts']['VIDEO_APPROVATO'],5)
+    def test_duplicate_receipt_fails_closed(self):
+        data=fixture();data['receipts'].append(data['receipts'][1]);self.assertRaises(ValueError,plan,data,NOW)
+    def test_colliding_slot_fails(self):
+        data=fixture();data['launch'][2][4]='08:30';self.assertRaises(ValueError,plan,data,NOW)
+    def test_source_domain(self):
+        data=fixture();data['episodes'][1][6]='https://notariato.it.evil.example';self.assertRaises(ValueError,plan,data,NOW)
+    def test_missing_episode(self):
+        data=fixture();data['episodes'].pop();self.assertRaises(ValueError,plan,data,NOW)
+    def test_aggregate_small_town(self):
+        data=fixture();data['launch'][7][5]='Case in vendita Condove';p=plan(data,NOW);self.assertEqual(next(r for r in p['queue'] if r[1]=='LEG-2-1' and r[4]=='FACEBOOK')[5],'Case in Vendita Caprie')
+    def test_no_twitter(self):self.assertNotIn('X',{r[4] for r in plan(fixture(),NOW)['queue']})
+    def test_invalid_receipt_stays_blocked(self):self.assertEqual(receipt_state(['','','YOUTUBE SHORTS','a','30/12/2026 08:30','PROGRAMMATO DA STUDIO',''],NOW),'RICONCILIARE_RICEVUTA')
+    def test_caption(self):
+        row=plan(fixture(),NOW)['queue'][0];self.assertIn('lasacraimmobiliare.it',row[11]);self.assertIn('Video generato con IA.',row[11]);self.assertNotIn('avatar virtuale',row[11])
+
+if __name__=='__main__':unittest.main()

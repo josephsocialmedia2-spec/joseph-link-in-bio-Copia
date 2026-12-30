@@ -1,0 +1,72 @@
+name: ZTD SOPHIA engine - production queue and guarded receipts
+on:
+  push:
+    branches: [main, ztd-sophia-engine]
+    paths:
+      - 'campagne/sophia-engine/**'
+      - '.github/workflows/ztd-sophia-engine.yml'
+  workflow_dispatch:
+  schedule:
+    - cron: '20 3 * * 1-6'
+      timezone: Europe/Rome
+    - cron: '30 8,13,18 * * 1-6'
+      timezone: Europe/Rome
+permissions:
+  contents: read
+concurrency:
+  group: ztd-sophia-engine
+  cancel-in-progress: false
+jobs:
+  qa:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Run isolated regression tests
+        working-directory: campagne/sophia-engine
+        run: python -m unittest -v
+  private-queue:
+    needs: qa
+    if: github.repository == 'josephsocialmedia2-spec/joseph-link-in-bio-Copia' && github.ref == 'refs/heads/main' && github.event_name != 'push'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      ZTD_SOPHIA_SHEET_ID: ${{ secrets.ZTD_SOPHIA_SHEET_ID }}
+      ZTD_SOPHIA_SERVICE_ACCOUNT_JSON: ${{ secrets.ZTD_SOPHIA_SERVICE_ACCOUNT_JSON }}
+      ZTD_SOPHIA_FB_PAGE_TOKENS_JSON: ${{ secrets.ZTD_SOPHIA_FB_PAGE_TOKENS_JSON }}
+      ZTD_SOPHIA_META_VERSION: ${{ vars.ZTD_SOPHIA_META_VERSION }}
+      ZTD_SOPHIA_LIVE_FB: ${{ vars.ZTD_SOPHIA_LIVE_FB }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Check configuration and install API clients
+        id: configure
+        run: |
+          if [ -z "$ZTD_SOPHIA_SHEET_ID" ] || [ -z "$ZTD_SOPHIA_SERVICE_ACCOUNT_JSON" ]; then
+            echo 'ready=false' >> "$GITHUB_OUTPUT"
+            echo 'NOT_CONFIGURED: private Sheet service identity absent. No external mutation.'
+            exit 0
+          fi
+          python -m pip install 'google-auth>=2.38,<3' 'requests>=2.32,<3'
+          echo 'ready=true' >> "$GITHUB_OUTPUT"
+      - name: Refresh private 216-destination production projection
+        if: steps.configure.outputs.ready == 'true'
+        working-directory: campagne/sophia-engine
+        run: python ztd_sophia_engine.py --write-projection
+      - name: Optional official Facebook canary, only approved hash and current due slot
+        if: steps.configure.outputs.ready == 'true' && github.event_name == 'schedule' && vars.ZTD_SOPHIA_LIVE_FB == 'true'
+        working-directory: campagne/sophia-engine
+        run: |
+          test -n "$ZTD_SOPHIA_FB_PAGE_TOKENS_JSON" && test -n "$ZTD_SOPHIA_META_VERSION"
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+          python ztd_sophia_dispatch.py
+          python ztd_sophia_engine.py --write-projection
