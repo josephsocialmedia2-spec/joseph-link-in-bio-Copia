@@ -1,13 +1,13 @@
 import datetime as dt,unittest,tempfile
 from unittest.mock import patch
 from pathlib import Path
-from ztd_sophia_dispatch import dispatch,check_job
+from ztd_sophia_dispatch import dispatch,check_job,assigned_page_token,VERIFIED_PAGES,Facebook
 from ztd_sophia_engine import ROME,plan
 from test_ztd_sophia_engine import fixture
 NOW=dt.datetime(2026,12,30,8,35,tzinfo=ROME)
 Q={'sha256':'a'*64,'technical_qa':'PASS'}
 ROW=plan(fixture(),NOW)['queue'][0];ROW[13]='https://drive.google.com/file/d/123456789012345678901/view'
-AUTH=[ROW[0],Q['sha256'],'SI','SI','SI','SI','1234567890','123456789012345678901','NESSUN INVIO ESISTENTE',ROW[6]]
+AUTH=[ROW[0],Q['sha256'],'SI','SI','SI','SI',VERIFIED_PAGES['case in vendita avigliana'],'123456789012345678901','NESSUN INVIO ESISTENTE',ROW[6]]
 class J:
     def __init__(self):self.e=[]
     def exists(self,k):return any(r[0]==k for r in self.e)
@@ -21,6 +21,23 @@ class P:
         if self.fail:raise RuntimeError('uncertain')
         return '123','https://www.facebook.com/reel/123'
 class Gate(unittest.TestCase):
+    def test_wrong_page_id(self):
+        a=AUTH.copy();a[6]=VERIFIED_PAGES['case in vendita almese'];self.assertRaises(ValueError,check_job,ROW,a,Q,NOW)
+    def test_existing_system_user_token_page_only(self):
+        p=unittest.mock.Mock();p.graph.return_value={'data':[{'id':'other','access_token':'IGNORE','tasks':['CREATE_CONTENT']},{'id':AUTH[6],'access_token':'TEST_ONLY','tasks':['CREATE_CONTENT']}]}
+        self.assertEqual(assigned_page_token(p,AUTH[6]),'TEST_ONLY');p.graph.assert_called_once_with('GET','me/accounts',{'fields':'id,access_token,tasks','limit':100})
+    def test_missing_role_or_wrong_assignment(self):
+        p=unittest.mock.Mock();p.graph.return_value={'data':[{'id':AUTH[6],'access_token':'TEST_ONLY','tasks':['ANALYZE']}]}
+        self.assertRaises(ValueError,assigned_page_token,p,AUTH[6])
+        self.assertRaises(ValueError,assigned_page_token,p,'123456789')
+    def test_incomplete_pagination_blocked(self):
+        p=unittest.mock.Mock();p.graph.return_value={'data':[],'paging':{'next':'https://example.test/'}}
+        self.assertRaises(ValueError,assigned_page_token,p,AUTH[6])
+    def test_native_ai_flag_and_receipt(self):
+        p=object.__new__(Facebook);p.token='TEST_ONLY';p.session=unittest.mock.Mock();p.session.post.return_value.status_code=200;p.session.post.return_value.json.return_value={'success':True}
+        p.graph=unittest.mock.Mock(side_effect=[{'video_id':'123','upload_url':'https://rupload.facebook.com/video-upload/123'},{'success':True},{'id':'123','from':{'id':AUTH[6]},'status':{'publishing_phase':{'status':'complete'}},'permalink_url':'https://www.facebook.com/reel/123'}])
+        save=unittest.mock.Mock();self.assertEqual(p.publish(AUTH[6],'caption',b'test',save),('123','https://www.facebook.com/reel/123'))
+        self.assertEqual(p.graph.call_args_list[1].args[2]['is_ai_generated'],'true');save.assert_called_once_with('123')
     def test_rights_gate(self):
         a=AUTH.copy();a[4]='NO';self.assertRaises(ValueError,check_job,ROW,a,Q,NOW)
     def test_hash_gate(self):
