@@ -1970,11 +1970,12 @@
           "post_id": "1369886826218533_122115825027566690",
           "permalink": "https://www.facebook.com/122109280455566690/posts/122115825027566690",
           "errore": null,
-          "media_verified": false,
-          "media_status": "MEDIA_NON_VERIFICATO"
+          "media_verified": true,
+          "media_status": "VERIFIED",
+          "media_verified_at": "2026-12-30T15:44:52.821517+00:00"
         }
       }
     }
   },
-  "checked_at_utc": "2026-12-30T15:44:50.790952+00:00"
+  "checked_at_utc": "2026-12-30T15:44:52.821544+00:00"
 }
