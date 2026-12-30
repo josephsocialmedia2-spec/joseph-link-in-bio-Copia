@@ -1,6 +1,6 @@
 import datetime as dt, json, unittest, copy
 from pathlib import Path
-from ztd_sophia_engine import plan, due_date, receipt_state, ROME, CHANNELS
+from ztd_sophia_engine import plan, due_date, receipt_state, analytics_windows, ROME, CHANNELS
 NOW=dt.datetime(2026,12,30,5,48,tzinfo=ROME)
 
 def fixture():
@@ -38,6 +38,11 @@ class Motor(unittest.TestCase):
         data=fixture();data['launch'][7][5]='Case in vendita Condove';p=plan(data,NOW);self.assertEqual(next(r for r in p['queue'] if r[1]=='LEG-2-1' and r[4]=='FACEBOOK')[5],'Case in Vendita Caprie')
     def test_no_twitter(self):self.assertNotIn('X',{r[4] for r in plan(fixture(),NOW)['queue']})
     def test_invalid_receipt_stays_blocked(self):self.assertEqual(receipt_state(['','','YOUTUBE SHORTS','a','30/12/2026 08:30','PROGRAMMATO DA STUDIO',''],NOW),'RICONCILIARE_RICEVUTA')
+    def test_distinct_channel_variants(self):
+        rows=[r for r in plan(fixture(),NOW)['queue'] if r[1]=='LEG-1-1'];self.assertEqual(len({r[11] for r in rows}),5)
+    def test_analytics_only_actual(self):
+        self.assertEqual(analytics_windows(None),{"24h":None,"7gg":None})
+        self.assertEqual(analytics_windows("2026-12-30T08:30:00+01:00")["24h"],"2026-12-31T08:30:00+01:00")
     def test_caption(self):
         row=plan(fixture(),NOW)['queue'][0];self.assertIn('lasacraimmobiliare.it',row[11]);self.assertIn('Video generato con IA.',row[11]);self.assertNotIn('avatar virtuale',row[11])
 
