@@ -12,12 +12,39 @@ JOURNAL="'MOTORE SOPHIA INVII'!A1:G5000"
 AUTHORIZATION="'MOTORE SOPHIA QA'!A1:J100"
 JHEAD=['CHIAVE','HASH VIDEO','STATO','ID PROVIDER','PERMALINK','ORA UTC','NOTE']
 AHEAD=['CHIAVE JOB','HASH MP4','FONTE RICONTROLLATA','LABIALE E VOCE','DIRITTI COMMERCIALI','APPROVAZIONE TITOLARE','PAGINA ID','FILE ID PRIVATO','RICONCILIAZIONE NATIVA','DATA ORA APPROVATA ROMA']
+# Canonical Graph identities, verified with the already assigned system user:
+# inventory + token identity + ownership of each existing native post.
+VERIFIED_PAGES={'case in vendita avigliana':'1369886826218533','case in vendita almese':'1382063551667161','case in vendita villar dora':'1501277173066343','caseinpubblicita':'1402024242991896'}
+CONTENT_TASKS={'CREATE_CONTENT','MANAGE','PROFILE_PLUS_FULL_CONTROL','PROFILE_PLUS_CREATE_CONTENT'}
+
+def verified_destination(row,auth):
+    return VERIFIED_PAGES.get(str(row[5]).strip().casefold())==auth[6] and auth[6] in VERIFIED_PAGES.values()
+
+def assigned_page_token(provider,page):
+    """Read only the assigned, explicitly allowlisted page's token; never print it."""
+    if page not in VERIFIED_PAGES.values():raise ValueError('destination not verified')
+    params={'fields':'id,access_token,tasks','limit':100};seen=set()
+    for _ in range(20):
+        response=provider.graph('GET','me/accounts',params)
+        items=response.get('data')
+        if not isinstance(items,list):raise ValueError('invalid account inventory')
+        for item in items:
+            if str(item.get('id'))==page:
+                token=item.get('access_token')
+                if not isinstance(token,str) or not token or not CONTENT_TASKS.intersection(item.get('tasks') or []):raise ValueError('page content authorization missing')
+                return token
+        paging=response.get('paging') or {}
+        if not paging.get('next'):break
+        after=(paging.get('cursors') or {}).get('after')
+        if not isinstance(after,str) or not after or after in seen:raise ValueError('incomplete account inventory')
+        seen.add(after);params['after']=after
+    raise ValueError('verified page not assigned')
 
 def check_job(row,auth,quality,now):
     if len(auth)!=10 or auth[0]!=row[0] or row[4]!='FACEBOOK' or row[7]!='ATTESA_API_VIDEO_ID_VERIFICATA':raise ValueError('ineligible dispatch')
     if not re.fullmatch('[a-f0-9]{64}',auth[1]) or auth[1]!=quality['sha256'] or quality['technical_qa']!='PASS':raise ValueError('hash/technical QA mismatch')
     if auth[2:6]!=['SI','SI','SI','SI'] or auth[8]!='NESSUN INVIO ESISTENTE':raise ValueError('human QA, rights, approval or prior publication gate')
-    if not re.fullmatch('[0-9]{8,25}',auth[6]) or not re.fullmatch('[A-Za-z0-9_-]{20,}',auth[7]):raise ValueError('invalid destination / file ID')
+    if not verified_destination(row,auth) or not re.fullmatch('[A-Za-z0-9_-]{20,}',auth[7]):raise ValueError('invalid or unverified destination / file ID')
     when=dt.datetime.strptime(auth[9],'%d/%m/%Y %H:%M').replace(tzinfo=ROME)
     if when.strftime('%H:%M') not in ('08:30','13:30','18:30') or when.weekday()==6 or not (when<=now<when+dt.timedelta(minutes=35)):raise ValueError('slot outside permitted window')
     if when.strftime('%d/%m/%Y %H:%M')!=row[6]:raise ValueError('approval schedule mismatch')
@@ -76,7 +103,7 @@ class Facebook:
         save_id(vid)
         r=self.session.post(start['upload_url'],data=raw,headers={'Authorization':'OAuth '+self.token,'offset':'0','file_size':str(len(raw))},timeout=90,allow_redirects=False)
         if r.status_code!=200 or r.json().get('success') is not True:raise RuntimeError('video upload not confirmed')
-        result=self.graph('POST',page+'/video_reels',{'upload_phase':'finish','video_id':vid,'video_state':'PUBLISHED','description':caption})
+        result=self.graph('POST',page+'/video_reels',{'upload_phase':'finish','video_id':vid,'video_state':'PUBLISHED','description':caption,'is_ai_generated':'true'})
         if result.get('success') is not True:raise RuntimeError('publication confirmation not returned')
         for _ in range(12):
             check=self.graph('GET',vid,{'fields':'id,status,permalink_url,from'})
@@ -91,7 +118,7 @@ def run_live():
     from google.oauth2.service_account import Credentials
     from google.auth.transport.requests import AuthorizedSession
     import tempfile
-    sid=os.environ['ZTD_SOPHIA_SHEET_ID'];creds=json.loads(os.environ['ZTD_SOPHIA_SERVICE_ACCOUNT_JSON']);tokens=json.loads(os.environ['ZTD_SOPHIA_FB_PAGE_TOKENS_JSON']);version=os.environ['ZTD_SOPHIA_META_VERSION'];s=Sheets(sid,creds);now=dt.datetime.now(ROME)
+    sid=os.environ['ZTD_SOPHIA_SHEET_ID'];creds=json.loads(os.environ['ZTD_SOPHIA_SERVICE_ACCOUNT_JSON']);tokens=json.loads(os.getenv('ZTD_SOPHIA_FB_PAGE_TOKENS_JSON') or '{}');system=os.getenv('CASE247_META_SYSTEM_USER_TOKEN');version=os.getenv('ZTD_SOPHIA_META_VERSION') or 'v26.0';s=Sheets(sid,creds);now=dt.datetime.now(ROME)
     q=plan(s.read(),now);raw=s.req('GET','/values/'+quote(AUTHORIZATION,safe='')).get('values',[])
     if not raw or raw[0]!=AHEAD:raise ValueError('private approval register missing')
     authorization={}
@@ -105,7 +132,11 @@ def run_live():
         if row[4]!='FACEBOOK' or row[7]!='ATTESA_API_VIDEO_ID_VERIFICATA' or not a or len(a)!=10 or a[2:6]!=['SI']*4 or a[8]!='NESSUN INVIO ESISTENTE':continue
         when=dt.datetime.strptime(a[9],'%d/%m/%Y %H:%M').replace(tzinfo=ROME)
         if not when<=now<when+dt.timedelta(minutes=35):continue
-        if a[6] not in tokens or not re.fullmatch('[A-Za-z0-9_-]{20,}',a[7]) or journal.exists(row[0]):continue
+        if not verified_destination(row,a) or not re.fullmatch('[A-Za-z0-9_-]{20,}',a[7]) or journal.exists(row[0]):continue
+        token=tokens.get(a[6])
+        if not token:
+            if not system:continue
+            token=assigned_page_token(Facebook(version,system),a[6])
         with tempfile.TemporaryDirectory() as tmp:
             path=Path(tmp)/'approved.mp4';resp=drive.get('https://www.googleapis.com/drive/v3/files/'+a[7]+'?alt=media',timeout=90,stream=True);resp.raise_for_status();size=0
             with path.open('wb') as f:
@@ -113,7 +144,7 @@ def run_live():
                     size+=len(block)
                     if size>30*1024*1024:raise ValueError('approved asset too large')
                     f.write(block)
-            result=dispatch(row,a,path,now,journal,Facebook(version,tokens[a[6]]))
+            result=dispatch(row,a,path,now,journal,Facebook(version,token))
             if result=='PUBBLICATO_VERIFICATO':count+=1
         if count>=1:break # one controlled real canary per workflow invocation
     print('FB_CONFIRMED_COUNT',count)
