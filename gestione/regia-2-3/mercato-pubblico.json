@@ -1,9 +1,9 @@
 {
   "version": 1,
-  "updated": "2026-12-29T13:27:53.949367+00:00",
+  "updated": "2026-12-30T12:46:26.405678+00:00",
   "mortgages": {
     "status": "ok",
-    "fetched": "2026-12-29T13:27:53.949367+00:00",
+    "fetched": "2026-12-30T12:46:26.405678+00:00",
     "points": [
       {
         "month": "2025-11",
@@ -58,8 +58,15 @@
   "feeds": {
     "economia": {
       "status": "ok",
-      "fetched": "2026-12-29T13:27:53.949367+00:00",
+      "fetched": "2026-12-30T12:46:26.405678+00:00",
       "items": [
+        {
+          "title": "Fiducia dei consumatori e delle imprese – Dicembre 2026",
+          "url": "https://www.istat.it/comunicato-stampa/fiducia-dei-consumatori-e-delle-imprese-dicembre-2026/",
+          "date": "2026-12-30T09:00:00+00:00",
+          "category": "economia",
+          "source": "Istat"
+        },
         {
           "title": "La struttura del costo del lavoro in Italia – Anno 2024",
           "url": "https://www.istat.it/comunicato-stampa/la-struttura-del-costo-del-lavoro-in-italia-anno-2024/",
@@ -87,19 +94,12 @@
           "date": "2026-12-21T10:00:29+00:00",
           "category": "economia",
           "source": "Istat"
-        },
-        {
-          "title": "Dati meteoclimatici nelle città – Anni 1971-2024",
-          "url": "https://www.istat.it/comunicato-stampa/dati-meteoclimatici-nelle-citta-anni-1971-2024/",
-          "date": "2026-12-18T11:02:25+00:00",
-          "category": "economia",
-          "source": "Istat"
         }
       ]
     },
     "politica": {
       "status": "ok",
-      "fetched": "2026-12-29T13:27:53.949367+00:00",
+      "fetched": "2026-12-30T12:46:26.405678+00:00",
       "items": [
         {
           "title": "Statement by the Leaders of the European Council, the European Commission, France, Germany, Italy, Poland and the United Kingdom",
@@ -143,8 +143,22 @@
     },
     "attualita": {
       "status": "ok",
-      "fetched": "2026-12-29T13:27:53.949367+00:00",
+      "fetched": "2026-12-30T12:46:26.405678+00:00",
       "items": [
+        {
+          "title": "Conti economici delle imprese: stima anticipata delle imprese con dipendenti – Anno 2025",
+          "url": "https://www.istat.it/tavole-di-dati/conti-economici-delle-imprese-stima-anticipata-delle-imprese-con-dipendenti-anno-2025/",
+          "date": "2026-12-30T10:00:00+00:00",
+          "category": "attualita",
+          "source": "Istat"
+        },
+        {
+          "title": "Fiducia dei consumatori e delle imprese – Dicembre 2026",
+          "url": "https://www.istat.it/comunicato-stampa/fiducia-dei-consumatori-e-delle-imprese-dicembre-2026/",
+          "date": "2026-12-30T09:00:00+00:00",
+          "category": "attualita",
+          "source": "Istat"
+        },
         {
           "title": "CIG BE7B1F2C2A – Servizio di registrazione su supporti informatici dei dati dei modelli cartacei ed elettronici e servizi strumentali relativi alle indagini statistiche dell’Istat della durata di 52 mesi",
           "url": "https://www.istat.it/bando-di-gara/cig-be7b1f2c2a-servizio-di-registrazione-su-supporti-informatici-dei-dati-dei-modelli-cartacei-ed-elettronici-e-servizi-strumentali-relativi-alle-indagini-statistiche-dellistat-della-durata/",
@@ -163,20 +177,6 @@
           "title": "Procedura negoziata sotto soglia- Licenze sistema integrato di Cyber Security con funzionalità EDR e XDR basato sul prodotto ACSIA SOS",
           "url": "https://www.istat.it/bando-di-gara/procedura-negoziata-sotto-soglia-licenze-sistema-integrato-di-cyber-security-con-funzionalita-edr-e-xdr-basato-sul-prodotto-acsia-sos/",
           "date": "2026-12-28T11:10:11+00:00",
-          "category": "attualita",
-          "source": "Istat"
-        },
-        {
-          "title": "#IstatNewsletter",
-          "url": "https://www.istat.it/newsletter/online-istatnewsletter-la-newsletter-dellistat/",
-          "date": "2026-12-28T10:51:45+00:00",
-          "category": "attualita",
-          "source": "Istat"
-        },
-        {
-          "title": "La struttura del costo del lavoro in Italia – Anno 2024",
-          "url": "https://www.istat.it/comunicato-stampa/la-struttura-del-costo-del-lavoro-in-italia-anno-2024/",
-          "date": "2026-12-28T10:00:00+00:00",
           "category": "attualita",
           "source": "Istat"
         }
