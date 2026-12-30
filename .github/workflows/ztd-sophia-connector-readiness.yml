@@ -1,0 +1,24 @@
+name: ZTD SOPHIA connector readiness only
+on:
+  push:
+    branches: [ztd-sophia-meta-preflight-20261230]
+    paths: ['.github/workflows/ztd-sophia-connector-readiness.yml']
+permissions:
+  contents: read
+jobs:
+  readiness:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check presence only - no credentials or private IDs printed
+        env:
+          ZTD_SHEET: ${{ secrets.ZTD_SOPHIA_SHEET_ID }}
+          ZTD_ACCOUNT: ${{ secrets.ZTD_SOPHIA_SERVICE_ACCOUNT_JSON }}
+          OLD_ACCOUNT: ${{ secrets.CASE247_SHEETS_SERVICE_ACCOUNT_JSON }}
+          OLD_SHEET: ${{ secrets.CASE247_SHEETS_ID }}
+          ZTD_LIVE: ${{ vars.ZTD_SOPHIA_LIVE_FB }}
+        run: |
+          python3 - <<'PY'
+          import os,json
+          print("CONNECTOR_READINESS "+json.dumps({name:bool(os.environ.get(name)) for name in ('ZTD_SHEET','ZTD_ACCOUNT','OLD_ACCOUNT','OLD_SHEET')},sort_keys=True))
+          print("LIVE_FB_ENABLED",os.environ.get('ZTD_LIVE')=='true')
+          PY
