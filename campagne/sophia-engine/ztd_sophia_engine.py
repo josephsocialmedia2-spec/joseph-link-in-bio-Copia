@@ -61,19 +61,38 @@ def receipt_state(r,now):
         except ValueError: return 'RICONCILIARE_RICEVUTA'
         if value(r,2).upper() in ('TIKTOK','YOUTUBE SHORTS') and not value(r,6): return 'RICONCILIARE_RICEVUTA'
         return 'PROGRAMMATO_NATIVO' if when>=now else 'DA_VERIFICARE_USCITA_NATIVA'
-    if state.startswith('PUBBLICATO') and value(r,6) and value(r,7).startswith('https://'): return 'PUBBLICATO_VERIFICATO'
+    if state.startswith('PUBBLICATO'):
+        hosts={'FACEBOOK':{'facebook.com','www.facebook.com','m.facebook.com'},'INSTAGRAM':{'instagram.com','www.instagram.com'},'TIKTOK':{'tiktok.com','www.tiktok.com','vm.tiktok.com'},'YOUTUBE SHORTS':{'youtube.com','www.youtube.com','youtu.be'},'LINKEDIN':{'linkedin.com','www.linkedin.com'}}
+        return 'PUBBLICATO_VERIFICATO' if value(r,6) and https_domain(value(r,7),hosts.get(value(r,2).upper(),set())) else 'RICONCILIARE_RICEVUTA'
     if state.startswith(('INTENT','ESITO INCERTO','IN ELABORAZIONE')): return 'RICONCILIARE_RICEVUTA'
     if state.startswith('NON PROGRAMMATO'): return 'BLOCCO_CANALE'
     return None
 
+def analytics_windows(published_at):
+    """Only an actual publication timestamp can start reporting windows."""
+    if not published_at: return {'24h':None,'7gg':None}
+    actual=dt.datetime.fromisoformat(published_at)
+    if actual.tzinfo is None:raise ValueError('publication must have a timezone')
+    actual=actual.astimezone(dt.timezone.utc)
+    return {'24h':(actual+dt.timedelta(hours=24)).astimezone(ROME).isoformat(),'7gg':(actual+dt.timedelta(days=7)).astimezone(ROME).isoformat()}
+
 def caption_for(network,ep,dest):
     question=value(ep,3);source=value(ep,6)
-    # No self-introduction in the spoken script. Disclosure preserved in caption/native setting.
-    base=f'{question}\nInformazione generale; per il caso personale consulta il professionista competente.\nFonte: {source}\nPer informazioni: 371 370 8294. Proposte immobiliari: https://lasacraimmobiliare.it/\nVideo generato con IA.'
-    if network=='YOUTUBE SHORTS': return base+'\n#Shorts #ValleDiSusa #ImmobiliareLaSacra'
-    if network=='LINKEDIN': return base+'\n#MercatoImmobiliare #ValleDiSusa'
-    if network=='FACEBOOK': return dest+' | '+base+'\n#ValleDiSusa #ImmobiliareLaSacra'
-    return base+'\n#ValleDiSusa #ImmobiliareLaSacra #Casa'
+    # Separate editorial framing per platform, without inventing property facts or legal advice.
+    contact='Per informazioni: 371 370 8294. Proposte immobiliari: https://lasacraimmobiliare.it/'
+    source_line='Fonte: '+source+'\nInformazione generale; per il caso personale consulta il professionista competente.\nVideo generato con IA.'
+    if network=='FACEBOOK':
+        opening=f'{dest} | {question}\nUna domanda utile per chi sta progettando un cambiamento di casa in Valle di Susa.';cta='Scrivi CASA per informazioni sul territorio.';tags='#ValleDiSusa #ImmobiliareLaSacra'
+    elif network=='INSTAGRAM':
+        opening=question+'\nUna risposta da salvare per il momento in cui dovrai prendere una decisione sulla casa.';cta='Salva il video per quando dovrai prendere una decisione sulla casa.';tags='#Casa #ValleDiSusa #ImmobiliareLaSacra'
+    elif network=='TIKTOK':
+        opening=question+'\nLa risposta in breve, senza formule complicate.';cta='Hai un dubbio immobiliare? Scrivi CASA.';tags='#DomandeImmobiliari #ValleDiSusa #Casa'
+    elif network=='YOUTUBE SHORTS':
+        opening=question+'\nGuida breve alla casa: cosa sapere prima di decidere.';cta='Trovi le proposte e i contatti anche nella descrizione del canale.';tags='#Shorts #ValleDiSusa #ImmobiliareLaSacra'
+    elif network=='LINKEDIN':
+        opening='Informazione immobiliare | '+question+'\nUn punto da chiarire con il professionista competente prima di definire il progetto.';cta='Per un confronto sul percorso di valorizzazione immobiliare, contattami.';tags='#MercatoImmobiliare #ValleDiSusa'
+    else: raise ValueError('unsupported channel')
+    return '\n'.join((opening,source_line,cta,contact,tags))
 
 def plan(snapshot,now):
     if now.tzinfo is None: raise ValueError('aware time required')
