@@ -1,9 +1,9 @@
 {
   "version": 1,
-  "updated": "2026-12-30T12:46:26.405678+00:00",
+  "updated": "2026-12-31T13:00:20.014961+00:00",
   "mortgages": {
     "status": "ok",
-    "fetched": "2026-12-30T12:46:26.405678+00:00",
+    "fetched": "2026-12-31T13:00:20.014961+00:00",
     "points": [
       {
         "month": "2025-11",
@@ -57,7 +57,7 @@
   },
   "feeds": {
     "economia": {
-      "status": "ok",
+      "status": "error",
       "fetched": "2026-12-30T12:46:26.405678+00:00",
       "items": [
         {
@@ -99,7 +99,7 @@
     },
     "politica": {
       "status": "ok",
-      "fetched": "2026-12-30T12:46:26.405678+00:00",
+      "fetched": "2026-12-31T13:00:20.014961+00:00",
       "items": [
         {
           "title": "Statement by the Leaders of the European Council, the European Commission, France, Germany, Italy, Poland and the United Kingdom",
@@ -142,7 +142,7 @@
       "status": "error"
     },
     "attualita": {
-      "status": "ok",
+      "status": "error",
       "fetched": "2026-12-30T12:46:26.405678+00:00",
       "items": [
         {
