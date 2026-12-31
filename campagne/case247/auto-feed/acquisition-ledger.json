@@ -2071,11 +2071,12 @@
           "post_id": "18125414888604188",
           "permalink": "https://www.instagram.com/p/DhnmbEFjwxy/",
           "errore": null,
-          "media_verified": false,
-          "media_status": "MEDIA_NON_VERIFICATO"
+          "media_verified": true,
+          "media_status": "VERIFIED",
+          "media_verified_at": "2026-12-31T15:57:02.204339+00:00"
         }
       }
     }
   },
-  "checked_at_utc": "2026-12-31T15:57:00.458500+00:00"
+  "checked_at_utc": "2026-12-31T15:57:02.204349+00:00"
 }
