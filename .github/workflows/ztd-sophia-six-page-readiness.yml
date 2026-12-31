@@ -1,0 +1,56 @@
+name: ZTD SOPHIA six-page readiness (read only)
+on:
+  push:
+    branches: [ztd-sophia-allpages-preflight-20261231]
+    paths: ['.github/workflows/ztd-sophia-six-page-readiness.yml']
+permissions:
+  contents: read
+jobs:
+  readiness:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Validate assigned page identities and private connector configuration
+        env:
+          META_TOKEN: ${{ secrets.CASE247_META_SYSTEM_USER_TOKEN }}
+          SHEET: ${{ secrets.ZTD_SOPHIA_SHEET_ID }}
+          ACCOUNT: ${{ secrets.ZTD_SOPHIA_SERVICE_ACCOUNT_JSON }}
+          EXTRA: ${{ secrets.ZTD_SOPHIA_ADDITIONAL_PAGE_IDS_JSON }}
+          LIVE: ${{ vars.ZTD_SOPHIA_LIVE_FB }}
+        run: |
+          python - <<'PY'
+          import json,os,urllib.request,urllib.parse,urllib.error
+          token=os.environ.get('META_TOKEN')
+          print('CONFIG',json.dumps({'sheet':bool(os.environ.get('SHEET')),'account':bool(os.environ.get('ACCOUNT')),'extra_page_ids':bool(os.environ.get('EXTRA')),'live':os.environ.get('LIVE')=='true'}))
+          if not token: raise SystemExit('META_TOKEN_ABSENT')
+          def get(edge,params,t):
+              req=urllib.request.Request('https://graph.facebook.com/v26.0/'+edge+'?'+urllib.parse.urlencode(params),headers={'Authorization':'Bearer '+t})
+              try:
+                  with urllib.request.urlopen(req,timeout=30) as f:return json.load(f)
+              except urllib.error.HTTPError as e:return {'unavailable':e.code}
+          pages=[];after=None;seen=set()
+          for _ in range(20):
+              p={'fields':'id,name,tasks,access_token','limit':100}
+              if after:p['after']=after
+              d=get('me/accounts',p,token)
+              if 'data' not in d:raise SystemExit('ASSIGNED_INVENTORY_UNAVAILABLE')
+              pages+=d['data'];paging=d.get('paging') or {}
+              if not paging.get('next'):break
+              after=(paging.get('cursors') or {}).get('after')
+              if not after or after in seen:raise SystemExit('INCOMPLETE_INVENTORY')
+              seen.add(after)
+          else:raise SystemExit('INCOMPLETE_INVENTORY')
+          wanted={'Avigliana':('1369886826218533',[]),'Almese':('1382063551667161',[]),'Villar Dora':('1501277173066343',[]),'Susa Alta Valle':('1402024242991896',[]),'Caprie':(None,['case in vendita caprie','case in vendita caprie e media valle di susa']),'Rubiana':(None,['case in vendita rubiana','case in vendita rubiana e val della torre'])}
+          for label,(expected,names) in wanted.items():
+              hits=[p for p in pages if (str(p.get('id'))==expected if expected else str(p.get('name','')).strip().casefold() in names)]
+              if len(hits)!=1:
+                  print(label,json.dumps({'assigned':False,'matches':len(hits)}));continue
+              p=hits[0];page=str(p['id']);pt=p.get('access_token');tasks=set(p.get('tasks') or []);identity=False
+              if pt:identity=str(get('me',{'fields':'id'},pt).get('id'))==page
+              print(label,json.dumps({'assigned':True,'identity_match':identity,'content_task':bool(tasks&{'CREATE_CONTENT','MANAGE','PROFILE_PLUS_FULL_CONTROL','PROFILE_PLUS_CREATE_CONTENT'}),'analyze_task':bool(tasks&{'ANALYZE','MANAGE','PROFILE_PLUS_FULL_CONTROL'})}))
+              if label=='Avigliana' and identity:
+                  for edge,field in [('videos','description'),('scheduled_posts','message'),('video_reels','description')]:
+                      r=get(page+'/'+edge,{'fields':'id,'+field,'limit':100},pt)
+                      items=r.get('data')
+                      result={'available':isinstance(items,list),'complete_first_page':isinstance(items,list) and not bool((r.get('paging') or {}).get('next')),'matching_question':any('Andando a vivere insieme si diventa comproprietari' in str(x.get(field,'')) for x in items or [])}
+                      print('SOPHIA_NATIVE_CHECK',edge,json.dumps(result))
+          PY
