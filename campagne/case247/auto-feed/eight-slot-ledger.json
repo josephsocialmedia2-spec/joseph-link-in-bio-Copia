@@ -16235,11 +16235,13 @@
         "17841415827906266": {
           "id": "17841415827906266",
           "network": "instagram",
-          "stato": "DA_VERIFICARE",
+          "stato": "PUBBLICATO",
           "post_id": "18228266383345285",
           "intent_at": "2026-12-31T20:58:48.009199+00:00",
           "intent_run_id": "53037200919",
-          "container": "18163671835527597"
+          "container": "18163671835527597",
+          "permalink": "https://www.instagram.com/p/DhoI_ByGoTY/",
+          "errore": null
         },
         "1369886826218533": {
           "id": "1369886826218533",
@@ -16268,7 +16270,7 @@
   "catalog_status": "NO_VERIFIED_LISTINGS",
   "verified_channels": 5,
   "live": true,
-  "checked_at_utc": "2026-12-31T20:59:00.042089+00:00",
+  "checked_at_utc": "2026-12-31T20:59:02.265706+00:00",
   "run_id": "53037200919",
   "verified_today": 20,
   "graphics_revision": "LA_SACRA_PREMIUM_V6",
