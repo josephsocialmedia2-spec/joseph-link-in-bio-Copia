@@ -13,11 +13,22 @@ TIMES=('08:30','13:30','18:30')
 EID=re.compile(r'LEG-[1-6]-[1-6]$')
 APPROVED='APPROVATO DAL TITOLARE'
 CHANNELS=(('FACEBOOK',None),('INSTAGRAM','@caseinvenditavalledisusa'),('TIKTOK','@caseinvenditavalledisusa'),('YOUTUBE SHORTS','@joseph_real_estate'),('YOUTUBE SHORTS','@joseph-malafronte'),('LINKEDIN','Joseph Malafronte'))
-# Actual page names (rename pending); no new account names or guessed IDs.
-FB_MAP={'Case in vendita Avigliana':'Case in vendita Avigliana','Case in vendita Almese':'Case in vendita Almese','Case in vendita Villar Dora':'Case in vendita Villar Dora','CASEINPUBBLICITA':'CASEINPUBBLICITA','Case in vendita Condove':'Case in Vendita Caprie','Case in vendita Sant’Ambrogio Di Torino':'Case in vendita Villar Dora','Case in vendita Caprie':'Case in Vendita Caprie','Case in vendita Chiusa Di San Michele':'Case in vendita Villar Dora','Case in vendita Bussoleno':'Case in Vendita Caprie','Case in vendita Susa':'CASEINPUBBLICITA','Case in vendita Bardonecchia':'CASEINPUBBLICITA'}
+# Stable legacy destination names remain the receipt keys even when pages are renamed.
+# The proposed territorial label is editorial only, never an identity proof.
+FB_LABELS={
+ 'Case in vendita Avigliana':'Rivoli e Avigliana',
+ 'Case in vendita Almese':'Almese e Valmessa',
+ 'Case in vendita Villar Dora':'Villar Dora e Sacra',
+ 'Case in Vendita Caprie':'Caprie e Media Valle di Susa',
+ 'Case in Vendita Rubiana':'Rubiana e Val della Torre',
+ 'CASEINPUBBLICITA':'Susa e Alta Valle',
+}
+FB_PAGES=tuple(FB_LABELS)
+NETWORK_DESTINATIONS=tuple(('FACEBOOK',page) for page in FB_PAGES)+tuple((n,d) for n,d in CHANNELS if n!='FACEBOOK')
+JOB_COUNT=36*len(NETWORK_DESTINATIONS)
 SOURCES={'notariato.it','www.notariato.it','agenziaentrate.gov.it','www.agenziaentrate.gov.it','normattiva.it','www.normattiva.it','www.finanze.gov.it','finanze.gov.it','www.gazzettaufficiale.it','gazzettaufficiale.it','www.fiscooggi.it','fiscooggi.it','www.cortedicassazione.it','cortedicassazione.it','www.mef.gov.it','mef.gov.it'}
 HEADER=['CHIAVE','EPISODIO','AVATAR','CICLO','CANALE','DESTINAZIONE','DATA ORA ROMA (PROPOSTA)','STATO MOTORE','ID RICEVUTA','AZIONE','HASH COPIONE','CAPTION ADATTATA','FONTE','MEDIA PRIVATO','ULTIMO CONTROLLO ROMA']
-TABS={'episodes':"'36 REEL NORMATIVA'!A1:Q37",'launch':"'LANCIO 36 REEL'!A1:O37",'receipts':"'USCITE SOCIAL VERIFICATE'!A1:I500",'journal':"'MOTORE SOPHIA INVII'!A1:G5000"}
+TABS={'episodes':"'36 REEL NORMATIVA'!A1:Q37",'launch':"'LANCIO 36 REEL'!A1:O37",'receipts':"'USCITE SOCIAL VERIFICATE'!A1:I500",'journal':"'MOTORE SOPHIA INVII'!A1:G5000",'qa':"'MOTORE SOPHIA QA'!A1:J300"}
 
 def value(row,i): return str(row[i]).strip() if i<len(row) and row[i] is not None else ''
 def unique_rows(rows):
@@ -82,7 +93,7 @@ def caption_for(network,ep,dest):
     contact='Per informazioni: 371 370 8294. Proposte immobiliari: https://lasacraimmobiliare.it/'
     source_line='Fonte: '+source+'\nInformazione generale; per il caso personale consulta il professionista competente.\nVideo generato con IA.'
     if network=='FACEBOOK':
-        opening=f'{dest} | {question}\nUna domanda utile per chi sta progettando un cambiamento di casa in Valle di Susa.';cta='Scrivi CASA per informazioni sul territorio.';tags='#ValleDiSusa #ImmobiliareLaSacra'
+        opening=f'{FB_LABELS[dest]} | {question}\nUna domanda utile per chi sta progettando un cambiamento di casa nel territorio di {FB_LABELS[dest]}.';cta='Scrivi CASA per informazioni sul territorio.';tags='#ValleDiSusa #ImmobiliareLaSacra'
     elif network=='INSTAGRAM':
         opening=question+'\nUna risposta da salvare per il momento in cui dovrai prendere una decisione sulla casa.';cta='Salva il video per quando dovrai prendere una decisione sulla casa.';tags='#Casa #ValleDiSusa #ImmobiliareLaSacra'
     elif network=='TIKTOK':
@@ -97,7 +108,18 @@ def caption_for(network,ep,dest):
 def plan(snapshot,now):
     if now.tzinfo is None: raise ValueError('aware time required')
     now=now.astimezone(ROME);eps=unique_rows(snapshot['episodes']);launch=unique_rows(snapshot['launch']);receipts=receipt_map(snapshot['receipts'])
-    production=[];rows=[];slots=set();keys=set();journal={}
+    production=[];rows=[];slots=set();keys=set();journal={};qa_slots={};page_slots=set()
+    for a in snapshot.get('qa',[])[1:]:
+        k=value(a,0);d=value(a,9)
+        if not k or not d:continue
+        if k in qa_slots:raise ValueError('duplicate Facebook calendar row')
+        parts=k.split('|');valid_names={x.casefold() for x in FB_PAGES}
+        if len(parts)!=3 or parts[1]!='FACEBOOK' or parts[0] not in eps or parts[2] not in valid_names:raise ValueError('invalid Facebook calendar key')
+        slot=dt.datetime.strptime(d,'%d/%m/%Y %H:%M').replace(tzinfo=ROME)
+        if slot.weekday()==6 or slot.strftime('%H:%M') not in TIMES:raise ValueError('invalid Facebook calendar slot')
+        pk=(parts[2],slot)
+        if pk in page_slots:raise ValueError('colliding Facebook page slot')
+        page_slots.add(pk);qa_slots[k]=slot
     for entry in snapshot.get('journal',[])[1:]:
         if entry and value(entry,0): journal[value(entry,0)]=entry
     for code,ep in sorted(eps.items()):
@@ -110,12 +132,12 @@ def plan(snapshot,now):
         can_review=approved(ep,l);media=value(l,9) if can_review else '';digest=hashlib.sha256(script.encode()).hexdigest()
         code_status='VIDEO_APPROVATO' if can_review else ('DA_REVISIONE' if value(ep,12).startswith('https://') and 'NON RENDERIZZATO' not in value(ep,11) else 'DA_RENDER_3_PER_GIORNO')
         production.append({'episode':code,'avatar':avatar,'cycle':cycle,'script':script,'source':src,'norm':value(ep,5),'check':value(ep,8),'script_sha256':digest,'status':code_status,'due':when.isoformat(),'required':['fonte aggiornata','identita avatar','voce italiana e labiale','diritti commerciali confermati','MP4 9:16','hash media','approvazione titolare']})
-        for network,destination in CHANNELS:
-            if network=='FACEBOOK': destination=FB_MAP.get(value(l,5))
-            if not destination: raise ValueError('unmapped territory')
+        for network,destination in NETWORK_DESTINATIONS:
+            if not destination: raise ValueError('missing destination')
             key=code+'|'+network+'|'+destination.casefold()
             if key in keys: raise ValueError('duplicate dispatch key')
             keys.add(key);r=receipts.get((code,network,destination.casefold()));s=receipt_state(r,now)
+            job_when=qa_slots.get(key,when) if network=='FACEBOOK' else when
             j=journal.get(key)
             if j and not s:
                 if value(j,2)=='PUBBLICATO_VERIFICATO' and value(j,3) and https_domain(value(j,4),{'facebook.com','www.facebook.com','m.facebook.com'}): s='PUBBLICATO_VERIFICATO'
@@ -124,8 +146,8 @@ def plan(snapshot,now):
             elif not can_review: s='ATTESA_VIDEO_APPROVATO';action='Render privato e revisione titolare; nessuna uscita'
             elif network=='FACEBOOK':s='ATTESA_API_VIDEO_ID_VERIFICATA';action='Verifica pagina, token e autorizzazione Reel; non inviare due volte'
             else:s='ATTESA_API_UFFICIALE';action='Verifica OAuth sul profilo esatto e agenda nativa'
-            rows.append([key,code,avatar,cycle,network,destination,when.strftime('%d/%m/%Y %H:%M'),s,value(r or [],6) or value(j or [],3),action,digest,caption_for(network,ep,destination),src,media,now.strftime('%d/%m/%Y %H:%M')])
-    if len(rows)!=216:raise ValueError('216 expected destination jobs')
+            rows.append([key,code,avatar,cycle,network,destination,job_when.strftime('%d/%m/%Y %H:%M'),s,value(r or [],6) or value(j or [],3),action,digest,caption_for(network,ep,destination),src,media,now.strftime('%d/%m/%Y %H:%M')])
+    if len(rows)!=JOB_COUNT:raise ValueError('396 expected destination jobs')
     pending=[p for p in production if p['status']=='DA_RENDER_3_PER_GIORNO']
     return {'header':HEADER,'queue':rows,'production':production,'next_production':pending[:3],'counts':dict(Counter(r[7] for r in rows)),'episode_counts':dict(Counter(p['status'] for p in production))}
 
@@ -144,8 +166,8 @@ class Sheets:
         return out
     def write_projection(self,result):
         # Only overwrite the dedicated projection (fixed length, no receipts or master tabs touched).
-        target="'MOTORE SOPHIA'!A1:O217";rows=[result['header'],*result['queue']]
-        if len(rows)!=217 or any(len(r)!=15 for r in rows):raise ValueError('projection shape')
+        target=f"'MOTORE SOPHIA'!A1:O{JOB_COUNT+1}";rows=[result['header'],*result['queue']]
+        if len(rows)!=JOB_COUNT+1 or any(len(r)!=15 for r in rows):raise ValueError('projection shape')
         old=self.req('GET','/values/'+quote(target,safe='')).get('values',[])
         if not old or old[0]!=HEADER:raise ValueError('projection tab not provisioned or wrong header')
         self.req('PUT','/values/'+quote(target,safe='')+'?valueInputOption=RAW',json={'values':rows})
