@@ -40,13 +40,7 @@ def results(snapshot,now,old=None,metrics=None):
     assert len(rows)==217 and all(len(row)==15 for row in rows)
     return rows
 
-def main():
-    if os.getenv('GITHUB_ACTIONS')!='true' or os.getenv('GITHUB_REF')!='refs/heads/main' or os.getenv('GITHUB_REPOSITORY')!='josephsocialmedia2-spec/joseph-link-in-bio-Copia':raise ValueError('only authorized main workflow')
-    s=Sheets(os.environ['ZTD_SOPHIA_SHEET_ID'],json.loads(os.environ['ZTD_SOPHIA_SERVICE_ACCOUNT_JSON']))
-    snap=s.read();old=s.req('GET','/values/'+quote(TARGET,safe='')).get('values',[])
-    if not old or old[0]!=HEADER:raise ValueError('results tab not provisioned')
-    pages=page_registry(json.loads(os.getenv('ZTD_SOPHIA_ADDITIONAL_PAGE_IDS_JSON') or '{}'))
-    system=os.getenv('CASE247_META_SYSTEM_USER_TOKEN');tokens=json.loads(os.getenv('ZTD_SOPHIA_FB_PAGE_TOKENS_JSON') or '{}');version=os.getenv('ZTD_SOPHIA_META_VERSION') or 'v26.0'
+def insights_reader(pages,tokens,system,version):
     providers={};blocked=set()
     def metrics(page,vid):
         canonical=pages.get(page.casefold())
@@ -57,11 +51,21 @@ def main():
                 provider=Facebook(version,token);provider.identity(canonical);providers[canonical]=provider
             except Exception:
                 blocked.add(canonical);raise
-        try:
-            p=providers[canonical];data=p.graph('GET',vid+'/video_insights',{'metric':','.join(METRICS),'period':'lifetime'})
-            return metric_values(data)
-        except Exception:
-            blocked.add(canonical);raise
+        # An individual video's insights error says nothing about another video
+        # owned by the same verified page. Preserve that row's last known values
+        # in results(), but let later verified receipts reach the provider.
+        p=providers[canonical];data=p.graph('GET',vid+'/video_insights',{'metric':','.join(METRICS),'period':'lifetime'})
+        return metric_values(data)
+    return metrics
+
+def main():
+    if os.getenv('GITHUB_ACTIONS')!='true' or os.getenv('GITHUB_REF')!='refs/heads/main' or os.getenv('GITHUB_REPOSITORY')!='josephsocialmedia2-spec/joseph-link-in-bio-Copia':raise ValueError('only authorized main workflow')
+    s=Sheets(os.environ['ZTD_SOPHIA_SHEET_ID'],json.loads(os.environ['ZTD_SOPHIA_SERVICE_ACCOUNT_JSON']))
+    snap=s.read();old=s.req('GET','/values/'+quote(TARGET,safe='')).get('values',[])
+    if not old or old[0]!=HEADER:raise ValueError('results tab not provisioned')
+    pages=page_registry(json.loads(os.getenv('ZTD_SOPHIA_ADDITIONAL_PAGE_IDS_JSON') or '{}'))
+    system=os.getenv('CASE247_META_SYSTEM_USER_TOKEN');tokens=json.loads(os.getenv('ZTD_SOPHIA_FB_PAGE_TOKENS_JSON') or '{}');version=os.getenv('ZTD_SOPHIA_META_VERSION') or 'v26.0'
+    metrics=insights_reader(pages,tokens,system,version)
     rows=results(snap,dt.datetime.now(ROME),{r[0]:r for r in old[1:] if r},metrics)
     s.req('PUT','/values/'+quote(TARGET,safe='')+'?valueInputOption=RAW',json={'values':rows})
     actual=s.req('GET','/values/'+quote(TARGET,safe='')).get('values',[])
