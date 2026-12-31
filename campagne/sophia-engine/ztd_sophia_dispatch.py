@@ -5,11 +5,11 @@ from __future__ import annotations
 import datetime as dt, json, os, re, time
 from urllib.parse import urlsplit, quote
 from pathlib import Path
-from ztd_sophia_engine import ROME, Sheets, plan
+from ztd_sophia_engine import ROME, Sheets, plan, FB_PAGES
 from ztd_sophia_media import probe
 
 JOURNAL="'MOTORE SOPHIA INVII'!A1:G5000"
-AUTHORIZATION="'MOTORE SOPHIA QA'!A1:J100"
+AUTHORIZATION="'MOTORE SOPHIA QA'!A1:J300"
 JHEAD=['CHIAVE','HASH VIDEO','STATO','ID PROVIDER','PERMALINK','ORA UTC','NOTE']
 AHEAD=['CHIAVE JOB','HASH MP4','FONTE RICONTROLLATA','LABIALE E VOCE','DIRITTI COMMERCIALI','APPROVAZIONE TITOLARE','PAGINA ID','FILE ID PRIVATO','RICONCILIAZIONE NATIVA','DATA ORA APPROVATA ROMA']
 # Canonical Graph identities, verified with the already assigned system user:
@@ -17,12 +17,22 @@ AHEAD=['CHIAVE JOB','HASH MP4','FONTE RICONTROLLATA','LABIALE E VOCE','DIRITTI C
 VERIFIED_PAGES={'case in vendita avigliana':'1369886826218533','case in vendita almese':'1382063551667161','case in vendita villar dora':'1501277173066343','caseinpubblicita':'1402024242991896'}
 CONTENT_TASKS={'CREATE_CONTENT','MANAGE','PROFILE_PLUS_FULL_CONTROL','PROFILE_PLUS_CREATE_CONTENT'}
 
-def verified_destination(row,auth):
-    return VERIFIED_PAGES.get(str(row[5]).strip().casefold())==auth[6] and auth[6] in VERIFIED_PAGES.values()
+def page_registry(extra=None):
+    # Additional identities enter via separately verified, private configuration only.
+    extra=extra or {}
+    allowed={p.casefold() for p in FB_PAGES}-set(VERIFIED_PAGES)
+    if not isinstance(extra,dict) or not set(extra)<=allowed:raise ValueError('invalid additional page names')
+    combined={**VERIFIED_PAGES,**extra}
+    if not all(isinstance(v,str) and re.fullmatch(r'[0-9]{8,25}',v) for v in combined.values()) or len(set(combined.values()))!=len(combined):raise ValueError('invalid or duplicate canonical page ID')
+    return combined
 
-def assigned_page_token(provider,page):
+def verified_destination(row,auth,pages=None):
+    pages=page_registry() if pages is None else pages
+    return pages.get(str(row[5]).strip().casefold())==auth[6] and auth[6] in pages.values()
+
+def assigned_page_token(provider,page,pages=None):
     """Read only the assigned, explicitly allowlisted page's token; never print it."""
-    if page not in VERIFIED_PAGES.values():raise ValueError('destination not verified')
+    if page not in (page_registry() if pages is None else pages).values():raise ValueError('destination not verified')
     params={'fields':'id,access_token,tasks','limit':100};seen=set()
     for _ in range(20):
         response=provider.graph('GET','me/accounts',params)
@@ -40,18 +50,18 @@ def assigned_page_token(provider,page):
         seen.add(after);params['after']=after
     raise ValueError('verified page not assigned')
 
-def check_job(row,auth,quality,now):
+def check_job(row,auth,quality,now,pages=None):
     if len(auth)!=10 or auth[0]!=row[0] or row[4]!='FACEBOOK' or row[7]!='ATTESA_API_VIDEO_ID_VERIFICATA':raise ValueError('ineligible dispatch')
     if not re.fullmatch('[a-f0-9]{64}',auth[1]) or auth[1]!=quality['sha256'] or quality['technical_qa']!='PASS':raise ValueError('hash/technical QA mismatch')
     if auth[2:6]!=['SI','SI','SI','SI'] or auth[8]!='NESSUN INVIO ESISTENTE':raise ValueError('human QA, rights, approval or prior publication gate')
-    if not verified_destination(row,auth) or not re.fullmatch('[A-Za-z0-9_-]{20,}',auth[7]):raise ValueError('invalid or unverified destination / file ID')
+    if not verified_destination(row,auth,pages) or not re.fullmatch('[A-Za-z0-9_-]{20,}',auth[7]):raise ValueError('invalid or unverified destination / file ID')
     when=dt.datetime.strptime(auth[9],'%d/%m/%Y %H:%M').replace(tzinfo=ROME)
     if when.strftime('%H:%M') not in ('08:30','13:30','18:30') or when.weekday()==6 or not (when<=now<when+dt.timedelta(minutes=35)):raise ValueError('slot outside permitted window')
     if when.strftime('%d/%m/%Y %H:%M')!=row[6]:raise ValueError('approval schedule mismatch')
     if '/file/d/'+auth[7]+'/' not in row[13]:raise ValueError('approved and staged file differ')
 
-def dispatch(row,auth,media,now,journal,provider):
-    q=probe(media);check_job(row,auth,q,now)
+def dispatch(row,auth,media,now,journal,provider,pages=None):
+    q=probe(media);check_job(row,auth,q,now,pages)
     key=row[0];digest=q['sha256']
     if journal.exists(key):return 'ALREADY_INTENDED_NO_RETRY'
     provider.identity(auth[6]);provider.verify_absent(auth[6],row[11])
@@ -111,43 +121,59 @@ class Facebook:
             time.sleep(5)
         raise RuntimeError('native readback not complete; never resend')
 
+def has_verified_canary(entries):
+    return any(len(r)>=5 and r[2]=='PUBBLICATO_VERIFICATO' and bool(re.fullmatch(r'[0-9]+(?:_[0-9]+)?',str(r[3]))) and valid_fb_url(r[4]) and '|FACEBOOK|' in r[0] for r in entries)
+
 def run_live():
-    # Separate explicit feature flag. This flag alone cannot authorize an unapproved row.
+    # Keep the existing feature flag off until private access and a reconciled media pilot.
     if os.getenv('ZTD_SOPHIA_LIVE_FB')!='true':print('LIVE_FB_DISABLED');return
     if os.getenv('GITHUB_ACTIONS')!='true' or os.getenv('GITHUB_REF')!='refs/heads/main' or os.getenv('GITHUB_REPOSITORY')!='josephsocialmedia2-spec/joseph-link-in-bio-Copia':raise ValueError('only the authorized main workflow')
     from google.oauth2.service_account import Credentials
     from google.auth.transport.requests import AuthorizedSession
     import tempfile
     sid=os.environ['ZTD_SOPHIA_SHEET_ID'];creds=json.loads(os.environ['ZTD_SOPHIA_SERVICE_ACCOUNT_JSON']);tokens=json.loads(os.getenv('ZTD_SOPHIA_FB_PAGE_TOKENS_JSON') or '{}');system=os.getenv('CASE247_META_SYSTEM_USER_TOKEN');version=os.getenv('ZTD_SOPHIA_META_VERSION') or 'v26.0';s=Sheets(sid,creds);now=dt.datetime.now(ROME)
-    q=plan(s.read(),now);raw=s.req('GET','/values/'+quote(AUTHORIZATION,safe='')).get('values',[])
+    pages=page_registry(json.loads(os.getenv('ZTD_SOPHIA_ADDITIONAL_PAGE_IDS_JSON') or '{}'))
+    snapshot=s.read();q=plan(snapshot,now);raw=snapshot['qa']
     if not raw or raw[0]!=AHEAD:raise ValueError('private approval register missing')
     authorization={}
     for x in raw[1:]:
         if not x or not x[0]:continue
         if x[0] in authorization:raise ValueError('duplicate private approval')
         authorization[x[0]]=x
-    journal=PrivateJournal(s);drive=AuthorizedSession(Credentials.from_service_account_info(creds,scopes=['https://www.googleapis.com/auth/drive.readonly']));count=0
+    journal=PrivateJournal(s);drive=AuthorizedSession(Credentials.from_service_account_info(creds,scopes=['https://www.googleapis.com/auth/drive.readonly']));count=0;blocked=0
+    # Until a real receipt exists, at most ONE upload may be attempted per invocation.
+    # After the first verified canary, each independently authorized page may send
+    # its single due episode. A page failure cannot trigger a duplicate or block others.
+    pilot=not has_verified_canary(journal.entries());attempted=set()
     for row in q['queue']:
-        a=authorization.get(row[0]);
+        a=authorization.get(row[0])
         if row[4]!='FACEBOOK' or row[7]!='ATTESA_API_VIDEO_ID_VERIFICATA' or not a or len(a)!=10 or a[2:6]!=['SI']*4 or a[8]!='NESSUN INVIO ESISTENTE':continue
         when=dt.datetime.strptime(a[9],'%d/%m/%Y %H:%M').replace(tzinfo=ROME)
         if not when<=now<when+dt.timedelta(minutes=35):continue
-        if not verified_destination(row,a) or not re.fullmatch('[A-Za-z0-9_-]{20,}',a[7]) or journal.exists(row[0]):continue
-        token=tokens.get(a[6])
-        if not token:
-            if not system:continue
-            token=assigned_page_token(Facebook(version,system),a[6])
-        with tempfile.TemporaryDirectory() as tmp:
-            path=Path(tmp)/'approved.mp4';resp=drive.get('https://www.googleapis.com/drive/v3/files/'+a[7]+'?alt=media',timeout=90,stream=True);resp.raise_for_status();size=0
-            with path.open('wb') as f:
-                for block in resp.iter_content(65536):
-                    size+=len(block)
-                    if size>30*1024*1024:raise ValueError('approved asset too large')
-                    f.write(block)
-            result=dispatch(row,a,path,now,journal,Facebook(version,token))
-            if result=='PUBBLICATO_VERIFICATO':count+=1
-        if count>=1:break # one controlled real canary per workflow invocation
-    print('FB_CONFIRMED_COUNT',count)
+        if not verified_destination(row,a,pages) or not re.fullmatch('[A-Za-z0-9_-]{20,}',a[7]) or journal.exists(row[0]):continue
+        page=a[6]
+        if page in attempted:continue
+        attempted.add(page)
+        try:
+            token=tokens.get(page)
+            if not token:
+                if not system:raise ValueError('missing token')
+                token=assigned_page_token(Facebook(version,system),page,pages)
+            with tempfile.TemporaryDirectory() as tmp:
+                path=Path(tmp)/'approved.mp4';resp=drive.get('https://www.googleapis.com/drive/v3/files/'+a[7]+'?alt=media',timeout=90,stream=True);resp.raise_for_status();size=0
+                with path.open('wb') as f:
+                    for block in resp.iter_content(65536):
+                        size+=len(block)
+                        if size>30*1024*1024:raise ValueError('approved asset too large')
+                        f.write(block)
+                result=dispatch(row,a,path,dt.datetime.now(ROME),journal,Facebook(version,token),pages)
+                if result=='PUBBLICATO_VERIFICATO':count+=1
+        except Exception as exc:
+            blocked+=1
+            print('FB_PAGE_BLOCKED',type(exc).__name__)
+        if pilot:break
+    print('FB_CONFIRMED_COUNT',count,'FB_BLOCKED_COUNT',blocked)
+    if blocked:raise RuntimeError('one or more eligible page operations blocked; reconcile journal before retry')
 if __name__=='__main__':
     try:run_live()
     except Exception as e:print('DISPATCH_BLOCKED:',type(e).__name__);raise SystemExit(1)
