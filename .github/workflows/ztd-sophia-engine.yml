@@ -1,7 +1,7 @@
 name: ZTD SOPHIA engine - production queue and guarded receipts
 on:
   push:
-    branches: [main, ztd-sophia-engine, ztd-sophia-meta-connect-20261230]
+    branches: [main, ztd-sophia-engine, ztd-sophia-meta-connect-20261230, ztd-sophia-allpages-20261231]
     paths:
       - 'campagne/sophia-engine/**'
       - '.github/workflows/ztd-sophia-engine.yml'
@@ -34,10 +34,11 @@ jobs:
     needs: qa
     if: github.repository == 'josephsocialmedia2-spec/joseph-link-in-bio-Copia' && github.ref == 'refs/heads/main' && github.event_name != 'push'
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 40
     env:
       ZTD_SOPHIA_SHEET_ID: ${{ secrets.ZTD_SOPHIA_SHEET_ID }}
       ZTD_SOPHIA_SERVICE_ACCOUNT_JSON: ${{ secrets.ZTD_SOPHIA_SERVICE_ACCOUNT_JSON }}
+      ZTD_SOPHIA_ADDITIONAL_PAGE_IDS_JSON: ${{ secrets.ZTD_SOPHIA_ADDITIONAL_PAGE_IDS_JSON }}
       ZTD_SOPHIA_FB_PAGE_TOKENS_JSON: ${{ secrets.ZTD_SOPHIA_FB_PAGE_TOKENS_JSON }}
       CASE247_META_SYSTEM_USER_TOKEN: ${{ secrets.CASE247_META_SYSTEM_USER_TOKEN }}
       ZTD_SOPHIA_META_VERSION: ${{ vars.ZTD_SOPHIA_META_VERSION }}
@@ -59,11 +60,11 @@ jobs:
           fi
           python -m pip install 'google-auth>=2.38,<3' 'requests>=2.32,<3'
           echo 'ready=true' >> "$GITHUB_OUTPUT"
-      - name: Refresh private 216-destination production projection
+      - name: Refresh private 396-destination production projection
         if: steps.configure.outputs.ready == 'true'
         working-directory: campagne/sophia-engine
         run: python ztd_sophia_engine.py --write-projection
-      - name: Optional official Facebook canary, only approved hash and current due slot
+      - name: Official Facebook pilot then per-page approved slots
         if: steps.configure.outputs.ready == 'true' && github.event_name == 'schedule' && vars.ZTD_SOPHIA_LIVE_FB == 'true'
         working-directory: campagne/sophia-engine
         run: |
@@ -71,3 +72,7 @@ jobs:
           sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
           python ztd_sophia_dispatch.py
           python ztd_sophia_engine.py --write-projection
+      - name: Daily read-only Facebook results and available insights
+        if: steps.configure.outputs.ready == 'true' && (github.event_name == 'workflow_dispatch' || github.event.schedule == '20 3 * * 1-6')
+        working-directory: campagne/sophia-engine
+        run: python ztd_sophia_metrics.py
