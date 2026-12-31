@@ -2070,10 +2070,12 @@
           "container": "18163599313527597",
           "post_id": "18125414888604188",
           "permalink": "https://www.instagram.com/p/DhnmbEFjwxy/",
-          "errore": null
+          "errore": null,
+          "media_verified": false,
+          "media_status": "MEDIA_NON_VERIFICATO"
         }
       }
     }
   },
-  "checked_at_utc": "2026-12-31T15:56:58.956598+00:00"
+  "checked_at_utc": "2026-12-31T15:57:00.458500+00:00"
 }
