@@ -1,7 +1,7 @@
 import datetime as dt,unittest,tempfile
 from unittest.mock import patch
 from pathlib import Path
-from ztd_sophia_dispatch import dispatch,check_job,assigned_page_token,VERIFIED_PAGES,Facebook
+from ztd_sophia_dispatch import dispatch,check_job,assigned_page_token,VERIFIED_PAGES,Facebook,page_registry,has_verified_canary,verified_destination
 from ztd_sophia_engine import ROME,plan
 from test_ztd_sophia_engine import fixture
 NOW=dt.datetime(2026,12,30,8,35,tzinfo=ROME)
@@ -54,4 +54,15 @@ class Gate(unittest.TestCase):
         with tempfile.TemporaryDirectory() as d:
             m=Path(d)/'x.mp4';m.write_bytes(b'fake');j=J();p=P()
             with patch('ztd_sophia_dispatch.probe',return_value=Q):self.assertEqual(dispatch(ROW,AUTH,m,NOW,j,p),'PUBBLICATO_VERIFICATO');self.assertEqual(j.e[-1][2],'PUBBLICATO_VERIFICATO')
+    def test_unassigned_two_pages_require_private_identity(self):
+        rows=plan(fixture(),NOW)['queue'];r=next(x for x in rows if x[5]=='Case in Vendita Caprie')
+        a=AUTH.copy();a[0]=r[0];a[6]='123456789012345'
+        self.assertFalse(verified_destination(r,a))
+        self.assertTrue(verified_destination(r,a,page_registry({'case in vendita caprie':a[6]})))
+        self.assertRaises(ValueError,page_registry,{'case in vendita caprie':AUTH[6]})
+        self.assertRaises(ValueError,page_registry,{'unrelated page':'123456789012345'})
+    def test_real_canary_only(self):
+        self.assertFalse(has_verified_canary([[ROW[0],'a'*64,'INTENT','','','']]))
+        self.assertFalse(has_verified_canary([[ROW[0],'a'*64,'PUBBLICATO_VERIFICATO','','','']]))
+        self.assertTrue(has_verified_canary([[ROW[0],'a'*64,'PUBBLICATO_VERIFICATO','123','https://www.facebook.com/reel/123','']]))
 if __name__=='__main__':unittest.main()
