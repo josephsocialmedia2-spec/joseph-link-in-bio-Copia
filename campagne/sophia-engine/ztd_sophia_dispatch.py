@@ -102,11 +102,16 @@ class Facebook:
     def identity(self,page):
         if str(self.graph('GET','me',{'fields':'id,name'}).get('id'))!=page:raise ValueError('OAuth page identity mismatch')
     def verify_absent(self,page,caption):
-        # Conservative readback; existing native schedules also blocked by planner/journal.
-        for edge in ('videos','scheduled_posts'):
-            data=self.graph('GET',page+'/'+edge,{'fields':'id,description' if edge=='videos' else 'id,message','limit':100})
-            if data.get('paging',{}).get('next'):raise ValueError('remote list not fully reconciled')
-            if any(caption in (str(x.get('description','')),str(x.get('message',''))) for x in data.get('data',[])):raise ValueError('matching native publication')
+        # Reconcile the official videos, native schedule and Reel list separately.
+        # Compare the episode question independent of territory caption variations.
+        line=caption.splitlines()[0]
+        question=line.split(' | ',1)[-1].strip().casefold()
+        if not question:raise ValueError('missing episode question')
+        for edge,field in (('videos','description'),('scheduled_posts','message'),('video_reels','description')):
+            data=self.graph('GET',page+'/'+edge,{'fields':'id,'+field,'limit':100})
+            items=data.get('data')
+            if not isinstance(items,list) or (data.get('paging') or {}).get('next'):raise ValueError('remote list not fully reconciled')
+            if any(question in str(x.get(field,'')).casefold() for x in items):raise ValueError('matching native publication')
     def publish(self,page,caption,raw,save_id):
         start=self.graph('POST',page+'/video_reels',{'upload_phase':'start'});vid=str(start.get('video_id',''));u=urlsplit(str(start.get('upload_url','')))
         if not vid.isdigit() or u.scheme!='https' or u.netloc!='rupload.facebook.com' or u.path.rsplit('/',1)[-1]!=vid or u.query or u.fragment:raise ValueError('invalid Meta upload instruction')
