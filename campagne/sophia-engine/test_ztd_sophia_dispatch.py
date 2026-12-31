@@ -65,4 +65,11 @@ class Gate(unittest.TestCase):
         self.assertFalse(has_verified_canary([[ROW[0],'a'*64,'INTENT','','','']]))
         self.assertFalse(has_verified_canary([[ROW[0],'a'*64,'PUBBLICATO_VERIFICATO','','','']]))
         self.assertTrue(has_verified_canary([[ROW[0],'a'*64,'PUBBLICATO_VERIFICATO','123','https://www.facebook.com/reel/123','']]))
+    def test_native_reels_duplicate_even_different_caption(self):
+        p=object.__new__(Facebook);p.graph=unittest.mock.Mock(side_effect=[{'data':[]},{'data':[]},{'data':[{'id':'100','description':'Altro territorio | Una domanda concreta?'}]}])
+        self.assertRaises(ValueError,p.verify_absent,AUTH[6],'Rivoli | Una domanda concreta?\nFonte')
+        self.assertEqual(p.graph.call_args_list[-1].args[1],AUTH[6]+'/video_reels')
+    def test_native_reels_incomplete_fails_closed(self):
+        p=object.__new__(Facebook);p.graph=unittest.mock.Mock(side_effect=[{'data':[]},{'data':[]},{'data':[],'paging':{'next':'https://example.test'}}])
+        self.assertRaises(ValueError,p.verify_absent,AUTH[6],'Rivoli | Una domanda concreta?')
 if __name__=='__main__':unittest.main()
