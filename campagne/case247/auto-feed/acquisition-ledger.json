@@ -2062,16 +2062,18 @@
           "media_verified_at": "2026-12-31T15:56:38.856699+00:00"
         },
         "17841415827906266": {
-          "stato": "DA_VERIFICARE",
+          "stato": "PUBBLICATO",
           "id": "17841415827906266",
           "network": "instagram",
           "intent_at": "2026-12-31T15:56:46.740488+00:00",
           "intent_run_id": "52994731420",
           "container": "18163599313527597",
-          "post_id": "18125414888604188"
+          "post_id": "18125414888604188",
+          "permalink": "https://www.instagram.com/p/DhnmbEFjwxy/",
+          "errore": null
         }
       }
     }
   },
-  "checked_at_utc": "2026-12-31T15:56:57.524795+00:00"
+  "checked_at_utc": "2026-12-31T15:56:58.956598+00:00"
 }
