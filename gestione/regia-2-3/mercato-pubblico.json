@@ -1,9 +1,9 @@
 {
   "version": 1,
-  "updated": "2027-01-01T13:35:23.992019+00:00",
+  "updated": "2027-01-02T12:08:04.701003+00:00",
   "mortgages": {
     "status": "ok",
-    "fetched": "2027-01-01T13:35:23.992019+00:00",
+    "fetched": "2027-01-02T12:08:04.701003+00:00",
     "points": [
       {
         "month": "2025-11",
@@ -58,7 +58,7 @@
   "feeds": {
     "economia": {
       "status": "ok",
-      "fetched": "2027-01-01T13:35:23.992019+00:00",
+      "fetched": "2027-01-02T12:08:04.701003+00:00",
       "items": [
         {
           "title": "Fiducia dei consumatori e delle imprese – Dicembre 2026",
@@ -99,8 +99,22 @@
     },
     "politica": {
       "status": "ok",
-      "fetched": "2027-01-01T13:35:23.992019+00:00",
+      "fetched": "2027-01-02T12:08:04.701003+00:00",
       "items": [
+        {
+          "title": "Statement by President Costa and President von der Leyen on the situation in the Middle East",
+          "url": "https://www.consilium.europa.eu/it/press/press-releases/2027/01/02/statement-by-president-costa-and-president-von-der-leyen-on-the-situation-in-the-middle-east/",
+          "date": "2027-01-02T10:00:00+00:00",
+          "category": "politica",
+          "source": "Consiglio UE"
+        },
+        {
+          "title": "Weekly schedule of President António Costa",
+          "url": "https://www.consilium.europa.eu/it/press/press-releases/2027/01/01/weekly-schedule-of-president-antonio-costa/",
+          "date": "2027-01-01T15:00:00+00:00",
+          "category": "politica",
+          "source": "Consiglio UE"
+        },
         {
           "title": "Statement by the Leaders of the European Council, the European Commission, France, Germany, Italy, Poland and the United Kingdom",
           "url": "https://www.consilium.europa.eu/it/press/press-releases/2026/12/24/statement-by-the-leaders-of-the-european-council-the-european-commission-france-germany-italy-poland-and-the-united-kingdom/",
@@ -121,20 +135,6 @@
           "date": "2026-12-23T11:53:00+00:00",
           "category": "politica",
           "source": "Consiglio UE"
-        },
-        {
-          "title": "Dichiarazione dell'alta rappresentante, a nome dell'UE, sull'adesione di taluni paesi in relazione alle misure restrittive in considerazione della situazione nella Repubblica democratica del Congo",
-          "url": "https://www.consilium.europa.eu/it/press/press-releases/2026/12/23/statement-by-the-high-representative-on-behalf-of-the-eu-on-the-alignment-of-certain-countries-concerning-restrictive-measures-in-view-of-the-situation-in-the-democratic-republic-of-the-congo/",
-          "date": "2026-12-23T11:46:00+00:00",
-          "category": "politica",
-          "source": "Consiglio UE"
-        },
-        {
-          "title": "Yemen: dichiarazione dell'UE a 27 sulla situazione umanitaria",
-          "url": "https://www.consilium.europa.eu/it/press/press-releases/2026/12/22/yemen-eu-27-statement-on-the-humanitarian-situation/",
-          "date": "2026-12-22T18:35:00+00:00",
-          "category": "politica",
-          "source": "Consiglio UE"
         }
       ]
     },
@@ -143,7 +143,7 @@
     },
     "attualita": {
       "status": "ok",
-      "fetched": "2027-01-01T13:35:23.992019+00:00",
+      "fetched": "2027-01-02T12:08:04.701003+00:00",
       "items": [
         {
           "title": "L’Istituto nazionale di statistica e i suoi presidenti",
